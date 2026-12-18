@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Examens · ERP avec Odoo · Révisions M2 GL</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0f1116">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Révisions GL">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<style>
+  :root { --bg: #0f1116; --card: #1a1e27; --ink: #eef0f4; --muted: #9ca3b0; --line: #2a2f3a; --acc: #d08ac4; --paper: #161a22; --code: #0b0d12; --ok: #34d399; }
+  @media (prefers-color-scheme: light) { :root { --bg: #eceef2; --card: #fff; --ink: #15171c; --muted: #5a606c; --line: #d9dce3; --acc: #714b67; --paper: #fff; --code: #f4f5f8; --ok: #0b7a52; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 64px max(16px, env(safe-area-inset-left)); }
+  a { color: var(--acc); }
+  .top { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .top a { text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); }
+  .top a:hover { border-color: var(--acc); color: var(--acc); }
+  .tag { font-weight: 600; font-size: 14px; color: var(--acc); }
+  h1 { font-size: clamp(28px, 5.4vw, 44px); line-height: 1.1; margin: 6px 0 6px; letter-spacing: -.015em; }
+  .meta { color: var(--muted); margin: 0 0 18px; }
+  nav.jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 30px; }
+  nav.jump a { flex: 1 1 220px; text-align: center; padding: 12px 14px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 1px solid var(--acc); }
+  nav.jump a.main { background: var(--acc); color: #fff; }
+  @media (prefers-color-scheme: dark) { nav.jump a.main { color: #0f1116; } }
+  h2 { font-size: 24px; margin: 38px 0 12px; scroll-margin-top: 16px; }
+  .note { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 10px; padding: 12px 14px; color: var(--muted); font-size: 15px; }
+  .rps { display: grid; gap: 14px; }
+  .rp { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .rp h3 { margin: 6px 0 2px; font-size: 18px; }
+  .rp p { margin: 6px 0; }
+  .rp .src { color: var(--muted); font-size: 14px; margin: 0; }
+  .rph { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .kind { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; border: 1px solid currentColor; }
+  .k-same { color: var(--ok); } .k-near { color: var(--acc); } .k-other { color: var(--muted); }
+  .yr { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .lnk { font-size: 14px; font-weight: 600; text-decoration: none; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--acc); }
+  .lnk:hover { background: color-mix(in srgb, var(--acc) 14%, transparent); }
+  .warn { border: 1px solid var(--acc); background: color-mix(in srgb, var(--acc) 10%, var(--card)); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0; margin: 10px 0 6px; background: var(--bg); }
+  .tb { font: 600 14px/1 system-ui, sans-serif; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; min-height: 40px; }
+  .tb:hover { border-color: var(--acc); }
+  #timer.run { border-color: var(--acc); color: var(--acc); }
+  #timer.late { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+  #tleft { font-variant-numeric: tabular-nums; }
+  .paper { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 26px clamp(16px, 4vw, 40px); box-shadow: 0 20px 50px -30px rgba(0,0,0,.5); }
+  .ph { border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 8px; }
+  .ph .pt { font-size: 22px; font-weight: 800; margin: 4px 0; }
+  .ph .pm { color: var(--muted); font-size: 14px; }
+  .bareme { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 4px 18px; font-size: 14px; }
+  .bareme li { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--line); }
+  .ex h3 { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 18px; margin: 26px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .ctx { background: var(--code); border-radius: 10px; padding: 10px 14px; margin: 0 0 10px; }
+  .ctx p { margin: 6px 0; }
+  .qs { padding-left: 1.4em; margin: 0; }
+  .qq { margin: 0 0 14px; }
+  .qq::marker { font-weight: 700; color: var(--acc); }
+  .q { display: flex; gap: 10px; align-items: flex-start; }
+  .q > div { flex: 1; min-width: 0; }
+  .q p { margin: 0 0 6px; }
+  .pts { flex: none; font-size: 12px; font-weight: 700; color: var(--acc); border: 1px solid var(--acc); border-radius: 6px; padding: 1px 6px; white-space: nowrap; margin-top: 3px; }
+  .pts.big { font-size: 13px; }
+  .show { margin: 6px 0 0; font: 600 13px/1 system-ui, sans-serif; color: var(--acc); background: none; border: 1px dashed var(--acc); border-radius: 8px; padding: 8px 12px; cursor: pointer; min-height: 36px; }
+  .show[aria-expanded="true"] { border-style: solid; }
+  .corr { margin-top: 8px; border-left: 4px solid var(--ok); background: color-mix(in srgb, var(--ok) 8%, var(--paper)); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 15px; }
+  .corr .ch { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ok); margin-bottom: 4px; }
+  .corr p { margin: 6px 0; } .corr ul, .corr ol { margin: 6px 0; padding-left: 1.3em; }
+  .code { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font: 13px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; margin: 8px 0; }
+  code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .92em; }
+  .tw { overflow-x: auto; margin: 8px 0; }
+  table { border-collapse: collapse; font-size: 14px; min-width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--code); }
+  .end { text-align: center; color: var(--muted); font-style: italic; margin: 26px 0 0; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 30px; }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --ink: #000; --muted: #444; --line: #bbb; --paper: #fff; --code: #f3f3f3; }
+    .top, nav.jump, .bar, .show, #reels, .warn, footer, h2.h-type { display: none !important; }
+    .paper { border: 0; box-shadow: none; padding: 0; }
+    .qq { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="../">← Toutes les matières</a><a href="./">Explication animée</a></div>
+  <div class="tag">Examen · mercredi 6 janvier 2027 · 10 h 45</div>
+  <h1>ERP avec Odoo · examens</h1>
+  <p class="meta">Ferroui · Bouzouina · questions de cours, puis un exercice où l'on code un module Odoo</p>
+  <nav class="jump"><a class="main" href="#type">Sujet type corrigé (20 pts)</a><a href="#reels">Sujets réels trouvés · 4</a></nav>
+
+  <h2 id="type" class="h-type">Sujet type (rédigé à partir du cours)</h2>
+  <div class="warn"><b>Sujet type, rédigé à partir du cours.</b> Ce n'est pas un sujet officiel : il imite la forme d'un examen (1 h 30, barème sur 20) pour s'entraîner. Les questions suivent le contenu du cours tel qu'il figure sur ce site.</div><div class="bar" id="bar"><button type="button" id="timer" class="tb">Lancer le chrono · <span id="tleft">1 h 30</span></button><button type="button" id="all" class="tb">Afficher tout le corrigé</button><button type="button" id="print" class="tb">Imprimer</button></div><article class="paper"><header class="ph"><div><b>Master 2 Génie Logiciel</b> · ERP avec Odoo</div><div class="pt">Sujet type · ERP avec Odoo</div><div class="pm">Durée : 1 h 30 · documents interdits</div><ul class="bareme"><li><span>Questions de cours</span><b>7 pts</b></li><li><span>Exercice : location de salles</span><b>13 pts</b></li></ul></header><section class="ex"><h3><span>Exercice 1 · Questions de cours</span><span class="pts big">7 pts</span></h3><ol class="qs"><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Que signifie <b>ERP</b> ? Citez deux points forts et deux points faibles d'un ERP.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c1">Voir le corrigé</button><div class="corr" id="c1" hidden><div class="ch">Corrigé</div><p><i>Enterprise Resource Planning</i>, en français <b>PGI</b> (progiciel de gestion intégré) : il regroupe les grandes fonctions de l'entreprise dans des modules compatibles qui partagent la même base de données.</p><p>Points forts : intégration complète, automatisation, meilleures décisions, meilleure collaboration. Points faibles : coût élevé, mise en œuvre complexe, adaptation difficile aux besoins spécifiques, résistance au changement, dépendance au fournisseur.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Décrivez l'<b>architecture technique</b> d'Odoo. Quels protocoles le client utilise-t-il pour dialoguer avec le serveur ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c2">Voir le corrigé</button><div class="corr" id="c2" hidden><div class="ch">Corrigé</div><p>Architecture trois tiers : le <b>client web</b> (navigateur), le <b>serveur Odoo</b> écrit en Python (objets métier, ORM, vues XML), et la base <b>PostgreSQL</b>. Le client dialogue avec le serveur en HTTP par <b>JSON-RPC</b> ; <b>XML-RPC</b> est aussi disponible pour les programmes externes.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>À quoi servent les fichiers <code>__init__.py</code> et <code>__manifest__.py</code> d'un module ? Donnez trois clés du manifest.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c3">Voir le corrigé</button><div class="corr" id="c3" hidden><div class="ch">Corrigé</div><p><code>__init__.py</code> importe les fichiers et dossiers Python du module (par exemple <code>from . import models</code>). <code>__manifest__.py</code> décrit le module : <code>name</code>, <code>version</code>, <code>depends</code> (modules requis), <code>data</code> (fichiers XML et CSV à charger), <code>author</code>.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Quelle différence entre une classe qui hérite de <code>models.Model</code> et une classe qui hérite de <code>models.TransientModel</code> ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c4">Voir le corrigé</button><div class="corr" id="c4" hidden><div class="ch">Corrigé</div><p><code>models.Model</code> : objet <b>persistant</b>, une table dont les enregistrements restent en base. <code>models.TransientModel</code> : objet <b>temporaire</b> (un wizard) ; ses enregistrements sont supprimés automatiquement après un délai.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Quelle différence entre un champ <code>compute</code> et une méthode <code>@api.onchange</code> ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c5">Voir le corrigé</button><div class="corr" id="c5" hidden><div class="ch">Corrigé</div><p><b>compute</b> : la valeur est calculée par une fonction ; le champ est en lecture seule et se met à jour quand changent les champs listés dans <code>@api.depends</code>. <b>onchange</b> : la valeur change quand l'utilisateur modifie un autre champ dans le formulaire, mais il peut encore la corriger.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Citez les trois champs relationnels de l'ORM. Sur quoi repose toujours un <code>One2many</code> ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c6">Voir le corrigé</button><div class="corr" id="c6" hidden><div class="ch">Corrigé</div><p><code>Many2one</code>, <code>One2many</code>, <code>Many2many</code>. Un One2many repose toujours sur un <b>Many2one inverse</b> dans le modèle enfant (son deuxième argument est le nom de ce champ).</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Lors de l'héritage d'une vue, citez les <b>positions</b> possibles d'un <code>xpath</code>.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c7">Voir le corrigé</button><div class="corr" id="c7" hidden><div class="ch">Corrigé</div><p><code>inside</code>, <code>before</code>, <code>after</code>, <code>replace</code> et <code>attributes</code>. La vue fille désigne sa vue mère par <code>inherit_id</code>.</p></div></li></ol></section><section class="ex"><h3><span>Exercice 2 · Exercice : location de salles</span><span class="pts big">13 pts</span></h3><div class="ctx"><p>Soit le schéma relationnel suivant (module <code>location</code>) :</p><ul><li><b>Salle</b> (nom, capacite, tarif_heure)</li><li><b>Reservation</b> (reference, date_debut, date_fin, nb_heures, etat, montant, #salle_id, #client_id)</li></ul><p><code>etat</code> ∈ {brouillon, confirmee, annulee} ; <code>client_id</code> pointe vers <code>res.partner</code>.</p></div><ol class="qs"><li class="qq"><div class="q"><span class="pts">3 pts</span><div><p>Implémentez la classe <b>Reservation</b> : tous les champs sont obligatoires ; la référence est unique, de 8 caractères, avec une aide pour l'utilisateur ; si une salle est supprimée, ses réservations le sont aussi ; la date de début ne doit pas dépasser la date de fin.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c8">Voir le corrigé</button><div class="corr" id="c8" hidden><div class="ch">Corrigé</div><pre class="code"><code>from odoo import models, fields, api
+from odoo.exceptions import ValidationError
+
+class Reservation(models.Model):
+    _name = &quot;location.reservation&quot;
+    _description = &quot;Réservation de salle&quot;
+    _rec_name = &quot;reference&quot;
+
+    reference = fields.Char(string=&quot;Référence&quot;, size=8, required=True,
+                            help=&quot;Code unique de 8 caractères&quot;)
+    date_debut = fields.Date(string=&quot;Début&quot;, required=True)
+    date_fin = fields.Date(string=&quot;Fin&quot;, required=True)
+    nb_heures = fields.Integer(string=&quot;Heures&quot;, required=True)
+    etat = fields.Selection([(&quot;brouillon&quot;, &quot;Brouillon&quot;),
+                             (&quot;confirmee&quot;, &quot;Confirmée&quot;),
+                             (&quot;annulee&quot;, &quot;Annulée&quot;)],
+                            default=&quot;brouillon&quot;, required=True)
+    salle_id = fields.Many2one(&quot;location.salle&quot;, string=&quot;Salle&quot;,
+                               required=True, ondelete=&quot;cascade&quot;)
+    client_id = fields.Many2one(&quot;res.partner&quot;, string=&quot;Client&quot;, required=True)
+    montant = fields.Float(compute=&quot;_compute_montant&quot;, store=True)
+
+    _sql_constraints = [
+        (&quot;reference_unique&quot;, &quot;unique(reference)&quot;, &quot;La référence doit être unique.&quot;),
+    ]
+
+    @api.constrains(&quot;date_debut&quot;, &quot;date_fin&quot;)
+    def _check_dates(self):
+        for r in self:
+            if r.date_debut &gt; r.date_fin:
+                raise ValidationError(&quot;La date de début doit précéder la date de fin.&quot;)</code></pre><p>Points attendus : <code>required=True</code> partout, <code>size=8</code> et <code>help</code>, la contrainte SQL <code>unique</code>, <code>ondelete="cascade"</code> sur le Many2one, et <code>@api.constrains</code> qui lève une <code>ValidationError</code>. (<code>montant</code> est calculé : il n'est donc pas saisi, voir la question 3.)</p></div></li><li class="qq"><div class="q"><span class="pts">2,5 pts</span><div><p>Créez l'interface : les menus (menu parent <b>Location</b>, menu <b>Réservations</b>), l'action et la vue <b>form</b>.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c9">Voir le corrigé</button><div class="corr" id="c9" hidden><div class="ch">Corrigé</div><pre class="code"><code>&lt;record id=&quot;view_reservation_form&quot; model=&quot;ir.ui.view&quot;&gt;
+  &lt;field name=&quot;name&quot;&gt;location.reservation.form&lt;/field&gt;
+  &lt;field name=&quot;model&quot;&gt;location.reservation&lt;/field&gt;
+  &lt;field name=&quot;arch&quot; type=&quot;xml&quot;&gt;
+    &lt;form&gt;
+      &lt;sheet&gt;
+        &lt;group&gt;
+          &lt;field name=&quot;reference&quot;/&gt;
+          &lt;field name=&quot;salle_id&quot;/&gt;
+          &lt;field name=&quot;client_id&quot;/&gt;
+          &lt;field name=&quot;date_debut&quot;/&gt;
+          &lt;field name=&quot;date_fin&quot;/&gt;
+          &lt;field name=&quot;nb_heures&quot;/&gt;
+          &lt;field name=&quot;etat&quot;/&gt;
+          &lt;field name=&quot;montant&quot;/&gt;
+        &lt;/group&gt;
+      &lt;/sheet&gt;
+    &lt;/form&gt;
+  &lt;/field&gt;
+&lt;/record&gt;
+
+&lt;record id=&quot;action_reservation&quot; model=&quot;ir.actions.act_window&quot;&gt;
+  &lt;field name=&quot;name&quot;&gt;Réservations&lt;/field&gt;
+  &lt;field name=&quot;res_model&quot;&gt;location.reservation&lt;/field&gt;
+  &lt;field name=&quot;view_mode&quot;&gt;tree,form&lt;/field&gt;
+&lt;/record&gt;
+
+&lt;menuitem id=&quot;menu_location_root&quot; name=&quot;Location&quot;/&gt;
+&lt;menuitem id=&quot;menu_reservation&quot; name=&quot;Réservations&quot;
+          parent=&quot;menu_location_root&quot; action=&quot;action_reservation&quot;/&gt;</code></pre><p>Le menu sans parent est le top menu ; le sous-menu pointe vers l'action. Le fichier XML doit figurer dans la clé <code>data</code> du manifest.</p></div></li><li class="qq"><div class="q"><span class="pts">2 pts</span><div><p>Ajoutez le champ calculé <code>montant</code> de Reservation (heures × tarif de la salle), et dans <b>Salle</b> un champ calculé <code>nb_reservations</code>.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c10">Voir le corrigé</button><div class="corr" id="c10" hidden><div class="ch">Corrigé</div><pre class="code"><code>    # dans Reservation
+    @api.depends(&quot;nb_heures&quot;, &quot;salle_id.tarif_heure&quot;)
+    def _compute_montant(self):
+        for r in self:
+            r.montant = r.nb_heures * r.salle_id.tarif_heure
+
+class Salle(models.Model):
+    _name = &quot;location.salle&quot;
+    _description = &quot;Salle&quot;
+
+    nom = fields.Char(required=True)
+    capacite = fields.Integer(required=True)
+    tarif_heure = fields.Float(required=True)
+    reservation_ids = fields.One2many(&quot;location.reservation&quot;, &quot;salle_id&quot;)
+    nb_reservations = fields.Integer(compute=&quot;_compute_nb&quot;)
+
+    @api.depends(&quot;reservation_ids&quot;)
+    def _compute_nb(self):
+        for s in self:
+            s.nb_reservations = len(s.reservation_ids)</code></pre></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Empêchez qu'une salle soit réservée deux fois avec la même date de début. Message : « Cette salle est déjà réservée à cette date. »</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c11">Voir le corrigé</button><div class="corr" id="c11" hidden><div class="ch">Corrigé</div><pre class="code"><code>    @api.constrains(&quot;salle_id&quot;, &quot;date_debut&quot;)
+    def _check_salle_libre(self):
+        for r in self:
+            autres = self.search([
+                (&quot;id&quot;, &quot;!=&quot;, r.id),
+                (&quot;salle_id&quot;, &quot;=&quot;, r.salle_id.id),
+                (&quot;date_debut&quot;, &quot;=&quot;, r.date_debut),
+            ])
+            if autres:
+                raise ValidationError(&quot;Cette salle est déjà réservée à cette date.&quot;)</code></pre><p>On exclut l'enregistrement courant (<code>id != r.id</code>), sinon il se trouverait lui-même.</p></div></li><li class="qq"><div class="q"><span class="pts">2 pts</span><div><p>Ajoutez dans la vue de <b>Salle</b> un bouton <b>Annuler les réservations</b>, visible seulement pour le groupe <b>Responsable</b>, qui passe toutes les réservations de la salle à l'état « annulée ».</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c12">Voir le corrigé</button><div class="corr" id="c12" hidden><div class="ch">Corrigé</div><pre class="code"><code>&lt;record id=&quot;group_responsable&quot; model=&quot;res.groups&quot;&gt;
+  &lt;field name=&quot;name&quot;&gt;Responsable&lt;/field&gt;
+&lt;/record&gt;
+
+&lt;!-- dans la vue form de location.salle --&gt;
+&lt;header&gt;
+  &lt;button name=&quot;action_annuler_tout&quot; type=&quot;object&quot;
+          string=&quot;Annuler les réservations&quot;
+          groups=&quot;location.group_responsable&quot;/&gt;
+&lt;/header&gt;</code></pre><pre class="code"><code>    # dans Salle
+    def action_annuler_tout(self):
+        for s in self:
+            s.reservation_ids.write({&quot;etat&quot;: &quot;annulee&quot;})</code></pre><p>Le bouton de type <code>object</code> appelle la méthode Python ; <code>write</code> est la fonction ORM qui modifie les enregistrements. Il faut aussi les droits dans <code>security/ir.model.access.csv</code>.</p></div></li><li class="qq"><div class="q"><span class="pts">2 pts</span><div><p>Créez le rapport QWeb <b>Fiche réservation</b> qui affiche la référence, la salle, le client, les dates et le montant.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c13">Voir le corrigé</button><div class="corr" id="c13" hidden><div class="ch">Corrigé</div><pre class="code"><code>&lt;record id=&quot;report_reservation&quot; model=&quot;ir.actions.report&quot;&gt;
+  &lt;field name=&quot;name&quot;&gt;Fiche réservation&lt;/field&gt;
+  &lt;field name=&quot;model&quot;&gt;location.reservation&lt;/field&gt;
+  &lt;field name=&quot;report_type&quot;&gt;qweb-pdf&lt;/field&gt;
+  &lt;field name=&quot;report_name&quot;&gt;location.report_reservation_doc&lt;/field&gt;
+  &lt;field name=&quot;binding_model_id&quot; ref=&quot;model_location_reservation&quot;/&gt;
+&lt;/record&gt;
+
+&lt;template id=&quot;report_reservation_doc&quot;&gt;
+  &lt;t t-call=&quot;web.html_container&quot;&gt;
+    &lt;t t-foreach=&quot;docs&quot; t-as=&quot;o&quot;&gt;
+      &lt;t t-call=&quot;web.external_layout&quot;&gt;
+        &lt;div class=&quot;page&quot;&gt;
+          &lt;h2&gt;Réservation &lt;span t-field=&quot;o.reference&quot;/&gt;&lt;/h2&gt;
+          &lt;p&gt;Salle : &lt;span t-field=&quot;o.salle_id.nom&quot;/&gt;&lt;/p&gt;
+          &lt;p&gt;Client : &lt;span t-field=&quot;o.client_id.name&quot;/&gt;&lt;/p&gt;
+          &lt;p&gt;Du &lt;span t-field=&quot;o.date_debut&quot;/&gt; au &lt;span t-field=&quot;o.date_fin&quot;/&gt;&lt;/p&gt;
+          &lt;p&gt;Montant : &lt;span t-field=&quot;o.montant&quot;/&gt; DA&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/t&gt;
+    &lt;/t&gt;
+  &lt;/t&gt;
+&lt;/template&gt;</code></pre><p>On déclare le rapport sur le modèle, puis le template : <code>t-foreach</code> boucle sur les documents, <code>t-field</code> affiche un champ.</p></div></li></ol></section><p class="end">Fin du sujet · bon courage</p></article>
+
+  <h2 id="reels">Sujets d'examen réels</h2>
+  <section id="reels-list"><p class="note"><b>Quatre vrais sujets du module ERP du Master 2 GL de Tlemcen</b>, partagés sur Telegram. L'année n'est pas indiquée sur les sujets. Ils ont tous la même forme : six ou sept questions de cours, puis un exercice à partir d'un schéma relationnel (classe, vue, action et menu, champ calculé, contrainte, bouton). Le sujet type ci-dessus suit cette forme.</p><div class="rps"><article class="rp"><div class="rph"><span class="kind k-same">Même module</span><span class="yr">Année non indiquée · examen</span></div><h3>Examen : les ERP · gestion d'emprunts</h3><p class="src">Université de Tlemcen · Département d'informatique · Master 2 Génie Logiciel</p><p>Cours : acronyme ERP, architecture technique d'Odoo, deux points forts d'un ERP, rôle de odoo.conf et odoo.log, classe héritée par un wizard, langage des rapports. Exercice : classe Emprunt (champs obligatoires, référence unique de 9 caractères, date d'emprunt avant la date de retour), menus, action et vue form, champ calculé nombre_livre, bouton Réinitialiser réservé au groupe Responsable.</p><div class="links"><a class="lnk" href="docs/examens/examen-erp-emprunt.pdf">Ouvrir le PDF</a></div></article><article class="rp"><div class="rph"><span class="kind k-same">Même module</span><span class="yr">Année non indiquée · examen (Benabou 01) · barème indiqué</span></div><h3>Module ERP · gestion de magasins</h3><p class="src">Université de Tlemcen · Département d'informatique · Master 2 GL</p><p>Exercice 1 : Community et Enterprise, dossier i18n, Model ou TransientModel, _rec_name, editable="top", positions xpath, compute ou onchange. Exercice 2 : classe Magasin avec champs relationnels, vue form, action et menu, filtre « magasins à Tlemcen », nombre de produits en rupture de stock, contrainte sur la date d'ouverture, bouton de réduction de 50 % avec une fonction ORM.</p><div class="links"><a class="lnk" href="docs/examens/examen-erp-benabou-01.pdf">Ouvrir le PDF</a></div></article><article class="rp"><div class="rph"><span class="kind k-same">Même module</span><span class="yr">Année non indiquée · examen (Benabou 02)</span></div><h3>Examen : les ERP · agence d'événements</h3><p class="src">Université de Tlemcen · Département d'informatique · Master 2 Génie Logiciel</p><p>Cours : définition d'Odoo, architecture, deux protocoles de communication, rôle de __init__.py, objet simple ou wizard, fonction ORM de modification. Exercice : classe Evenement (référence unique de 6 caractères avec aide, suppression du client associé), menus Agence et Evenement, champ calculé prix_total, contrôle d'un client déjà pris à la même date, bouton qui supprime les prestations.</p><div class="links"><a class="lnk" href="docs/examens/examen-erp-benabou-02.pdf">Ouvrir le PDF</a></div></article><article class="rp"><div class="rph"><span class="kind k-same">Même module</span><span class="yr">Année non indiquée · rattrapage</span></div><h3>Rattrapage : les ERP · agence de voyages</h3><p class="src">Université de Tlemcen · Département d'informatique · Master 2 Génie Logiciel</p><p>Cours : les deux langages d'Odoo, architecture, fichier manifest, classe et attribut d'un modèle, catégories de champs, champs relationnels. Exercice : classe Voyage, champ calculé total_frais dans Client, interdire une destination déjà visitée, bouton réservé au groupe Responsable, rapport QWeb « fiche voyage ».</p><div class="links"><a class="lnk" href="docs/examens/rattrapage-erp-voyage.pdf">Ouvrir le PDF</a></div></article></div></section>
+
+  <footer>Les sujets réels sont listés avec leur source ; seuls ceux qui ont été ouverts et lus sont listés. Le corrigé du sujet type a été rédigé à partir des supports de cours et peut être moins complet que la correction d'un enseignant.</footer>
+</main>
+<script>
+(function () {
+  var btns = [].slice.call(document.querySelectorAll(".show"));
+  function setOne(b, open) {
+    var c = document.getElementById(b.getAttribute("aria-controls"));
+    c.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false");
+    b.textContent = open ? "Masquer le corrigé" : "Voir le corrigé";
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { setOne(b, b.getAttribute("aria-expanded") !== "true"); syncAll(); }); });
+  var all = document.getElementById("all");
+  function syncAll() { var open = btns.every(function (b) { return b.getAttribute("aria-expanded") === "true"; }); all.textContent = open ? "Masquer tout le corrigé" : "Afficher tout le corrigé"; return open; }
+  all.addEventListener("click", function () { var open = !syncAll(); btns.forEach(function (b) { setOne(b, open); }); syncAll(); });
+  document.getElementById("print").addEventListener("click", function () { window.print(); });
+
+  var total = 90 * 60, left = total, t = null, timer = document.getElementById("timer"), out = document.getElementById("tleft");
+  function show() { var a = Math.abs(left), h = Math.floor(a / 3600), m = Math.floor(a % 3600 / 60), s = a % 60;
+    out.textContent = (left < 0 ? "+" : "") + (h ? h + " h " : "") + String(m).padStart(2, "0") + " min " + String(s).padStart(2, "0"); }
+  function label() { timer.firstChild.nodeValue = t ? "Pause · " : (left === total ? "Lancer le chrono · " : "Reprendre · "); }
+  timer.addEventListener("click", function () {
+    if (t) { clearInterval(t); t = null; timer.classList.remove("run"); }
+    else { t = setInterval(function () { left--; show(); if (left < 0) timer.classList.add("late"); }, 1000); timer.classList.add("run"); }
+    label();
+  });
+  show();
+})();
+</script>
+</body>
+</html>

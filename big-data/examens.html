@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Examens · Big Data et HDFS · Révisions M2 GL</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0f1116">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Révisions GL">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<style>
+  :root { --bg: #0f1116; --card: #1a1e27; --ink: #eef0f4; --muted: #9ca3b0; --line: #2a2f3a; --acc: #ffc21a; --paper: #161a22; --code: #0b0d12; --ok: #34d399; }
+  @media (prefers-color-scheme: light) { :root { --bg: #eceef2; --card: #fff; --ink: #15171c; --muted: #5a606c; --line: #d9dce3; --acc: #946300; --paper: #fff; --code: #f4f5f8; --ok: #0b7a52; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 64px max(16px, env(safe-area-inset-left)); }
+  a { color: var(--acc); }
+  .top { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .top a { text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); }
+  .top a:hover { border-color: var(--acc); color: var(--acc); }
+  .tag { font-weight: 600; font-size: 14px; color: var(--acc); }
+  h1 { font-size: clamp(28px, 5.4vw, 44px); line-height: 1.1; margin: 6px 0 6px; letter-spacing: -.015em; }
+  .meta { color: var(--muted); margin: 0 0 18px; }
+  nav.jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 30px; }
+  nav.jump a { flex: 1 1 220px; text-align: center; padding: 12px 14px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 1px solid var(--acc); }
+  nav.jump a.main { background: var(--acc); color: #fff; }
+  @media (prefers-color-scheme: dark) { nav.jump a.main { color: #0f1116; } }
+  h2 { font-size: 24px; margin: 38px 0 12px; scroll-margin-top: 16px; }
+  .note { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 10px; padding: 12px 14px; color: var(--muted); font-size: 15px; }
+  .rps { display: grid; gap: 14px; }
+  .rp { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .rp h3 { margin: 6px 0 2px; font-size: 18px; }
+  .rp p { margin: 6px 0; }
+  .rp .src { color: var(--muted); font-size: 14px; margin: 0; }
+  .rph { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .kind { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; border: 1px solid currentColor; }
+  .k-same { color: var(--ok); } .k-near { color: var(--acc); } .k-other { color: var(--muted); }
+  .yr { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .lnk { font-size: 14px; font-weight: 600; text-decoration: none; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--acc); }
+  .lnk:hover { background: color-mix(in srgb, var(--acc) 14%, transparent); }
+  .warn { border: 1px solid var(--acc); background: color-mix(in srgb, var(--acc) 10%, var(--card)); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0; margin: 10px 0 6px; background: var(--bg); }
+  .tb { font: 600 14px/1 system-ui, sans-serif; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; min-height: 40px; }
+  .tb:hover { border-color: var(--acc); }
+  #timer.run { border-color: var(--acc); color: var(--acc); }
+  #timer.late { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+  #tleft { font-variant-numeric: tabular-nums; }
+  .paper { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 26px clamp(16px, 4vw, 40px); box-shadow: 0 20px 50px -30px rgba(0,0,0,.5); }
+  .ph { border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 8px; }
+  .ph .pt { font-size: 22px; font-weight: 800; margin: 4px 0; }
+  .ph .pm { color: var(--muted); font-size: 14px; }
+  .bareme { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 4px 18px; font-size: 14px; }
+  .bareme li { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--line); }
+  .ex h3 { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 18px; margin: 26px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .ctx { background: var(--code); border-radius: 10px; padding: 10px 14px; margin: 0 0 10px; }
+  .ctx p { margin: 6px 0; }
+  .qs { padding-left: 1.4em; margin: 0; }
+  .qq { margin: 0 0 14px; }
+  .qq::marker { font-weight: 700; color: var(--acc); }
+  .q { display: flex; gap: 10px; align-items: flex-start; }
+  .q > div { flex: 1; min-width: 0; }
+  .q p { margin: 0 0 6px; }
+  .pts { flex: none; font-size: 12px; font-weight: 700; color: var(--acc); border: 1px solid var(--acc); border-radius: 6px; padding: 1px 6px; white-space: nowrap; margin-top: 3px; }
+  .pts.big { font-size: 13px; }
+  .show { margin: 6px 0 0; font: 600 13px/1 system-ui, sans-serif; color: var(--acc); background: none; border: 1px dashed var(--acc); border-radius: 8px; padding: 8px 12px; cursor: pointer; min-height: 36px; }
+  .show[aria-expanded="true"] { border-style: solid; }
+  .corr { margin-top: 8px; border-left: 4px solid var(--ok); background: color-mix(in srgb, var(--ok) 8%, var(--paper)); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 15px; }
+  .corr .ch { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ok); margin-bottom: 4px; }
+  .corr p { margin: 6px 0; } .corr ul, .corr ol { margin: 6px 0; padding-left: 1.3em; }
+  .code { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font: 13px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; margin: 8px 0; }
+  code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .92em; }
+  .tw { overflow-x: auto; margin: 8px 0; }
+  table { border-collapse: collapse; font-size: 14px; min-width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--code); }
+  .end { text-align: center; color: var(--muted); font-style: italic; margin: 26px 0 0; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 30px; }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --ink: #000; --muted: #444; --line: #bbb; --paper: #fff; --code: #f3f3f3; }
+    .top, nav.jump, .bar, .show, #reels, .warn, footer, h2.h-type { display: none !important; }
+    .paper { border: 0; box-shadow: none; padding: 0; }
+    .qq { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="../">← Toutes les matières</a><a href="./">Explication animée</a></div>
+  <div class="tag">Examen · jeudi 14 janvier 2027 · 13 h · salles N002 à N004</div>
+  <h1>Big Data et HDFS · examens</h1>
+  <p class="meta">Matallah · Mesmoudi · Berrahou · Big Data, Hadoop, HDFS, formats de fichiers, PySpark</p>
+  <nav class="jump"><a class="main" href="#type">Sujet type corrigé (20 pts)</a><a href="#reels">Sujets réels trouvés · 2</a></nav>
+
+  <h2 id="type" class="h-type">Sujet type (rédigé à partir du cours)</h2>
+  <div class="warn"><b>Sujet type, rédigé à partir du cours.</b> Ce n'est pas un sujet officiel : il imite la forme d'un examen (1 h 30, barème sur 20) pour s'entraîner. Les questions suivent le contenu du cours tel qu'il figure sur ce site.  Il couvre la séance 1, la seule présente sur ce site : Big Data, Hadoop, HDFS, formats de fichiers et PySpark. Revoyez aussi les séances suivantes dans vos notes.</div><div class="bar" id="bar"><button type="button" id="timer" class="tb">Lancer le chrono · <span id="tleft">1 h 30</span></button><button type="button" id="all" class="tb">Afficher tout le corrigé</button><button type="button" id="print" class="tb">Imprimer</button></div><article class="paper"><header class="ph"><div><b>Master 2 Génie Logiciel</b> · Big Data et HDFS</div><div class="pt">Sujet type · Big Data et HDFS</div><div class="pm">Durée : 1 h 30 · documents interdits</div><ul class="bareme"><li><span>Questions de cours</span><b>6 pts</b></li><li><span>HDFS</span><b>8 pts</b></li><li><span>Formats de fichiers et PySpark</span><b>6 pts</b></li></ul></header><section class="ex"><h3><span>Exercice 1 · Questions de cours</span><span class="pts big">6 pts</span></h3><ol class="qs"><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Définissez le <b>Big Data</b> et citez trois sources de ces données.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c1">Voir le corrigé</button><div class="corr" id="c1" hidden><div class="ch">Corrigé</div><p>Des ensembles de données si gros (et si rapides, si variés) qu'on ne peut plus les traiter avec les outils classiques de gestion de bases de données. Sources : réseaux sociaux, objets connectés, journaux de serveurs, transactions.</p></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Expliquez les <b>5 V</b> du Big Data.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c2">Voir le corrigé</button><div class="corr" id="c2" hidden><div class="ch">Corrigé</div><ul><li><b>Volume</b> : la quantité, en téra, péta ou exaoctets.</li><li><b>Vélocité</b> : la vitesse de production et de traitement, du lot au temps réel.</li><li><b>Variété</b> : données structurées, semi-structurées et non structurées.</li><li><b>Véracité</b> : la qualité et la fiabilité des données.</li><li><b>Valeur</b> : l'information utile qu'on en tire.</li></ul></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Quelle différence entre <b>scale-up</b> et <b>scale-out</b> ? Lequel Hadoop choisit-il, et pourquoi ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c3">Voir le corrigé</button><div class="corr" id="c3" hidden><div class="ch">Corrigé</div><p><b>Scale-up</b> : agrandir une machine (plus de mémoire, de processeurs) ; vite très cher et limité. <b>Scale-out</b> : ajouter des machines ordinaires. Hadoop choisit le <b>scale-out</b> : on répartit les données et les calculs entre de nombreuses machines bon marché.</p></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Présentez les couches de l'écosystème Hadoop et le rôle de HBase et de Kafka.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c4">Voir le corrigé</button><div class="corr" id="c4" hidden><div class="ch">Corrigé</div><p>En bas, <b>HDFS</b> stocke les données ; au-dessus, <b>YARN</b> gère les ressources des machines ; en haut, les applications : <b>MapReduce</b>, <b>Spark</b> (traitement en mémoire), <b>Hive</b> (SQL). Autour : <b>HBase</b>, base NoSQL, et <b>Kafka</b>, qui transporte des flux de messages.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Citez deux objectifs et deux limites de HDFS.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c5">Voir le corrigé</button><div class="corr" id="c5" hidden><div class="ch">Corrigé</div><p>Objectifs : stocker de très gros fichiers, tolérer les pannes, lire les données en continu (streaming), fonctionner sur du matériel standard.</p><p>Limites : mauvais avec beaucoup de petits fichiers ; on écrit un fichier une fois sans le modifier en place ; latence plus élevée qu'un disque local.</p></div></li></ol></section><section class="ex"><h3><span>Exercice 2 · HDFS</span><span class="pts big">8 pts</span></h3><div class="ctx"><p>Le cluster utilise la configuration par défaut : blocs de <b>128 Mo</b>, facteur de réplication <b>3</b>.</p></div><ol class="qs"><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Quels sont les rôles du <b>NameNode</b> et des <b>DataNodes</b> ? Pourquoi dit-on que le NameNode est un point unique de défaillance ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c6">Voir le corrigé</button><div class="corr" id="c6" hidden><div class="ch">Corrigé</div><p>Architecture maître / travailleurs. Le <b>NameNode</b> (maître) garde les <b>métadonnées</b> : l'arborescence des fichiers et l'emplacement de chaque bloc. Les <b>DataNodes</b> stockent les blocs, les répliquent et envoient régulièrement un rapport (heartbeat et liste des blocs) au NameNode.</p><p>Sans le NameNode, on ne sait plus où sont les blocs : tout le système de fichiers devient inaccessible, d'où le point unique de défaillance.</p></div></li><li class="qq"><div class="q"><span class="pts">2 pts</span><div><p>On stocke un fichier de <b>1 Go</b> (1 024 Mo) puis un fichier de <b>300 Mo</b>. Pour chacun : nombre de blocs, taille du dernier bloc, nombre de copies et espace disque réellement occupé.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c7">Voir le corrigé</button><div class="corr" id="c7" hidden><div class="ch">Corrigé</div><div class="tw"><table><thead><tr><th>Fichier</th><th>Blocs</th><th>Dernier bloc</th><th>Copies</th><th>Espace occupé</th></tr></thead><tbody><tr><td>1 024 Mo</td><td>1 024 / 128 = 8</td><td>128 Mo</td><td>8 × 3 = 24</td><td>3 × 1 024 = 3 072 Mo</td></tr><tr><td>300 Mo</td><td>3 (128 + 128 + 44)</td><td>44 Mo</td><td>3 × 3 = 9</td><td>3 × 300 = 900 Mo</td></tr></tbody></table></div><p>Le dernier bloc peut être plus petit que 128 Mo et n'occupe que sa taille réelle sur le disque.</p></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Un DataNode tombe en panne. Que se passe-t-il ? À quoi sert la prise en compte des <b>racks</b> ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c8">Voir le corrigé</button><div class="corr" id="c8" hidden><div class="ch">Corrigé</div><p>Le NameNode ne reçoit plus ses rapports et le déclare mort. Chaque bloc qu'il portait existe encore en <b>deux autres copies</b> ailleurs : rien n'est perdu, et HDFS <b>recrée les copies manquantes</b> sur d'autres DataNodes pour revenir à 3.</p><p>Les copies sont réparties sur des racks différents : si un rack entier (son switch, son alimentation) tombe, une copie reste disponible ailleurs.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Pourquoi HDFS est-il mauvais avec un grand nombre de petits fichiers ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c9">Voir le corrigé</button><div class="corr" id="c9" hidden><div class="ch">Corrigé</div><p>Chaque fichier et chaque bloc occupe des métadonnées dans la <b>mémoire du NameNode</b>. Des millions de petits fichiers saturent cette mémoire, et chaque petit fichier demande une lecture séparée : on perd l'avantage des gros blocs lus en continu.</p></div></li><li class="qq"><div class="q"><span class="pts">2 pts</span><div><p>Écrivez les commandes pour : créer le dossier <code>/user/etudiant/ventes</code>, y envoyer le fichier local <code>ventes.csv</code>, lister le dossier, afficher le fichier, le récupérer en local sous le nom <code>copie.csv</code>, puis le supprimer de HDFS.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c10">Voir le corrigé</button><div class="corr" id="c10" hidden><div class="ch">Corrigé</div><pre class="code"><code>hdfs dfs -mkdir -p /user/etudiant/ventes
+hdfs dfs -put ventes.csv /user/etudiant/ventes/
+hdfs dfs -ls /user/etudiant/ventes
+hdfs dfs -cat /user/etudiant/ventes/ventes.csv
+hdfs dfs -get /user/etudiant/ventes/ventes.csv copie.csv
+hdfs dfs -rm /user/etudiant/ventes/ventes.csv</code></pre><p><code>put</code> va du local vers HDFS, <code>get</code> de HDFS vers le local.</p></div></li></ol></section><section class="ex"><h3><span>Exercice 3 · Formats de fichiers et PySpark</span><span class="pts big">6 pts</span></h3><ol class="qs"><li class="qq"><div class="q"><span class="pts">2 pts</span><div><p>Quel format choisir dans chaque cas, et pourquoi ? (a) un export simple à ouvrir dans un tableur ; (b) des réponses d'API semi-structurées ; (c) des requêtes d'analyse sur quelques colonnes d'une très grande table ; (d) un flux de messages dont le schéma évolue.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c11">Voir le corrigé</button><div class="corr" id="c11" hidden><div class="ch">Corrigé</div><ul><li>(a) <b>CSV</b> : texte simple, lisible partout (pas de compression ni de schéma).</li><li>(b) <b>JSON</b> : texte adapté aux données semi-structurées et imbriquées.</li><li>(c) <b>Parquet</b> (ou ORC, optimisé pour Hive) : stockage <b>par colonnes</b> et compressé ; on ne lit que les colonnes utiles. Le cours recommande Parquet.</li><li>(d) <b>Avro</b> : stockage <b>par lignes</b>, adapté au streaming et aux schémas qui évoluent.</li></ul></div></li><li class="qq"><div class="q"><span class="pts">2,5 pts</span><div><p>Écrivez un programme PySpark qui lit <code>/user/etudiant/ventes/ventes.csv</code> sur HDFS (avec une ligne d'en-tête) et l'écrit en Parquet dans <code>/user/etudiant/ventes_parquet</code>, en remplaçant une sortie existante.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c12">Voir le corrigé</button><div class="corr" id="c12" hidden><div class="ch">Corrigé</div><pre class="code"><code>from pyspark.sql import SparkSession
+
+spark = SparkSession.builder.appName(&quot;Ventes&quot;).getOrCreate()
+
+df = spark.read.option(&quot;header&quot;, True) \
+               .option(&quot;inferSchema&quot;, True) \
+               .csv(&quot;hdfs:///user/etudiant/ventes/ventes.csv&quot;)
+
+df.printSchema()
+df.show(5)
+
+df.write.mode(&quot;overwrite&quot;).parquet(&quot;hdfs:///user/etudiant/ventes_parquet&quot;)
+spark.stop()</code></pre><p>Trois temps : créer la <code>SparkSession</code>, lire (<code>spark.read</code>), écrire (<code>df.write</code>). Pour un JSON : <code>spark.read.json(...)</code> ; pour un Parquet : <code>spark.read.parquet(...)</code>.</p></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>À quoi servent l'option <code>header</code> et le mode <code>overwrite</code> ? Que se passe-t-il sans <code>overwrite</code> si le dossier de sortie existe déjà ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c13">Voir le corrigé</button><div class="corr" id="c13" hidden><div class="ch">Corrigé</div><p><code>header</code> : la première ligne contient les noms des colonnes et n'est pas lue comme une donnée. <code>overwrite</code> : remplace la sortie existante.</p><p>Sans mode, Spark utilise le mode par défaut <code>errorifexists</code> : l'écriture <b>échoue</b> avec une erreur si le dossier existe. (Autres modes : <code>append</code> ajoute, <code>ignore</code> ne fait rien.)</p></div></li></ol></section><p class="end">Fin du sujet · bon courage</p></article>
+
+  <h2 id="reels">Sujets d'examen réels</h2>
+  <section id="reels-list"><p class="note"><b>Aucun sujet de ce module trouvé à Tlemcen.</b> Deux sujets réels d'autres établissements portent sur Hadoop : un examen final de l'UTBM (France) et un corrigé type d'Oum El Bouaghi. Ils vont plus loin que la séance 1 (MapReduce, Spark).</p><div class="rps"><article class="rp"><div class="rph"><span class="kind k-other">Autre université</span><span class="yr">Automne 2018 · examen final · 2 h · documents autorisés</span></div><h3>AD50 · examen final</h3><p class="src">Université de technologie de Belfort-Montbéliard (UTBM) · annales en ligne</p><p>Exercice 1 sur 5 points « Big Data, Hadoop » : dérouler le programme WordCount (map puis reduce) sur un petit fichier, avec quatre mappers et deux reducers. Les autres exercices portent sur d'autres parties de ce cours.</p><div class="links"><a class="lnk" href="https://moodle.utbm.fr/Annales/AD50/final/AD50-2018A-FS01-01.pdf" target="_blank" rel="noopener">Ouvrir le PDF (annales de l'UTBM)</a></div></article><article class="rp"><div class="rph"><span class="kind k-other">Autre université</span><span class="yr">Mise en ligne en mai 2025 · corrigé type · en anglais</span></div><h3>Big Data and Associated Technologies · corrigé type</h3><p class="src">Université Larbi Ben M'hidi d'Oum El Bouaghi · faculté des sciences exactes et SNV (niveau non indiqué sur le document)</p><p>Vrai ou faux justifiés (RDD de Spark, transformations paresseuses, Hadoop n'est pas une base de données), puis une question sur le nombre de mappers d'un job Hadoop.</p><div class="links"><a class="lnk" href="https://www.univ-oeb.dz/fsesnv/wp-content/uploads/2025/05/Typical-Solution-4.pdf" target="_blank" rel="noopener">Ouvrir le PDF (site de l'université)</a></div></article></div></section>
+
+  <footer>Les sujets réels sont listés avec leur source ; seuls ceux qui ont été ouverts et lus sont listés. Le corrigé du sujet type a été rédigé à partir des supports de cours et peut être moins complet que la correction d'un enseignant.</footer>
+</main>
+<script>
+(function () {
+  var btns = [].slice.call(document.querySelectorAll(".show"));
+  function setOne(b, open) {
+    var c = document.getElementById(b.getAttribute("aria-controls"));
+    c.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false");
+    b.textContent = open ? "Masquer le corrigé" : "Voir le corrigé";
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { setOne(b, b.getAttribute("aria-expanded") !== "true"); syncAll(); }); });
+  var all = document.getElementById("all");
+  function syncAll() { var open = btns.every(function (b) { return b.getAttribute("aria-expanded") === "true"; }); all.textContent = open ? "Masquer tout le corrigé" : "Afficher tout le corrigé"; return open; }
+  all.addEventListener("click", function () { var open = !syncAll(); btns.forEach(function (b) { setOne(b, open); }); syncAll(); });
+  document.getElementById("print").addEventListener("click", function () { window.print(); });
+
+  var total = 90 * 60, left = total, t = null, timer = document.getElementById("timer"), out = document.getElementById("tleft");
+  function show() { var a = Math.abs(left), h = Math.floor(a / 3600), m = Math.floor(a % 3600 / 60), s = a % 60;
+    out.textContent = (left < 0 ? "+" : "") + (h ? h + " h " : "") + String(m).padStart(2, "0") + " min " + String(s).padStart(2, "0"); }
+  function label() { timer.firstChild.nodeValue = t ? "Pause · " : (left === total ? "Lancer le chrono · " : "Reprendre · "); }
+  timer.addEventListener("click", function () {
+    if (t) { clearInterval(t); t = null; timer.classList.remove("run"); }
+    else { t = setInterval(function () { left--; show(); if (left < 0) timer.classList.add("late"); }, 1000); timer.classList.add("run"); }
+    label();
+  });
+  show();
+})();
+</script>
+</body>
+</html>

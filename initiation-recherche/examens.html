@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Examens · Initiation à la recherche · Révisions M2 GL</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0f1116">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Révisions GL">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<style>
+  :root { --bg: #0f1116; --card: #1a1e27; --ink: #eef0f4; --muted: #9ca3b0; --line: #2a2f3a; --acc: #7f98ff; --paper: #161a22; --code: #0b0d12; --ok: #34d399; }
+  @media (prefers-color-scheme: light) { :root { --bg: #eceef2; --card: #fff; --ink: #15171c; --muted: #5a606c; --line: #d9dce3; --acc: #1d3fc4; --paper: #fff; --code: #f4f5f8; --ok: #0b7a52; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 64px max(16px, env(safe-area-inset-left)); }
+  a { color: var(--acc); }
+  .top { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .top a { text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); }
+  .top a:hover { border-color: var(--acc); color: var(--acc); }
+  .tag { font-weight: 600; font-size: 14px; color: var(--acc); }
+  h1 { font-size: clamp(28px, 5.4vw, 44px); line-height: 1.1; margin: 6px 0 6px; letter-spacing: -.015em; }
+  .meta { color: var(--muted); margin: 0 0 18px; }
+  nav.jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 30px; }
+  nav.jump a { flex: 1 1 220px; text-align: center; padding: 12px 14px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 1px solid var(--acc); }
+  nav.jump a.main { background: var(--acc); color: #fff; }
+  @media (prefers-color-scheme: dark) { nav.jump a.main { color: #0f1116; } }
+  h2 { font-size: 24px; margin: 38px 0 12px; scroll-margin-top: 16px; }
+  .note { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 10px; padding: 12px 14px; color: var(--muted); font-size: 15px; }
+  .rps { display: grid; gap: 14px; }
+  .rp { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .rp h3 { margin: 6px 0 2px; font-size: 18px; }
+  .rp p { margin: 6px 0; }
+  .rp .src { color: var(--muted); font-size: 14px; margin: 0; }
+  .rph { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .kind { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; border: 1px solid currentColor; }
+  .k-same { color: var(--ok); } .k-near { color: var(--acc); } .k-other { color: var(--muted); }
+  .yr { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .lnk { font-size: 14px; font-weight: 600; text-decoration: none; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--acc); }
+  .lnk:hover { background: color-mix(in srgb, var(--acc) 14%, transparent); }
+  .warn { border: 1px solid var(--acc); background: color-mix(in srgb, var(--acc) 10%, var(--card)); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0; margin: 10px 0 6px; background: var(--bg); }
+  .tb { font: 600 14px/1 system-ui, sans-serif; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; min-height: 40px; }
+  .tb:hover { border-color: var(--acc); }
+  #timer.run { border-color: var(--acc); color: var(--acc); }
+  #timer.late { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+  #tleft { font-variant-numeric: tabular-nums; }
+  .paper { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 26px clamp(16px, 4vw, 40px); box-shadow: 0 20px 50px -30px rgba(0,0,0,.5); }
+  .ph { border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 8px; }
+  .ph .pt { font-size: 22px; font-weight: 800; margin: 4px 0; }
+  .ph .pm { color: var(--muted); font-size: 14px; }
+  .bareme { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 4px 18px; font-size: 14px; }
+  .bareme li { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--line); }
+  .ex h3 { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 18px; margin: 26px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .ctx { background: var(--code); border-radius: 10px; padding: 10px 14px; margin: 0 0 10px; }
+  .ctx p { margin: 6px 0; }
+  .qs { padding-left: 1.4em; margin: 0; }
+  .qq { margin: 0 0 14px; }
+  .qq::marker { font-weight: 700; color: var(--acc); }
+  .q { display: flex; gap: 10px; align-items: flex-start; }
+  .q > div { flex: 1; min-width: 0; }
+  .q p { margin: 0 0 6px; }
+  .pts { flex: none; font-size: 12px; font-weight: 700; color: var(--acc); border: 1px solid var(--acc); border-radius: 6px; padding: 1px 6px; white-space: nowrap; margin-top: 3px; }
+  .pts.big { font-size: 13px; }
+  .show { margin: 6px 0 0; font: 600 13px/1 system-ui, sans-serif; color: var(--acc); background: none; border: 1px dashed var(--acc); border-radius: 8px; padding: 8px 12px; cursor: pointer; min-height: 36px; }
+  .show[aria-expanded="true"] { border-style: solid; }
+  .corr { margin-top: 8px; border-left: 4px solid var(--ok); background: color-mix(in srgb, var(--ok) 8%, var(--paper)); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 15px; }
+  .corr .ch { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ok); margin-bottom: 4px; }
+  .corr p { margin: 6px 0; } .corr ul, .corr ol { margin: 6px 0; padding-left: 1.3em; }
+  .code { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font: 13px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; margin: 8px 0; }
+  code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .92em; }
+  .tw { overflow-x: auto; margin: 8px 0; }
+  table { border-collapse: collapse; font-size: 14px; min-width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--code); }
+  .end { text-align: center; color: var(--muted); font-style: italic; margin: 26px 0 0; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 30px; }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --ink: #000; --muted: #444; --line: #bbb; --paper: #fff; --code: #f3f3f3; }
+    .top, nav.jump, .bar, .show, #reels, .warn, footer, h2.h-type { display: none !important; }
+    .paper { border: 0; box-shadow: none; padding: 0; }
+    .qq { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="../">← Toutes les matières</a><a href="./">Explication animée</a></div>
+  <div class="tag">Examen · lundi 4 janvier 2027 · 10 h 45 · commun avec M2 SIC</div>
+  <h1>Initiation à la recherche · examens</h1>
+  <p class="meta">GL 342 · Boudefla Amine · démarche scientifique, bibliographie, mémoire et soutenance</p>
+  <nav class="jump"><a class="main" href="#type">Sujet type corrigé (20 pts)</a><a href="#reels">Sujets réels trouvés · 2</a></nav>
+
+  <h2 id="type" class="h-type">Sujet type (rédigé à partir du cours)</h2>
+  <div class="warn"><b>Sujet type, rédigé à partir du cours.</b> Ce n'est pas un sujet officiel : il imite la forme d'un examen (1 h 30, barème sur 20) pour s'entraîner. Les questions suivent le contenu du cours tel qu'il figure sur ce site.</div><div class="bar" id="bar"><button type="button" id="timer" class="tb">Lancer le chrono · <span id="tleft">1 h 30</span></button><button type="button" id="all" class="tb">Afficher tout le corrigé</button><button type="button" id="print" class="tb">Imprimer</button></div><article class="paper"><header class="ph"><div><b>Master 2 Génie Logiciel</b> · Initiation à la recherche</div><div class="pt">Sujet type · Initiation à la recherche</div><div class="pm">Durée : 1 h 30 · documents interdits</div><ul class="bareme"><li><span>Questions de cours</span><b>8 pts</b></li><li><span>Étude de cas : construire une recherche</span><b>8 pts</b></li><li><span>Mémoire et soutenance</span><b>4 pts</b></li></ul></header><section class="ex"><h3><span>Exercice 1 · Questions de cours</span><span class="pts big">8 pts</span></h3><ol class="qs"><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Définissez la <b>recherche scientifique</b> et citez trois qualités qu'elle doit avoir.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c1">Voir le corrigé</button><div class="corr" id="c1" hidden><div class="ch">Corrigé</div><p>Une démarche <b>organisée</b> pour produire, vérifier ou approfondir des connaissances, fondée sur une question claire, des méthodes explicites et des résultats vérifiables.</p><p>Qualités : rigoureuse, transparente, reproductible autant que possible, fondée sur des sources fiables.</p></div></li><li class="qq"><div class="q"><span class="pts">2 pts</span><div><p>Donnez, dans l'ordre, les <b>huit étapes</b> de la démarche de recherche.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c2">Voir le corrigé</button><div class="corr" id="c2" hidden><div class="ch">Corrigé</div><ol><li>Choisir un domaine et un problème.</li><li>Faire la bibliographie et l'état de l'art.</li><li>Formuler la problématique.</li><li>Définir les hypothèses ou les objectifs.</li><li>Choisir la méthodologie.</li><li>Collecter et analyser les données.</li><li>Interpréter les résultats.</li><li>Communiquer les résultats.</li></ol></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Quelle différence entre <b>thème</b>, <b>sujet</b> et <b>question de recherche</b> ? Illustrez par un exemple.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c3">Voir le corrigé</button><div class="corr" id="c3" hidden><div class="ch">Corrigé</div><p>Le <b>thème</b> est un domaine général (les tests logiciels) ; le <b>sujet</b> précise l'objet étudié (la génération automatique de tests unitaires) ; la <b>question de recherche</b> dit exactement ce qu'on veut savoir (« les tests générés par l'outil X détectent-ils plus de mutants que les tests écrits à la main sur les projets Java étudiés ? »).</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Qu'est-ce qu'une <b>source primaire</b> et une <b>source secondaire</b> ? Donnez un exemple de chacune.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c4">Voir le corrigé</button><div class="corr" id="c4" hidden><div class="ch">Corrigé</div><p>Primaire : présente des résultats <b>originaux</b> (un article de conférence qui propose et évalue un nouvel algorithme). Secondaire : <b>synthétise</b> des travaux existants (un article de survey, un manuel, un état de l'art).</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Quels <b>critères</b> vérifiez-vous avant de citer une source ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c5">Voir le corrigé</button><div class="corr" id="c5" hidden><div class="ch">Corrigé</div><p>L'auteur et son affiliation, le lieu de publication (revue, conférence), l'évaluation par les pairs, la date, la méthode utilisée et les données. Un billet de blog sans auteur ni méthode n'a pas la même valeur qu'un article évalué par les pairs.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Distinguez <b>citation</b>, <b>référence</b> et <b>bibliographie</b>. Comment cite-t-on en style IEEE et en style APA ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c6">Voir le corrigé</button><div class="corr" id="c6" hidden><div class="ch">Corrigé</div><p>La <b>citation</b> est la mention de la source dans le texte ; la <b>référence</b> est sa description normalisée ; la <b>bibliographie</b> est la liste des références à la fin.</p><p>IEEE (courant en informatique) : un numéro entre crochets, <code>[3]</code>, et les références numérotées dans l'ordre d'apparition. APA : l'auteur et l'année, <code>(Dupont, 2023)</code>, et les références triées par auteur.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Définissez le <b>plagiat</b>. Donnez deux formes de plagiat autres que copier un paragraphe, et deux règles d'intégrité.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c7">Voir le corrigé</button><div class="corr" id="c7" hidden><div class="ch">Corrigé</div><p>Présenter comme siens les idées, phrases, données ou productions d'autrui <b>sans les attribuer</b>.</p><p>Autres formes : reprendre une figure, un tableau ou un programme sans le citer ; paraphraser sans citer la source ; traduire un texte étranger sans le citer.</p><p>Intégrité : ne jamais fabriquer ni falsifier des résultats ; citer toutes ses sources ; vérifier ce qu'un outil comme Zotero ou Mendeley importe.</p></div></li></ol></section><section class="ex"><h3><span>Exercice 2 · Étude de cas : construire une recherche</span><span class="pts big">8 pts</span></h3><div class="ctx"><p>Un étudiant de M2 propose comme sujet de mémoire : <b>« Quel est l'impact de l'intelligence artificielle sur le développement logiciel ? »</b></p></div><ol class="qs"><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Pourquoi cette question est-elle mal posée ? Proposez une <b>problématique</b> claire et délimitée.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c8">Voir le corrigé</button><div class="corr" id="c8" hidden><div class="ch">Corrigé</div><p>Elle est <b>trop large</b> : quelle IA, quel aspect du développement, quels développeurs, quelles données, quelle période ? On ne peut pas l'étudier dans un mémoire.</p><p>Exemple délimité : « Dans quelle mesure un assistant de code fondé sur l'IA réduit-il le <b>temps de correction de bugs</b> chez les étudiants de M2 GL de Tlemcen, sur des exercices Java, au cours de l'année 2026-2027 ? » On y trouve le contexte, la population, les données, la période et ce qui sera mesuré.</p></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Formulez un <b>objectif général</b>, deux <b>objectifs spécifiques</b> et une <b>hypothèse</b> testable.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c9">Voir le corrigé</button><div class="corr" id="c9" hidden><div class="ch">Corrigé</div><p><b>Objectif général</b> : mesurer l'effet de l'assistant sur la correction de bugs.</p><p><b>Objectifs spécifiques</b> (verbes précis) : <i>comparer</i> le temps de correction avec et sans assistant ; <i>mesurer</i> le nombre de bugs correctement corrigés dans chaque groupe.</p><p><b>Hypothèse</b> : « Les étudiants qui utilisent l'assistant corrigent les bugs au moins 20 % plus vite que ceux qui ne l'utilisent pas, à taux de réussite égal. » Elle est provisoire et testable.</p></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Quelle <b>approche méthodologique</b> choisiriez-vous : quantitative, qualitative ou mixte ? Justifiez.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c10">Voir le corrigé</button><div class="corr" id="c10" hidden><div class="ch">Corrigé</div><p>Une approche <b>mixte</b> se justifie : quantitative pour mesurer le temps et le taux de réussite (statistiques), puis qualitative (entretiens avec quelques étudiants) pour comprendre comment ils utilisent l'assistant. Une approche quantitative seule est aussi acceptable si elle est justifiée par la question, qui porte sur une mesure. Le choix dépend toujours de la question.</p></div></li><li class="qq"><div class="q"><span class="pts">2 pts</span><div><p>Décrivez le <b>protocole</b> : variable indépendante, variable dépendante, indicateurs, et ce qu'il faut fixer pour que l'étude soit reproductible.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c11">Voir le corrigé</button><div class="corr" id="c11" hidden><div class="ch">Corrigé</div><ul><li><b>Variable indépendante</b> (ce qu'on fait varier) : utilisation ou non de l'assistant.</li><li><b>Variable dépendante</b> (ce qu'on mesure) : le temps de correction ; aussi le nombre de bugs corrigés.</li><li><b>Indicateurs</b> : temps moyen en minutes, taux de réussite, éventuellement nombre de tests qui passent.</li><li><b>À fixer</b> : les mêmes exercices pour tous, la version de l'outil et de l'IDE, la durée, la répartition des étudiants entre groupes (au hasard), et répéter l'expérience. Tout est décrit pour qu'un autre chercheur puisse la refaire.</li></ul></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>L'étudiant observe que ceux qui utilisent l'assistant ont de meilleures notes, et conclut : « l'assistant <b>améliore</b> les notes ». Critiquez cette conclusion.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c12">Voir le corrigé</button><div class="corr" id="c12" hidden><div class="ch">Corrigé</div><p><b>Corrélation n'est pas causalité</b> : les deux vont ensemble, mais rien ne prouve que l'assistant en soit la cause. Biais possible : les meilleurs étudiants sont peut-être ceux qui choisissent d'utiliser l'outil (biais de sélection). Il faut une répartition au hasard, discuter la <b>validité</b> (mesure-t-on vraiment l'effet de l'outil ?) et la <b>fiabilité</b>, et présenter les <b>limites</b> : petit échantillon, une seule université. La conclusion ne doit pas être plus forte que les données.</p></div></li></ol></section><section class="ex"><h3><span>Exercice 3 · Mémoire et soutenance</span><span class="pts big">4 pts</span></h3><ol class="qs"><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Remettez dans l'ordre les parties d'un travail scientifique : <i>résultats, introduction, références, méthodologie, conclusion, état de l'art, discussion</i>. Que fait la discussion que les résultats ne font pas ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c13">Voir le corrigé</button><div class="corr" id="c13" hidden><div class="ch">Corrigé</div><p>Introduction → état de l'art → méthodologie → résultats → discussion → conclusion → références.</p><p>La discussion ne répète pas les résultats : elle les <b>explique</b>, les <b>compare à la littérature</b> et en tire le sens et les limites.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Que doit contenir la <b>conclusion générale</b> d'un mémoire ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c14">Voir le corrigé</button><div class="corr" id="c14" hidden><div class="ch">Corrigé</div><p>Elle rappelle la problématique, <b>répond</b> à la question posée, présente les apports, reconnaît les <b>limites</b> et ouvre des <b>perspectives</b>. Elle n'apporte pas de nouveaux résultats.</p></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Citez trois erreurs fréquentes en soutenance, et la bonne attitude face à une question du jury.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c15">Voir le corrigé</button><div class="corr" id="c15" hidden><div class="ch">Corrigé</div><p>Erreurs : lire ses diapositives, dépasser le temps, mal connaître ses propres résultats, ignorer les limites de son travail, mettre trop de texte sur les diapositives.</p><p>Face au jury : écouter la question jusqu'au bout, répondre directement et brièvement, et reconnaître honnêtement une limite plutôt que d'inventer.</p></div></li></ol></section><p class="end">Fin du sujet · bon courage</p></article>
+
+  <h2 id="reels">Sujets d'examen réels</h2>
+  <section id="reels-list"><p class="note"><b>Aucun sujet de GL 342 trouvé.</b> Deux examens d'autres formations portent sur le même sujet : un module du même nom à Tlemcen (Faculté de Technologie) et un examen de méthodologie de la recherche en M1 informatique à Biskra.</p><div class="rps"><article class="rp"><div class="rph"><span class="kind k-near">Module voisin</span><span class="yr">Janvier 2020 · correction</span></div><h3>Initiation à la recherche · correction de l'examen du 1er semestre</h3><p class="src">Université de Tlemcen · Faculté de Technologie · Département de génie biomédical · Master II IBM</p><p>Même intitulé de module. Questions sur les raisons de lire une publication scientifique (explorer, argumenter, contextualiser) et sur l'intérêt de la bibliographie pour le mémoire de fin d'études, avec les réponses attendues.</p><div class="links"><a class="lnk" href="https://ft.univ-tlemcen.dz/assets/uploads/2019-2020/S1/EXAM/NOTES/GBM/M2_IBM_GB902_Corrig%C3%A9.pdf" target="_blank" rel="noopener">Ouvrir le PDF (site de la faculté)</a></div></article><article class="rp"><div class="rph"><span class="kind k-other">Autre université</span><span class="yr">23 mai 2024 · 1 h 30 · énoncé en anglais</span></div><h3>Research Methodology · examen</h3><p class="src">Université Mohamed Khider de Biskra · Département d'informatique · Master 1 (toutes options)</p><p>Définir la méthodologie de la recherche et ses types, raisonnement inductif ou déductif, rôle de la revue de littérature, validité, hypothèse ou question de recherche, choix d'une revue et étapes de soumission d'un article, section « Méthodes ».</p><div class="links"><a class="lnk" href="https://psp.univ-biskra.dz/exams/NzQxNTIwMjQtMDYtMjQgMTI6Mzk6Mjg=" target="_blank" rel="noopener">Ouvrir le PDF (plateforme de Biskra)</a></div></article></div></section>
+
+  <footer>Les sujets réels sont listés avec leur source ; seuls ceux qui ont été ouverts et lus sont listés. Le corrigé du sujet type a été rédigé à partir des supports de cours et peut être moins complet que la correction d'un enseignant.</footer>
+</main>
+<script>
+(function () {
+  var btns = [].slice.call(document.querySelectorAll(".show"));
+  function setOne(b, open) {
+    var c = document.getElementById(b.getAttribute("aria-controls"));
+    c.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false");
+    b.textContent = open ? "Masquer le corrigé" : "Voir le corrigé";
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { setOne(b, b.getAttribute("aria-expanded") !== "true"); syncAll(); }); });
+  var all = document.getElementById("all");
+  function syncAll() { var open = btns.every(function (b) { return b.getAttribute("aria-expanded") === "true"; }); all.textContent = open ? "Masquer tout le corrigé" : "Afficher tout le corrigé"; return open; }
+  all.addEventListener("click", function () { var open = !syncAll(); btns.forEach(function (b) { setOne(b, open); }); syncAll(); });
+  document.getElementById("print").addEventListener("click", function () { window.print(); });
+
+  var total = 90 * 60, left = total, t = null, timer = document.getElementById("timer"), out = document.getElementById("tleft");
+  function show() { var a = Math.abs(left), h = Math.floor(a / 3600), m = Math.floor(a % 3600 / 60), s = a % 60;
+    out.textContent = (left < 0 ? "+" : "") + (h ? h + " h " : "") + String(m).padStart(2, "0") + " min " + String(s).padStart(2, "0"); }
+  function label() { timer.firstChild.nodeValue = t ? "Pause · " : (left === total ? "Lancer le chrono · " : "Reprendre · "); }
+  timer.addEventListener("click", function () {
+    if (t) { clearInterval(t); t = null; timer.classList.remove("run"); }
+    else { t = setInterval(function () { left--; show(); if (left < 0) timer.classList.add("late"); }, 1000); timer.classList.add("run"); }
+    label();
+  });
+  show();
+})();
+</script>
+</body>
+</html>

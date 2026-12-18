@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Examens · Ingénierie des systèmes · Révisions M2 GL</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0f1116">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Révisions GL">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<style>
+  :root { --bg: #0f1116; --card: #1a1e27; --ink: #eef0f4; --muted: #9ca3b0; --line: #2a2f3a; --acc: #ff6a1f; --paper: #161a22; --code: #0b0d12; --ok: #34d399; }
+  @media (prefers-color-scheme: light) { :root { --bg: #eceef2; --card: #fff; --ink: #15171c; --muted: #5a606c; --line: #d9dce3; --acc: #c94000; --paper: #fff; --code: #f4f5f8; --ok: #0b7a52; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 64px max(16px, env(safe-area-inset-left)); }
+  a { color: var(--acc); }
+  .top { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .top a { text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); }
+  .top a:hover { border-color: var(--acc); color: var(--acc); }
+  .tag { font-weight: 600; font-size: 14px; color: var(--acc); }
+  h1 { font-size: clamp(28px, 5.4vw, 44px); line-height: 1.1; margin: 6px 0 6px; letter-spacing: -.015em; }
+  .meta { color: var(--muted); margin: 0 0 18px; }
+  nav.jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 30px; }
+  nav.jump a { flex: 1 1 220px; text-align: center; padding: 12px 14px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 1px solid var(--acc); }
+  nav.jump a.main { background: var(--acc); color: #fff; }
+  @media (prefers-color-scheme: dark) { nav.jump a.main { color: #0f1116; } }
+  h2 { font-size: 24px; margin: 38px 0 12px; scroll-margin-top: 16px; }
+  .note { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 10px; padding: 12px 14px; color: var(--muted); font-size: 15px; }
+  .rps { display: grid; gap: 14px; }
+  .rp { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .rp h3 { margin: 6px 0 2px; font-size: 18px; }
+  .rp p { margin: 6px 0; }
+  .rp .src { color: var(--muted); font-size: 14px; margin: 0; }
+  .rph { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .kind { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; border: 1px solid currentColor; }
+  .k-same { color: var(--ok); } .k-near { color: var(--acc); } .k-other { color: var(--muted); }
+  .yr { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .lnk { font-size: 14px; font-weight: 600; text-decoration: none; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--acc); }
+  .lnk:hover { background: color-mix(in srgb, var(--acc) 14%, transparent); }
+  .warn { border: 1px solid var(--acc); background: color-mix(in srgb, var(--acc) 10%, var(--card)); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0; margin: 10px 0 6px; background: var(--bg); }
+  .tb { font: 600 14px/1 system-ui, sans-serif; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; min-height: 40px; }
+  .tb:hover { border-color: var(--acc); }
+  #timer.run { border-color: var(--acc); color: var(--acc); }
+  #timer.late { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+  #tleft { font-variant-numeric: tabular-nums; }
+  .paper { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 26px clamp(16px, 4vw, 40px); box-shadow: 0 20px 50px -30px rgba(0,0,0,.5); }
+  .ph { border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 8px; }
+  .ph .pt { font-size: 22px; font-weight: 800; margin: 4px 0; }
+  .ph .pm { color: var(--muted); font-size: 14px; }
+  .bareme { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 4px 18px; font-size: 14px; }
+  .bareme li { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--line); }
+  .ex h3 { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 18px; margin: 26px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .ctx { background: var(--code); border-radius: 10px; padding: 10px 14px; margin: 0 0 10px; }
+  .ctx p { margin: 6px 0; }
+  .qs { padding-left: 1.4em; margin: 0; }
+  .qq { margin: 0 0 14px; }
+  .qq::marker { font-weight: 700; color: var(--acc); }
+  .q { display: flex; gap: 10px; align-items: flex-start; }
+  .q > div { flex: 1; min-width: 0; }
+  .q p { margin: 0 0 6px; }
+  .pts { flex: none; font-size: 12px; font-weight: 700; color: var(--acc); border: 1px solid var(--acc); border-radius: 6px; padding: 1px 6px; white-space: nowrap; margin-top: 3px; }
+  .pts.big { font-size: 13px; }
+  .show { margin: 6px 0 0; font: 600 13px/1 system-ui, sans-serif; color: var(--acc); background: none; border: 1px dashed var(--acc); border-radius: 8px; padding: 8px 12px; cursor: pointer; min-height: 36px; }
+  .show[aria-expanded="true"] { border-style: solid; }
+  .corr { margin-top: 8px; border-left: 4px solid var(--ok); background: color-mix(in srgb, var(--ok) 8%, var(--paper)); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 15px; }
+  .corr .ch { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ok); margin-bottom: 4px; }
+  .corr p { margin: 6px 0; } .corr ul, .corr ol { margin: 6px 0; padding-left: 1.3em; }
+  .code { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font: 13px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; margin: 8px 0; }
+  code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .92em; }
+  .tw { overflow-x: auto; margin: 8px 0; }
+  table { border-collapse: collapse; font-size: 14px; min-width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--code); }
+  .end { text-align: center; color: var(--muted); font-style: italic; margin: 26px 0 0; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 30px; }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --ink: #000; --muted: #444; --line: #bbb; --paper: #fff; --code: #f3f3f3; }
+    .top, nav.jump, .bar, .show, #reels, .warn, footer, h2.h-type { display: none !important; }
+    .paper { border: 0; box-shadow: none; padding: 0; }
+    .qq { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="../">← Toutes les matières</a><a href="./">Explication animée</a></div>
+  <div class="tag">Examen · lundi 4 janvier 2027 · 8 h 30 · commun avec M2 SIC</div>
+  <h1>Ingénierie des systèmes · examens</h1>
+  <p class="meta">GL 321 · Mme Yamouni Khelifi Nassima · vérification, validation et gestion des risques</p>
+  <nav class="jump"><a class="main" href="#type">Sujet type corrigé (20 pts)</a><a href="#reels">Sujets réels trouvés · 1</a></nav>
+
+  <h2 id="type" class="h-type">Sujet type (rédigé à partir du cours)</h2>
+  <div class="warn"><b>Sujet type, rédigé à partir du cours.</b> Ce n'est pas un sujet officiel : il imite la forme d'un examen (1 h 30, barème sur 20) pour s'entraîner. Les questions suivent le contenu du cours tel qu'il figure sur ce site.</div><div class="bar" id="bar"><button type="button" id="timer" class="tb">Lancer le chrono · <span id="tleft">1 h 30</span></button><button type="button" id="all" class="tb">Afficher tout le corrigé</button><button type="button" id="print" class="tb">Imprimer</button></div><article class="paper"><header class="ph"><div><b>Master 2 Génie Logiciel</b> · Ingénierie des systèmes</div><div class="pt">Sujet type · Ingénierie des systèmes</div><div class="pm">Durée : 1 h 30 · documents interdits</div><ul class="bareme"><li><span>Questions de cours</span><b>6 pts</b></li><li><span>Exigences et traçabilité</span><b>5 pts</b></li><li><span>Gestion des risques</span><b>4 pts</b></li><li><span>Conception des tests</span><b>5 pts</b></li></ul></header><section class="ex"><h3><span>Exercice 1 · Questions de cours</span><span class="pts big">6 pts</span></h3><ol class="qs"><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Quelle est la différence entre <b>vérification</b> et <b>validation</b> ? Donnez un exemple de chacune.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c1">Voir le corrigé</button><div class="corr" id="c1" hidden><div class="ch">Corrigé</div><p><b>Vérification</b> : « construisons-nous le produit correctement ? ». On contrôle que le produit respecte les exigences spécifiées. Exemple : un test mesure que la page des notes s'affiche en moins de 2 s, comme l'exige EX-01.</p><p><b>Validation</b> : « construisons-nous le bon produit ? ». On contrôle que le produit répond aux besoins réels des utilisateurs. Exemple : un étudiant suit le scénario « s'authentifier, choisir le semestre, consulter ses notes » et réussit sans aide.</p><p>Les deux sont complémentaires : un produit peut être conforme à ses exigences et pourtant ne pas répondre au besoin.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Distinguez <b>besoin</b>, <b>fonctionnalité</b> et <b>implémentation</b>. Citez trois façons d'identifier les besoins.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c2">Voir le corrigé</button><div class="corr" id="c2" hidden><div class="ch">Corrigé</div><ul><li><b>Besoin</b> : ce qu'une partie prenante veut obtenir (consulter ses notes).</li><li><b>Fonctionnalité</b> : ce que le système fait pour y répondre (afficher le relevé du semestre).</li><li><b>Implémentation</b> : le code qui réalise la fonctionnalité.</li></ul><p>Identification : entretiens, questionnaires, observation, analyse des documents, analyse du logiciel existant, retours des utilisateurs. Un besoin seulement déduit du code doit être justifié.</p></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Citez <b>cinq qualités</b> d'une bonne exigence. Donnez un exemple d'exigence fonctionnelle et un exemple d'exigence non fonctionnelle.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c3">Voir le corrigé</button><div class="corr" id="c3" hidden><div class="ch">Corrigé</div><p>Une bonne exigence est : claire, non ambiguë, nécessaire, faisable, <b>vérifiable</b>, traçable et cohérente (cinq suffisent).</p><p>Fonctionnelle (un service rendu) : « Le système doit permettre à l'étudiant de se connecter avec son matricule. »<br>Non fonctionnelle (une qualité) : « Le système doit afficher le relevé en moins de 2 s pour 200 utilisateurs simultanés. »</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Définissez <b>risque</b>, <b>défaut</b> et <b>anomalie</b>.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c4">Voir le corrigé</button><div class="corr" id="c4" hidden><div class="ch">Corrigé</div><ul><li><b>Risque</b> : événement qui <i>pourrait</i> arriver ; on le décrit par sa cause, l'événement redouté et sa conséquence.</li><li><b>Défaut</b> : imperfection <i>présente</i> dans le logiciel (dans le code, le modèle ou la documentation).</li><li><b>Anomalie</b> : comportement <i>observé</i> différent du comportement attendu.</li></ul></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Le plan de vérification associe à chaque exigence une méthode. Citez et expliquez les <b>quatre méthodes de vérification</b>. Que doit-on préciser en plus de la méthode ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c5">Voir le corrigé</button><div class="corr" id="c5" hidden><div class="ch">Corrigé</div><ul><li><b>Inspection</b> : examiner sans exécuter (relire le code, la documentation).</li><li><b>Analyse</b> : étudier des propriétés par calcul, modèle ou outil (analyse statique, calcul de charge).</li><li><b>Démonstration</b> : montrer qu'une fonction marche, sans mesure détaillée.</li><li><b>Test</b> : exécuter avec des entrées définies et comparer le résultat obtenu au résultat attendu.</li></ul><p>Pour chaque exigence on précise aussi le <b>critère d'acceptation</b> et la <b>preuve attendue</b> (capture, rapport, journal).</p></div></li></ol></section><section class="ex"><h3><span>Exercice 2 · Exigences et traçabilité</span><span class="pts big">5 pts</span></h3><div class="ctx"><p>On étudie une application de gestion des notes. Le client a écrit :</p><ol><li>« Le système doit être rapide. »</li><li>« L'enseignant saisit les notes de ses modules. »</li><li>« Les mots de passe doivent être sécurisés. »</li><li>« L'étudiant consulte ses notes du semestre. »</li></ol><p>Matrice de traçabilité actuelle :</p><div class="tw"><table><thead><tr><th>Besoin</th><th>Exigence</th><th>Modèle UML</th><th>Code</th><th>Test</th></tr></thead><tbody><tr><td>B1 consulter ses notes</td><td>EX-01</td><td>UC Consulter notes</td><td>NoteController.consulter()</td><td>TC-01</td></tr><tr><td>B2 saisir les notes</td><td>EX-02</td><td>UC Saisir notes</td><td>—</td><td>—</td></tr><tr><td>B3 protéger les comptes</td><td>EX-03</td><td>—</td><td>AuthService.hacher()</td><td>—</td></tr><tr><td>—</td><td>—</td><td>—</td><td>ExportPdf.java</td><td>—</td></tr></tbody></table></div></div><ol class="qs"><li class="qq"><div class="q"><span class="pts">2 pts</span><div><p>Classez les quatre phrases en exigences fonctionnelles et non fonctionnelles. Réécrivez celles qui ne sont pas vérifiables sous une forme mesurable, avec un identifiant.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c6">Voir le corrigé</button><div class="corr" id="c6" hidden><div class="ch">Corrigé</div><p>Fonctionnelles : 2 (saisir les notes) et 4 (consulter ses notes). Non fonctionnelles : 1 (performance) et 3 (sécurité).</p><p>Les phrases 1 et 3 ne se vérifient pas telles quelles :</p><ul><li><b>EX-01</b> : « La page des notes doit s'afficher en moins de 2 s pour 95 % des requêtes, avec 200 utilisateurs connectés. »</li><li><b>EX-03</b> : « Les mots de passe doivent être stockés hachés avec un algorithme adapté (bcrypt ou Argon2) ; aucun mot de passe en clair en base. »</li></ul><p>On attend un critère mesurable et des conditions définies : c'est ce qui rend l'exigence vérifiable.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Priorisez les quatre exigences avec <b>MoSCoW</b> et justifiez brièvement.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c7">Voir le corrigé</button><div class="corr" id="c7" hidden><div class="ch">Corrigé</div><p>Une réponse possible : consulter les notes et saisir les notes en <b>Must</b> (sans elles l'application n'a pas de raison d'être) ; la sécurité des mots de passe en <b>Must</b> aussi (données personnelles) ; la performance en <b>Should</b> (importante, mais l'application reste utilisable un peu plus lente). <b>Could</b> et <b>Won't</b> servent aux souhaits secondaires ou reportés. Toute priorisation justifiée est acceptée.</p></div></li><li class="qq"><div class="q"><span class="pts">2 pts</span><div><p>Analysez la matrice : quels écarts révèle-t-elle ? Pour chaque écart, dites si c'est la traçabilité <b>descendante</b> ou <b>ascendante</b> qui le fait apparaître, et ce qu'il faut faire.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c8">Voir le corrigé</button><div class="corr" id="c8" hidden><div class="ch">Corrigé</div><ul><li><b>EX-02</b> n'a ni code ni test : le besoin B2 n'est pas implémenté. Écart vu par la traçabilité <b>descendante</b> (du besoin vers le code). Il faut l'implémenter puis le tester, ou le signaler comme non couvert.</li><li><b>EX-03</b> a du code mais pas de test ni de modèle : l'exigence est implémentée mais <b>non vérifiée</b> (descendante). Il faut écrire un test, par exemple vérifier qu'aucun mot de passe n'est en clair.</li><li><b>ExportPdf.java</b> n'est relié à aucune exigence : code orphelin, vu par la traçabilité <b>ascendante</b> (du code vers le besoin). Soit il manque une exigence à documenter, soit le code est inutile.</li></ul></div></li></ol></section><section class="ex"><h3><span>Exercice 3 · Gestion des risques</span><span class="pts big">4 pts</span></h3><div class="ctx"><p>Échelle : probabilité P et impact I de 1 à 5. Criticité C = P × I ; 1 à 7 faible, 8 à 14 modéré, 15 à 25 élevé.</p><div class="tw"><table><thead><tr><th>Risque</th><th>P</th><th>I</th></tr></thead><tbody><tr><td>R1 · fuite des mots de passe stockés en clair</td><td>4</td><td>5</td></tr><tr><td>R2 · serveur indisponible pendant l'affichage des résultats</td><td>3</td><td>4</td></tr><tr><td>R3 · erreur dans le calcul de la moyenne</td><td>2</td><td>5</td></tr><tr><td>R4 · interface peu lisible sur téléphone</td><td>3</td><td>2</td></tr></tbody></table></div></div><ol class="qs"><li class="qq"><div class="q"><span class="pts">2 pts</span><div><p>Calculez la criticité de chaque risque, donnez son niveau et classez les risques du plus au moins critique.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c9">Voir le corrigé</button><div class="corr" id="c9" hidden><div class="ch">Corrigé</div><div class="tw"><table><thead><tr><th>Risque</th><th>C = P × I</th><th>Niveau</th></tr></thead><tbody><tr><td>R1</td><td>4 × 5 = 20</td><td>élevé</td></tr><tr><td>R2</td><td>3 × 4 = 12</td><td>modéré</td></tr><tr><td>R3</td><td>2 × 5 = 10</td><td>modéré</td></tr><tr><td>R4</td><td>3 × 2 = 6</td><td>faible</td></tr></tbody></table></div><p>Ordre : R1, R2, R3, R4.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Décrivez R1 sous la forme <b>cause → événement redouté → conséquence</b>.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c10">Voir le corrigé</button><div class="corr" id="c10" hidden><div class="ch">Corrigé</div><p><b>Cause</b> : les mots de passe sont stockés en clair dans la base. <b>Événement</b> : un attaquant obtient une copie de la base. <b>Conséquence</b> : comptes usurpés, notes modifiées, atteinte à la vie privée et à la réputation de l'université.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Citez les quatre façons de traiter un risque. Proposez un traitement pour R1 et calculez le <b>risque résiduel</b> si la probabilité tombe à 2.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c11">Voir le corrigé</button><div class="corr" id="c11" hidden><div class="ch">Corrigé</div><p>On peut <b>éviter</b>, <b>réduire</b>, <b>transférer</b> ou <b>accepter</b> un risque.</p><p>Pour R1 on le <b>réduit</b> : hachage adapté (bcrypt ou Argon2), droits d'accès limités sur la base. P passe de 4 à 2, mais l'impact reste 5 si la fuite arrive : C = 2 × 5 = <b>10</b>, risque résiduel modéré (au lieu de 20, élevé).</p></div></li></ol></section><section class="ex"><h3><span>Exercice 4 · Conception des tests</span><span class="pts big">5 pts</span></h3><div class="ctx"><p>Spécification : l'inscription accepte les candidats âgés de <b>18 à 30 ans inclus</b>. La connexion n'est accordée que si l'identifiant <b>et</b> le mot de passe sont corrects.</p><pre class="code"><code>String categorie(int age) {
+    if (age &gt;= 18) return &quot;Majeur&quot;;
+    else return &quot;Mineur&quot;;
+}</code></pre></div><ol class="qs"><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Donnez les <b>classes d'équivalence</b> de l'âge, valides et invalides, avec un représentant par classe.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c12">Voir le corrigé</button><div class="corr" id="c12" hidden><div class="ch">Corrigé</div><div class="tw"><table><thead><tr><th>Classe</th><th>Domaine</th><th>Représentant</th></tr></thead><tbody><tr><td>invalide</td><td>âge &lt; 18</td><td>16</td></tr><tr><td>valide</td><td>18 ≤ âge ≤ 30</td><td>22</td></tr><tr><td>invalide</td><td>âge &gt; 30</td><td>35</td></tr></tbody></table></div><p>Une valeur par classe suffit : le logiciel se comporte pareil pour toutes les valeurs d'une même classe.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Quelles <b>valeurs limites</b> faut-il tester ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c13">Voir le corrigé</button><div class="corr" id="c13" hidden><div class="ch">Corrigé</div><p>Autour de chaque borne : <b>17, 18, 19</b> et <b>29, 30, 31</b>. Les erreurs se cachent souvent aux bornes (un &lt; écrit à la place de ≤).</p></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Construisez la <b>table de décision</b> de la connexion.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c14">Voir le corrigé</button><div class="corr" id="c14" hidden><div class="ch">Corrigé</div><div class="tw"><table><thead><tr><th>Règle</th><th>Identifiant correct</th><th>Mot de passe correct</th><th>Accès</th></tr></thead><tbody><tr><td>1</td><td>oui</td><td>oui</td><td><b>accordé</b></td></tr><tr><td>2</td><td>oui</td><td>non</td><td>refusé</td></tr><tr><td>3</td><td>non</td><td>oui</td><td>refusé</td></tr><tr><td>4</td><td>non</td><td>non</td><td>refusé</td></tr></tbody></table></div><p>Chaque règle donne un cas de test.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>La fonction <code>categorie</code> n'est testée qu'avec <code>age = 20</code>. Que dit la <b>couverture</b> ? Que faut-il ajouter ? Une couverture de 100 % prouve-t-elle que la fonction est correcte ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c15">Voir le corrigé</button><div class="corr" id="c15" hidden><div class="ch">Corrigé</div><p>La branche <code>else</code> (« Mineur ») n'est jamais exécutée : couverture des branches de 50 %. Il faut ajouter un test avec un âge inférieur à 18, par exemple 15.</p><p>Non : 100 % de couverture dit seulement que tout le code a été exécuté, pas que les résultats sont justes ni que tous les cas de la spécification sont traités.</p></div></li></ol></section><p class="end">Fin du sujet · bon courage</p></article>
+
+  <h2 id="reels">Sujets d'examen réels</h2>
+  <section id="reels-list"><p class="note"><b>Aucun sujet de GL 321 trouvé</b>, ni dans les fichiers Telegram ni en ligne (recherche du 18/12/2026). Le plus proche est un examen de <i>Qualité logiciel</i> du même département (M1), utile pour les exigences non fonctionnelles et les facteurs de qualité.</p><div class="rps"><article class="rp"><div class="rph"><span class="kind k-near">Module voisin</span><span class="yr">2024-2025 · avec correction</span></div><h3>Qualité logiciel · examen final</h3><p class="src">Université de Tlemcen · Département d'informatique · Master 1 Informatique · fichier partagé sur Telegram</p><p>QCM sur 10 points (causes d'erreurs, assurance et contrôle qualité, métriques, JMeter), puis questions ouvertes : retrouver le facteur de qualité (correction, fiabilité, intégrité, maintenabilité) et le critère non respecté dans des exemples.</p><div class="links"><a class="lnk" href="../validation-verification/docs/examens/qualite-logiciel-2024-2025-corrige.pdf">Ouvrir le PDF</a></div></article></div></section>
+
+  <footer>Les sujets réels sont listés avec leur source ; seuls ceux qui ont été ouverts et lus sont listés. Le corrigé du sujet type a été rédigé à partir des supports de cours et peut être moins complet que la correction d'un enseignant.</footer>
+</main>
+<script>
+(function () {
+  var btns = [].slice.call(document.querySelectorAll(".show"));
+  function setOne(b, open) {
+    var c = document.getElementById(b.getAttribute("aria-controls"));
+    c.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false");
+    b.textContent = open ? "Masquer le corrigé" : "Voir le corrigé";
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { setOne(b, b.getAttribute("aria-expanded") !== "true"); syncAll(); }); });
+  var all = document.getElementById("all");
+  function syncAll() { var open = btns.every(function (b) { return b.getAttribute("aria-expanded") === "true"; }); all.textContent = open ? "Masquer tout le corrigé" : "Afficher tout le corrigé"; return open; }
+  all.addEventListener("click", function () { var open = !syncAll(); btns.forEach(function (b) { setOne(b, open); }); syncAll(); });
+  document.getElementById("print").addEventListener("click", function () { window.print(); });
+
+  var total = 90 * 60, left = total, t = null, timer = document.getElementById("timer"), out = document.getElementById("tleft");
+  function show() { var a = Math.abs(left), h = Math.floor(a / 3600), m = Math.floor(a % 3600 / 60), s = a % 60;
+    out.textContent = (left < 0 ? "+" : "") + (h ? h + " h " : "") + String(m).padStart(2, "0") + " min " + String(s).padStart(2, "0"); }
+  function label() { timer.firstChild.nodeValue = t ? "Pause · " : (left === total ? "Lancer le chrono · " : "Reprendre · "); }
+  timer.addEventListener("click", function () {
+    if (t) { clearInterval(t); t = null; timer.classList.remove("run"); }
+    else { t = setInterval(function () { left--; show(); if (left < 0) timer.classList.add("late"); }, 1000); timer.classList.add("run"); }
+    label();
+  });
+  show();
+})();
+</script>
+</body>
+</html>

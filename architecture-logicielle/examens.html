@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Examens · Architectures logicielles avancées · Révisions M2 GL</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0f1116">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Révisions GL">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<style>
+  :root { --bg: #0f1116; --card: #1a1e27; --ink: #eef0f4; --muted: #9ca3b0; --line: #2a2f3a; --acc: #9d97ff; --paper: #161a22; --code: #0b0d12; --ok: #34d399; }
+  @media (prefers-color-scheme: light) { :root { --bg: #eceef2; --card: #fff; --ink: #15171c; --muted: #5a606c; --line: #d9dce3; --acc: #4338ca; --paper: #fff; --code: #f4f5f8; --ok: #0b7a52; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 64px max(16px, env(safe-area-inset-left)); }
+  a { color: var(--acc); }
+  .top { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .top a { text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); }
+  .top a:hover { border-color: var(--acc); color: var(--acc); }
+  .tag { font-weight: 600; font-size: 14px; color: var(--acc); }
+  h1 { font-size: clamp(28px, 5.4vw, 44px); line-height: 1.1; margin: 6px 0 6px; letter-spacing: -.015em; }
+  .meta { color: var(--muted); margin: 0 0 18px; }
+  nav.jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 30px; }
+  nav.jump a { flex: 1 1 220px; text-align: center; padding: 12px 14px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 1px solid var(--acc); }
+  nav.jump a.main { background: var(--acc); color: #fff; }
+  @media (prefers-color-scheme: dark) { nav.jump a.main { color: #0f1116; } }
+  h2 { font-size: 24px; margin: 38px 0 12px; scroll-margin-top: 16px; }
+  .note { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 10px; padding: 12px 14px; color: var(--muted); font-size: 15px; }
+  .rps { display: grid; gap: 14px; }
+  .rp { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .rp h3 { margin: 6px 0 2px; font-size: 18px; }
+  .rp p { margin: 6px 0; }
+  .rp .src { color: var(--muted); font-size: 14px; margin: 0; }
+  .rph { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .kind { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; border: 1px solid currentColor; }
+  .k-same { color: var(--ok); } .k-near { color: var(--acc); } .k-other { color: var(--muted); }
+  .yr { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .lnk { font-size: 14px; font-weight: 600; text-decoration: none; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--acc); }
+  .lnk:hover { background: color-mix(in srgb, var(--acc) 14%, transparent); }
+  .warn { border: 1px solid var(--acc); background: color-mix(in srgb, var(--acc) 10%, var(--card)); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0; margin: 10px 0 6px; background: var(--bg); }
+  .tb { font: 600 14px/1 system-ui, sans-serif; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; min-height: 40px; }
+  .tb:hover { border-color: var(--acc); }
+  #timer.run { border-color: var(--acc); color: var(--acc); }
+  #timer.late { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+  #tleft { font-variant-numeric: tabular-nums; }
+  .paper { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 26px clamp(16px, 4vw, 40px); box-shadow: 0 20px 50px -30px rgba(0,0,0,.5); }
+  .ph { border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 8px; }
+  .ph .pt { font-size: 22px; font-weight: 800; margin: 4px 0; }
+  .ph .pm { color: var(--muted); font-size: 14px; }
+  .bareme { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 4px 18px; font-size: 14px; }
+  .bareme li { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--line); }
+  .ex h3 { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 18px; margin: 26px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .ctx { background: var(--code); border-radius: 10px; padding: 10px 14px; margin: 0 0 10px; }
+  .ctx p { margin: 6px 0; }
+  .qs { padding-left: 1.4em; margin: 0; }
+  .qq { margin: 0 0 14px; }
+  .qq::marker { font-weight: 700; color: var(--acc); }
+  .q { display: flex; gap: 10px; align-items: flex-start; }
+  .q > div { flex: 1; min-width: 0; }
+  .q p { margin: 0 0 6px; }
+  .pts { flex: none; font-size: 12px; font-weight: 700; color: var(--acc); border: 1px solid var(--acc); border-radius: 6px; padding: 1px 6px; white-space: nowrap; margin-top: 3px; }
+  .pts.big { font-size: 13px; }
+  .show { margin: 6px 0 0; font: 600 13px/1 system-ui, sans-serif; color: var(--acc); background: none; border: 1px dashed var(--acc); border-radius: 8px; padding: 8px 12px; cursor: pointer; min-height: 36px; }
+  .show[aria-expanded="true"] { border-style: solid; }
+  .corr { margin-top: 8px; border-left: 4px solid var(--ok); background: color-mix(in srgb, var(--ok) 8%, var(--paper)); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 15px; }
+  .corr .ch { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ok); margin-bottom: 4px; }
+  .corr p { margin: 6px 0; } .corr ul, .corr ol { margin: 6px 0; padding-left: 1.3em; }
+  .code { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font: 13px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; margin: 8px 0; }
+  code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .92em; }
+  .tw { overflow-x: auto; margin: 8px 0; }
+  table { border-collapse: collapse; font-size: 14px; min-width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--code); }
+  .end { text-align: center; color: var(--muted); font-style: italic; margin: 26px 0 0; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 30px; }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --ink: #000; --muted: #444; --line: #bbb; --paper: #fff; --code: #f3f3f3; }
+    .top, nav.jump, .bar, .show, #reels, .warn, footer, h2.h-type { display: none !important; }
+    .paper { border: 0; box-shadow: none; padding: 0; }
+    .qq { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="../">← Toutes les matières</a><a href="./">Explication animée</a></div>
+  <div class="tag">Examen · dimanche 10 janvier 2027 · 10 h 45</div>
+  <h1>Architectures logicielles avancées · examens</h1>
+  <p class="meta">Seladji · Salah Med Habib · design patterns, JavaBeans, EJB 3 (session beans, entity beans, JPA)</p>
+  <nav class="jump"><a class="main" href="#type">Sujet type corrigé (20 pts)</a><a href="#reels">Sujets réels trouvés · 4</a></nav>
+
+  <h2 id="type" class="h-type">Sujet type (rédigé à partir du cours)</h2>
+  <div class="warn"><b>Sujet type, rédigé à partir du cours.</b> Ce n'est pas un sujet officiel : il imite la forme d'un examen (1 h 30, barème sur 20) pour s'entraîner. Les questions suivent le contenu du cours tel qu'il figure sur ce site.</div><div class="bar" id="bar"><button type="button" id="timer" class="tb">Lancer le chrono · <span id="tleft">1 h 30</span></button><button type="button" id="all" class="tb">Afficher tout le corrigé</button><button type="button" id="print" class="tb">Imprimer</button></div><article class="paper"><header class="ph"><div><b>Master 2 Génie Logiciel</b> · Architectures logicielles avancées</div><div class="pt">Sujet type · Architectures logicielles avancées</div><div class="pm">Durée : 1 h 30 · documents interdits</div><ul class="bareme"><li><span>Questions de cours</span><b>6 pts</b></li><li><span>Design patterns</span><b>4 pts</b></li><li><span>EJB 3 et JPA : mini FSTBank</span><b>10 pts</b></li></ul></header><section class="ex"><h3><span>Exercice 1 · Questions de cours</span><span class="pts big">6 pts</span></h3><ol class="qs"><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Qu'est-ce qu'un <b>composant</b> ? Quelles sont les deux catégories de composants ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c1">Voir le corrigé</button><div class="corr" id="c1" hidden><div class="ch">Corrigé</div><p>Un composant est à l'objet ce que l'atome est à la molécule : une unité réutilisable qu'on emboîte avec d'autres pour former un programme.</p><p>Deux catégories : les composants <b>généraux</b>, côté client (les <b>JavaBeans</b>), et les composants <b>serveur</b> (les <b>EJB</b>), qui vivent dans la couche logique métier.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Quel est le rôle du <b>conteneur EJB</b> ? Citez quatre services qu'il fournit.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c2">Voir le corrigé</button><div class="corr" id="c2" hidden><div class="ch">Corrigé</div><p>Il fournit l'environnement d'exécution des beans, ce qui permet au développeur de séparer le code métier du code technique. Services : gestion du <b>cycle de vie</b>, de l'<b>accès</b> aux beans, de la <b>sécurité</b>, des <b>accès concurrents</b> et des <b>transactions</b>. Serveurs libres : JBoss (WildFly), GlassFish, JOnAS.</p></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Citez les trois sortes d'EJB et illustrez-les dans une application bancaire.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c3">Voir le corrigé</button><div class="corr" id="c3" hidden><div class="ch">Corrigé</div><ul><li><b>Session bean</b> : rend un service, prolongement du client sur le serveur (un virement).</li><li><b>Entity bean</b> : représente une donnée de la base (un compte et son solde).</li><li><b>Bean orienté message</b> (MDB) : traite des événements de façon asynchrone (envoyer un avis de virement reçu par une file de messages).</li></ul></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Comparez session bean <b>stateless</b> et <b>stateful</b> : donnez un exemple de chacun et les méthodes callbacks liées à leur cycle de vie.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c4">Voir le corrigé</button><div class="corr" id="c4" hidden><div class="ch">Corrigé</div><p><b>Stateless</b> : ne garde rien entre deux appels ; il est partagé par plusieurs clients et n'est associé à un client que le temps d'une méthode. Exemple : convertir des dinars en euros.</p><p><b>Stateful</b> : garde l'état de la conversation avec <b>un seul</b> client, auquel il est associé dès le premier appel. Exemple : un panier, un formulaire d'ouverture de compte en plusieurs étapes.</p><p>Callbacks : <code>@PostConstruct</code> (juste après l'initialisation), <code>@PreDestroy</code> (juste avant la suppression) ; pour un stateful, une méthode annotée <code>@Remove</code> indique qu'il n'est plus nécessaire.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>À quoi servent les interfaces <b>Remote</b> et <b>Local</b> d'un session bean ? Que se passe-t-il si le bean n'en implémente qu'une, ou aucune ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c5">Voir le corrigé</button><div class="corr" id="c5" hidden><div class="ch">Corrigé</div><p><b>Remote</b> déclare les méthodes accessibles à distance (depuis une autre JVM) ; <b>Local</b> celles accessibles dans le même serveur. La classe du bean implémente les deux.</p><p>S'il n'implémente qu'une interface, elle doit être <b>locale</b> ; s'il n'en implémente aucune, la <b>classe elle-même</b> joue le rôle d'interface locale.</p></div></li></ol></section><section class="ex"><h3><span>Exercice 2 · Design patterns</span><span class="pts big">4 pts</span></h3><ol class="qs"><li class="qq"><div class="q"><span class="pts">2 pts</span><div><p>Écrivez en Java une classe <code>ConnexionBD</code> qui applique le pattern <b>Singleton</b>. À quoi sert ce pattern ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c6">Voir le corrigé</button><div class="corr" id="c6" hidden><div class="ch">Corrigé</div><pre class="code"><code>public class ConnexionBD {
+    private static ConnexionBD instance;
+
+    private ConnexionBD() {          // constructeur privé
+        // ouvrir la connexion
+    }
+
+    public static synchronized ConnexionBD getInstance() {
+        if (instance == null) {
+            instance = new ConnexionBD();
+        }
+        return instance;
+    }
+}</code></pre><p>Le Singleton garantit qu'une classe n'a <b>qu'une seule instance</b> et offre un point d'accès global à cette instance. Trois éléments : attribut statique, constructeur privé, méthode statique d'accès. <code>synchronized</code> évite deux instances si deux threads appellent en même temps.</p></div></li><li class="qq"><div class="q"><span class="pts">2 pts</span><div><p>Dans le TP EJB, l'agence de presse doit prévenir automatiquement les abonnés d'une catégorie à chaque nouvel article. Quel design pattern reconnaissez-vous ? Donnez ses participants.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c7">Voir le corrigé</button><div class="corr" id="c7" hidden><div class="ch">Corrigé</div><p>Le pattern <b>Observateur</b> (Observer) : un sujet prévient tous ses observateurs inscrits quand son état change, sans les connaître en détail.</p><ul><li><b>Sujet</b> : l'agence (ou la catégorie) ; méthodes <code>inscrire</code>, <code>desinscrire</code>, <code>notifier</code>.</li><li><b>Observateur</b> : l'interface avec une méthode <code>actualiser(Article a)</code>.</li><li><b>Observateur concret</b> : l'abonné, qui reçoit l'article.</li></ul><p>À la publication, l'agence appelle <code>actualiser</code> sur les seuls abonnés de la catégorie de l'article.</p></div></li></ol></section><section class="ex"><h3><span>Exercice 3 · EJB 3 et JPA : mini FSTBank</span><span class="pts big">10 pts</span></h3><div class="ctx"><p>On gère des <b>clients</b> et leurs <b>comptes</b>. Un compte a un identifiant généré, un numéro unique et obligatoire, un solde, un type (COURANT ou EPARGNE, stocké en texte), une date d'ouverture et un seul titulaire ; un client peut avoir plusieurs comptes.</p></div><ol class="qs"><li class="qq"><div class="q"><span class="pts">2,5 pts</span><div><p>Écrivez l'entity bean <code>Compte</code> et la relation avec <code>Client</code>.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c8">Voir le corrigé</button><div class="corr" id="c8" hidden><div class="ch">Corrigé</div><pre class="code"><code>@Entity
+public class Compte implements Serializable {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
+    private String numero;
+
+    private double solde;
+
+    @Enumerated(EnumType.STRING)
+    private TypeCompte type;          // enum TypeCompte { COURANT, EPARGNE }
+
+    @Temporal(TemporalType.DATE)
+    private Date dateOuverture;
+
+    @ManyToOne
+    private Client titulaire;
+
+    public Compte() {}                // constructeur sans argument
+    // getters et setters
+}
+
+@Entity
+public class Client implements Serializable {
+    @Id @GeneratedValue
+    private Long id;
+    private String nom;
+
+    @OneToMany(mappedBy = &quot;titulaire&quot;)
+    private List&lt;Compte&gt; comptes;
+    // constructeur sans argument, getters et setters
+}</code></pre><p>Rappels : la classe et ses attributs ne sont pas <code>final</code> ; l'entité est sérialisable, avec un constructeur sans argument et des attributs privés. Pour les comptes partagés de FSTBank, ce serait un <code>@ManyToMany</code>.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Écrivez le fichier <code>persistence.xml</code> (unité <code>bankPU</code>, Hibernate). Où se trouve-t-il ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c9">Voir le corrigé</button><div class="corr" id="c9" hidden><div class="ch">Corrigé</div><pre class="code"><code>&lt;persistence version=&quot;2.0&quot; xmlns=&quot;http://java.sun.com/xml/ns/persistence&quot;&gt;
+  &lt;persistence-unit name=&quot;bankPU&quot; transaction-type=&quot;JTA&quot;&gt;
+    &lt;provider&gt;org.hibernate.ejb.HibernatePersistence&lt;/provider&gt;
+    &lt;jta-data-source&gt;java:/BankDS&lt;/jta-data-source&gt;
+    &lt;properties&gt;
+      &lt;property name=&quot;hibernate.hbm2ddl.auto&quot; value=&quot;update&quot;/&gt;
+    &lt;/properties&gt;
+  &lt;/persistence-unit&gt;
+&lt;/persistence&gt;</code></pre><p>Dans <code>META-INF/persistence.xml</code>. <code>update</code> demande à Hibernate de créer les tables puis de les mettre à jour. (Le nom exact de la classe du fournisseur dépend de la version d'Hibernate.)</p></div></li><li class="qq"><div class="q"><span class="pts">3 pts</span><div><p>Écrivez le session bean <code>GestionComptesBean</code> et son interface distante : créer un compte, le retrouver, le créditer, le supprimer. Quel type de session bean choisissez-vous ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c10">Voir le corrigé</button><div class="corr" id="c10" hidden><div class="ch">Corrigé</div><pre class="code"><code>@Remote
+public interface GestionComptesRemote {
+    void creer(Compte c);
+    Compte trouver(Long id);
+    void crediter(Long id, double montant);
+    void supprimer(Long id);
+}
+
+@Stateless
+public class GestionComptesBean implements GestionComptesRemote {
+    @PersistenceContext(unitName = &quot;bankPU&quot;)
+    private EntityManager em;
+
+    public void creer(Compte c)  { em.persist(c); }
+    public Compte trouver(Long id) { return em.find(Compte.class, id); }
+
+    public void crediter(Long id, double montant) {
+        Compte c = em.find(Compte.class, id);
+        c.setSolde(c.getSolde() + montant);
+        em.merge(c);
+    }
+
+    public void supprimer(Long id) {
+        em.remove(em.find(Compte.class, id));
+    }
+}</code></pre><p><b>Stateless</b> : chaque opération est indépendante, rien n'est à garder entre deux appels. L'<code>EntityManager</code> est injecté par <code>@PersistenceContext</code> avec le nom de l'unité ; persist, find, merge et remove gèrent le cycle de vie des entités.</p></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>On ajoute <code>virer(idSource, idDest, montant)</code>. Que se passe-t-il si une erreur survient après le débit et avant le crédit ? Qui le garantit ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c11">Voir le corrigé</button><div class="corr" id="c11" hidden><div class="ch">Corrigé</div><p>Rien n'est perdu : le <b>conteneur EJB gère les transactions</b>. Par défaut, une méthode métier d'un session bean s'exécute dans une transaction ; si une exception système est levée, la transaction est <b>annulée</b> (rollback) et le débit n'est pas enregistré. Le virement est <b>atomique</b> : les deux opérations réussissent ou aucune.</p></div></li><li class="qq"><div class="q"><span class="pts">2 pts</span><div><p>L'ouverture d'un compte se fait en plusieurs écrans (identité, type de compte, confirmation). Quel bean utiliser ? Esquissez-le avec ses callbacks.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c12">Voir le corrigé</button><div class="corr" id="c12" hidden><div class="ch">Corrigé</div><pre class="code"><code>@Stateful
+public class OuvertureCompteBean implements OuvertureCompteRemote {
+    @EJB
+    private GestionComptesRemote gestion;
+    private Client client;
+    private TypeCompte type;
+
+    @PostConstruct
+    void init() { client = new Client(); }
+
+    public void saisirIdentite(String nom) { client.setNom(nom); }
+    public void choisirType(TypeCompte t)  { type = t; }
+
+    @Remove
+    public void confirmer() {
+        Compte c = new Compte();
+        c.setType(type);
+        c.setTitulaire(client);
+        gestion.creer(c);       // le client doit aussi être enregistré
+    }
+}</code></pre><p>Un <b>stateful</b> : il faut garder les données de <b>ce</b> client d'un écran à l'autre. <code>@Remove</code> sur <code>confirmer</code> libère le bean à la fin ; <code>@EJB</code> injecte le bean de gestion.</p></div></li></ol></section><p class="end">Fin du sujet · bon courage</p></article>
+
+  <h2 id="reels">Sujets d'examen réels</h2>
+  <section id="reels-list"><p class="note"><b>Aucun sujet de ce module trouvé.</b> Les sujets les plus proches sont ceux du module <i>Middlewares et systèmes distribués</i> du M1 GL de Tlemcen (2019-2020 à 2022-2023), avec leurs corrections : ils portent sur JEE (servlets, JSP, MVC), RMI et REST, pas sur les EJB, mais leur forme est la même (questions de cours sur 5 points, puis exercices de code).</p><div class="rps"><article class="rp"><div class="rph"><span class="kind k-near">Module voisin</span><span class="yr">2022-2023 · énoncé et correction</span></div><h3>Middlewares et systèmes distribués · examen final</h3><p class="src">Université de Tlemcen · Département d'informatique · Master 1 Génie Logiciel · fichier partagé sur Telegram</p><p>Cours : modèle MVC en J2EE, rôle de l'objet distant en RMI, API REST. Exercices : signification d'URL REST (POST, GET, DELETE sur une ressource), résultat d'une JSP et servlet qui crée un client.</p><div class="links"><a class="lnk" href="docs/examens/middleware-2022-2023-sujet.pdf">Énoncé</a><a class="lnk" href="docs/examens/middleware-2022-2023-correction.pdf">Correction</a></div></article><article class="rp"><div class="rph"><span class="kind k-near">Module voisin</span><span class="yr">2021-2022 · énoncé et correction</span></div><h3>Middlewares et systèmes distribués · examen final</h3><p class="src">Université de Tlemcen · Département d'informatique · Master 1 Génie Logiciel · fichier partagé sur Telegram</p><p>Cours : définition d'un middleware, design pattern utilisé en JEE, servlets et JSP. Exercices : accès distant à un objet avec RMI, puis exposer un service météo avec une API RESTful.</p><div class="links"><a class="lnk" href="docs/examens/middleware-2021-2022-sujet.pdf">Énoncé</a><a class="lnk" href="docs/examens/middleware-2021-2022-correction.pdf">Correction</a></div></article><article class="rp"><div class="rph"><span class="kind k-near">Module voisin</span><span class="yr">2020-2021 · énoncé et correction</span></div><h3>Middlewares et systèmes distribués · examen final</h3><p class="src">Université de Tlemcen · Département d'informatique · Master 1 Génie Logiciel · fichier partagé sur Telegram</p><p>Cours : définition de JEE, rôles des servlets et des JSP. Exercices : rendre distribués les objets d'un programme de thermostat, puis une application REST de gestion de personnes.</p><div class="links"><a class="lnk" href="docs/examens/middleware-2020-2021-sujet.pdf">Énoncé</a><a class="lnk" href="docs/examens/middleware-2020-2021-correction.pdf">Correction</a></div></article><article class="rp"><div class="rph"><span class="kind k-near">Module voisin</span><span class="yr">2019-2020 · correction</span></div><h3>Architectures des systèmes distribués · examen final</h3><p class="src">Université de Tlemcen · Département d'informatique · Master 1 Génie Logiciel · fichier partagé sur Telegram</p><p>Cours : étapes de la communication RMI côté serveur, concepts de REST, définition d'une JSP. Exercice sur 15 points : une application bancaire (AccountBeans, AccountServices) à rendre distribuée.</p><div class="links"><a class="lnk" href="docs/examens/archi-distribuees-2019-2020-correction.pdf">Correction</a></div></article></div></section>
+
+  <footer>Les sujets réels sont listés avec leur source ; seuls ceux qui ont été ouverts et lus sont listés. Le corrigé du sujet type a été rédigé à partir des supports de cours et peut être moins complet que la correction d'un enseignant.</footer>
+</main>
+<script>
+(function () {
+  var btns = [].slice.call(document.querySelectorAll(".show"));
+  function setOne(b, open) {
+    var c = document.getElementById(b.getAttribute("aria-controls"));
+    c.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false");
+    b.textContent = open ? "Masquer le corrigé" : "Voir le corrigé";
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { setOne(b, b.getAttribute("aria-expanded") !== "true"); syncAll(); }); });
+  var all = document.getElementById("all");
+  function syncAll() { var open = btns.every(function (b) { return b.getAttribute("aria-expanded") === "true"; }); all.textContent = open ? "Masquer tout le corrigé" : "Afficher tout le corrigé"; return open; }
+  all.addEventListener("click", function () { var open = !syncAll(); btns.forEach(function (b) { setOne(b, open); }); syncAll(); });
+  document.getElementById("print").addEventListener("click", function () { window.print(); });
+
+  var total = 90 * 60, left = total, t = null, timer = document.getElementById("timer"), out = document.getElementById("tleft");
+  function show() { var a = Math.abs(left), h = Math.floor(a / 3600), m = Math.floor(a % 3600 / 60), s = a % 60;
+    out.textContent = (left < 0 ? "+" : "") + (h ? h + " h " : "") + String(m).padStart(2, "0") + " min " + String(s).padStart(2, "0"); }
+  function label() { timer.firstChild.nodeValue = t ? "Pause · " : (left === total ? "Lancer le chrono · " : "Reprendre · "); }
+  timer.addEventListener("click", function () {
+    if (t) { clearInterval(t); t = null; timer.classList.remove("run"); }
+    else { t = setInterval(function () { left--; show(); if (left < 0) timer.classList.add("late"); }, 1000); timer.classList.add("run"); }
+    label();
+  });
+  show();
+})();
+</script>
+</body>
+</html>

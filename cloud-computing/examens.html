@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Examens · Cloud Computing · Révisions M2 GL</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0f1116">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Révisions GL">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<style>
+  :root { --bg: #0f1116; --card: #1a1e27; --ink: #eef0f4; --muted: #9ca3b0; --line: #2a2f3a; --acc: #38bdf8; --paper: #161a22; --code: #0b0d12; --ok: #34d399; }
+  @media (prefers-color-scheme: light) { :root { --bg: #eceef2; --card: #fff; --ink: #15171c; --muted: #5a606c; --line: #d9dce3; --acc: #0369a1; --paper: #fff; --code: #f4f5f8; --ok: #0b7a52; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 64px max(16px, env(safe-area-inset-left)); }
+  a { color: var(--acc); }
+  .top { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .top a { text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); }
+  .top a:hover { border-color: var(--acc); color: var(--acc); }
+  .tag { font-weight: 600; font-size: 14px; color: var(--acc); }
+  h1 { font-size: clamp(28px, 5.4vw, 44px); line-height: 1.1; margin: 6px 0 6px; letter-spacing: -.015em; }
+  .meta { color: var(--muted); margin: 0 0 18px; }
+  nav.jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 30px; }
+  nav.jump a { flex: 1 1 220px; text-align: center; padding: 12px 14px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 1px solid var(--acc); }
+  nav.jump a.main { background: var(--acc); color: #fff; }
+  @media (prefers-color-scheme: dark) { nav.jump a.main { color: #0f1116; } }
+  h2 { font-size: 24px; margin: 38px 0 12px; scroll-margin-top: 16px; }
+  .note { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 10px; padding: 12px 14px; color: var(--muted); font-size: 15px; }
+  .rps { display: grid; gap: 14px; }
+  .rp { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .rp h3 { margin: 6px 0 2px; font-size: 18px; }
+  .rp p { margin: 6px 0; }
+  .rp .src { color: var(--muted); font-size: 14px; margin: 0; }
+  .rph { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .kind { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; border: 1px solid currentColor; }
+  .k-same { color: var(--ok); } .k-near { color: var(--acc); } .k-other { color: var(--muted); }
+  .yr { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .lnk { font-size: 14px; font-weight: 600; text-decoration: none; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--acc); }
+  .lnk:hover { background: color-mix(in srgb, var(--acc) 14%, transparent); }
+  .warn { border: 1px solid var(--acc); background: color-mix(in srgb, var(--acc) 10%, var(--card)); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0; margin: 10px 0 6px; background: var(--bg); }
+  .tb { font: 600 14px/1 system-ui, sans-serif; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; min-height: 40px; }
+  .tb:hover { border-color: var(--acc); }
+  #timer.run { border-color: var(--acc); color: var(--acc); }
+  #timer.late { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+  #tleft { font-variant-numeric: tabular-nums; }
+  .paper { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 26px clamp(16px, 4vw, 40px); box-shadow: 0 20px 50px -30px rgba(0,0,0,.5); }
+  .ph { border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 8px; }
+  .ph .pt { font-size: 22px; font-weight: 800; margin: 4px 0; }
+  .ph .pm { color: var(--muted); font-size: 14px; }
+  .bareme { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 4px 18px; font-size: 14px; }
+  .bareme li { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--line); }
+  .ex h3 { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 18px; margin: 26px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .ctx { background: var(--code); border-radius: 10px; padding: 10px 14px; margin: 0 0 10px; }
+  .ctx p { margin: 6px 0; }
+  .qs { padding-left: 1.4em; margin: 0; }
+  .qq { margin: 0 0 14px; }
+  .qq::marker { font-weight: 700; color: var(--acc); }
+  .q { display: flex; gap: 10px; align-items: flex-start; }
+  .q > div { flex: 1; min-width: 0; }
+  .q p { margin: 0 0 6px; }
+  .pts { flex: none; font-size: 12px; font-weight: 700; color: var(--acc); border: 1px solid var(--acc); border-radius: 6px; padding: 1px 6px; white-space: nowrap; margin-top: 3px; }
+  .pts.big { font-size: 13px; }
+  .show { margin: 6px 0 0; font: 600 13px/1 system-ui, sans-serif; color: var(--acc); background: none; border: 1px dashed var(--acc); border-radius: 8px; padding: 8px 12px; cursor: pointer; min-height: 36px; }
+  .show[aria-expanded="true"] { border-style: solid; }
+  .corr { margin-top: 8px; border-left: 4px solid var(--ok); background: color-mix(in srgb, var(--ok) 8%, var(--paper)); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 15px; }
+  .corr .ch { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ok); margin-bottom: 4px; }
+  .corr p { margin: 6px 0; } .corr ul, .corr ol { margin: 6px 0; padding-left: 1.3em; }
+  .code { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font: 13px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; margin: 8px 0; }
+  code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .92em; }
+  .tw { overflow-x: auto; margin: 8px 0; }
+  table { border-collapse: collapse; font-size: 14px; min-width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--code); }
+  .end { text-align: center; color: var(--muted); font-style: italic; margin: 26px 0 0; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 30px; }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --ink: #000; --muted: #444; --line: #bbb; --paper: #fff; --code: #f3f3f3; }
+    .top, nav.jump, .bar, .show, #reels, .warn, footer, h2.h-type { display: none !important; }
+    .paper { border: 0; box-shadow: none; padding: 0; }
+    .qq { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="../">← Toutes les matières</a><a href="./">Explication animée</a></div>
+  <div class="tag">Examen · mercredi 6 janvier 2027 · 8 h 30</div>
+  <h1>Cloud Computing · examens</h1>
+  <p class="meta">A.K.Y. Settouti · l'examen porte sur les chapitres 1 à 5, les TD et TP 01 à 05 et toutes les questions de projet</p>
+  <nav class="jump"><a class="main" href="#type">Sujet type corrigé (20 pts)</a><a href="#reels">Sujets réels trouvés · 2</a></nav>
+
+  <h2 id="type" class="h-type">Sujet type (rédigé à partir du cours)</h2>
+  <div class="warn"><b>Sujet type, rédigé à partir du cours.</b> Ce n'est pas un sujet officiel : il imite la forme d'un examen (1 h 30, barème sur 20) pour s'entraîner. Les questions suivent le contenu du cours tel qu'il figure sur ce site.  Il couvre ce que ce site contient : le polycopié 04, le TP 03, l'exposé sur les microservices et les questions de projet. Les chapitres 1, 2, 3 et 5 ne sont abordés qu'à travers les questions de projet : revoyez-les aussi dans vos notes.</div><div class="bar" id="bar"><button type="button" id="timer" class="tb">Lancer le chrono · <span id="tleft">1 h 30</span></button><button type="button" id="all" class="tb">Afficher tout le corrigé</button><button type="button" id="print" class="tb">Imprimer</button></div><article class="paper"><header class="ph"><div><b>Master 2 Génie Logiciel</b> · Cloud Computing</div><div class="pt">Sujet type · Cloud Computing</div><div class="pm">Durée : 1 h 30 · documents interdits</div><ul class="bareme"><li><span>Questions de cours · polycopié 04</span><b>6 pts</b></li><li><span>Questions de projet</span><b>8 pts</b></li><li><span>TP 03 et architecture</span><b>6 pts</b></li></ul></header><section class="ex"><h3><span>Exercice 1 · Questions de cours · polycopié 04</span><span class="pts big">6 pts</span></h3><ol class="qs"><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Pourquoi dit-on que la virtualisation est un <b>prérequis</b> du cloud sans en faire partie ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c1">Voir le corrigé</button><div class="corr" id="c1" hidden><div class="ch">Corrigé</div><p>La virtualisation rend virtuel un objet physique pour le manipuler plus facilement. Elle n'est pas un service cloud en elle-même, mais sans elle il est pratiquement impossible de déployer un service cloud : c'est elle qui découpe le matériel du fournisseur en ressources partageables, allouées et libérées à la demande.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Qu'est-ce qu'un <b>hyperviseur</b> ? Distinguez hyperviseur hébergé et hyperviseur natif, avec un exemple chacun.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c2">Voir le corrigé</button><div class="corr" id="c2" hidden><div class="ch">Corrigé</div><p>L'hyperviseur est l'outil qui réalise la virtualisation complète : il crée et fait tourner des machines virtuelles (système invité) sur une machine hôte.</p><ul><li><b>Hébergé</b> : il tourne au-dessus d'un système hôte (VirtualBox, VMware Workstation).</li><li><b>Natif</b> ou <i>bare-metal</i> : il s'installe directement sur le matériel, sans système hôte (VMware ESXi, Xen, Proxmox VE). Plus performant, utilisé par les fournisseurs.</li></ul></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Distinguez <b>conteneurisation d'application</b> et <b>conteneurisation d'environnement</b>. Citez deux outils.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c3">Voir le corrigé</button><div class="corr" id="c3" hidden><div class="ch">Corrigé</div><p>Un conteneur qui contient <b>une seule application</b> relève de la conteneurisation d'application ; s'il contient un environnement avec plusieurs applications, c'est de la conteneurisation d'environnement. Outils : Docker, LXC, Podman.</p></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Pour chaque modèle de service, quel type de virtualisation le fournisseur utilise-t-il, et que produit-il ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c4">Voir le corrigé</button><div class="corr" id="c4" hidden><div class="ch">Corrigé</div><div class="tw"><table><thead><tr><th>Modèle</th><th>Virtualisation utilisée</th><th>Produit</th></tr></thead><tbody><tr><td>IaaS</td><td>virtualisation complète</td><td>des machines virtuelles</td></tr><tr><td>PaaS</td><td>conteneurisation d'environnement</td><td>des environnements isolés</td></tr><tr><td>SaaS</td><td>conteneurisation d'application</td><td>des applications isolées</td></tr></tbody></table></div><p>L'infrastructure (serveurs, stockage, réseau) est la même dans les trois cas ; ce qui change, c'est ce que le fournisseur gère et ce qu'il laisse au client.</p></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Où se place la couche de <b>virtualisation</b> dans la pile d'un service cloud ? De quoi a-t-elle besoin et que produit-elle ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c5">Voir le corrigé</button><div class="corr" id="c5" hidden><div class="ch">Corrigé</div><p>Elle se place <b>au-dessus de l'infrastructure</b> (serveurs, stockage, réseau) et <b>en dessous des ressources</b>. Elle a besoin du matériel pour fonctionner et produit des <b>ressources virtuelles</b>, qui sont ensuite offertes au client selon le modèle de service.</p></div></li></ol></section><section class="ex"><h3><span>Exercice 2 · Questions de projet</span><span class="pts big">8 pts</span></h3><ol class="qs"><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p><b>Q01.</b> Qu'est-ce que l'<b>On-Demand Computing</b> ? Quels problèmes a-t-il réglés ? Est-ce la même chose que le cloud ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c6">Voir le corrigé</button><div class="corr" id="c6" hidden><div class="ch">Corrigé</div><p>Avant : acheter le matériel, le dimensionner pour le pic de charge, attendre des semaines, payer au forfait même sans l'utiliser.</p><p>L'informatique à la demande fournit la ressource <b>dès qu'on la demande</b>, dans la quantité voulue, en location, et on <b>paie ce qu'on consomme</b>. C'est d'abord un <b>modèle commercial</b>. Ce n'est pas le cloud : dans le cloud, l'accès à la demande n'est qu'<b>une caractéristique sur sept</b>.</p></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p><b>Q02.</b> Rappelez l'architecture client-serveur. Donnez deux similarités et trois différences entre <b>client léger</b> et <b>client lourd</b>.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c7">Voir le corrigé</button><div class="corr" id="c7" hidden><div class="ch">Corrigé</div><p>Le client envoie une requête, le serveur la traite et répond.</p><p>Similarités : tous deux suivent le modèle client-serveur ; tous deux dépendent d'un serveur pour les données partagées ; tous deux peuvent accéder au cloud.</p><p>Différences : le client <b>lourd</b> fait les traitements sur le poste, le <b>léger</b> les laisse au serveur ; le lourd s'installe, le léger n'a besoin que d'un navigateur ; le lourd peut marcher hors ligne, pas le léger ; le lourd demande un poste puissant ; les mises à jour du léger se font sur le serveur seulement.</p></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p><b>Q03.</b> Que signifie <i>premises</i> ? Comparez un nuage privé <b>on-premises</b> et <b>off-premises</b> : avantages et inconvénients.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c8">Voir le corrigé</button><div class="corr" id="c8" hidden><div class="ch">Corrigé</div><p><i>Premises</i> veut dire les locaux. Dans les deux cas le nuage est <b>réservé à une seule entreprise</b>.</p><div class="tw"><table><thead><tr><th></th><th>On-premises</th><th>Off-premises</th></tr></thead><tbody><tr><td>Où, géré par qui</td><td>dans les locaux de l'entreprise, par elle</td><td>chez un tiers, géré par lui</td></tr><tr><td>Avantages</td><td>contrôle et sécurité maximum</td><td>moins cher, maintenu par le tiers</td></tr><tr><td>Inconvénients</td><td>coût élevé, personnel à former</td><td>il faut faire confiance au tiers</td></tr></tbody></table></div></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p><b>Q04.</b> Définissez la <b>multi-tenancy</b> et comparez-la à la single-tenancy. Le cloud resterait-il le même sans elle ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c9">Voir le corrigé</button><div class="corr" id="c9" hidden><div class="ch">Corrigé</div><p><i>Tenant</i> veut dire locataire. La multi-tenancy, c'est <b>une même instance partagée par plusieurs clients isolés</b>, chacun ne voyant que ses données. En single-tenancy, chaque client a sa propre instance.</p><p>Elle réalise des caractéristiques du cloud : ressources mutualisées, élasticité, service mesuré, coût réduit. Dans OpenStack, un tenant s'appelle un <b>projet</b>. Sans elle, on revient à de l'hébergement dédié : ce ne serait plus vraiment le cloud.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p><b>Q06.</b> Citez trois niveaux de service d'Oracle Cloud au-delà de IaaS, PaaS et SaaS. Qu'est-ce qui distingue les niveaux entre eux ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c10">Voir le corrigé</button><div class="corr" id="c10" hidden><div class="ch">Corrigé</div><p><b>DBaaS</b> (une base de données gérée), <b>CaaS</b> (des conteneurs ou un Kubernetes géré), <b>FaaS</b> (on n'envoie qu'une fonction).</p><p>Ce qui distingue les niveaux, c'est le <b>contrôle laissé au client</b> : le plus grand en IaaS, le plus petit en SaaS.</p></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p><b>Q08.</b> Définissez la <b>paravirtualisation</b>. Comparez-la à la virtualisation complète et à la conteneurisation, et donnez un cas favorable pour chacune.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c11">Voir le corrigé</button><div class="corr" id="c11" hidden><div class="ch">Corrigé</div><div class="tw"><table><thead><tr><th></th><th>Complète</th><th>Paravirtualisation</th><th>Conteneur</th></tr></thead><tbody><tr><td>OS invité</td><td>complet, non modifié</td><td>modifié, appelle l'hyperviseur (hypercalls)</td><td>aucun, noyau de l'hôte partagé</td></tr><tr><td>Performance</td><td>la plus lente</td><td>proche du natif</td><td>démarrage en secondes</td></tr><tr><td>Isolation</td><td>forte</td><td>forte</td><td>plus faible</td></tr><tr><td>Exemple</td><td>VirtualBox</td><td>Xen</td><td>Docker</td></tr><tr><td>Cas favorable</td><td>faire tourner un OS non modifiable (Windows)</td><td>serveurs performants sous Linux modifié</td><td>déployer vite beaucoup de microservices</td></tr></tbody></table></div><p>Similarités : toutes isolent des charges de travail et partagent un même matériel.</p></div></li></ol></section><section class="ex"><h3><span>Exercice 3 · TP 03 et architecture</span><span class="pts big">6 pts</span></h3><div class="ctx"><p>On veut déployer une application web trois tiers avec Docker : un navigateur, un serveur Apache avec PHP, et une base MySQL.</p></div><ol class="qs"><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Associez chaque tier à un élément du TP 03. Combien de conteneurs faut-il au minimum ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c12">Voir le corrigé</button><div class="corr" id="c12" hidden><div class="ch">Corrigé</div><ul><li><b>Client</b> : la machine physique (le navigateur).</li><li><b>Back-end</b> : Apache et PHP.</li><li><b>Base de données</b> : MySQL.</li></ul><p>Au minimum <b>un</b> conteneur (Apache, PHP et MySQL ensemble), mais deux conteneurs (web et base) est la solution propre, chaque conteneur ayant un rôle.</p></div></li><li class="qq"><div class="q"><span class="pts">2 pts</span><div><p>Écrivez les commandes Docker de la solution à <b>deux conteneurs</b>. Comment le code PHP joint-il la base ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c13">Voir le corrigé</button><div class="corr" id="c13" hidden><div class="ch">Corrigé</div><pre class="code"><code>docker network create tp3
+docker run -d --name bd --network tp3 \
+  -e MYSQL_ROOT_PASSWORD=secret -e MYSQL_DATABASE=app mysql:8
+# image web créée à partir d&#x27;un Dockerfile :
+#   FROM php:8.2-apache
+#   RUN docker-php-ext-install mysqli pdo_mysql
+#   COPY src/ /var/www/html/
+docker build -t web-tp3 .
+docker run -d --name web --network tp3 -p 8080:80 web-tp3</code></pre><p>Les deux conteneurs sont sur le même réseau <code>tp3</code> : le code PHP se connecte à l'hôte <code>bd</code> (le nom du conteneur). Le navigateur ouvre <code>http://localhost:8080</code>. Il faut créer l'image web car l'image PHP officielle n'a pas l'extension <code>mysqli</code>.</p></div></li><li class="qq"><div class="q"><span class="pts">1 pt</span><div><p>Peut-on séparer Apache et PHP dans deux conteneurs, soit trois au total ? Justifiez.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c14">Voir le corrigé</button><div class="corr" id="c14" hidden><div class="ch">Corrigé</div><p><b>Oui</b>, si PHP tourne à part en <b>PHP-FPM</b> (image <code>php:8.2-fpm</code>) et qu'Apache lui transmet les requêtes PHP par FastCGI (module <code>proxy_fcgi</code>). On a alors un conteneur par service : Apache, PHP-FPM, MySQL.</p></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Une jeune entreprise hésite entre <b>microservices</b> et <b>monolithe modulaire</b> pour sa première version. Que lui conseillez-vous ? Donnez trois arguments.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c15">Voir le corrigé</button><div class="corr" id="c15" hidden><div class="ch">Corrigé</div><p>Commencer par un <b>monolithe modulaire</b> (règle d'or de l'exposé) : une seule unité de déploiement, mais des frontières strictes entre modules.</p><p>Les microservices déplacent la complexité dans le réseau : <b>latence</b> entre services, <b>pas de transaction globale</b> (il faut des Sagas avec compensation), <b>observabilité</b> multipliée (journaux et traces sur chaque service). On découpe plus tard les modules qui ont vraiment besoin d'être déployés ou mis à l'échelle séparément.</p></div></li></ol></section><p class="end">Fin du sujet · bon courage</p></article>
+
+  <h2 id="reels">Sujets d'examen réels</h2>
+  <section id="reels-list"><p class="note"><b>Aucun sujet du cours de M. Settouti trouvé.</b> Deux examens réels de cloud computing d'autres universités algériennes ont été trouvés : ils couvrent les définitions, les modèles de service et la virtualisation, qui sont aussi au programme ici.</p><div class="rps"><article class="rp"><div class="rph"><span class="kind k-other">Autre université</span><span class="yr">14 janvier 2024 · contrôle n° 1 (fichier intitulé « corrigé »)</span></div><h3>Cloud Computing &amp; Virtualisation · contrôle</h3><p class="src">Université Larbi Ben M'hidi d'Oum El Bouaghi · Département de mathématiques et d'informatique · Master 2 Architecture distribuée</p><p>QCM sur la définition du cloud, la virtualisation, le rôle de l'hyperviseur et les modèles de service (SaaS, PaaS, IaaS).</p><div class="links"><a class="lnk" href="https://www.univ-oeb.dz/fsesnv/wp-content/uploads/2024/01/controle-2024_corrige.pdf" target="_blank" rel="noopener">Ouvrir le PDF (site de l'université)</a></div></article><article class="rp"><div class="rph"><span class="kind k-other">Autre université</span><span class="yr">11 juin 2024 · corrigé type</span></div><h3>Cloud Computing · corrigé type de l'examen</h3><p class="src">Université Mohamed Khider de Biskra · Département d'informatique · Master 1 SIOD</p><p>Questions de cours sur 10 points (définition, caractéristiques clés, éléments d'une architecture cloud, IA et cloud, cloud hybride) et un cas de migration vers le cloud (choix du modèle de service, hyperviseur, consolidation des serveurs).</p><div class="links"><a class="lnk" href="https://psp.univ-biskra.dz/exams/NzQzMzIwMjQtMDYtMjIgMTk6NTQ6MzA=" target="_blank" rel="noopener">Ouvrir le PDF (plateforme de Biskra)</a></div></article></div></section>
+
+  <footer>Les sujets réels sont listés avec leur source ; seuls ceux qui ont été ouverts et lus sont listés. Le corrigé du sujet type a été rédigé à partir des supports de cours et peut être moins complet que la correction d'un enseignant.</footer>
+</main>
+<script>
+(function () {
+  var btns = [].slice.call(document.querySelectorAll(".show"));
+  function setOne(b, open) {
+    var c = document.getElementById(b.getAttribute("aria-controls"));
+    c.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false");
+    b.textContent = open ? "Masquer le corrigé" : "Voir le corrigé";
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { setOne(b, b.getAttribute("aria-expanded") !== "true"); syncAll(); }); });
+  var all = document.getElementById("all");
+  function syncAll() { var open = btns.every(function (b) { return b.getAttribute("aria-expanded") === "true"; }); all.textContent = open ? "Masquer tout le corrigé" : "Afficher tout le corrigé"; return open; }
+  all.addEventListener("click", function () { var open = !syncAll(); btns.forEach(function (b) { setOne(b, open); }); syncAll(); });
+  document.getElementById("print").addEventListener("click", function () { window.print(); });
+
+  var total = 90 * 60, left = total, t = null, timer = document.getElementById("timer"), out = document.getElementById("tleft");
+  function show() { var a = Math.abs(left), h = Math.floor(a / 3600), m = Math.floor(a % 3600 / 60), s = a % 60;
+    out.textContent = (left < 0 ? "+" : "") + (h ? h + " h " : "") + String(m).padStart(2, "0") + " min " + String(s).padStart(2, "0"); }
+  function label() { timer.firstChild.nodeValue = t ? "Pause · " : (left === total ? "Lancer le chrono · " : "Reprendre · "); }
+  timer.addEventListener("click", function () {
+    if (t) { clearInterval(t); t = null; timer.classList.remove("run"); }
+    else { t = setInterval(function () { left--; show(); if (left < 0) timer.classList.add("late"); }, 1000); timer.classList.add("run"); }
+    label();
+  });
+  show();
+})();
+</script>
+</body>
+</html>

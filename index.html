@@ -73,6 +73,10 @@
   .day::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   .play2 { display: flex; justify-content: center; padding: 10px 16px; border-radius: 12px; font-weight: 600; text-decoration: none; color: var(--acc); border: 1px solid var(--acc); margin: -8px 0 18px; }
   .play2:hover { background: var(--accs); }
+  .exam { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 12px; font-weight: 700; text-decoration: none; color: var(--ink); background: var(--accs); border: 1px solid var(--acc); margin: -8px 0 18px; }
+  .exam:hover { background: color-mix(in srgb, var(--acc) 26%, transparent); }
+  .exam small { font-size: 18px; color: var(--acc); white-space: nowrap; }
+  .exam:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   .art { height: 130px; margin: -6px -6px 14px; border-radius: 12px; background: var(--accs); overflow: hidden; }
   .art svg { width: 100%; height: 100%; display: block; }
   .tag { font-weight: 600; font-size: 13px; color: var(--acc); }
@@ -158,6 +162,7 @@
       <h2>Ingénierie des systèmes</h2>
       <p class="meta">Mme Yamouni Khelifi Nassima · V&amp;V et gestion des risques</p>
       <a class="play" href="ingenierie-systemes/"><span class="tri"></span>Ouvrir l'explication animée · 19 scènes</a>
+      <a class="exam" href="ingenierie-systemes/examens.html">Examens · sujet type corrigé, sujets réels <small>→</small></a>
       <h3>Cours</h3>
       <ul>
         <li><a href="ingenierie-systemes/docs/cours-vv-exigences.pdf">V&amp;V des exigences <span>PDF</span></a></li>
@@ -202,6 +207,7 @@
       <h2>Initiation à la recherche</h2>
       <p class="meta">Boudefla Amine · démarche, bibliographie, mémoire</p>
       <a class="play" href="initiation-recherche/"><span class="tri"></span>Ouvrir l'explication animée · 17 scènes</a>
+      <a class="exam" href="initiation-recherche/examens.html">Examens · sujet type corrigé, sujets réels <small>→</small></a>
       <h3>Cours</h3>
       <ul>
         <li><a href="initiation-recherche/docs/cours-0.pdf">Cours 0 · Présentation du module <span>PDF</span></a></li>
@@ -219,6 +225,7 @@
       <h2>Éthique et déontologie</h2>
       <p class="meta">Matallah · valeurs et loi 90-11 sur le travail</p>
       <a class="play" href="ethique-deontologie/"><span class="tri"></span>Ouvrir l'explication animée · 15 scènes</a>
+      <a class="exam" href="ethique-deontologie/examens.html">Examens · sujet type corrigé, sujets réels <small>→</small></a>
       <h3>Cours</h3>
       <ul>
         <li><a href="ethique-deontologie/docs/cours-ethique-deontologie.pdf">Cours complet · valeurs et loi 90-11 <span>PDF</span></a></li>
@@ -233,6 +240,7 @@
       <h2>Cloud Computing</h2>
       <p class="meta">A.K.Y. Settouti · le cloud vu par le fournisseur</p>
       <a class="play" href="cloud-computing/"><span class="tri"></span>Ouvrir l'explication animée · 16 scènes</a>
+      <a class="exam" href="cloud-computing/examens.html">Examens · sujet type corrigé, sujets réels <small>→</small></a>
       <h3>Cours</h3>
       <ul>
         <li><a href="cloud-computing/docs/polycopie-04-cote-fournisseur.pdf">Polycopié 04 · côté fournisseur <span>PDF</span></a></li>
@@ -251,6 +259,7 @@
       <h2>ERP avec Odoo</h2>
       <p class="meta">Ferroui · Bouzouina · de l'entreprise au module</p>
       <a class="play" href="erp-odoo/"><span class="tri"></span>Ouvrir l'explication animée · 17 scènes</a>
+      <a class="exam" href="erp-odoo/examens.html">Examens · sujet type corrigé, sujets réels <small>→</small></a>
       <h3>Cours</h3>
       <ul>
         <li><a href="erp-odoo/docs/cours-1-3-erp.pdf">Cours 1 à 3 · ERP <span>PDF</span></a></li>
@@ -277,6 +286,7 @@
       <h2>Validation et vérification</h2>
       <p class="meta">Seladji · Khiat · tests, JUnit, couverture, mocks</p>
       <a class="play" href="validation-verification/"><span class="tri"></span>Ouvrir l'explication animée · 17 scènes</a>
+      <a class="exam" href="validation-verification/examens.html">Examens · sujet type corrigé, sujets réels <small>→</small></a>
       <h3>Cours</h3>
       <ul>
         <li><a href="validation-verification/docs/cours-tests-specifications.pdf">Tests grâce aux spécifications <span>PDF</span></a></li>
@@ -301,6 +311,7 @@
       <p class="meta">Seladji · design patterns, JavaBeans, EJB</p>
       <a class="play" href="architecture-logicielle/"><span class="tri"></span>Ouvrir l'explication animée · 16 scènes</a>
       <a class="play2" href="architecture-logicielle/design-patterns.html">2ᵉ explication · design patterns et JavaBeans (GL 311)</a>
+      <a class="exam" href="architecture-logicielle/examens.html">Examens · sujet type corrigé, sujets réels <small>→</small></a>
       <h3>Cours</h3>
       <ul>
         <li><a href="architecture-logicielle/docs/cours-1.pdf">Cours 1 <span>PDF</span></a></li>
@@ -327,6 +338,7 @@
       <h2>Big Data et HDFS</h2>
       <p class="meta">Matallah · Mesmoudi · Berrahou · stockage distribué</p>
       <a class="play" href="big-data/"><span class="tri"></span>Ouvrir l'explication animée · 13 scènes</a>
+      <a class="exam" href="big-data/examens.html">Examens · sujet type corrigé, sujets réels <small>→</small></a>
       <h3>Cours</h3>
       <ul>
         <li><a href="big-data/docs/cm1-hdfs.pdf">CM 1 · HDFS <span>PDF</span></a></li>

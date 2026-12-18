@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Examens · Éthique et déontologie · Révisions M2 GL</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0f1116">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Révisions GL">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<style>
+  :root { --bg: #0f1116; --card: #1a1e27; --ink: #eef0f4; --muted: #9ca3b0; --line: #2a2f3a; --acc: #f07a98; --paper: #161a22; --code: #0b0d12; --ok: #34d399; }
+  @media (prefers-color-scheme: light) { :root { --bg: #eceef2; --card: #fff; --ink: #15171c; --muted: #5a606c; --line: #d9dce3; --acc: #8a1c3b; --paper: #fff; --code: #f4f5f8; --ok: #0b7a52; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 64px max(16px, env(safe-area-inset-left)); }
+  a { color: var(--acc); }
+  .top { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .top a { text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); }
+  .top a:hover { border-color: var(--acc); color: var(--acc); }
+  .tag { font-weight: 600; font-size: 14px; color: var(--acc); }
+  h1 { font-size: clamp(28px, 5.4vw, 44px); line-height: 1.1; margin: 6px 0 6px; letter-spacing: -.015em; }
+  .meta { color: var(--muted); margin: 0 0 18px; }
+  nav.jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 30px; }
+  nav.jump a { flex: 1 1 220px; text-align: center; padding: 12px 14px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 1px solid var(--acc); }
+  nav.jump a.main { background: var(--acc); color: #fff; }
+  @media (prefers-color-scheme: dark) { nav.jump a.main { color: #0f1116; } }
+  h2 { font-size: 24px; margin: 38px 0 12px; scroll-margin-top: 16px; }
+  .note { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 10px; padding: 12px 14px; color: var(--muted); font-size: 15px; }
+  .rps { display: grid; gap: 14px; }
+  .rp { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .rp h3 { margin: 6px 0 2px; font-size: 18px; }
+  .rp p { margin: 6px 0; }
+  .rp .src { color: var(--muted); font-size: 14px; margin: 0; }
+  .rph { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .kind { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; border: 1px solid currentColor; }
+  .k-same { color: var(--ok); } .k-near { color: var(--acc); } .k-other { color: var(--muted); }
+  .yr { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .lnk { font-size: 14px; font-weight: 600; text-decoration: none; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--acc); }
+  .lnk:hover { background: color-mix(in srgb, var(--acc) 14%, transparent); }
+  .warn { border: 1px solid var(--acc); background: color-mix(in srgb, var(--acc) 10%, var(--card)); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0; margin: 10px 0 6px; background: var(--bg); }
+  .tb { font: 600 14px/1 system-ui, sans-serif; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; min-height: 40px; }
+  .tb:hover { border-color: var(--acc); }
+  #timer.run { border-color: var(--acc); color: var(--acc); }
+  #timer.late { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+  #tleft { font-variant-numeric: tabular-nums; }
+  .paper { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 26px clamp(16px, 4vw, 40px); box-shadow: 0 20px 50px -30px rgba(0,0,0,.5); }
+  .ph { border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 8px; }
+  .ph .pt { font-size: 22px; font-weight: 800; margin: 4px 0; }
+  .ph .pm { color: var(--muted); font-size: 14px; }
+  .bareme { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 4px 18px; font-size: 14px; }
+  .bareme li { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--line); }
+  .ex h3 { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 18px; margin: 26px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .ctx { background: var(--code); border-radius: 10px; padding: 10px 14px; margin: 0 0 10px; }
+  .ctx p { margin: 6px 0; }
+  .qs { padding-left: 1.4em; margin: 0; }
+  .qq { margin: 0 0 14px; }
+  .qq::marker { font-weight: 700; color: var(--acc); }
+  .q { display: flex; gap: 10px; align-items: flex-start; }
+  .q > div { flex: 1; min-width: 0; }
+  .q p { margin: 0 0 6px; }
+  .pts { flex: none; font-size: 12px; font-weight: 700; color: var(--acc); border: 1px solid var(--acc); border-radius: 6px; padding: 1px 6px; white-space: nowrap; margin-top: 3px; }
+  .pts.big { font-size: 13px; }
+  .show { margin: 6px 0 0; font: 600 13px/1 system-ui, sans-serif; color: var(--acc); background: none; border: 1px dashed var(--acc); border-radius: 8px; padding: 8px 12px; cursor: pointer; min-height: 36px; }
+  .show[aria-expanded="true"] { border-style: solid; }
+  .corr { margin-top: 8px; border-left: 4px solid var(--ok); background: color-mix(in srgb, var(--ok) 8%, var(--paper)); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 15px; }
+  .corr .ch { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ok); margin-bottom: 4px; }
+  .corr p { margin: 6px 0; } .corr ul, .corr ol { margin: 6px 0; padding-left: 1.3em; }
+  .code { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font: 13px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; margin: 8px 0; }
+  code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .92em; }
+  .tw { overflow-x: auto; margin: 8px 0; }
+  table { border-collapse: collapse; font-size: 14px; min-width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--code); }
+  .end { text-align: center; color: var(--muted); font-style: italic; margin: 26px 0 0; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 30px; }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --ink: #000; --muted: #444; --line: #bbb; --paper: #fff; --code: #f3f3f3; }
+    .top, nav.jump, .bar, .show, #reels, .warn, footer, h2.h-type { display: none !important; }
+    .paper { border: 0; box-shadow: none; padding: 0; }
+    .qq { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="../">← Toutes les matières</a><a href="./">Explication animée</a></div>
+  <div class="tag">Examen · lundi 4 janvier 2027 · 13 h · commun aux 4 promotions</div>
+  <h1>Éthique et déontologie · examens</h1>
+  <p class="meta">Matallah · guide des valeurs et loi 90-11 sur les relations de travail</p>
+  <nav class="jump"><a class="main" href="#type">Sujet type corrigé (20 pts)</a><a href="#reels">Sujets réels trouvés · 3</a></nav>
+
+  <h2 id="type" class="h-type">Sujet type (rédigé à partir du cours)</h2>
+  <div class="warn"><b>Sujet type, rédigé à partir du cours.</b> Ce n'est pas un sujet officiel : il imite la forme d'un examen (1 h 30, barème sur 20) pour s'entraîner. Les questions suivent le contenu du cours tel qu'il figure sur ce site.</div><div class="bar" id="bar"><button type="button" id="timer" class="tb">Lancer le chrono · <span id="tleft">1 h 30</span></button><button type="button" id="all" class="tb">Afficher tout le corrigé</button><button type="button" id="print" class="tb">Imprimer</button></div><article class="paper"><header class="ph"><div><b>Master 2 Génie Logiciel</b> · Éthique et déontologie</div><div class="pt">Sujet type · Éthique et déontologie</div><div class="pm">Durée : 1 h 30 · documents interdits</div><ul class="bareme"><li><span>Vrai ou faux</span><b>6 pts</b></li><li><span>Questions de cours</span><b>6 pts</b></li><li><span>Cas pratiques</span><b>8 pts</b></li></ul></header><section class="ex"><h3><span>Exercice 1 · Vrai ou faux</span><span class="pts big">6 pts</span></h3><div class="ctx"><p>Pour chaque phrase, dites si elle est vraie ou fausse. Corrigez les phrases fausses.</p></div><ol class="qs"><li class="qq"><div class="q"><span class="pts">0,75 pt</span><div><p>La déontologie relève de la conscience de chacun : elle n'entraîne aucune sanction.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c1">Voir le corrigé</button><div class="corr" id="c1" hidden><div class="ch">Corrigé</div><p><b>Faux.</b> C'est l'éthique qui laisse chacun face à sa conscience. La déontologie regroupe les règles de conduite d'une profession ; elle est <b>contraignante</b> et son non-respect expose à des sanctions.</p></div></li><li class="qq"><div class="q"><span class="pts">0,75 pt</span><div><p>Le mot « éthique » vient du grec <i>ethos</i>.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c2">Voir le corrigé</button><div class="corr" id="c2" hidden><div class="ch">Corrigé</div><p><b>Vrai.</b> <i>Ethos</i> : caractère, coutume, mœurs.</p></div></li><li class="qq"><div class="q"><span class="pts">0,75 pt</span><div><p>La morale est l'ensemble des règles d'une société donnée.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c3">Voir le corrigé</button><div class="corr" id="c3" hidden><div class="ch">Corrigé</div><p><b>Vrai.</b> Elle fixe des normes et des interdits propres à une société.</p></div></li><li class="qq"><div class="q"><span class="pts">0,75 pt</span><div><p>La période d'essai ne peut jamais dépasser six mois.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c4">Voir le corrigé</button><div class="corr" id="c4" hidden><div class="ch">Corrigé</div><p><b>Faux.</b> Six mois au plus, mais jusqu'à <b>douze mois</b> pour les postes de haute qualification.</p></div></li><li class="qq"><div class="q"><span class="pts">0,75 pt</span><div><p>La durée légale du travail est de 40 heures par semaine, réparties sur au moins cinq jours.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c5">Voir le corrigé</button><div class="corr" id="c5" hidden><div class="ch">Corrigé</div><p><b>Vrai.</b></p></div></li><li class="qq"><div class="q"><span class="pts">0,75 pt</span><div><p>Le travail de nuit est celui effectué entre 22 h et 6 h.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c6">Voir le corrigé</button><div class="corr" id="c6" hidden><div class="ch">Corrigé</div><p><b>Faux.</b> Entre <b>21 h et 5 h</b>.</p></div></li><li class="qq"><div class="q"><span class="pts">0,75 pt</span><div><p>Le travailleur a droit à deux jours et demi de congé payé par mois de travail, sans dépasser trente jours par an.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c7">Voir le corrigé</button><div class="corr" id="c7" hidden><div class="ch">Corrigé</div><p><b>Vrai.</b></p></div></li><li class="qq"><div class="q"><span class="pts">0,75 pt</span><div><p>Un employeur de dix travailleurs est obligé d'établir un règlement intérieur.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c8">Voir le corrigé</button><div class="corr" id="c8" hidden><div class="ch">Corrigé</div><p><b>Faux.</b> L'obligation commence à partir de <b>vingt</b> travailleurs. Toute clause qui réduit les droits des travailleurs y est nulle.</p></div></li></ol></section><section class="ex"><h3><span>Exercice 2 · Questions de cours</span><span class="pts big">6 pts</span></h3><ol class="qs"><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Citez les <b>quatre familles de valeurs</b> du guide, avec deux exemples de valeurs pour chacune.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c9">Voir le corrigé</button><div class="corr" id="c9" hidden><div class="ch">Corrigé</div><div class="tw"><table><thead><tr><th>Famille</th><th>Pour…</th><th>Exemples</th></tr></thead><tbody><tr><td>Sociales</td><td>la société entière</td><td>éducation, culture, solidarité, santé, environnement</td></tr><tr><td>Communautaires</td><td>le groupe auquel on appartient</td><td>loyauté, collaboration, dialogue, entraide</td></tr><tr><td>Professionnelles</td><td>l'exercice du métier</td><td>compétence, probité, confidentialité, efficience</td></tr><tr><td>Individuelles</td><td>le rapport à chaque personne</td><td>égalité, dignité, discrétion, impartialité</td></tr></tbody></table></div></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Définissez les valeurs professionnelles suivantes : <b>probité</b>, <b>confidentialité</b>, <b>imputabilité</b>, <b>efficience</b>.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c10">Voir le corrigé</button><div class="corr" id="c10" hidden><div class="ch">Corrigé</div><ul><li><b>Probité</b> : honnêteté totale dans l'exercice de ses fonctions.</li><li><b>Confidentialité</b> : ne divulguer que l'indispensable des informations connues au travail.</li><li><b>Imputabilité</b> : être responsable de ses actes et en rendre compte.</li><li><b>Efficience</b> : obtenir le meilleur rendement avec le moins de ressources.</li></ul></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Selon la loi 90-11, citez quatre <b>droits</b> du travailleur (article 5) et deux de ses <b>obligations</b> (article 7).</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c11">Voir le corrigé</button><div class="corr" id="c11" hidden><div class="ch">Corrigé</div><p>Droits : exercice du droit syndical, négociation collective, participation dans l'organisme employeur, sécurité sociale et retraite, hygiène et sécurité au travail, repos, droit de grève.</p><p>Obligations : accomplir son travail avec soin et assiduité, respecter le règlement intérieur et les instructions de la hiérarchie, participer aux actions de formation, ne pas divulguer les informations professionnelles internes.</p></div></li><li class="qq"><div class="q"><span class="pts">1,5 pts</span><div><p>Citez quatre façons dont prend fin une relation de travail. À quelles conditions un travailleur peut-il démissionner ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c12">Voir le corrigé</button><div class="corr" id="c12" hidden><div class="ch">Corrigé</div><p>Fin d'un contrat à durée déterminée, démission, licenciement, incapacité totale de travail, retraite, décès.</p><p>La démission est un <b>droit</b> : elle se fait <b>par écrit</b>, et le travailleur ne quitte son poste qu'après un <b>préavis</b>.</p></div></li></ol></section><section class="ex"><h3><span>Exercice 3 · Cas pratiques</span><span class="pts big">8 pts</span></h3><div class="ctx"><p>Pour chaque situation, nommez les valeurs en jeu et, si la loi 90-11 s'applique, dites ce qu'elle prévoit.</p></div><ol class="qs"><li class="qq"><div class="q"><span class="pts">2 pts</span><div><p>Un développeur copie le code d'une bibliothèque open source dans le logiciel commercial de son employeur, sans respecter la licence et sans citer l'auteur.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c13">Voir le corrigé</button><div class="corr" id="c13" hidden><div class="ch">Corrigé</div><p>Valeurs violées : <b>respect de la propriété intellectuelle</b>, <b>conformité aux lois</b> (la licence est un contrat), <b>probité</b> et <b>intégrité</b>. Il expose aussi son employeur à un risque juridique.</p><p>Bonne conduite : lire la licence, respecter ses conditions (citer l'auteur, publier le code si la licence l'exige) ou choisir une autre bibliothèque.</p></div></li><li class="qq"><div class="q"><span class="pts">2 pts</span><div><p>Un ingénieur envoie à un ami travaillant chez un concurrent la liste des clients de son entreprise et des documents internes.</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c14">Voir le corrigé</button><div class="corr" id="c14" hidden><div class="ch">Corrigé</div><p>Valeurs violées : <b>confidentialité</b>, <b>loyauté</b>, <b>service exclusif à l'employeur</b>, <b>probité</b>.</p><p>Loi 90-11 : divulguer des informations professionnelles internes est une <b>faute grave</b> qui peut justifier un <b>licenciement disciplinaire</b>, avec notification écrite et audition préalable du travailleur.</p></div></li><li class="qq"><div class="q"><span class="pts">2 pts</span><div><p>Après deux mois, un employeur met fin au contrat d'un nouvel employé encore en période d'essai, sans préavis ni indemnité. Est-ce légal ?</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c15">Voir le corrigé</button><div class="corr" id="c15" hidden><div class="ch">Corrigé</div><p><b>Oui.</b> Pendant la période d'essai (six mois au plus, douze pour les postes de haute qualification), chacune des deux parties peut rompre la relation <b>sans indemnité ni préavis</b>. Deux mois restent dans cette limite.</p></div></li><li class="qq"><div class="q"><span class="pts">2 pts</span><div><p>Un chef de projet accorde une prime plus élevée à un développeur qu'à une développeuse pour un travail de même valeur, « parce qu'il a une famille à nourrir ».</p></div></div><button class="show" type="button" aria-expanded="false" aria-controls="c16">Voir le corrigé</button><div class="corr" id="c16" hidden><div class="ch">Corrigé</div><p>Valeurs violées : <b>égalité</b>, <b>justice et équité</b> (traitement sans distinction de sexe), <b>impartialité</b>.</p><p>Loi 90-11 : pour un travail de <b>valeur égale</b>, la rémunération doit être <b>égale</b>, sans discrimination.</p></div></li></ol></section><p class="end">Fin du sujet · bon courage</p></article>
+
+  <h2 id="reels">Sujets d'examen réels</h2>
+  <section id="reels-list"><p class="note"><b>Aucun sujet de ce cours (Matallah) trouvé.</b> Trois examens réels d'éthique et déontologie d'autres universités algériennes ont été trouvés. Ils suivent surtout la charte d'éthique universitaire : ils recoupent la partie « valeurs » du cours, pas la loi 90-11. Leur forme (vrai ou faux, QCM) donne une bonne idée de ce qui peut tomber.</p><div class="rps"><article class="rp"><div class="rph"><span class="kind k-other">Autre université</span><span class="yr">2024-2025 · 1 h 30 · avec correction</span></div><h3>Éthique, déontologie et propriété intellectuelle · examen final</h3><p class="src">Université Abbès Laghrour de Khenchela · Département de génie électrique · Master 1</p><p>Phrases à juger vrai ou faux, avec la correction de chaque phrase fausse : éthique, déontologie, morale, devoirs professionnels.</p><div class="links"><a class="lnk" href="https://www.univ-khenchela.dz/static/medias/2025/05/Examen_Ethique_Master1-avec-correction.pdf" target="_blank" rel="noopener">Ouvrir le PDF (site de l'université)</a></div></article><article class="rp"><div class="rph"><span class="kind k-other">Autre université</span><span class="yr">17 mai 2025 · 1 h 30 · QCM</span></div><h3>Éthique, déontologie et propriété intellectuelle · examen (fichier intitulé « corrigé type »)</h3><p class="src">Université Abbès Laghrour de Khenchela · Département de génie mécanique · Master 1 GMP</p><p>QCM noté question par question : définition de l'éthique, différence avec la déontologie, valeurs au travail, plagiat.</p><div class="links"><a class="lnk" href="https://www.univ-khenchela.dz/static/medias/2025/05/Examen-corrige-type-du-module-ethiquedeontologie-et-propriete-intellectuelle-.M1GMP.pdf" target="_blank" rel="noopener">Ouvrir le PDF (site de l'université)</a></div></article><article class="rp"><div class="rph"><span class="kind k-other">Autre université</span><span class="yr">10 janvier 2024</span></div><h3>Éthique et déontologie universitaire · examen</h3><p class="src">Université Mohamed Khider de Biskra · Département des sciences de la matière · 3e année licence</p><p>Vrai ou faux et cases à cocher : éthique, morale, déontologie, sources de la morale.</p><div class="links"><a class="lnk" href="https://psp.univ-biskra.dz/exams/Njk5OTIwMjQtMDctMDIgMTg6MjY6NTQ=" target="_blank" rel="noopener">Ouvrir le PDF (plateforme de Biskra)</a></div></article></div></section>
+
+  <footer>Les sujets réels sont listés avec leur source ; seuls ceux qui ont été ouverts et lus sont listés. Le corrigé du sujet type a été rédigé à partir des supports de cours et peut être moins complet que la correction d'un enseignant.</footer>
+</main>
+<script>
+(function () {
+  var btns = [].slice.call(document.querySelectorAll(".show"));
+  function setOne(b, open) {
+    var c = document.getElementById(b.getAttribute("aria-controls"));
+    c.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false");
+    b.textContent = open ? "Masquer le corrigé" : "Voir le corrigé";
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { setOne(b, b.getAttribute("aria-expanded") !== "true"); syncAll(); }); });
+  var all = document.getElementById("all");
+  function syncAll() { var open = btns.every(function (b) { return b.getAttribute("aria-expanded") === "true"; }); all.textContent = open ? "Masquer tout le corrigé" : "Afficher tout le corrigé"; return open; }
+  all.addEventListener("click", function () { var open = !syncAll(); btns.forEach(function (b) { setOne(b, open); }); syncAll(); });
+  document.getElementById("print").addEventListener("click", function () { window.print(); });
+
+  var total = 90 * 60, left = total, t = null, timer = document.getElementById("timer"), out = document.getElementById("tleft");
+  function show() { var a = Math.abs(left), h = Math.floor(a / 3600), m = Math.floor(a % 3600 / 60), s = a % 60;
+    out.textContent = (left < 0 ? "+" : "") + (h ? h + " h " : "") + String(m).padStart(2, "0") + " min " + String(s).padStart(2, "0"); }
+  function label() { timer.firstChild.nodeValue = t ? "Pause · " : (left === total ? "Lancer le chrono · " : "Reprendre · "); }
+  timer.addEventListener("click", function () {
+    if (t) { clearInterval(t); t = null; timer.classList.remove("run"); }
+    else { t = setInterval(function () { left--; show(); if (left < 0) timer.classList.add("late"); }, 1000); timer.classList.add("run"); }
+    label();
+  });
+  show();
+})();
+</script>
+</body>
+</html>
