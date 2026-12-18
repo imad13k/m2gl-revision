@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GL 321 Ingénierie des systèmes</title>
+<meta name="claude:search" content="Explication animée en français du module Ingénierie des systèmes (GL 321) : vérification et validation, exigences, traçabilité, matrice des risques, tests et décision finale, en 19 scènes avec sous-titres FR/EN, voix off du navigateur et quiz. Ressemble à une courte vidéo de révision pilotée par un lecteur avec chapitres.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: a 16:9 stage where each scene builds itself on a timeline, transport controls and a bilingual transcript underneath. */
+:root{color-scheme:light;--page:#e9eaec;--paper:#f7f7f8;--grid:#dfe1e5;--line:#2a2d33;--ink:#111214;--muted:#545a64;--card:#ffffff;--code:#eef0f2;--accent:#c94000;--accent-soft:#ffe3d3;--sup:#2b4a6b;--sup-soft:#dce6f0;--amber:#9a6200;--amber-soft:#fbecca;--red:#bf2d27;--red-soft:#f9dcda;--green:#12704a;--green-soft:#d5eee1;--an:#e3e5e9;--btn:#ff4f00;--btn-ink:#111214;--f-display:"Geist","Segoe UI",system-ui,sans-serif;--f-body:"Geist","Segoe UI",system-ui,sans-serif;--f-mono:"Geist Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){color-scheme:dark;--page:#141517;--paper:#1b1d20;--grid:#2b2e33;--line:#c5c8ce;--ink:#ecedef;--muted:#9ba1aa;--card:#222529;--code:#1e2124;--accent:#ff7a3d;--accent-soft:#43251a;--sup:#8fb3dc;--sup-soft:#1c2a3a;--amber:#f2b53f;--amber-soft:#3b2e12;--red:#ff7b72;--red-soft:#4a1f1f;--green:#52c98f;--green-soft:#143a2a;--an:#26292e;--btn:#ff4f00;--btn-ink:#111214}}
+:root[data-theme=dark]{color-scheme:dark;--page:#141517;--paper:#1b1d20;--grid:#2b2e33;--line:#c5c8ce;--ink:#ecedef;--muted:#9ba1aa;--card:#222529;--code:#1e2124;--accent:#ff7a3d;--accent-soft:#43251a;--sup:#8fb3dc;--sup-soft:#1c2a3a;--amber:#f2b53f;--amber-soft:#3b2e12;--red:#ff7b72;--red-soft:#4a1f1f;--green:#52c98f;--green-soft:#143a2a;--an:#26292e;--btn:#ff4f00;--btn-ink:#111214}
+.venA{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3;fill-opacity:.85}.venB{fill:var(--sup-soft);stroke:var(--sup);stroke-width:3;fill-opacity:.7}.hl-g{fill:var(--green);fill-opacity:.17}.hl-r{fill:var(--red);fill-opacity:.17}
+
+*{box-sizing:border-box;min-width:0}
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; overflow-x: clip; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 28px 16px 56px; display: grid; gap: 18px; }
+header.top { display: grid; gap: 6px; }
+.eyebrow { font: 600 15px var(--f-body); color: var(--accent); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6vw, 50px); line-height: 1.05; margin: 0; text-wrap: balance; color: var(--ink); }
+.lede { margin: 0; color: var(--muted); max-width: 70ch; font-size: 17px; }
+
+/* ---------- stage ---------- */
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; border: 1px solid var(--grid); background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 2.5% 4.444%; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.scene.active { display: block; }
+
+/* SVG typography */
+.h    { font: 700 54px var(--f-display); fill: var(--ink); }
+.hero { font: 700 96px var(--f-display); fill: var(--ink); }
+.eb   { font: 600 22px var(--f-body); fill: var(--accent); }
+.sub  { font: 500 30px var(--f-body); fill: var(--muted); }
+.tx   { font: 400 25px var(--f-body); fill: var(--ink); }
+.txb  { font: 600 25px var(--f-body); fill: var(--ink); }
+.sm   { font: 400 21px var(--f-body); fill: var(--muted); }
+.fl   { font: 500 21px var(--f-body); fill: var(--ink); }
+.td   { font: 400 22px var(--f-body); fill: var(--ink); }
+.tdb  { font: 600 22px var(--f-body); fill: var(--ink); }
+.ans  { font: 600 22px var(--f-body); fill: var(--green); }
+.it   { font-style: italic; }
+.mono { font: 500 21px var(--f-mono); fill: var(--ink); }
+.mt   { font: 600 24px var(--f-mono); fill: var(--ink); }
+.big  { font: 700 72px var(--f-display); fill: var(--accent); }
+.tile-t { font: 700 30px var(--f-display); fill: var(--ink); }
+.mval { font: 600 30px var(--f-mono); fill: var(--ink); }
+.acc  { fill: var(--accent); }
+.sup  { fill: var(--sup); }
+.amb  { fill: var(--amber); }
+.red  { fill: var(--red); }
+.grn  { fill: var(--green); }
+.mut  { fill: var(--muted); }
+.mid  { text-anchor: middle; }
+.end  { text-anchor: end; }
+
+.bx   { fill: var(--card); stroke: var(--line); stroke-width: 2; }
+.bx-acc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
+.bx-sup { fill: var(--sup-soft); stroke: var(--sup); stroke-width: 2.5; }
+.bx-amb { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 2.5; }
+.bx-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 2.5; }
+.bx-grn { fill: var(--green-soft); stroke: var(--green); stroke-width: 2.5; }
+.bx-dash { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 10 8; }
+.bx-code { fill: var(--code); stroke: var(--line); stroke-width: 2; }
+.bx-an { fill: var(--an); stroke: none; }
+.m-l { fill: var(--green-soft); stroke: var(--green); stroke-width: 1.5; }
+.m-m { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 1.5; }
+.m-h { fill: var(--red-soft); stroke: var(--red); stroke-width: 1.5; }
+.ring { fill: none; stroke: var(--accent); stroke-width: 7; }
+.track { fill: var(--grid); }
+.fill { fill: var(--accent); }
+.dot { fill: var(--accent); }
+.sep  { stroke: var(--line); stroke-width: 2; }
+.sep2 { stroke: var(--grid); stroke-width: 2; }
+.ln   { stroke: var(--ink); stroke-width: 2.5; fill: none; }
+.ln-acc { stroke: var(--accent); stroke-width: 4; fill: none; }
+.ln-sup { stroke: var(--sup); stroke-width: 4; fill: none; }
+.ln-red { stroke: var(--red); stroke-width: 4; fill: none; stroke-linecap: round; }
+.ln-dash { stroke: var(--ink); stroke-width: 2.5; fill: none; stroke-dasharray: 9 7; }
+.mk-open { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.mk-acc { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+.mk-sup { fill: none; stroke: var(--sup); stroke-width: 3; stroke-linejoin: round; }
+
+/* Motion: every timed element (.b) rests hidden and eases in when the timeline adds .on */
+.b { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.b.on { opacity: 1; transform: none; }
+.b.pop { transform: scale(.85); transform-box: fill-box; transform-origin: center; }
+.b.pop.on { transform: none; }
+.b.fade { transform: none; }
+.b.grow { opacity: 1; transform: scaleX(0); transform-box: fill-box; transform-origin: left center; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.b.grow.on { transform: none; }
+.b.draw { opacity: 1; transform: none; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s ease; }
+.b.draw.on { stroke-dashoffset: 0; }
+.off, .b.off { opacity: 0 !important; transition: opacity .45s ease !important; }
+.dim { opacity: .25 !important; }
+.hl > rect, .hl > path { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 4; }
+.ok > rect, .ok > path { fill: var(--green-soft); stroke: var(--green); stroke-width: 4; }
+.bad > rect, .bad > path { fill: var(--red-soft); stroke: var(--red); stroke-width: 4; }
+.instant *, .instant { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .b, .b.draw, .b.grow, .off { transition: none !important; } }
+
+/* big play overlay */
+.playover { position: absolute; inset: 0; display: grid; place-items: center; background: transparent; border: 0; cursor: pointer; padding: 0; }
+.playover span { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 14px 18px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font: 600 17px var(--f-body); box-shadow: 0 10px 30px rgba(0, 0, 0, .22); margin-top: 46%; }
+.playover:focus-visible span { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- controls ---------- */
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--grid); background: var(--card); color: var(--ink); font: 500 15px var(--f-body); cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn.primary { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); min-width: 110px; }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.btn svg { width: 16px; height: 16px; fill: currentColor; }
+.counter { font: 500 14px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.spacer { flex: 1 1 auto; }
+.seg { display: inline-flex; border: 1px solid var(--grid); border-radius: 10px; overflow: hidden; }
+.seg .btn { border: 0; border-radius: 0; min-width: 48px; }
+.progress { display: flex; gap: 3px; height: 10px; cursor: pointer; }
+.progress .s { position: relative; flex: 1 1 0; background: var(--grid); border-radius: 3px; overflow: hidden; }
+.progress .s i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); }
+.progress:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.caption { background: var(--card); border: 1px solid var(--grid); border-radius: 12px; padding: 16px 20px; display: grid; gap: 6px; min-height: 120px; }
+.caption .cc { margin: 0; font: 600 13px var(--f-body); color: var(--accent); }
+.chgrp { margin: 0 0 22px; }
+.chgrp h3 { font: 700 19px var(--f-display); margin: 0 0 4px; }
+.chgrp .rg { font: 500 14px var(--f-body); color: var(--muted); margin: 0 0 10px; }
+.progress .s.chs { margin-left: 8px; }
+.caption .ct { font: 700 21px var(--f-display); margin: 0; }
+.caption p { margin: 0; max-width: 76ch; }
+.caption .key { margin-top: 8px; padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); color: var(--ink); font-weight: 500; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.caption .key span:first-child { font: 700 13px var(--f-body); color: var(--accent); }
+
+/* ---------- chapters ---------- */
+.chapters h2 { font: 700 24px var(--f-display); margin: 18px 0 10px; }
+.chapters ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; }
+.chapters li button { width: 100%; height: 100%; text-align: left; display: grid; gap: 4px; align-content: start; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--grid); background: var(--card); color: var(--ink); cursor: pointer; font: inherit; }
+.chapters li button:hover { border-color: var(--accent); }
+.chapters li button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chapters li button.cur { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.chapters .n { font: 600 13px var(--f-body); color: var(--accent); }
+.chapters .t { font: 600 16px var(--f-body); }
+.chapters .c { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.note { font-size: 14px; color: var(--muted); margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Master 2 Génie logiciel · GL 321 · examen lundi 4 janvier 2027, 8 h 30</span>
+    <h1>Ingénierie des systèmes : vérification, validation et risques</h1>
+    <p class="lede" id="pageLede"></p>
+  </header>
+
+  <div class="stage" id="stage">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-open"/></marker>
+        <marker id="arrA" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-acc"/></marker>
+        <marker id="arrS" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-sup"/></marker>
+      </defs>
+    </svg>
+    <button class="playover" id="playover" type="button" aria-label="Lancer l'explication"><span><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><b id="playoverLabel">Lancer l'explication · 6 min</b></span></button>
+  </div>
+
+  <div class="progress" id="progress" role="slider" aria-label="Progression" tabindex="0"></div>
+  <div class="controls">
+    <button class="btn" id="prev" type="button" aria-label="Scène précédente"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2.5v11L6 8z"/></svg></button>
+    <button class="btn primary" id="play" type="button"><svg viewBox="0 0 16 16" id="playIcon"><path d="M4 2.5v11l9-5.5z"/></svg><span id="playLabel">Lecture</span></button>
+    <button class="btn" id="next" type="button" aria-label="Scène suivante"><svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2.5v11L10 8z"/></svg></button>
+    <span class="counter" id="counter"></span>
+    <span class="spacer"></span>
+    <button class="btn" id="narr" type="button" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2zM11 5.5a3.5 3.5 0 0 1 0 5l-.8-.8a2.4 2.4 0 0 0 0-3.4zM12.6 3.9a5.8 5.8 0 0 1 0 8.2l-.8-.8a4.7 4.7 0 0 0 0-6.6z"/></svg><span id="narrLabel">Voix off</span></button>
+    <div class="seg" role="group" aria-label="Vitesse">
+      <button class="btn" id="sp75" type="button" aria-pressed="false">0.75×</button>
+      <button class="btn" id="sp100" type="button" aria-pressed="true">1×</button>
+      <button class="btn" id="sp125" type="button" aria-pressed="false">1.25×</button>
+    </div>
+    <div class="seg" role="group" aria-label="Langue des sous-titres">
+      <button class="btn" id="langFr" type="button" aria-pressed="true">FR</button>
+      <button class="btn" id="langEn" type="button" aria-pressed="false">EN</button>
+    </div>
+  </div>
+
+  <section class="caption" aria-live="polite">
+    <p class="cc" id="capChap"></p>
+    <p class="ct" id="capTitle"></p>
+    <p id="capText"></p>
+    <p class="key"><span id="capKeyLabel">À retenir</span><span id="capKey"></span></p>
+  </section>
+
+  <section class="chapters">
+    <h2 id="chapTitle">Chapitres</h2>
+    <div id="chapList"></div>
+    <p class="note" id="note"></p>
+  </section>
+</div>
+
+<script>
+{
+  /* ---------- SVG builders: every scene is assembled from these small blocks ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  var FS = { tx: 25, txb: 25, sm: 21, mono: 21, mt: 24, "tile-t": 30, td: 22, tdb: 22, ans: 22, fl: 21 };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function wrap(s, px, fs, k) {
+    var max = Math.max(5, Math.floor(px / (fs * (k || 0.53)))), out = [], cur = "";
+    String(s).replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").split(" ").forEach(function (w) {
+      if (!cur) cur = w; else if ((cur + " " + w).length <= max) cur += " " + w; else { out.push(cur); cur = w; }
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function fsOf(cls) { return FS[cls.split(" ")[0]] || 25; }
+  /* plain text / timed text / group / rect */
+  function T(cls, x, y, s, st) { return '<text class="' + cls + '" x="' + x + '" y="' + y + '"' + (st ? ' style="' + st + '"' : "") + ">" + esc(s) + "</text>"; }
+  function at(o) { o = o || {}; return (o.out != null ? ' data-out="' + o.out + '"' : "") + (o.add ? ' data-add="' + o.add + '"' : ""); }
+  function TB(cls, x, y, s, t, o) { o = o || {}; return '<text class="' + cls + " b" + (o.k ? " " + o.k : "") + '" data-t="' + t + '"' + at(o) + ' x="' + x + '" y="' + y + '"' + (o.st ? ' style="' + o.st + '"' : "") + ">" + esc(s) + "</text>"; }
+  function G(t, inner, o) { o = o || {}; return '<g class="b' + (o.k ? " " + o.k : "") + '" data-t="' + t + '"' + at(o) + ">" + inner + "</g>"; }
+  function R(x, y, w, h, cls, rx) { return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx == null ? 8 : rx) + '"/>'; }
+  function P(d, cls, mk) { return '<path class="' + cls + '" d="' + d + '"' + (mk ? ' marker-end="url(#' + mk + ')"' : "") + "/>"; }
+  /* multi-line text, wrapped to px */
+  function ML(cls, x, y, s, px, lh, st) {
+    var fs = fsOf(cls), k = cls.indexOf("mono") === 0 ? 0.6 : 0.53;
+    if (st && /font-size:(\d+)/.test(st)) fs = +RegExp.$1;
+    return wrap(s, px, fs, k).map(function (l, i) { return T(cls, x, y + i * (lh || fs * 1.3), l, st); }).join("");
+  }
+  function nLines(s, px, fs) { return wrap(s, px, fs).length; }
+
+  /* tiles: a grid of cards [title, sub, cls, data-add] */
+  function tiles(o) {
+    var n = o.items.length, c = o.cols || n, r = Math.ceil(n / c), gp = o.gp == null ? 18 : o.gp;
+    var cw = (o.w - (c - 1) * gp) / c, ch = (o.h - (r - 1) * gp) / r, tf = o.tf || 30, s = "";
+    o.items.forEach(function (it, i) {
+      var x = o.x + (i % c) * (cw + gp), y = o.y + Math.floor(i / c) * (ch + gp);
+      var subN = it[1] ? nLines(it[1], cw - 40, 21) : 0;
+      var blockH = tf + (subN ? 12 + subN * 27 : 0);
+      var ty = o.top ? y + tf + 14 : y + (ch - blockH) / 2 + tf * 0.8;
+      var cx = o.center ? x + cw / 2 : x + 20, mid = o.center ? " mid" : "";
+      var inner = R(x, y, cw, ch, it[2] || o.cls || "bx", 10) + T("tile-t" + mid, cx, ty, it[0], tf !== 30 ? "font-size:" + tf + "px" : "");
+      if (it[1]) inner += ML("sm" + mid, cx, ty + 34, it[1], cw - 40, 27);
+      s += G((o.t || 0) + i * (o.gap == null ? 220 : o.gap), inner, { k: o.k || "pop", add: it[3] });
+    });
+    return s;
+  }
+  /* flow: a row of chevrons ["label\nline2", cls, data-add] */
+  function flow(o) {
+    var n = o.items.length, gp = 10, cw = (o.w - (n - 1) * gp) / n, h = o.h || 72, y = o.y, tip = 18, s = "";
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it];
+      var x = o.x + i * (cw + gp);
+      var d = "M" + x + " " + y + "H" + (x + cw - tip) + "L" + (x + cw) + " " + (y + h / 2) + "L" + (x + cw - tip) + " " + (y + h) + "H" + x + (i ? "L" + (x + tip) + " " + (y + h / 2) : "") + "Z";
+      var ls = it[0].split("\n"), mx = Math.max.apply(null, ls.map(function (l) { return l.length; }));
+      var fs = Math.min(o.fs || 21, Math.floor((cw - tip * 2 - 6) / (mx * 0.55)));
+      var cx = (x + (i ? tip : 0) + x + cw - tip) / 2, y0 = y + h / 2 - (ls.length - 1) * fs * 0.6 + fs * 0.36;
+      var inner = P(d, it[1] || o.cls || "bx") + ls.map(function (l, j) { return T("fl mid", cx, y0 + j * fs * 1.2, l, "font-size:" + fs + "px"); }).join("");
+      s += G((o.t || 0) + i * (o.gap == null ? 300 : o.gap), inner, { add: it[2] });
+    });
+    return s;
+  }
+  /* panel: a card with a title, optional lead lines, then bullet items revealed one by one */
+  function panel(o) {
+    var q = o.q || [], inner = R(o.x, o.y, o.w, o.h, o.cls || "bx", 12) + T("tile-t" + (o.tc ? " " + o.tc : ""), o.x + 28, o.y + 52, o.t, o.tf ? "font-size:" + o.tf + "px" : "");
+    q.forEach(function (l, i) { inner += T("tx it", o.x + 28, o.y + 96 + i * 32, l); });
+    var s = G(o.t0 || 0, inner), y = o.y + (q.length ? 120 + q.length * 32 : 104), lh = 31;
+    o.items.forEach(function (it, i) {
+      var cls = "tx", txt = it;
+      if (Array.isArray(it)) { txt = it[0]; cls = it[1]; }
+      var ls = wrap(txt, o.w - 84, fsOf(cls));
+      s += G((o.t0 || 0) + 600 + i * (o.gap || 550), '<circle class="dot" cx="' + (o.x + 38) + '" cy="' + (y - 8) + '" r="5"/>' + ls.map(function (l, j) { return T(cls, o.x + 56, y + j * lh, l); }).join(""));
+      y += ls.length * lh + 13;
+    });
+    return s;
+  }
+  /* chain: vertical boxes linked by arrows [label, value, cls, add] */
+  function chain(o) {
+    var s = "", y = o.y, bh = o.bh || 62, sp = o.sp || 26, lw = o.lw || 220, dt = o.dt || 700;
+    o.items.forEach(function (it, i) {
+      var inner = R(o.x, y, o.w, bh, it[2] || "bx", 8) + T("mt acc", o.x + 20, y + bh / 2 + 8, it[0]) + T("tx", o.x + lw, y + bh / 2 + 9, it[1]);
+      s += G(o.t + i * dt, inner, { add: it[3] });
+      if (i < o.items.length - 1) s += G(o.t + i * dt + 350, P("M" + (o.x + 60) + " " + (y + bh) + "V" + (y + bh + sp - 3), "ln", "arr"), { k: "fade" });
+      y += bh + sp;
+    });
+    return s;
+  }
+  /* hchain: horizontal boxes linked by arrows [label, text, cls] */
+  function hchain(o) {
+    var n = o.items.length, ag = o.ag || 64, bw = (o.w - (n - 1) * ag) / n, s = "", dt = o.dt || 900;
+    o.items.forEach(function (it, i) {
+      var x = o.x + i * (bw + ag);
+      var inner = R(x, o.y, bw, o.h, it[2] || "bx", 10) + T("sm acc", x + 22, o.y + 38, it[0]) + ML("txb", x + 22, o.y + 78, it[1], bw - 44, 32);
+      s += G(o.t + i * dt, inner, { k: "pop" });
+      if (i < n - 1) s += G(o.t + i * dt + 450, P("M" + (x + bw + 8) + " " + (o.y + o.h / 2) + "H" + (x + bw + ag - 10), "ln", "arr"), { k: "fade" });
+    });
+    return s;
+  }
+  /* rows: a table; cells are text or [text, cls]; a row can be {c:[...], k:'bx-acc', add:''} */
+  function rows(o) {
+    var s = "", rh = o.rh || 58, y = o.y, W = o.cols.reduce(function (a, b) { return a + b; }, 0), dt = o.dt || 650;
+    if (o.head) {
+      var x = o.x, h = "";
+      o.head.forEach(function (c, i) { h += T("sm", x + 16, y + 24, c); x += o.cols[i]; });
+      s += G(o.t, h, { k: "fade" }); y += 38;
+    }
+    o.rows.forEach(function (r, ri) {
+      var cells = Array.isArray(r) ? r : r.c, x = o.x, inner = R(o.x, y, W, rh, (!Array.isArray(r) && r.k) || "bx", 6);
+      cells.forEach(function (c, ci) {
+        var txt = Array.isArray(c) ? c[0] : c, cls = Array.isArray(c) ? c[1] : (ci === 0 ? "tdb" : "td");
+        var ls = wrap(txt, o.cols[ci] - 30, 22), y0 = y + rh / 2 - (ls.length - 1) * 14 + 8;
+        ls.forEach(function (l, j) { inner += T(cls, x + 16, y0 + j * 28, l); });
+        if (ci) inner += '<line class="sep2" x1="' + x + '" y1="' + (y + 8) + '" x2="' + x + '" y2="' + (y + rh - 8) + '"/>';
+        x += o.cols[ci];
+      });
+      s += G(o.t + 300 + ri * dt, inner, { add: !Array.isArray(r) ? r.add : null });
+      y += rh + (o.rg == null ? 10 : o.rg);
+    });
+    return s;
+  }
+  /* fix: a vague statement crossed out, then its precise rewrite */
+  function fix(o) {
+    var bl = wrap(o.bad, o.w - 48, 25), gl = wrap(o.good, o.w - 48, 25), bh = 36 + bl.length * 32, gh = 36 + gl.length * 32, gy = o.y + bh + 40, s = "";
+    s += G(o.t, R(o.x, o.y, o.w, bh, "bx-red", 8) + bl.map(function (l, i) { return T("tx", o.x + 24, o.y + 42 + i * 32, l); }).join(""));
+    s += '<line class="ln-red b draw" pathLength="1" data-t="' + (o.t + 1600) + '" x1="' + (o.x + 16) + '" y1="' + (o.y + 34) + '" x2="' + (o.x + Math.min(o.w - 16, 30 + bl[0].length * 13.4)) + '" y2="' + (o.y + 34) + '"/>';
+    if (o.why) s += TB("sm red", o.x + o.w + 18, o.y + 42, o.why, o.t + 1900);
+    s += G(o.t + 2600, P("M" + (o.x + 40) + " " + (o.y + bh + 4) + "V" + (gy - 4), "ln", "arr"), { k: "fade" });
+    s += G(o.t + 3000, R(o.x, gy, o.w, gh, "bx-grn", 8) + gl.map(function (l, i) { return T("tx", o.x + 24, gy + 42 + i * 32, l); }).join(""), { k: "pop" });
+    return s;
+  }
+  /* lines: free text lines [text, cls] revealed one by one */
+  function lines(o) {
+    var s = "", y = o.y;
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it, "tx"];
+      var ls = o.w ? wrap(it[0], o.w, fsOf(it[1])) : [it[0]], lh = o.lh || fsOf(it[1]) * 1.32;
+      s += G((o.t || 0) + i * (o.dt == null ? 600 : o.dt), ls.map(function (l, j) { return T(it[1] + (o.anc ? " " + o.anc : ""), o.x, y + j * lh, l); }).join(""), { k: "fade" });
+      y += ls.length * lh + (o.sp == null ? 10 : o.sp);
+    });
+    return s;
+  }
+  /* chips: pills that wrap onto new rows; a string starting with ':' is a plain label */
+  function chips(o) {
+    var s = "", x = o.x, y = o.y, h = o.h || 46;
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it];
+      var label = it[0], isLab = label.charAt(0) === ":";
+      if (isLab) label = label.slice(1);
+      var w = Math.round(label.length * 21 * 0.54 + (isLab ? 8 : 40));
+      if (x + w > o.x + o.w && x > o.x) { x = o.x; y += h + 12; }
+      var inner = (isLab ? "" : R(x, y, w, h, it[1] || o.cls || "bx", h / 2)) + T(isLab ? "sm" : "fl", isLab ? x : x + 20, y + h / 2 + 7, label);
+      s += G((o.t || 0) + i * (o.gap == null ? 160 : o.gap), inner, { k: isLab ? "fade" : "pop", add: it[2] });
+      x += w + 12;
+    });
+    return s;
+  }
+  /* bars: indicators that grow [label, percent, value] */
+  function bars(o) {
+    var s = "", y = o.y, gp = o.gp || 100;
+    o.items.forEach(function (it, i) {
+      var t = (o.t || 0) + i * (o.dt || 900);
+      s += TB("tx", o.x, y, it[0], t, { k: "fade" });
+      s += G(t, R(o.x, y + 16, o.w, 30, "track", 6), { k: "fade" });
+      s += '<rect class="fill b grow" data-t="' + (t + 300) + '" x="' + o.x + '" y="' + (y + 16) + '" width="' + (o.w * it[1] / 100) + '" height="30" rx="6"/>';
+      s += TB("txb acc end", o.x + o.w, y, it[2], t + 900, { k: "fade" });
+      y += gp;
+    });
+    return s;
+  }
+  /* code: a code box with numbered-free lines [text, cls] */
+  function code(o) {
+    var s = G(o.t, R(o.x, o.y, o.w, o.h, "bx-code", 10) + (o.title ? T("sm", o.x + 24, o.y + 34, o.title) : ""));
+    var y = o.y + (o.title ? 76 : 44);
+    o.lines.forEach(function (l, i) {
+      if (typeof l === "string") l = [l, "mono"];
+      s += TB(l[1], o.x + 24, y, l[0], o.t + 400 + i * (o.dt || 350), { k: "fade", st: "white-space:pre" });
+      y += o.lh || 34;
+    });
+    return s;
+  }
+  /* card: a titled card with label/value pairs */
+  function card(o) {
+    var s = G(o.t, R(o.x, o.y, o.w, o.h, o.cls || "bx", 12) + T("tile-t", o.x + 28, o.y + 50, o.title, "font-size:28px"));
+    var y = o.y + 100;
+    o.pairs.forEach(function (p, i) {
+      var ls = wrap(p[1], o.w - o.lw - 40, 25);
+      s += G(o.t + 500 + i * (o.dt || 600), T("sm acc", o.x + 28, y, p[0]) + ls.map(function (l, j) { return T(p[2] || "tx", o.x + o.lw, y + j * 31, l); }).join(""), { k: "fade" });
+      y += Math.max(1, ls.length) * 31 + (o.sp || 16);
+    });
+    return s;
+  }
+  /* risk matrix: P rows (5 at the top), I columns; marks [P, I, t, out] */
+  function matrix(o) {
+    var c = o.cell, s = "", lvl = function (v) { return v >= 15 ? "m-h" : v >= 8 ? "m-m" : "m-l"; };
+    var g = "";
+    for (var p = 5; p >= 1; p--) for (var i = 1; i <= 5; i++) {
+      var x = o.x + (i - 1) * c, y = o.y + (5 - p) * c;
+      g += R(x + 2, y + 2, c - 4, c - 4, lvl(p * i), 4) + T("mval mid", x + c / 2, y + c / 2 + c * 0.11, String(p * i), "font-size:" + Math.round(c * 0.3) + "px");
+    }
+    for (var k = 1; k <= 5; k++) {
+      g += T("sm mid", o.x - 22, o.y + (5 - k) * c + c / 2 + 7, String(k));
+      g += T("sm mid", o.x + (k - 1) * c + c / 2, o.y + 5 * c + 30, String(k));
+    }
+    g += T("sm", o.x - 34, o.y - 16, "P ↓  ·  I →");
+    s += G(o.t, g, { k: "fade" });
+    (o.marks || []).forEach(function (m) {
+      var x = o.x + (m[1] - 1) * c + c / 2, y = o.y + (5 - m[0]) * c + c / 2;
+      s += G(m[2], '<circle class="ring" cx="' + x + '" cy="' + y + '" r="' + (c * 0.44) + '"/>', { k: "pop", out: m[3] });
+    });
+    return s;
+  }
+  /* analogy band at the bottom of a scene */
+  function an(text, t) {
+    var ls = wrap(text, 1210, 24);
+    var y0 = ls.length > 1 ? 818 : 834;
+    return G(t, R(80, 780, 1440, 92, "bx-an", 14) + T("txb acc", 108, 834, "Analogie") + ls.slice(0, 2).map(function (l, i) { return T("tx", 250, y0 + i * 32, l, "font-size:24px"); }).join(""), { k: "fade" });
+  }
+  /* small pill used on title scenes */
+  function pill(x, y, s, t) {
+    var w = Math.round(s.length * 21 * 0.6 + 48);
+    return G(t, R(x, y, w, 50, "bx", 25) + T("mono", x + 24, y + 33, s));
+  }
+  /* quiz: question cards, each answer pops up a few seconds later */
+  function quiz(qs) {
+    var s = "", cols = 3, w = 460, gp = 30, h = 280;
+    qs.forEach(function (q, i) {
+      var x = 80 + (i % cols) * (w + gp), y = 190 + Math.floor(i / cols) * (h + 20), t = 400 + i * 4800;
+      s += G(t, R(x, y, w, h, "bx", 12) + T("eb", x + 26, y + 44, "Question " + (i + 1)) + ML("tx", x + 26, y + 88, q[0], w - 52, 32));
+      var al = wrap(q[1], w - 72, 22), bh = 24 + al.length * 28, by = y + h - 18 - bh;
+      s += G(t + 3800, R(x + 16, by, w - 32, bh, "bx-grn", 8) + al.map(function (l, j) { return T("ans", x + 34, by + 32 + j * 28, l); }).join(""), { k: "pop" });
+    });
+    return s;
+  }
+
+  /* ================= GL 321 · Ingénierie des systèmes · scene data ================= */
+  var UI = {
+    fr: { play: "Lecture", pause: "Pause", replay: "Revoir", narr: "Voix off", chapters: "Chapitres", scene: "Scène", key: "À retenir",
+          over: "Lancer l'explication · 6 min", lede: "Le cours de V&V en 19 scènes animées : une idée par scène, une analogie de la vie courante, ce qu'il faut retenir, puis un quiz.",
+          note: "Espace : lecture / pause · ← → : scène précédente / suivante. La voix off utilise la synthèse vocale de votre navigateur.", noVoice: "La synthèse vocale n'est pas disponible dans ce navigateur." },
+    en: { play: "Play", pause: "Pause", replay: "Replay", narr: "Narration", chapters: "Chapters", scene: "Scene", key: "Key point",
+          over: "Play the explainer · 6 min", lede: "The V&V course in 19 animated scenes: one idea per scene, an everyday analogy, the key point, then a quiz.",
+          note: "Space: play / pause · ← →: previous / next scene. Narration uses your browser's speech synthesis.", noVoice: "Speech synthesis is not available in this browser." }
+  };
+
+  /* number line for boundary-value testing: ages 14..36 */
+  function ageX(a) { return 140 + (a - 14) * 60; }
+  function ageLine() {
+    var s = "", y = 330;
+    s += G(400, R(ageX(18), y - 34, ageX(30) - ageX(18), 68, "bx-grn", 6) + T("sm grn mid", (ageX(18) + ageX(30)) / 2, y - 46, "classe valide : 18 à 30 ans") +
+      T("sm red mid", (ageX(14) + ageX(18)) / 2, y - 46, "invalide : < 18") + T("sm red mid", (ageX(30) + ageX(36)) / 2, y - 46, "invalide : > 30"), { k: "fade" });
+    s += G(200, P("M" + ageX(14) + " " + y + "H" + (ageX(36) + 10), "ln", "arr"), { k: "fade" });
+    for (var a = 14; a <= 36; a += 2) s += G(200, '<line class="sep" x1="' + ageX(a) + '" y1="' + (y - 8) + '" x2="' + ageX(a) + '" y2="' + (y + 8) + '"/>', { k: "fade" });
+    [16, 22, 35].forEach(function (a, i) {
+      s += G(2400 + i * 600, '<circle class="' + (a === 22 ? "bx-grn" : "bx-red") + '" cx="' + ageX(a) + '" cy="' + y + '" r="24"/>' + T("mono mid", ageX(a), y + 7, String(a)), { k: "pop", out: 6800 });
+    });
+    s += TB("txb", 140, 432, "Classes d'équivalence : une valeur par classe → 16, 22, 35", 4300, { out: 6800, k: "fade" });
+    [17, 18, 19, 29, 30, 31].forEach(function (a, i) {
+      var ok = a >= 18 && a <= 30;
+      s += G(7000 + i * 350, '<path class="' + (ok ? "bx-grn" : "bx-amb") + '" d="M' + ageX(a) + " " + (y + 14) + "l-16 30h32z\"/>" + T("mono mid", ageX(a), y + 76, String(a)), { k: "pop" });
+    });
+    s += TB("txb", 140, 432, "Valeurs limites : juste avant, sur et juste après chaque borne → 17, 18, 19, 29, 30, 31", 9400, { k: "fade" });
+    return s;
+  }
+
+  var CHAPS = [
+    [1, "Introduction : V&V et démarche du cours", "Introduction: V&V and the course method"],
+    [4, "Comprendre et spécifier (étapes 1 à 6)", "Understand and specify (steps 1 to 6)"],
+    [9, "Analyser les risques (étape 7)", "Analyse the risks (step 7)"],
+    [11, "Vérifier et tester (étapes 8 et 9)", "Verify and test (steps 8 and 9)"],
+    [16, "Valider, corriger, décider (étapes 10 à 14)", "Validate, fix, decide (steps 10 to 14)"],
+    [19, "Quiz", "Quiz"]
+  ];
+  var SC = [
+    /* 1 */ { id: "overview", dur: 9000, hero: true,
+      body: TB("eb", 80, 190, "Master 2 Génie logiciel · GL 321 · Université de Tlemcen · 2026–2027", 0) +
+        TB("hero", 76, 322, "Ingénierie", 300) + TB("hero", 76, 424, "des systèmes", 600) +
+        TB("sub", 80, 500, "Vérification, validation et gestion des risques", 1100) +
+        pill(80, 570, "Cours + TP · Mme Yamouni Khelifi Nassima", 1700) +
+        pill(80, 635, "Examen · lundi 4 janvier 2027 · 8 h 30", 2000) +
+        pill(80, 700, "Approche INCOSE · 14 étapes", 2300) +
+        G(2800, '<circle class="venA" cx="1170" cy="470" r="185"/>', { k: "pop" }) +
+        G(3300, '<circle class="venB" cx="1350" cy="470" r="185"/>', { k: "pop" }) +
+        TB("txb mid", 1085, 455, "Vérification", 3000) + TB("sm mid", 1085, 490, "les exigences ?", 3000) +
+        TB("txb mid", 1440, 455, "Validation", 3500) + TB("sm mid", 1440, 490, "les besoins ?", 3500) +
+        TB("mt mid acc", 1260, 478, "preuves", 4300) + TB("sm mid", 1260, 700, "Les deux ensemble, appuyées sur des preuves", 4800),
+      fr: ["Présentation", "Ce module, GL 321, apprend à prouver qu'un logiciel est bon. Le cours de Mme Yamouni Khelifi suit l'approche INCOSE : vérifier qu'on respecte les exigences, valider qu'on répond aux besoins, et maîtriser les risques. L'examen a lieu le lundi 4 janvier 2027 à 8 h 30."],
+      en: ["Overview", "This module, GL 321, teaches you to prove that software is good. Mrs Yamouni Khelifi's course follows the INCOSE approach: verify that requirements are met, validate that needs are met, and manage the risks. The exam is on Monday 4 January 2027 at 8:30."],
+      k: ["GL 321 = vérification + validation + gestion des risques, sur un logiciel existant.", "GL 321 = verification + validation + risk management, on existing software."] },
+
+    /* 2 */ { id: "vv", dur: 17000, eb: "Introduction · V&V", h: "Vérification ou validation ?",
+      body: panel({ x: 80, y: 190, w: 690, h: 560, t: "Vérification", tc: "acc", cls: "bx-acc", t0: 500, q: ["« Are we building the product right? »", "Construit-on le produit correctement ?"],
+          items: ["Respecte-t-on les exigences spécifiées ?", "Conformité technique", "Moyens : examen du code, analyse, tests", ["Résultat : conformité aux exigences", "txb"]] }) +
+        panel({ x: 830, y: 190, w: 690, h: 560, t: "Validation", tc: "sup", cls: "bx-sup", t0: 5200, q: ["« Are we building the right product? »", "Construit-on le bon produit ?"],
+          items: ["Répond-on aux besoins des utilisateurs ?", "Adéquation à l'utilisation prévue", "Moyens : scénarios réels, démonstration, utilisateurs", ["Résultat : adéquation aux besoins", "txb"]] }),
+      an: "Un gâteau : vérifier, c'est contrôler qu'on a suivi la recette ; valider, c'est voir si les invités l'aiment.", anT: 10500,
+      fr: ["Vérification ou validation ?", "Deux questions différentes. La vérification demande : construisons-nous le produit correctement, selon les exigences spécifiées ? La validation demande : construisons-nous le bon produit, celui dont les utilisateurs ont besoin ? Les deux sont complémentaires."],
+      en: ["Verification or validation?", "Two different questions. Verification asks: are we building the product right, according to the specified requirements? Validation asks: are we building the right product, the one users actually need? The two complement each other."],
+      k: ["Vérification → exigences (« product right ») · Validation → besoins (« right product »).", "Verification → requirements (\"product right\") · Validation → needs (\"right product\")."] },
+
+    /* 3 */ { id: "steps", dur: 16000, eb: "La démarche du cours", h: "Quatorze étapes, du dépôt à la décision",
+      body: flow({ x: 80, y: 190, w: 1440, h: 84, t: 500, gap: 280, items: ["1 · Comprendre\nle projet", "2 · Modèles\nUML", "3 · Besoins", "4 · Exigences", "5 · Valider les\nexigences", "6 · Traçabilité", "7 · Risques"] }) +
+        flow({ x: 80, y: 290, w: 1440, h: 84, t: 2600, gap: 280, items: ["8 · Plan de\nvérification", "9 · Tests", "10 · Validation", "11 · Anomalies", "12 · Risques\nrésiduels", "13 · Bilan", ["14 · Décision\nfinale", "bx-acc"]] }) +
+        lines({ x: 80, y: 445, t: 5000, items: [["La V&V accompagne tout le cycle de vie : besoins, conception, code, intégration, mise en production.", "txb"]] }) +
+        TB("sm", 80, 520, "Normes et références citées par le cours", 6500) +
+        tiles({ x: 80, y: 540, w: 1440, h: 150, cols: 5, tf: 22, t: 6800, gap: 250, items: [["ISO/IEC/IEEE 15288", "Cycle de vie des systèmes"], ["ISO/IEC/IEEE 29148", "Ingénierie des exigences"], ["ISO/IEC/IEEE 12207", "Cycle de vie des logiciels"], ["ISO/IEC 25010", "Modèle de qualité"], ["INCOSE Handbook", "Bonnes pratiques IS"]] }),
+      an: "Un immeuble : on contrôle chaque étage pendant la construction, pas seulement le jour de la remise des clés.", anT: 9500,
+      fr: ["La démarche en 14 étapes", "Le cours suit une démarche en quatorze étapes, du clonage du projet jusqu'à la décision finale. La V&V ne se fait pas seulement à la fin : elle accompagne tout le cycle de vie, des besoins à la mise en production. Elle s'appuie sur des normes comme ISO 15288, 29148, 12207 et 25010."],
+      en: ["The 14-step method", "The course follows a fourteen-step method, from cloning the project to the final decision. V&V is not only done at the end: it runs through the whole life cycle, from needs to production. It relies on standards such as ISO 15288, 29148, 12207 and 25010."],
+      k: ["14 étapes · V&V tout au long du cycle de vie · normes ISO/IEC/IEEE + INCOSE.", "14 steps · V&V across the whole life cycle · ISO/IEC/IEEE standards + INCOSE."] },
+
+    /* 4 */ { id: "uml", dur: 18000, eb: "Étapes 1–2 · TP1 rétro-ingénierie", h: "Comprendre le projet à partir du code",
+      body: code({ x: 80, y: 190, w: 640, h: 250, t: 500, title: "Récupérer le projet", lines: ["git clone https://github.com/…/projet.git", "cd projet", "git log -1", ["git rev-parse HEAD   # commit étudié", "mono acc"]] }) +
+        lines({ x: 80, y: 490, w: 640, t: 2800, items: [["Pourquoi noter le commit ?", "txb"], ["Le code évolue : il faut savoir quelle version a été vérifiée (reproductibilité).", "tx"]] }) +
+        tiles({ x: 780, y: 190, w: 740, h: 400, cols: 2, tf: 28, top: true, t: 4200, gap: 500, items: [["Classes", "structure statique : classes, attributs, héritage"], ["Cas d'utilisation", "acteurs ↔ fonctionnalités, souvent incomplet"], ["Séquence", "ordre des appels entre objets"], ["Activité", "enchaînement des activités et décisions"]] }) +
+        chips({ x: 80, y: 630, w: 1440, t: 7000, items: [":Outils :", "Pyreverse (Python)", "Doxygen + Graphviz (C/C++)", "PlantUML", "Modelio", "Enterprise Architect"] }) +
+        TB("txb red", 80, 740, "Le modèle extrait montre l'implémentation, pas les besoins des utilisateurs.", 8800),
+      an: "Redessiner le plan d'une maison en la visitant : on voit les murs, pas pourquoi on les a voulus.", anT: 11000,
+      fr: ["Rétro-ingénierie et UML", "Avant de vérifier, il faut comprendre le projet. On clone le dépôt GitHub et on note le commit étudié avec git rev-parse HEAD, pour que les résultats soient reproductibles. La rétro-ingénierie extrait ensuite des diagrammes du code. Mais un modèle extrait montre l'implémentation, pas les besoins : le cas d'utilisation se construit avec la documentation."],
+      en: ["Reverse engineering and UML", "Before verifying, you must understand the project. Clone the GitHub repository and record the commit under study with git rev-parse HEAD, so results are reproducible. Reverse engineering then extracts diagrams from the code. But an extracted model shows the implementation, not the needs: use cases are built from the documentation."],
+      k: ["Rétro-ingénierie : retrouver la structure à partir du code ; elle ne révèle pas les besoins.", "Reverse engineering recovers structure from code; it does not reveal needs."] },
+
+    /* 5 */ { id: "needs", dur: 18000, eb: "Étape 3", h: "Identifier les besoins",
+      body: hchain({ x: 80, y: 190, w: 1440, h: 160, t: 500, items: [["Besoin", "Un étudiant veut connaître ses résultats", "bx-acc"], ["Fonctionnalité", "Le système permet de consulter les notes"], ["Implémentation", "La méthode consulterNotes()", "bx-code"]] }) +
+        TB("sm", 80, 410, "Parties prenantes (stakeholders)", 3400) +
+        chips({ x: 80, y: 428, w: 680, t: 3600, items: ["Utilisateur final", "Administrateur", "Client", "Technicien de maintenance", "Responsable sécurité"] }) +
+        TB("sm", 820, 410, "Techniques d'identification", 5000) +
+        chips({ x: 820, y: 428, w: 700, t: 5200, cls: "bx-sup", items: ["Entretiens", "Questionnaires", "Observation", "Analyse documentaire", "Analyse du logiciel", "Retours et Issues"] }) +
+        lines({ x: 80, y: 660, t: 7500, items: [["Besoin confirmé (une source) ≠ besoin déduit (à justifier).", "txb"], ["Exemple : pas d'authentification multifacteur si aucune source ne le confirme.", "tx"]] }),
+      an: "Au restaurant : « j'ai faim » est le besoin, le plat du menu la fonctionnalité, la recette l'implémentation.", anT: 10500,
+      fr: ["Identifier les besoins", "Un besoin exprime ce qu'une partie prenante veut obtenir. La fonctionnalité est ce que le système fait pour y répondre, et l'implémentation est le code. On identifie les besoins par entretiens, questionnaires, observation, documents, analyse du logiciel et retours des utilisateurs. Un besoin seulement déduit doit être justifié."],
+      en: ["Identifying needs", "A need expresses what a stakeholder wants to obtain. A feature is what the system does to meet it, and the implementation is the code. Needs are found through interviews, questionnaires, observation, documents, analysis of the software and user feedback. A need that is only inferred must be justified."],
+      k: ["Besoin ≠ fonctionnalité ≠ méthode du code ; un besoin déduit se justifie.", "Need ≠ feature ≠ code method; an inferred need must be justified."] },
+
+    /* 6 */ { id: "req", dur: 17000, eb: "Étape 4", h: "Qu'est-ce qu'une exigence ?",
+      body: TB("tx it", 80, 205, "Une capacité, une propriété ou une contrainte que le système doit satisfaire.", 300) +
+        panel({ x: 80, y: 240, w: 560, h: 500, t: "Fonctionnelles", tc: "acc", cls: "bx-acc", t0: 900, q: ["Les services rendus"], items: ["Se connecter", "Ajouter un étudiant", "Rechercher un produit", "Générer une facture"] }) +
+        panel({ x: 670, y: 240, w: 560, h: 500, t: "Non fonctionnelles", tc: "sup", cls: "bx-sup", t0: 4000, q: ["Qualités et contraintes"], items: ["Sécurité des données", "Performance : moins de 2 s", "Disponibilité", "Utilisabilité", "Maintenabilité"] }) +
+        TB("sm", 1260, 262, "Une bonne exigence est…", 7200) +
+        tiles({ x: 1260, y: 280, w: 260, h: 460, cols: 1, gp: 9, tf: 22, center: true, t: 7400, gap: 260, items: [["Claire"], ["Non ambiguë"], ["Nécessaire"], ["Faisable"], ["Vérifiable"], ["Traçable"], ["Cohérente"]] }),
+      an: "Une liste de courses : « 1 kg de tomates » se vérifie, « de bonnes choses » non.", anT: 10800,
+      fr: ["Les exigences", "Une exigence décrit une capacité, une propriété ou une contrainte que le système doit satisfaire. Les exigences fonctionnelles décrivent les services, comme se connecter. Les non fonctionnelles décrivent la qualité : sécurité, performance, disponibilité. Une bonne exigence est claire, non ambiguë, nécessaire, faisable, vérifiable, traçable et cohérente."],
+      en: ["Requirements", "A requirement describes a capability, property or constraint the system must satisfy. Functional requirements describe services, such as logging in. Non-functional ones describe quality: security, performance, availability. A good requirement is clear, unambiguous, necessary, feasible, verifiable, traceable and consistent."],
+      k: ["Fonctionnelle = ce que fait le système · non fonctionnelle = sa qualité. 7 qualités d'une bonne exigence.", "Functional = what the system does · non-functional = its quality. 7 qualities of a good requirement."] },
+
+    /* 7 */ { id: "formalize", dur: 18000, eb: "Étapes 4–5", h: "Formaliser, prioriser, valider",
+      body: fix({ x: 80, y: 190, w: 860, t: 400, bad: "Le système doit être rapide.", why: "rapide = combien ?", good: "EX-01 · Le système doit afficher les résultats d'une recherche en moins de 2 s, dans les conditions de charge spécifiées." }) +
+        TB("sm", 1000, 205, "Priorité · méthode MoSCoW", 4400) +
+        tiles({ x: 1000, y: 222, w: 520, h: 260, cols: 2, tf: 26, t: 4600, gap: 350, items: [["Must", "indispensable", "bx-acc"], ["Should", "important"], ["Could", "souhaitable"], ["Won't", "pas dans cette version"]] }) +
+        TB("sm", 80, 548, "Validation des exigences · statut de chaque exigence", 7000) +
+        tiles({ x: 80, y: 566, w: 1440, h: 170, cols: 4, tf: 26, t: 7200, gap: 350, items: [["Validée", "pertinence et qualité établies", "bx-grn"], ["À clarifier", "informations insuffisantes", "bx-amb"], ["Non validée", "ne correspond pas au besoin", "bx-red"], ["Non vérifiable", "aucun moyen de contrôle défini"]] }),
+      an: "Une valise : d'abord l'indispensable (Must), puis l'utile ; ce qui ne rentre pas reste à la maison (Won't).", anT: 10500,
+      fr: ["Formaliser, prioriser, valider", "« Le système doit être rapide » ne se vérifie pas. On la réécrit avec un critère mesurable, moins de deux secondes dans des conditions de charge définies, et on lui donne un identifiant, EX-01. On priorise avec MoSCoW : must, should, could, won't. Puis on valide chaque exigence : validée, à clarifier, non validée ou non vérifiable."],
+      en: ["Write, prioritise, validate", "\"The system must be fast\" cannot be verified. Rewrite it with a measurable criterion, under two seconds under defined load, and give it an identifier, EX-01. Prioritise with MoSCoW: must, should, could, won't. Then validate each requirement: validated, to clarify, not validated or not verifiable."],
+      k: ["Exigence mesurable + identifiant · MoSCoW · 4 statuts de validation.", "Measurable requirement + ID · MoSCoW · 4 validation statuses."] },
+
+    /* 8 */ { id: "trace", dur: 18000, eb: "Étape 6", h: "La matrice de traçabilité",
+      body: chain({ x: 80, y: 190, w: 860, lw: 260, t: 500, items: [["Besoin B01", "L'administrateur veut ajouter un étudiant", "bx-acc"], ["Exigence EX-01", "Le système doit permettre l'ajout"], ["Modèle UML", "Classe Etudiant · ajouterEtudiant()"], ["Code", "EtudiantController.java", "bx-code"], ["Test T01", "Ajouter un étudiant avec des données valides", "bx-grn"]] }) +
+        G(4300, P("M995 200V600", "ln-acc", "arrA"), { k: "fade" }) +
+        lines({ x: 1050, y: 240, w: 470, t: 4500, items: [["Descendante", "txb acc"], ["Du besoin au test : chaque besoin a-t-il une exigence, du code et un test ?", "sm"]] }) +
+        G(6000, P("M1020 600V200", "ln-sup", "arrS"), { k: "fade" }) +
+        lines({ x: 1050, y: 450, w: 470, t: 6200, items: [["Ascendante", "txb sup"], ["Du code au besoin : pourquoi ce code existe-t-il ?", "sm"]] }) +
+        chips({ x: 80, y: 670, w: 1440, t: 8200, cls: "bx-red", items: [":Écarts détectés :", "exigence sans code", "besoin sans exigence", "code sans exigence", "exigence sans test", "test sans exigence"] }),
+      an: "Le suivi d'un colis : à chaque étape, on sait d'où il vient et où il va.", anT: 11000,
+      fr: ["Traçabilité", "La traçabilité relie chaque besoin à son exigence, son modèle UML, son code et son test. La traçabilité descendante part du besoin pour vérifier qu'il est implémenté et testé ; l'ascendante part du code pour retrouver pourquoi il existe. La matrice révèle les écarts, comme une exigence sans code ou sans test."],
+      en: ["Traceability", "Traceability links each need to its requirement, UML model, code and test. Downward traceability starts from the need to check it is implemented and tested; upward traceability starts from the code to find out why it exists. The matrix reveals gaps, such as a requirement with no code or no test."],
+      k: ["Besoin → exigence → UML → code → test ; traçabilité descendante et ascendante.", "Need → requirement → UML → code → test; downward and upward traceability."] },
+
+    /* 9 */ { id: "risk", dur: 17000, eb: "Étape 7 · application bancaire", h: "Risque, défaut ou anomalie ?",
+      body: tiles({ x: 80, y: 190, w: 1440, h: 250, cols: 3, top: true, t: 500, gap: 1500, items: [["Risque", "Événement potentiel : un transfert pourrait être effectué deux fois.", "bx-amb"], ["Défaut", "Imperfection dans le logiciel : aucun contrôle de l'identifiant de transaction.", "bx-red"], ["Anomalie", "Comportement observé ≠ attendu : le compte est débité deux fois.", "bx-acc"]] }) +
+        lines({ x: 80, y: 485, t: 4500, items: [["Le défaut est dans le code ; l'anomalie, on l'observe ; le risque, c'est ce qui pourrait arriver.", "txb"]] }) +
+        TB("sm", 80, 553, "Décrire un risque : trois composantes", 6000) +
+        flow({ x: 80, y: 570, w: 1440, h: 96, t: 6200, gap: 700, items: [["Cause\nmot de passe stocké en clair", "bx-amb"], ["Événement redouté\naccès non autorisé après une fuite", "bx-red"], ["Conséquence\ncomptes utilisateurs compromis", "bx-red"]] }),
+      an: "Un pneu usé (défaut), le risque de crevaison (risque), la crevaison sur la route (anomalie).", anT: 9800,
+      fr: ["Risque, défaut, anomalie", "Trois mots à ne pas confondre. Un risque est un événement qui pourrait arriver. Un défaut est une imperfection présente dans le logiciel. Une anomalie est un comportement observé différent de l'attendu. Un risque se décrit par sa cause, l'événement redouté et sa conséquence."],
+      en: ["Risk, defect, anomaly", "Three words not to mix up. A risk is an event that could happen. A defect is a flaw present in the software. An anomaly is observed behaviour that differs from what was expected. A risk is described by its cause, the feared event and its consequence."],
+      k: ["Risque = potentiel · défaut = dans le code · anomalie = observée. Cause → événement → conséquence.", "Risk = potential · defect = in the code · anomaly = observed. Cause → event → consequence."] },
+
+    /* 10 */ { id: "matrix", dur: 18000, eb: "Étape 7", h: "Évaluer un risque : C = P × I",
+      body: TB("big", 80, 270, "C = P × I", 400) +
+        TB("sm", 80, 318, "P = probabilité, I = impact, notés de 1 (très faible) à 5 (très élevé)", 900) +
+        G(2200, R(80, 350, 680, 210, "bx", 12) + T("txb", 108, 395, "Exemple : fuite des mots de passe") + T("tx", 108, 440, "P = 4   ·   I = 5")) +
+        TB("big red", 108, 530, "C = 20", 4200, { st: "font-size:60px" }) + TB("txb red", 340, 520, "→ risque élevé", 4800) +
+        chips({ x: 80, y: 590, w: 700, t: 6400, items: [["1 à 7 · faible", "m-l"], ["8 à 14 · modéré", "m-m"], ["15 à 25 · élevé", "m-h"]] }) +
+        chips({ x: 80, y: 664, w: 700, t: 8400, cls: "bx-sup", items: [":Traiter :", "Éviter", "Réduire", "Transférer", "Accepter"] }) +
+        matrix({ x: 960, y: 210, cell: 100, t: 1200, marks: [[4, 5, 5600]] }),
+      an: "La météo : risque de pluie × dégâts possibles = l'urgence de prendre un parapluie.", anT: 11000,
+      fr: ["La matrice des risques", "On évalue un risque par sa probabilité P et son impact I, de 1 à 5. La criticité vaut P fois I. Une fuite de mots de passe avec P égal 4 et I égal 5 donne 20 : risque élevé. De 1 à 7 le risque est faible, de 8 à 14 modéré, de 15 à 25 élevé. On peut ensuite l'éviter, le réduire, le transférer ou l'accepter."],
+      en: ["The risk matrix", "A risk is rated by its probability P and impact I, from 1 to 5. Criticality is P times I. A password leak with P equal to 4 and I equal to 5 gives 20: high risk. From 1 to 7 the risk is low, 8 to 14 moderate, 15 to 25 high. You can then avoid, reduce, transfer or accept it."],
+      k: ["C = P × I · 1–7 faible, 8–14 modéré, 15–25 élevé · éviter, réduire, transférer, accepter.", "C = P × I · 1–7 low, 8–14 moderate, 15–25 high · avoid, reduce, transfer, accept."] },
+
+    /* 11 */ { id: "methods", dur: 17000, eb: "Étape 8 · plan de vérification", h: "Quatre méthodes de vérification",
+      body: rows({ x: 80, y: 190, t: 300, cols: [270, 500, 670], rh: 62, head: ["Méthode", "Principe", "Exemple"], rows: [
+          ["Inspection", "Examiner sans exécuter", "Lire le code d'authentification"],
+          ["Analyse", "Étudier des propriétés (outils, mesures)", "Détecter une vulnérabilité, du code dupliqué"],
+          ["Démonstration", "Montrer une fonction en marche", "Afficher la liste des étudiants"],
+          ["Test", "Comparer l'attendu et l'obtenu", "Se connecter avec un mot de passe incorrect"]] }) +
+        G(4600, R(80, 560, 1440, 170, "bx-acc", 12) + T("txb acc", 108, 604, "Critère d'acceptation : la condition qui rend l'exigence conforme")) +
+        lines({ x: 108, y: 650, t: 5300, items: [["Exigence : refuser une connexion avec un mot de passe incorrect.", "tx"], ["Critère : aucune session n'est créée et un message d'erreur s'affiche.", "txb"]] }),
+      an: "Le contrôle technique : on regarde, on mesure, on fait rouler la voiture, puis on chronomètre un essai.", anT: 9500,
+      fr: ["Les méthodes de vérification", "Le plan de vérification associe à chaque exigence une méthode, un critère d'acceptation et une preuve attendue. Quatre méthodes : l'inspection examine sans exécuter, l'analyse étudie des propriétés, la démonstration montre une fonction, et le test compare le résultat obtenu au résultat attendu."],
+      en: ["Verification methods", "The verification plan gives each requirement a method, an acceptance criterion and the expected evidence. Four methods: inspection examines without running, analysis studies properties, demonstration shows a feature working, and testing compares the actual result with the expected one."],
+      k: ["Inspection, analyse, démonstration, test · + critère d'acceptation + preuve.", "Inspection, analysis, demonstration, test · + acceptance criterion + evidence."] },
+
+    /* 12 */ { id: "code", dur: 18000, eb: "Étape 8 · vérification du code", h: "Revue, analyse statique, SAST, DAST, SCA",
+      body: TB("sm", 80, 192, "Revue de code (Pull Request)", 200) +
+        flow({ x: 80, y: 205, w: 1440, h: 78, t: 400, gap: 300, items: ["Soumettre la\nmodification", "Un autre\ndéveloppeur relit", "Logique, noms,\nerreurs, tests", "Commentaires\nprécis", "Corriger ou\njustifier", ["Accepter ou\nrefuser", "bx-acc"]] }) +
+        rows({ x: 80, y: 318, t: 2800, cols: [170, 400, 870], rh: 58, head: ["Approche", "Ce qui est examiné", "Exemple · outils"], rows: [
+          ["SAST", "Le code source, sans l'exécuter", "Construction SQL dangereuse · SonarQube, Semgrep, Bandit"],
+          ["DAST", "L'application en marche", "Réponses à des requêtes anormales · OWASP ZAP"],
+          ["SCA", "Les bibliothèques externes", "Dépendance vulnérable · npm audit, Dependabot, Dependency-Check"]] }) +
+        chips({ x: 80, y: 600, w: 1440, t: 6000, items: [":SonarQube signale :", "Bugs", "Vulnerabilities", "Code Smells", "Duplications", "Quality Gate"] }) +
+        TB("txb red", 80, 726, "Analyse statique et build réussi ne prouvent pas l'absence de défauts.", 7800),
+      an: "Un plat : SAST relit la recette, DAST goûte le plat, SCA vérifie la date des ingrédients achetés.", anT: 10500,
+      fr: ["Vérifier le code", "Vérifier le code ne se limite pas aux tests. La revue de code fait relire chaque modification par un autre développeur. Le SAST examine le code sans l'exécuter, le DAST teste l'application en marche, et la SCA cherche les bibliothèques vulnérables. Ces outils signalent des problèmes possibles ; ils ne prouvent pas l'absence de défauts."],
+      en: ["Verifying the code", "Verifying code is more than testing. Code review has another developer read every change. SAST examines code without running it, DAST tests the running application, and SCA looks for vulnerable libraries. These tools flag possible problems; they do not prove there are no defects."],
+      k: ["SAST = code · DAST = application en marche · SCA = dépendances. Aucun ne prouve l'absence de défauts.", "SAST = code · DAST = running app · SCA = dependencies. None proves there are no defects."] },
+
+    /* 13 */ { id: "levels", dur: 19000, eb: "Étape 9", h: "Niveaux de test et cas de test",
+      body: G(3300, R(200, 200, 460, 84, "bx-sup", 10) + T("txb", 224, 236, "Acceptation") + T("sm", 224, 266, "besoins des utilisateurs · Cucumber"), { k: "pop" }) +
+        G(2400, R(160, 300, 540, 84, "bx", 10) + T("txb", 184, 336, "Système") + T("sm", 184, 366, "l'application complète · Selenium, Playwright"), { k: "pop" }) +
+        G(1500, R(120, 400, 620, 84, "bx", 10) + T("txb", 144, 436, "Intégration") + T("sm", 144, 466, "composants ensemble · Testcontainers, Postman"), { k: "pop" }) +
+        G(600, R(80, 500, 700, 84, "bx-acc", 10) + T("txb", 104, 536, "Unitaire") + T("sm", 104, 566, "une fonction, une méthode · pytest, JUnit, Jest"), { k: "pop" }) +
+        card({ x: 840, y: 190, w: 680, h: 470, lw: 200, t: 5200, title: "Cas de test T02", dt: 550, sp: 12, pairs: [["Exigence", "EX-01 · connexion"], ["Précondition", "un compte existe"], ["Entrée", "mot de passe incorrect"], ["Action", "cliquer sur Connexion"], ["Attendu", "accès refusé + message d'erreur"], ["Obtenu", "accès refusé + message d'erreur"], ["Statut", "Réussi (preuve : capture)", "txb grn"]] }) +
+        chips({ x: 80, y: 690, w: 1510, t: 10500, items: ["positif", "négatif", "aux limites", "régression", "exploratoire", ":· non fonctionnels :", "performance", "charge", "sécurité"] }),
+      an: "Une voiture : chaque pièce, puis le moteur monté, puis l'essai sur route, puis l'essai du client.", anT: 12000,
+      fr: ["Niveaux de test", "Quatre niveaux de test : unitaire pour une fonction, intégration pour des composants ensemble, système pour l'application complète, acceptation pour les attentes des utilisateurs. Chaque cas de test a un identifiant, une exigence, des préconditions, des entrées, un résultat attendu, un résultat obtenu, un statut et une preuve."],
+      en: ["Test levels", "Four test levels: unit for one function, integration for components together, system for the whole application, acceptance for users' expectations. Each test case has an ID, a requirement, preconditions, inputs, an expected result, an actual result, a status and evidence."],
+      k: ["Unitaire → intégration → système → acceptation · statuts : réussi, échoué, bloqué, non exécuté.", "Unit → integration → system → acceptance · statuses: passed, failed, blocked, not run."] },
+
+    /* 14 */ { id: "design", dur: 19000, eb: "Étape 9.1 · concevoir les cas de test", h: "Choisir les bonnes valeurs de test",
+      body: TB("tx", 80, 225, "Exigence : l'inscription accepte un âge de 18 à 30 ans inclus.", 200) + ageLine() +
+        rows({ x: 80, y: 470, t: 11000, dt: 400, cols: [330, 110, 110, 110, 110], rh: 50, rg: 8, head: ["Table de décision", "R1", "R2", "R3", "R4"], rows: [
+          ["Identifiant correct", "Oui", "Oui", "Non", "Non"],
+          ["Mot de passe correct", "Oui", "Non", "Oui", "Non"],
+          { c: ["Accès autorisé", ["Oui", "tdb grn"], ["Non", "tdb red"], ["Non", "tdb red"], ["Non", "tdb red"]], k: "bx-acc" }] }) +
+        lines({ x: 900, y: 500, w: 620, t: 13000, dt: 700, sp: 6, items: [["Transitions d'état", "txb"], ["Brouillon → Soumise → Validée ou Refusée", "sm"], ["Tests de propriétés · Hypothesis", "txb"], ["une règle vraie pour beaucoup d'entrées générées", "sm"], ["Tests de mutation · mutmut, PIT", "txb"], ["changer > en >= : les tests le détectent-ils ?", "sm"]] }),
+      an: "Un concours réservé aux 18–30 ans : on contrôle surtout les candidats de 17, 18, 30 et 31 ans.", anT: 15500,
+      fr: ["Concevoir les cas de test", "On ne choisit pas les valeurs au hasard. Pour un âge autorisé de 18 à 30 ans, les classes d'équivalence donnent une valeur par classe : 16, 22 et 35. Les valeurs limites testent 17, 18, 19, 29, 30 et 31. La table de décision croise les conditions : l'accès n'est accordé que si l'identifiant et le mot de passe sont corrects."],
+      en: ["Designing test cases", "Test values are not picked at random. For an allowed age of 18 to 30, equivalence classes give one value per class: 16, 22 and 35. Boundary values test 17, 18, 19, 29, 30 and 31. A decision table combines conditions: access is granted only if both the username and the password are correct."],
+      k: ["Équivalence : 1 valeur par classe · limites : avant, sur, après chaque borne · table de décision.", "Equivalence: 1 value per class · boundaries: below, on, above each limit · decision table."] },
+
+    /* 15 */ { id: "coverage", dur: 19000, eb: "Étape 9.6 · couverture et CI", h: "Ce que les tests ont vraiment parcouru",
+      body: code({ x: 80, y: 190, w: 620, h: 250, t: 300, dt: 200, title: "Code testé", lines: ["def verifier_age(age):", "    if age >= 18:", "        return \"Majeur\"", "    else:", "        return \"Mineur\""] }) +
+        G(2800, R(92, 278, 596, 76, "hl-g", 4), { k: "fade" }) + G(2800, R(92, 356, 596, 76, "hl-r", 4), { k: "fade", out: 7200 }) + G(7200, R(92, 356, 596, 76, "hl-g", 4), { k: "fade" }) +
+        TB("mono", 80, 488, "test : age = 20  →  branche « Mineur » jamais exécutée", 2500, { k: "fade" }) +
+        TB("mono acc", 80, 524, "+ test : age = 15  →  les deux branches", 6600, { k: "fade" }) +
+        TB("tx", 80, 572, "Couverture des branches", 3000, { k: "fade" }) + G(3000, R(80, 590, 620, 30, "track", 6), { k: "fade" }) +
+        '<rect class="fill b grow" data-t="3300" data-out="7400" x="80" y="590" width="310" height="30" rx="6"/>' + TB("txb acc end", 700, 572, "50 %", 3800, { out: 7400, k: "fade" }) +
+        '<rect class="fill b grow" data-t="7500" x="80" y="590" width="620" height="30" rx="6"/>' + TB("txb acc end", 700, 572, "100 %", 8200, { k: "fade" }) +
+        TB("txb red", 80, 690, "100 % de couverture ≠ logiciel correct.", 9000) +
+        chips({ x: 760, y: 190, w: 760, t: 4200, items: [":Mesures :", "instructions", "branches", "fonctions", "lignes"] }) +
+        chips({ x: 760, y: 258, w: 760, t: 5000, cls: "bx-sup", items: [":Outils :", "Coverage.py", "JaCoCo", "Istanbul / nyc"] }) +
+        TB("sm", 760, 382, "Intégration continue · à chaque push ou Pull Request", 10000) +
+        flow({ x: 760, y: 400, w: 760, h: 78, t: 10200, gap: 250, items: ["Dépôt", "Dépendances", "Build", "Analyse\nstatique"] }) +
+        flow({ x: 760, y: 490, w: 760, h: 78, t: 11200, gap: 250, items: ["Tests\nunitaires", "Tests\nd'intégration", "Couverture", ["Rapports", "bx-acc"]] }) +
+        TB("sm", 760, 610, "GitHub Actions · GitLab CI/CD · Jenkins", 12300) +
+        TB("txb", 760, 690, "La CI automatise les contrôles ; ce n'est pas une méthode de test.", 12800),
+      an: "Un surligneur : tout ce que les tests ont parcouru est coloré ; le reste n'a jamais été essayé.", anT: 14500,
+      fr: ["Couverture et intégration continue", "La couverture mesure quelle partie du code les tests ont exécutée. Avec seulement age égal 20, la branche Mineur n'est jamais parcourue : il faut ajouter un test sous 18 ans. Mais cent pour cent de couverture ne prouve pas que le logiciel est correct. L'intégration continue relance automatiquement build, analyses, tests et couverture à chaque modification."],
+      en: ["Coverage and continuous integration", "Coverage measures which part of the code the tests ran. With only age equal to 20, the Mineur branch is never executed: add a test under 18. But one hundred percent coverage does not prove the software is correct. Continuous integration automatically re-runs build, analysis, tests and coverage on every change."],
+      k: ["Couverture = code parcouru, pas qualité des tests · CI = automatisation des contrôles.", "Coverage = code executed, not test quality · CI = automated checks."] },
+
+    /* 16 */ { id: "validation", dur: 18000, eb: "Étape 10 · plan de validation", h: "Valider avec un scénario d'utilisation",
+      body: TB("sm", 80, 200, "Besoin : un étudiant doit pouvoir consulter facilement ses notes", 200) +
+        flow({ x: 80, y: 215, w: 1440, h: 84, t: 500, gap: 500, items: ["Ouvrir\nl'application", "S'authentifier", "Mes résultats", "Choisir le\nsemestre", ["Consulter\nses notes", "bx-acc"]] }) +
+        panel({ x: 80, y: 335, w: 820, h: 340, t: "Critères de réussite", tc: "grn", cls: "bx-grn", tf: 28, t0: 3600, items: ["Il ne voit que ses propres notes", "Les notes correspondent aux données enregistrées", "L'information est compréhensible", "Le parcours se fait sans difficulté majeure"] }) +
+        TB("sm", 940, 352, "Méthodes de validation", 7000) +
+        tiles({ x: 940, y: 368, w: 580, h: 307, cols: 2, gp: 12, tf: 22, center: true, t: 7200, gap: 220, items: [["Scénario"], ["Démonstration"], ["Prototypage"], ["Retour utilisateur"], ["Tests d'acceptation"], ["Utilisabilité"]] }) +
+        TB("txb red", 80, 730, "Sans utilisateurs réels : validation limitée, et le rapport doit le dire.", 9500),
+      an: "Une chaussure peut avoir la bonne pointure (vérifiée) et pourtant blesser le pied (non validée).", anT: 11500,
+      fr: ["La validation", "La validation vérifie que le logiciel répond vraiment au besoin. Un scénario décrit un acteur, un objectif et des étapes : l'étudiant s'authentifie, choisit le semestre et consulte ses notes. Les critères de réussite sont observables. Sans utilisateurs réels, la validation est limitée, et le rapport doit le dire."],
+      en: ["Validation", "Validation checks that the software really meets the need. A scenario describes an actor, a goal and steps: the student logs in, picks the semester and views their grades. Success criteria are observable. Without real users, validation is limited, and the report must say so."],
+      k: ["Validation = scénario + critères de réussite ; ne jamais inventer l'accord des utilisateurs.", "Validation = scenario + success criteria; never claim users approved when none took part."] },
+
+    /* 17 */ { id: "anomalies", dur: 18000, eb: "Étape 11", h: "Traiter une anomalie",
+      body: flow({ x: 80, y: 190, w: 1440, h: 80, t: 400, gap: 350, items: ["Détecter", "Enregistrer", "Reproduire", "Analyser\nla cause", "Gravité et\npriorité", "Corriger", "Réexécuter\nle test", ["Non-\nrégression", "bx-acc"]] }) +
+        card({ x: 80, y: 305, w: 900, h: 440, lw: 170, t: 3600, title: "Rapport d'anomalie BUG-01", dt: 500, sp: 10, pairs: [["Titre", "accès non autorisé à une page privée"], ["Exigence", "refuser un utilisateur non authentifié"], ["Attendu", "accès refusé"], ["Obtenu", "page accessible sans connexion", "txb red"], ["Version", "commit étudié"], ["Preuve", "capture d'écran, journal"]] }) +
+        tiles({ x: 1020, y: 305, w: 500, h: 270, cols: 1, tf: 28, t: 7800, gap: 900, items: [["Gravité", "les conséquences de l'anomalie", "bx-red"], ["Priorité", "l'urgence de la corriger", "bx-amb"]] }) +
+        chips({ x: 1020, y: 605, w: 500, t: 9800, cls: "bx-sup", items: ["GitHub Issues", "Jira", "Sentry", "SonarQube"] }),
+      an: "Chez le médecin : on note le symptôme, on le reproduit, on cherche la cause, on soigne, puis on contrôle.", anT: 11500,
+      fr: ["Les anomalies", "Une anomalie est un écart entre le comportement observé et le comportement attendu. On la détecte, l'enregistre, la reproduit, cherche sa cause, évalue sa gravité et sa priorité, la corrige, puis on relance le test et les tests de non-régression. La gravité mesure les conséquences ; la priorité, l'urgence."],
+      en: ["Anomalies", "An anomaly is a gap between observed and expected behaviour. You detect it, log it, reproduce it, find its cause, rate its severity and priority, fix it, then re-run the test and the regression tests. Severity measures consequences; priority measures urgency."],
+      k: ["Cycle en 8 étapes · gravité (conséquences) ≠ priorité (urgence).", "8-step cycle · severity (consequences) ≠ priority (urgency)."] },
+
+    /* 18 */ { id: "decision", dur: 21000, eb: "Étapes 12 à 14", h: "Risque résiduel, bilan et décision",
+      body: matrix({ x: 120, y: 205, cell: 66, t: 300, marks: [[4, 5, 900, 4200], [2, 5, 4400]] }) +
+        lines({ x: 500, y: 225, w: 360, t: 1200, dt: 1500, sp: 8, items: [["Avant : P = 4 · I = 5 → C = 20", "tx"], ["Après hachage et contrôle des accès : P = 2 · I = 5 → C = 10, modéré", "tx"], ["L'impact reste élevé : seule la probabilité baisse.", "txb acc"]] }) +
+        bars({ x: 920, y: 225, w: 600, t: 7000, dt: 800, gp: 96, items: [["Réussite Tr = 16 / 20", 80, "80 %"], ["Échec Te = 4 / 20", 20, "20 %"], ["Exigences couvertes Tc = 12 / 15", 80, "80 %"]] }) +
+        TB("sm", 80, 600, "Décision finale, fondée sur les preuves", 10500) +
+        tiles({ x: 80, y: 616, w: 1440, h: 136, cols: 4, tf: 26, center: true, t: 10700, gap: 300, items: [["Conforme", "et adapté"], ["Sous réserve", "de corrections", "", "ok@15000"], ["Non acceptable", "écarts importants"], ["Impossible de conclure", "preuves insuffisantes"]] }) +
+        TB("tx", 80, 790, "Exemple : 15 exigences, 12 vérifiées, 10 tests réussis sur 12, une anomalie de sécurité", 14000) +
+        TB("txb acc", 80, 832, "→ des corrections sont nécessaires avant de conclure à la conformité.", 15200),
+      fr: ["Risque résiduel et décision finale", "Après correction, on réévalue le risque : avec un hachage adapté, P passe de 4 à 2, mais l'impact reste 5, donc la criticité tombe de 20 à 10. Le bilan calcule les taux de réussite, d'échec et de couverture des exigences. La décision finale se fonde sur les preuves : conforme, sous réserve de corrections, non acceptable, ou impossible de conclure."],
+      en: ["Residual risk and final decision", "After a fix, the risk is re-assessed: with proper hashing, P drops from 4 to 2 but the impact stays 5, so criticality falls from 20 to 10. The report computes pass, failure and requirement-coverage rates. The final decision rests on evidence: compliant, subject to fixes, not acceptable, or unable to conclude."],
+      k: ["Risque résiduel : P baisse, I reste · Tr, Te, Tc · 4 décisions fondées sur les preuves.", "Residual risk: P drops, I stays · Tr, Te, Tc · 4 evidence-based decisions."] },
+
+    /* 19 */ { id: "quiz", dur: 31000, eb: "Testez-vous", h: "Six questions du cours", quiz: [
+        ["« Are we building the right product? » : vérification ou validation ?", "Validation : les besoins des utilisateurs."],
+        ["P = 3 et I = 5 : quelle criticité, quel niveau ?", "C = 15 : risque élevé."],
+        ["Âge autorisé 18–30 : quelles valeurs limites tester ?", "17, 18, 19, 29, 30 et 31."],
+        ["Le compte est débité deux fois : risque, défaut ou anomalie ?", "Anomalie : comportement observé ≠ attendu."],
+        ["« Le système doit être rapide » : qu'est-ce qui ne va pas ?", "Non vérifiable : aucun critère mesurable."],
+        ["Lire le code sans l'exécuter : quelle méthode ?", "L'inspection (ou l'analyse statique)."]],
+      fr: ["Testez-vous", "Pour finir, testez-vous avec six questions tirées du cours. Trouvez la réponse avant qu'elle n'apparaisse."],
+      en: ["Test yourself", "To finish, test yourself with six questions from the course. Find the answer before it appears."],
+      k: ["Six bonnes réponses : vous êtes prêt pour le lundi 4 janvier.", "Six right answers: you are ready for Monday 4 January."] }
+  ];
+
+  /* ---------------- build the scenes from SC ---------------- */
+  var stage = document.getElementById("stage");
+  var playover = document.getElementById("playover");
+  SC.forEach(function (s) {
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "scene");
+    svg.setAttribute("viewBox", "0 0 1600 900");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", s.fr[0]);
+    svg.setAttribute("data-dur", String(s.dur));
+    var head = s.hero ? "" : TB("eb", 80, 82, s.eb, 0) + TB("h", 80, 146, s.h, 150);
+    svg.innerHTML = head + (s.quiz ? quiz(s.quiz) : s.body) + (s.an ? an(s.an, s.anT || Math.round(s.dur * 0.55)) : "");
+    stage.insertBefore(svg, playover);
+  });
+  var DATA = SC.map(function (s) { return { fr: s.fr, en: s.en }; });
+  var KEYS = SC.map(function (s) { return s.k; });
+
+  /* ---------------- timeline engine ---------------- */
+  var scenes = Array.prototype.slice.call(stage.querySelectorAll(".scene"));
+  var durs = scenes.map(function (s) { return +s.getAttribute("data-dur"); });
+  var idx = 0, t = 0, playing = false, last = 0, lang = "fr", narr = false, speaking = false, speakId = 0, heldSince = 0, started = false, speed = 1;
+
+  function adds(e) {
+    if (e._adds) return e._adds;
+    var raw = e.getAttribute("data-add") || "";
+    e._adds = raw.split(",").map(function (s) { return s.trim(); }).filter(Boolean).map(function (s) {
+      var rm = s.charAt(0) === "-"; var parts = (rm ? s.slice(1) : s).split("@");
+      return { c: parts[0], ms: +parts[1], add: !rm };
+    }).sort(function (a, b) { return a.ms - b.ms; });
+    return e._adds;
+  }
+  function apply(scene, time) {
+    var els = scene._els || (scene._els = Array.prototype.slice.call(scene.querySelectorAll("[data-t],[data-add]")));
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (e.hasAttribute("data-t")) {
+        e.classList.toggle("on", time >= +e.getAttribute("data-t"));
+        if (e.hasAttribute("data-out")) e.classList.toggle("off", time >= +e.getAttribute("data-out"));
+      }
+      var a = adds(e);
+      if (a.length) {
+        var st = {};
+        for (var j = 0; j < a.length; j++) { if (!(a[j].c in st)) st[a[j].c] = false; if (time >= a[j].ms) st[a[j].c] = a[j].add; }
+        for (var c in st) e.classList.toggle(c, st[c]);
+      }
+    }
+  }
+
+  /* ---------------- UI ---------------- */
+  var progress = document.getElementById("progress");
+  var fills = durs.map(function (d, k) {
+    var s = document.createElement("div"); s.className = "s"; s.style.flexGrow = String(d);
+    var i = document.createElement("i"); s.appendChild(i); progress.appendChild(s);
+    s.addEventListener("click", function (ev) {
+      var r = s.getBoundingClientRect(); var f = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+      go(k, f * durs[k]);
+    });
+    return i;
+  });
+  var chapList = document.getElementById("chapList");
+  var CH = (typeof CHAPS !== "undefined" ? CHAPS : [[1, "", ""]]).map(function (c, j, a) {
+    return { from: c[0] - 1, to: (j + 1 < a.length ? a[j + 1][0] - 1 : DATA.length) - 1, fr: c[1], en: c[2] };
+  });
+  function chapOf(k) { for (var j = CH.length - 1; j >= 0; j--) if (k >= CH[j].from) return j; return 0; }
+  var chapHeads = [], chapRanges = [], chapBtns = [];
+  CH.forEach(function (c, j) {
+    var g = document.createElement("div"); g.className = "chgrp";
+    var h = document.createElement("h3"); var rg = document.createElement("p"); rg.className = "rg";
+    var ol = document.createElement("ol");
+    g.appendChild(h); g.appendChild(rg); g.appendChild(ol); chapList.appendChild(g);
+    chapHeads.push(h); chapRanges.push(rg);
+    for (var k = c.from; k <= c.to; k++) (function (k) {
+      var li = document.createElement("li"); var b = document.createElement("button"); b.type = "button";
+      b.addEventListener("click", function () { go(k, 0); setPlaying(true); stage.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+      li.appendChild(b); ol.appendChild(li); chapBtns[k] = b;
+    })(k);
+    if (j > 0 && fills[c.from]) fills[c.from].parentNode.classList.add("chs");
+  });
+
+  function renderText() {
+    var u = UI[lang];
+    var cj = chapOf(idx), fr = lang === "fr";
+    document.getElementById("capChap").textContent = (fr ? "Chapitre " : "Chapter ") + (cj + 1) + " · " + CH[cj][lang] + " · " + u.scene + " " + (idx + 1);
+    CH.forEach(function (c, j) {
+      chapHeads[j].textContent = (fr ? "Chapitre " : "Chapter ") + (j + 1) + " · " + c[lang];
+      chapRanges[j].textContent = c.from === c.to ? u.scene + " " + (c.from + 1) : (fr ? "Scènes " : "Scenes ") + (c.from + 1) + (fr ? " à " : " to ") + (c.to + 1);
+    });
+    document.getElementById("capTitle").textContent = DATA[idx][lang][0];
+    document.getElementById("capText").textContent = DATA[idx][lang][1];
+    var key = KEYS[idx];
+    document.getElementById("capKeyLabel").textContent = u.key;
+    document.getElementById("capKey").textContent = key ? key[lang === "fr" ? 0 : 1] : "";
+    document.getElementById("narrLabel").textContent = u.narr;
+    document.getElementById("chapTitle").textContent = u.chapters;
+    document.getElementById("playoverLabel").textContent = u.over;
+    document.getElementById("pageLede").textContent = u.lede;
+    document.getElementById("note").textContent = u.note;
+    document.documentElement.lang = lang;
+    chapBtns.forEach(function (b, k) {
+      b.innerHTML = "";
+      var n = document.createElement("span"); n.className = "n"; n.textContent = u.scene + " " + (k + 1);
+      var tt = document.createElement("span"); tt.className = "t"; tt.textContent = DATA[k][lang][0];
+      var c = document.createElement("span"); c.className = "c"; c.textContent = KEYS[k][lang === "fr" ? 0 : 1];
+      b.appendChild(n); b.appendChild(tt); b.appendChild(c);
+      b.classList.toggle("cur", k === idx);
+    });
+    fills.forEach(function (f, k) { f.parentNode.title = DATA[k][lang][0]; });
+    updateControls();
+  }
+  function updateControls() {
+    var u = UI[lang];
+    var atEnd = idx === scenes.length - 1 && t >= durs[idx] && !playing;
+    document.getElementById("playLabel").textContent = playing ? u.pause : (atEnd && started ? u.replay : u.play);
+    document.getElementById("playIcon").innerHTML = playing ? '<path d="M4 2h3v12H4zM9 2h3v12H9z"/>' : '<path d="M4 2.5v11l9-5.5z"/>';
+    document.getElementById("counter").textContent = (idx + 1) + " / " + scenes.length;
+    document.getElementById("langFr").setAttribute("aria-pressed", String(lang === "fr"));
+    document.getElementById("langEn").setAttribute("aria-pressed", String(lang === "en"));
+    document.getElementById("narr").setAttribute("aria-pressed", String(narr));
+    playover.hidden = started;
+  }
+  function updateProgress() {
+    fills.forEach(function (f, k) { f.style.width = (k < idx ? 100 : k > idx ? 0 : Math.min(100, t / durs[k] * 100)) + "%"; });
+    progress.setAttribute("aria-valuetext", (idx + 1) + " / " + scenes.length);
+  }
+
+  /* ---------------- narration: the browser's speech synthesis ---------------- */
+  function canSpeak() { try { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined"; } catch (e) { return false; } }
+  function stopSpeech() {
+    speakId++; speaking = false;
+    try { if (canSpeak()) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  function speak() {
+    if (!narr || !canSpeak()) return;
+    stopSpeech();
+    var my = speakId;
+    speaking = true; heldSince = 0;
+    try {
+      var utt = new SpeechSynthesisUtterance(DATA[idx][lang][1]);
+      utt.lang = lang === "fr" ? "fr-FR" : "en-US";
+      var voices = window.speechSynthesis.getVoices() || [];
+      var v = voices.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(lang) === 0; })[0];
+      if (v) utt.voice = v;
+      utt.rate = 1.02 * speed;
+      utt.onend = utt.onerror = function () { if (my === speakId) speaking = false; };
+      window.speechSynthesis.speak(utt);
+    } catch (e) { speaking = false; }
+  }
+
+  /* ---------------- navigation ---------------- */
+  function show(i, time) {
+    scenes.forEach(function (s, k) { s.classList.toggle("active", k === i); });
+    stage.classList.add("instant");
+    apply(scenes[i], time);
+    void stage.offsetWidth;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove("instant"); }); });
+  }
+  function go(i, time) {
+    idx = Math.max(0, Math.min(scenes.length - 1, i));
+    t = time || 0;
+    started = true;
+    show(idx, 0);
+    if (t > 0) apply(scenes[idx], t);
+    stopSpeech();
+    if (playing) speak();
+    renderText(); updateProgress();
+  }
+  function setPlaying(p) {
+    if (p && idx === scenes.length - 1 && t >= durs[idx]) { playing = true; go(0, 0); return; }
+    if (p && !started) { started = true; playing = true; go(0, 0); return; }
+    playing = p; started = true;
+    if (!p) stopSpeech(); else if (narr && t < durs[idx]) speak();
+    last = performance.now();
+    updateControls();
+  }
+  function loop(now) {
+    var dt = Math.min(100, now - last) * speed; last = now;
+    if (playing) {
+      t += dt;
+      if (t >= durs[idx]) {
+        if (narr && speaking) {
+          t = durs[idx];
+          heldSince += dt;
+          if (heldSince > 25000) speaking = false;
+        } else if (idx < scenes.length - 1) {
+          go(idx + 1, 0);
+        } else {
+          t = durs[idx]; playing = false; stopSpeech(); updateControls();
+        }
+      }
+      apply(scenes[idx], t);
+      updateProgress();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------------- wiring ---------------- */
+  document.getElementById("play").addEventListener("click", function () { setPlaying(!playing); });
+  playover.addEventListener("click", function () { started = true; playing = true; go(0, 0); });
+  document.getElementById("prev").addEventListener("click", function () { go(t > 1500 ? idx : idx - 1, 0); });
+  document.getElementById("next").addEventListener("click", function () { if (idx < scenes.length - 1) go(idx + 1, 0); });
+  document.getElementById("langFr").addEventListener("click", function () { lang = "fr"; renderText(); if (playing && narr) speak(); });
+  document.getElementById("langEn").addEventListener("click", function () { lang = "en"; renderText(); if (playing && narr) speak(); });
+  [["sp75", 0.75], ["sp100", 1], ["sp125", 1.25]].forEach(function (s) {
+    document.getElementById(s[0]).addEventListener("click", function () {
+      speed = s[1];
+      ["sp75", "sp100", "sp125"].forEach(function (id) { document.getElementById(id).setAttribute("aria-pressed", String(id === s[0])); });
+      if (playing && narr) speak();
+    });
+  });
+  document.getElementById("narr").addEventListener("click", function () {
+    if (!canSpeak()) { document.getElementById("note").textContent = UI[lang].noVoice; return; }
+    narr = !narr;
+    if (narr && playing) speak(); else stopSpeech();
+    updateControls();
+  });
+  progress.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); if (idx < scenes.length - 1) go(idx + 1, 0); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1, 0); }
+  });
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.key === " " && tag !== "BUTTON") { e.preventDefault(); setPlaying(!playing); }
+    else if (e.key === "ArrowRight" && e.target !== progress) { if (idx < scenes.length - 1) go(idx + 1, 0); }
+    else if (e.key === "ArrowLeft" && e.target !== progress) { go(idx - 1, 0); }
+  });
+  try { if (canSpeak()) window.speechSynthesis.getVoices(); } catch (e) {}
+
+  /* at rest: the title scene is fully drawn, waiting for Play */
+  scenes[0].classList.add("active");
+  stage.classList.add("instant");
+  t = durs[0];
+  apply(scenes[0], t);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove("instant"); }); });
+  renderText(); updateProgress();
+  last = performance.now();
+  requestAnimationFrame(loop);
+  window.explainer = { go: go, count: scenes.length };
+
+}
+</script>
+</body>
+</html>

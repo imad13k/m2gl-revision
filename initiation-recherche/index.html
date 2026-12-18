@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GL 342 Initiation à la recherche</title>
+<meta name="claude:search" content="Explication animée en français du module Initiation à la recherche (GL 342) : démarche scientifique, problématique, bibliographie IEEE et APA, plagiat, méthodes quantitatives et qualitatives, protocole, rédaction, mémoire et soutenance, en 17 scènes avec sous-titres FR/EN, voix off du navigateur et quiz. Ressemble à une courte vidéo de révision sur papier ligné avec surligneur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Code+Pro:wght@500;600&display=swap">
+<style>
+/* Layout: a 16:9 stage where each scene builds itself on a timeline, transport controls and a bilingual transcript underneath. */
+:root{color-scheme:light;--page:#ffffff;--paper:#fbfbf6;--grid:#e4e7f0;--line:#26304f;--ink:#101a3a;--muted:#4f5875;--card:#ffffff;--code:#f3f4f9;--accent:#1d3fc4;--accent-soft:#fff0a0;--sup:#0e6a75;--sup-soft:#d7eef0;--amber:#9a6200;--amber-soft:#fbecca;--red:#bf2d27;--red-soft:#f9dcda;--green:#12704a;--green-soft:#d5eee1;--an:#eef1fb;--btn:#ffd60a;--btn-ink:#101a3a;--hi:#ffd60a;--f-display:"Source Serif 4",Georgia,serif;--f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;--f-mono:"Source Code Pro",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){color-scheme:dark;--page:#0c1230;--paper:#111a3f;--grid:#1f2b5c;--line:#c9d0ea;--ink:#eef1fb;--muted:#a3acc9;--card:#17224d;--code:#131d45;--accent:#a9b8ff;--accent-soft:#4a4012;--sup:#6fd0d8;--sup-soft:#10373d;--amber:#f2b53f;--amber-soft:#3b2e12;--red:#ff7b72;--red-soft:#4a1f1f;--green:#52c98f;--green-soft:#143a2a;--an:#1a2550;--btn:#ffd60a;--btn-ink:#101a3a;--hi:#8a7300}}
+:root[data-theme=dark]{color-scheme:dark;--page:#0c1230;--paper:#111a3f;--grid:#1f2b5c;--line:#c9d0ea;--ink:#eef1fb;--muted:#a3acc9;--card:#17224d;--code:#131d45;--accent:#a9b8ff;--accent-soft:#4a4012;--sup:#6fd0d8;--sup-soft:#10373d;--amber:#f2b53f;--amber-soft:#3b2e12;--red:#ff7b72;--red-soft:#4a1f1f;--green:#52c98f;--green-soft:#143a2a;--an:#1a2550;--btn:#ffd60a;--btn-ink:#101a3a;--hi:#8a7300}
+.hi{fill:var(--hi)}.tg1{fill:var(--card);stroke:var(--line);stroke-width:2}.tg2{fill:var(--accent-soft);stroke:var(--line);stroke-width:2}.shot{fill:var(--accent)}
+
+*{box-sizing:border-box;min-width:0}
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; overflow-x: clip; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 28px 16px 56px; display: grid; gap: 18px; }
+header.top { display: grid; gap: 6px; }
+.eyebrow { font: 600 15px var(--f-body); color: var(--accent); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6vw, 50px); line-height: 1.05; margin: 0; text-wrap: balance; color: var(--ink); }
+.lede { margin: 0; color: var(--muted); max-width: 70ch; font-size: 17px; }
+
+/* ---------- stage ---------- */
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; border: 1px solid var(--grid); background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px); background-size: 100% 4.444%; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.scene.active { display: block; }
+
+/* SVG typography */
+.h    { font: 700 54px var(--f-display); fill: var(--ink); }
+.hero { font: 700 96px var(--f-display); fill: var(--ink); }
+.eb   { font: 600 22px var(--f-body); fill: var(--accent); }
+.sub  { font: 500 30px var(--f-body); fill: var(--muted); }
+.tx   { font: 400 25px var(--f-body); fill: var(--ink); }
+.txb  { font: 600 25px var(--f-body); fill: var(--ink); }
+.sm   { font: 400 21px var(--f-body); fill: var(--muted); }
+.fl   { font: 500 21px var(--f-body); fill: var(--ink); }
+.td   { font: 400 22px var(--f-body); fill: var(--ink); }
+.tdb  { font: 600 22px var(--f-body); fill: var(--ink); }
+.ans  { font: 600 22px var(--f-body); fill: var(--green); }
+.it   { font-style: italic; }
+.mono { font: 500 21px var(--f-mono); fill: var(--ink); }
+.mt   { font: 600 24px var(--f-mono); fill: var(--ink); }
+.big  { font: 700 72px var(--f-display); fill: var(--accent); }
+.tile-t { font: 700 30px var(--f-display); fill: var(--ink); }
+.mval { font: 600 30px var(--f-mono); fill: var(--ink); }
+.acc  { fill: var(--accent); }
+.sup  { fill: var(--sup); }
+.amb  { fill: var(--amber); }
+.red  { fill: var(--red); }
+.grn  { fill: var(--green); }
+.mut  { fill: var(--muted); }
+.mid  { text-anchor: middle; }
+.end  { text-anchor: end; }
+
+.bx   { fill: var(--card); stroke: var(--line); stroke-width: 2; }
+.bx-acc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
+.bx-sup { fill: var(--sup-soft); stroke: var(--sup); stroke-width: 2.5; }
+.bx-amb { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 2.5; }
+.bx-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 2.5; }
+.bx-grn { fill: var(--green-soft); stroke: var(--green); stroke-width: 2.5; }
+.bx-dash { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 10 8; }
+.bx-code { fill: var(--code); stroke: var(--line); stroke-width: 2; }
+.bx-an { fill: var(--an); stroke: none; }
+.m-l { fill: var(--green-soft); stroke: var(--green); stroke-width: 1.5; }
+.m-m { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 1.5; }
+.m-h { fill: var(--red-soft); stroke: var(--red); stroke-width: 1.5; }
+.ring { fill: none; stroke: var(--accent); stroke-width: 7; }
+.track { fill: var(--grid); }
+.fill { fill: var(--accent); }
+.dot { fill: var(--accent); }
+.sep  { stroke: var(--line); stroke-width: 2; }
+.sep2 { stroke: var(--grid); stroke-width: 2; }
+.ln   { stroke: var(--ink); stroke-width: 2.5; fill: none; }
+.ln-acc { stroke: var(--accent); stroke-width: 4; fill: none; }
+.ln-sup { stroke: var(--sup); stroke-width: 4; fill: none; }
+.ln-red { stroke: var(--red); stroke-width: 4; fill: none; stroke-linecap: round; }
+.ln-dash { stroke: var(--ink); stroke-width: 2.5; fill: none; stroke-dasharray: 9 7; }
+.mk-open { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.mk-acc { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+.mk-sup { fill: none; stroke: var(--sup); stroke-width: 3; stroke-linejoin: round; }
+
+/* Motion: every timed element (.b) rests hidden and eases in when the timeline adds .on */
+.b { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.b.on { opacity: 1; transform: none; }
+.b.pop { transform: scale(.85); transform-box: fill-box; transform-origin: center; }
+.b.pop.on { transform: none; }
+.b.fade { transform: none; }
+.b.grow { opacity: 1; transform: scaleX(0); transform-box: fill-box; transform-origin: left center; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.b.grow.on { transform: none; }
+.b.draw { opacity: 1; transform: none; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s ease; }
+.b.draw.on { stroke-dashoffset: 0; }
+.off, .b.off { opacity: 0 !important; transition: opacity .45s ease !important; }
+.dim { opacity: .25 !important; }
+.hl > rect, .hl > path { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 4; }
+.ok > rect, .ok > path { fill: var(--green-soft); stroke: var(--green); stroke-width: 4; }
+.bad > rect, .bad > path { fill: var(--red-soft); stroke: var(--red); stroke-width: 4; }
+.instant *, .instant { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .b, .b.draw, .b.grow, .off { transition: none !important; } }
+
+/* big play overlay */
+.playover { position: absolute; inset: 0; display: grid; place-items: center; background: transparent; border: 0; cursor: pointer; padding: 0; }
+.playover span { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 14px 18px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font: 600 17px var(--f-body); box-shadow: 0 10px 30px rgba(0, 0, 0, .22); margin-top: 46%; }
+.playover:focus-visible span { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- controls ---------- */
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--grid); background: var(--card); color: var(--ink); font: 500 15px var(--f-body); cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn.primary { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); min-width: 110px; }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.btn svg { width: 16px; height: 16px; fill: currentColor; }
+.counter { font: 500 14px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.spacer { flex: 1 1 auto; }
+.seg { display: inline-flex; border: 1px solid var(--grid); border-radius: 10px; overflow: hidden; }
+.seg .btn { border: 0; border-radius: 0; min-width: 48px; }
+.progress { display: flex; gap: 3px; height: 10px; cursor: pointer; }
+.progress .s { position: relative; flex: 1 1 0; background: var(--grid); border-radius: 3px; overflow: hidden; }
+.progress .s i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); }
+.progress:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.caption { background: var(--card); border: 1px solid var(--grid); border-radius: 12px; padding: 16px 20px; display: grid; gap: 6px; min-height: 120px; }
+.caption .cc { margin: 0; font: 600 13px var(--f-body); color: var(--accent); }
+.chgrp { margin: 0 0 22px; }
+.chgrp h3 { font: 700 19px var(--f-display); margin: 0 0 4px; }
+.chgrp .rg { font: 500 14px var(--f-body); color: var(--muted); margin: 0 0 10px; }
+.progress .s.chs { margin-left: 8px; }
+.caption .ct { font: 700 21px var(--f-display); margin: 0; }
+.caption p { margin: 0; max-width: 76ch; }
+.caption .key { margin-top: 8px; padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); color: var(--ink); font-weight: 500; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.caption .key span:first-child { font: 700 13px var(--f-body); color: var(--accent); }
+
+/* ---------- chapters ---------- */
+.chapters h2 { font: 700 24px var(--f-display); margin: 18px 0 10px; }
+.chapters ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; }
+.chapters li button { width: 100%; height: 100%; text-align: left; display: grid; gap: 4px; align-content: start; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--grid); background: var(--card); color: var(--ink); cursor: pointer; font: inherit; }
+.chapters li button:hover { border-color: var(--accent); }
+.chapters li button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chapters li button.cur { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.chapters .n { font: 600 13px var(--f-body); color: var(--accent); }
+.chapters .t { font: 600 16px var(--f-body); }
+.chapters .c { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.note { font-size: 14px; color: var(--muted); margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Master 2 Génie logiciel · GL 342 · examen lundi 4 janvier 2027, 10 h 45</span>
+    <h1>Initiation à la recherche : de la question au mémoire</h1>
+    <p class="lede" id="pageLede"></p>
+  </header>
+
+  <div class="stage" id="stage">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-open"/></marker>
+        <marker id="arrA" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-acc"/></marker>
+        <marker id="arrS" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-sup"/></marker>
+      </defs>
+    </svg>
+    <button class="playover" id="playover" type="button" aria-label="Lancer l'explication"><span><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><b id="playoverLabel">Lancer l'explication · 5 min</b></span></button>
+  </div>
+
+  <div class="progress" id="progress" role="slider" aria-label="Progression" tabindex="0"></div>
+  <div class="controls">
+    <button class="btn" id="prev" type="button" aria-label="Scène précédente"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2.5v11L6 8z"/></svg></button>
+    <button class="btn primary" id="play" type="button"><svg viewBox="0 0 16 16" id="playIcon"><path d="M4 2.5v11l9-5.5z"/></svg><span id="playLabel">Lecture</span></button>
+    <button class="btn" id="next" type="button" aria-label="Scène suivante"><svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2.5v11L10 8z"/></svg></button>
+    <span class="counter" id="counter"></span>
+    <span class="spacer"></span>
+    <button class="btn" id="narr" type="button" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2zM11 5.5a3.5 3.5 0 0 1 0 5l-.8-.8a2.4 2.4 0 0 0 0-3.4zM12.6 3.9a5.8 5.8 0 0 1 0 8.2l-.8-.8a4.7 4.7 0 0 0 0-6.6z"/></svg><span id="narrLabel">Voix off</span></button>
+    <div class="seg" role="group" aria-label="Vitesse">
+      <button class="btn" id="sp75" type="button" aria-pressed="false">0.75×</button>
+      <button class="btn" id="sp100" type="button" aria-pressed="true">1×</button>
+      <button class="btn" id="sp125" type="button" aria-pressed="false">1.25×</button>
+    </div>
+    <div class="seg" role="group" aria-label="Langue des sous-titres">
+      <button class="btn" id="langFr" type="button" aria-pressed="true">FR</button>
+      <button class="btn" id="langEn" type="button" aria-pressed="false">EN</button>
+    </div>
+  </div>
+
+  <section class="caption" aria-live="polite">
+    <p class="cc" id="capChap"></p>
+    <p class="ct" id="capTitle"></p>
+    <p id="capText"></p>
+    <p class="key"><span id="capKeyLabel">À retenir</span><span id="capKey"></span></p>
+  </section>
+
+  <section class="chapters">
+    <h2 id="chapTitle">Chapitres</h2>
+    <div id="chapList"></div>
+    <p class="note" id="note"></p>
+  </section>
+</div>
+
+<script>
+{
+  /* ---------- SVG builders: every scene is assembled from these small blocks ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  var FS = { tx: 25, txb: 25, sm: 21, mono: 21, mt: 24, "tile-t": 30, td: 22, tdb: 22, ans: 22, fl: 21 };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function wrap(s, px, fs, k) {
+    var max = Math.max(5, Math.floor(px / (fs * (k || 0.53)))), out = [], cur = "";
+    String(s).replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").split(" ").forEach(function (w) {
+      if (!cur) cur = w; else if ((cur + " " + w).length <= max) cur += " " + w; else { out.push(cur); cur = w; }
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function fsOf(cls) { return FS[cls.split(" ")[0]] || 25; }
+  /* plain text / timed text / group / rect */
+  function T(cls, x, y, s, st) { return '<text class="' + cls + '" x="' + x + '" y="' + y + '"' + (st ? ' style="' + st + '"' : "") + ">" + esc(s) + "</text>"; }
+  function at(o) { o = o || {}; return (o.out != null ? ' data-out="' + o.out + '"' : "") + (o.add ? ' data-add="' + o.add + '"' : ""); }
+  function TB(cls, x, y, s, t, o) { o = o || {}; return '<text class="' + cls + " b" + (o.k ? " " + o.k : "") + '" data-t="' + t + '"' + at(o) + ' x="' + x + '" y="' + y + '"' + (o.st ? ' style="' + o.st + '"' : "") + ">" + esc(s) + "</text>"; }
+  function G(t, inner, o) { o = o || {}; return '<g class="b' + (o.k ? " " + o.k : "") + '" data-t="' + t + '"' + at(o) + ">" + inner + "</g>"; }
+  function R(x, y, w, h, cls, rx) { return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx == null ? 8 : rx) + '"/>'; }
+  function P(d, cls, mk) { return '<path class="' + cls + '" d="' + d + '"' + (mk ? ' marker-end="url(#' + mk + ')"' : "") + "/>"; }
+  /* multi-line text, wrapped to px */
+  function ML(cls, x, y, s, px, lh, st) {
+    var fs = fsOf(cls), k = cls.indexOf("mono") === 0 ? 0.6 : 0.53;
+    if (st && /font-size:(\d+)/.test(st)) fs = +RegExp.$1;
+    return wrap(s, px, fs, k).map(function (l, i) { return T(cls, x, y + i * (lh || fs * 1.3), l, st); }).join("");
+  }
+  function nLines(s, px, fs) { return wrap(s, px, fs).length; }
+
+  /* tiles: a grid of cards [title, sub, cls, data-add] */
+  function tiles(o) {
+    var n = o.items.length, c = o.cols || n, r = Math.ceil(n / c), gp = o.gp == null ? 18 : o.gp;
+    var cw = (o.w - (c - 1) * gp) / c, ch = (o.h - (r - 1) * gp) / r, tf = o.tf || 30, s = "";
+    o.items.forEach(function (it, i) {
+      var x = o.x + (i % c) * (cw + gp), y = o.y + Math.floor(i / c) * (ch + gp);
+      var subN = it[1] ? nLines(it[1], cw - 40, 21) : 0;
+      var blockH = tf + (subN ? 12 + subN * 27 : 0);
+      var ty = o.top ? y + tf + 14 : y + (ch - blockH) / 2 + tf * 0.8;
+      var cx = o.center ? x + cw / 2 : x + 20, mid = o.center ? " mid" : "";
+      var inner = R(x, y, cw, ch, it[2] || o.cls || "bx", 10) + T("tile-t" + mid, cx, ty, it[0], tf !== 30 ? "font-size:" + tf + "px" : "");
+      if (it[1]) inner += ML("sm" + mid, cx, ty + 34, it[1], cw - 40, 27);
+      s += G((o.t || 0) + i * (o.gap == null ? 220 : o.gap), inner, { k: o.k || "pop", add: it[3] });
+    });
+    return s;
+  }
+  /* flow: a row of chevrons ["label\nline2", cls, data-add] */
+  function flow(o) {
+    var n = o.items.length, gp = 10, cw = (o.w - (n - 1) * gp) / n, h = o.h || 72, y = o.y, tip = 18, s = "";
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it];
+      var x = o.x + i * (cw + gp);
+      var d = "M" + x + " " + y + "H" + (x + cw - tip) + "L" + (x + cw) + " " + (y + h / 2) + "L" + (x + cw - tip) + " " + (y + h) + "H" + x + (i ? "L" + (x + tip) + " " + (y + h / 2) : "") + "Z";
+      var ls = it[0].split("\n"), mx = Math.max.apply(null, ls.map(function (l) { return l.length; }));
+      var fs = Math.min(o.fs || 21, Math.floor((cw - tip * 2 - 6) / (mx * 0.55)));
+      var cx = (x + (i ? tip : 0) + x + cw - tip) / 2, y0 = y + h / 2 - (ls.length - 1) * fs * 0.6 + fs * 0.36;
+      var inner = P(d, it[1] || o.cls || "bx") + ls.map(function (l, j) { return T("fl mid", cx, y0 + j * fs * 1.2, l, "font-size:" + fs + "px"); }).join("");
+      s += G((o.t || 0) + i * (o.gap == null ? 300 : o.gap), inner, { add: it[2] });
+    });
+    return s;
+  }
+  /* panel: a card with a title, optional lead lines, then bullet items revealed one by one */
+  function panel(o) {
+    var q = o.q || [], inner = R(o.x, o.y, o.w, o.h, o.cls || "bx", 12) + T("tile-t" + (o.tc ? " " + o.tc : ""), o.x + 28, o.y + 52, o.t, o.tf ? "font-size:" + o.tf + "px" : "");
+    q.forEach(function (l, i) { inner += T("tx it", o.x + 28, o.y + 96 + i * 32, l); });
+    var s = G(o.t0 || 0, inner), y = o.y + (q.length ? 120 + q.length * 32 : 104), lh = 31;
+    o.items.forEach(function (it, i) {
+      var cls = "tx", txt = it;
+      if (Array.isArray(it)) { txt = it[0]; cls = it[1]; }
+      var ls = wrap(txt, o.w - 84, fsOf(cls));
+      s += G((o.t0 || 0) + 600 + i * (o.gap || 550), '<circle class="dot" cx="' + (o.x + 38) + '" cy="' + (y - 8) + '" r="5"/>' + ls.map(function (l, j) { return T(cls, o.x + 56, y + j * lh, l); }).join(""));
+      y += ls.length * lh + 13;
+    });
+    return s;
+  }
+  /* chain: vertical boxes linked by arrows [label, value, cls, add] */
+  function chain(o) {
+    var s = "", y = o.y, bh = o.bh || 62, sp = o.sp || 26, lw = o.lw || 220, dt = o.dt || 700;
+    o.items.forEach(function (it, i) {
+      var inner = R(o.x, y, o.w, bh, it[2] || "bx", 8) + T("mt acc", o.x + 20, y + bh / 2 + 8, it[0]) + T("tx", o.x + lw, y + bh / 2 + 9, it[1]);
+      s += G(o.t + i * dt, inner, { add: it[3] });
+      if (i < o.items.length - 1) s += G(o.t + i * dt + 350, P("M" + (o.x + 60) + " " + (y + bh) + "V" + (y + bh + sp - 3), "ln", "arr"), { k: "fade" });
+      y += bh + sp;
+    });
+    return s;
+  }
+  /* hchain: horizontal boxes linked by arrows [label, text, cls] */
+  function hchain(o) {
+    var n = o.items.length, ag = o.ag || 64, bw = (o.w - (n - 1) * ag) / n, s = "", dt = o.dt || 900;
+    o.items.forEach(function (it, i) {
+      var x = o.x + i * (bw + ag);
+      var inner = R(x, o.y, bw, o.h, it[2] || "bx", 10) + T("sm acc", x + 22, o.y + 38, it[0]) + ML("txb", x + 22, o.y + 78, it[1], bw - 44, 32);
+      s += G(o.t + i * dt, inner, { k: "pop" });
+      if (i < n - 1) s += G(o.t + i * dt + 450, P("M" + (x + bw + 8) + " " + (o.y + o.h / 2) + "H" + (x + bw + ag - 10), "ln", "arr"), { k: "fade" });
+    });
+    return s;
+  }
+  /* rows: a table; cells are text or [text, cls]; a row can be {c:[...], k:'bx-acc', add:''} */
+  function rows(o) {
+    var s = "", rh = o.rh || 58, y = o.y, W = o.cols.reduce(function (a, b) { return a + b; }, 0), dt = o.dt || 650;
+    if (o.head) {
+      var x = o.x, h = "";
+      o.head.forEach(function (c, i) { h += T("sm", x + 16, y + 24, c); x += o.cols[i]; });
+      s += G(o.t, h, { k: "fade" }); y += 38;
+    }
+    o.rows.forEach(function (r, ri) {
+      var cells = Array.isArray(r) ? r : r.c, x = o.x, inner = R(o.x, y, W, rh, (!Array.isArray(r) && r.k) || "bx", 6);
+      cells.forEach(function (c, ci) {
+        var txt = Array.isArray(c) ? c[0] : c, cls = Array.isArray(c) ? c[1] : (ci === 0 ? "tdb" : "td");
+        var ls = wrap(txt, o.cols[ci] - 30, 22), y0 = y + rh / 2 - (ls.length - 1) * 14 + 8;
+        ls.forEach(function (l, j) { inner += T(cls, x + 16, y0 + j * 28, l); });
+        if (ci) inner += '<line class="sep2" x1="' + x + '" y1="' + (y + 8) + '" x2="' + x + '" y2="' + (y + rh - 8) + '"/>';
+        x += o.cols[ci];
+      });
+      s += G(o.t + 300 + ri * dt, inner, { add: !Array.isArray(r) ? r.add : null });
+      y += rh + (o.rg == null ? 10 : o.rg);
+    });
+    return s;
+  }
+  /* fix: a vague statement crossed out, then its precise rewrite */
+  function fix(o) {
+    var bl = wrap(o.bad, o.w - 48, 25), gl = wrap(o.good, o.w - 48, 25), bh = 36 + bl.length * 32, gh = 36 + gl.length * 32, gy = o.y + bh + 40, s = "";
+    s += G(o.t, R(o.x, o.y, o.w, bh, "bx-red", 8) + bl.map(function (l, i) { return T("tx", o.x + 24, o.y + 42 + i * 32, l); }).join(""));
+    s += '<line class="ln-red b draw" pathLength="1" data-t="' + (o.t + 1600) + '" x1="' + (o.x + 16) + '" y1="' + (o.y + 34) + '" x2="' + (o.x + Math.min(o.w - 16, 30 + bl[0].length * 13.4)) + '" y2="' + (o.y + 34) + '"/>';
+    if (o.why) s += TB("sm red", o.x + o.w + 18, o.y + 42, o.why, o.t + 1900);
+    s += G(o.t + 2600, P("M" + (o.x + 40) + " " + (o.y + bh + 4) + "V" + (gy - 4), "ln", "arr"), { k: "fade" });
+    s += G(o.t + 3000, R(o.x, gy, o.w, gh, "bx-grn", 8) + gl.map(function (l, i) { return T("tx", o.x + 24, gy + 42 + i * 32, l); }).join(""), { k: "pop" });
+    return s;
+  }
+  /* lines: free text lines [text, cls] revealed one by one */
+  function lines(o) {
+    var s = "", y = o.y;
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it, "tx"];
+      var ls = o.w ? wrap(it[0], o.w, fsOf(it[1])) : [it[0]], lh = o.lh || fsOf(it[1]) * 1.32;
+      s += G((o.t || 0) + i * (o.dt == null ? 600 : o.dt), ls.map(function (l, j) { return T(it[1] + (o.anc ? " " + o.anc : ""), o.x, y + j * lh, l); }).join(""), { k: "fade" });
+      y += ls.length * lh + (o.sp == null ? 10 : o.sp);
+    });
+    return s;
+  }
+  /* chips: pills that wrap onto new rows; a string starting with ':' is a plain label */
+  function chips(o) {
+    var s = "", x = o.x, y = o.y, h = o.h || 46;
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it];
+      var label = it[0], isLab = label.charAt(0) === ":";
+      if (isLab) label = label.slice(1);
+      var w = Math.round(label.length * 21 * 0.54 + (isLab ? 8 : 40));
+      if (x + w > o.x + o.w && x > o.x) { x = o.x; y += h + 12; }
+      var inner = (isLab ? "" : R(x, y, w, h, it[1] || o.cls || "bx", h / 2)) + T(isLab ? "sm" : "fl", isLab ? x : x + 20, y + h / 2 + 7, label);
+      s += G((o.t || 0) + i * (o.gap == null ? 160 : o.gap), inner, { k: isLab ? "fade" : "pop", add: it[2] });
+      x += w + 12;
+    });
+    return s;
+  }
+  /* bars: indicators that grow [label, percent, value] */
+  function bars(o) {
+    var s = "", y = o.y, gp = o.gp || 100;
+    o.items.forEach(function (it, i) {
+      var t = (o.t || 0) + i * (o.dt || 900);
+      s += TB("tx", o.x, y, it[0], t, { k: "fade" });
+      s += G(t, R(o.x, y + 16, o.w, 30, "track", 6), { k: "fade" });
+      s += '<rect class="fill b grow" data-t="' + (t + 300) + '" x="' + o.x + '" y="' + (y + 16) + '" width="' + (o.w * it[1] / 100) + '" height="30" rx="6"/>';
+      s += TB("txb acc end", o.x + o.w, y, it[2], t + 900, { k: "fade" });
+      y += gp;
+    });
+    return s;
+  }
+  /* code: a code box with numbered-free lines [text, cls] */
+  function code(o) {
+    var s = G(o.t, R(o.x, o.y, o.w, o.h, "bx-code", 10) + (o.title ? T("sm", o.x + 24, o.y + 34, o.title) : ""));
+    var y = o.y + (o.title ? 76 : 44);
+    o.lines.forEach(function (l, i) {
+      if (typeof l === "string") l = [l, "mono"];
+      s += TB(l[1], o.x + 24, y, l[0], o.t + 400 + i * (o.dt || 350), { k: "fade", st: "white-space:pre" });
+      y += o.lh || 34;
+    });
+    return s;
+  }
+  /* card: a titled card with label/value pairs */
+  function card(o) {
+    var s = G(o.t, R(o.x, o.y, o.w, o.h, o.cls || "bx", 12) + T("tile-t", o.x + 28, o.y + 50, o.title, "font-size:28px"));
+    var y = o.y + 100;
+    o.pairs.forEach(function (p, i) {
+      var ls = wrap(p[1], o.w - o.lw - 40, 25);
+      s += G(o.t + 500 + i * (o.dt || 600), T("sm acc", o.x + 28, y, p[0]) + ls.map(function (l, j) { return T(p[2] || "tx", o.x + o.lw, y + j * 31, l); }).join(""), { k: "fade" });
+      y += Math.max(1, ls.length) * 31 + (o.sp || 16);
+    });
+    return s;
+  }
+  /* risk matrix: P rows (5 at the top), I columns; marks [P, I, t, out] */
+  function matrix(o) {
+    var c = o.cell, s = "", lvl = function (v) { return v >= 15 ? "m-h" : v >= 8 ? "m-m" : "m-l"; };
+    var g = "";
+    for (var p = 5; p >= 1; p--) for (var i = 1; i <= 5; i++) {
+      var x = o.x + (i - 1) * c, y = o.y + (5 - p) * c;
+      g += R(x + 2, y + 2, c - 4, c - 4, lvl(p * i), 4) + T("mval mid", x + c / 2, y + c / 2 + c * 0.11, String(p * i), "font-size:" + Math.round(c * 0.3) + "px");
+    }
+    for (var k = 1; k <= 5; k++) {
+      g += T("sm mid", o.x - 22, o.y + (5 - k) * c + c / 2 + 7, String(k));
+      g += T("sm mid", o.x + (k - 1) * c + c / 2, o.y + 5 * c + 30, String(k));
+    }
+    g += T("sm", o.x - 34, o.y - 16, "P ↓  ·  I →");
+    s += G(o.t, g, { k: "fade" });
+    (o.marks || []).forEach(function (m) {
+      var x = o.x + (m[1] - 1) * c + c / 2, y = o.y + (5 - m[0]) * c + c / 2;
+      s += G(m[2], '<circle class="ring" cx="' + x + '" cy="' + y + '" r="' + (c * 0.44) + '"/>', { k: "pop", out: m[3] });
+    });
+    return s;
+  }
+  /* analogy band at the bottom of a scene */
+  function an(text, t) {
+    var ls = wrap(text, 1210, 24);
+    var y0 = ls.length > 1 ? 818 : 834;
+    return G(t, R(80, 780, 1440, 92, "bx-an", 14) + T("txb acc", 108, 834, "Analogie") + ls.slice(0, 2).map(function (l, i) { return T("tx", 250, y0 + i * 32, l, "font-size:24px"); }).join(""), { k: "fade" });
+  }
+  /* small pill used on title scenes */
+  function pill(x, y, s, t) {
+    var w = Math.round(s.length * 21 * 0.6 + 48);
+    return G(t, R(x, y, w, 50, "bx", 25) + T("mono", x + 24, y + 33, s));
+  }
+  /* quiz: question cards, each answer pops up a few seconds later */
+  function quiz(qs) {
+    var s = "", cols = 3, w = 460, gp = 30, h = 280;
+    qs.forEach(function (q, i) {
+      var x = 80 + (i % cols) * (w + gp), y = 190 + Math.floor(i / cols) * (h + 20), t = 400 + i * 4800;
+      s += G(t, R(x, y, w, h, "bx", 12) + T("eb", x + 26, y + 44, "Question " + (i + 1)) + ML("tx", x + 26, y + 88, q[0], w - 52, 32));
+      var al = wrap(q[1], w - 72, 22), bh = 24 + al.length * 28, by = y + h - 18 - bh;
+      s += G(t + 3800, R(x + 16, by, w - 32, bh, "bx-grn", 8) + al.map(function (l, j) { return T("ans", x + 34, by + 32 + j * 28, l); }).join(""), { k: "pop" });
+    });
+    return s;
+  }
+
+  /* ================= GL 342 · Initiation à la recherche · scene data ================= */
+  var UI = {
+    fr: { play: "Lecture", pause: "Pause", replay: "Revoir", narr: "Voix off", chapters: "Chapitres", scene: "Scène", key: "À retenir",
+          over: "Lancer l'explication · 5 min", lede: "Les quatre cours en 17 scènes animées : une idée par scène, une analogie de la vie courante, ce qu'il faut retenir, puis un quiz.",
+          note: "Espace : lecture / pause · ← → : scène précédente / suivante. La voix off utilise la synthèse vocale de votre navigateur.", noVoice: "La synthèse vocale n'est pas disponible dans ce navigateur." },
+    en: { play: "Play", pause: "Pause", replay: "Replay", narr: "Narration", chapters: "Chapters", scene: "Scene", key: "Key point",
+          over: "Play the explainer · 5 min", lede: "The four lectures in 17 animated scenes: one idea per scene, an everyday analogy, the key point, then a quiz.",
+          note: "Space: play / pause · ← →: previous / next scene. Narration uses your browser's speech synthesis.", noVoice: "Speech synthesis is not available in this browser." }
+  };
+
+  /* title picture: the four lectures as a fanned stack of index cards */
+  function deck() {
+    var cs = [["Cours 1", "La recherche scientifique"], ["Cours 2", "La bibliographie"], ["Cours 3", "Mémoire et soutenance"], ["Cours 4", "Méthodologie et rédaction"]], s = "";
+    cs.forEach(function (c, i) {
+      var x = 960 + i * 34, y = 190 + i * 122;
+      s += G(2600 + i * 450, R(x, y, 520, 150, "bx", 10) + R(x + 22, y + 22, 150, 34, "hi", 3) + T("txb", x + 32, y + 48, c[0]) + T("tile-t", x + 32, y + 96, c[1], "font-size:28px"), { k: "pop" });
+    });
+    return s;
+  }
+  /* funnel: theme → subject → question */
+  function funnel() {
+    var lv = [["Thème", "Intelligence artificielle", 780, 640, "bx"], ["Sujet", "Apprentissage automatique pour classer des documents en langue arabe", 620, 480, "bx-sup"], ["Question", "Quelle méthode améliore cette classification ?", 460, 320, "bx-acc"]], s = "", cx = 470, y = 196;
+    lv.forEach(function (l, i) {
+      var d = "M" + (cx - l[2] / 2) + " " + y + "H" + (cx + l[2] / 2) + "L" + (cx + l[3] / 2) + " " + (y + 150) + "H" + (cx - l[3] / 2) + "Z";
+      var ls = wrap(l[1], l[3] - 30, 23);
+      s += G(400 + i * 1500, P(d, l[4]) + T("sm acc mid", cx, y + 34, l[0]) + ls.map(function (t, j) { return T("tx mid", cx, y + 72 + j * 30, t, "font-size:23px"); }).join(""), { k: "pop" });
+      y += 164;
+    });
+    return s;
+  }
+  /* correlation is not causation: two rising curves, then their common cause */
+  function corr() {
+    var s = G(300, P("M100 520V230", "ln", "arr") + P("M100 520H620", "ln", "arr") + T("sm", 110, 556, "juin → août"), { k: "fade" });
+    s += '<path class="ln-acc b draw" pathLength="1" data-t="900" d="M110 480 C 240 470 330 380 600 290"/>' + TB("sm acc", 470, 280, "ventes de glaces", 1400);
+    s += '<path class="ln-sup b draw" pathLength="1" data-t="1600" d="M110 500 C 250 490 360 420 600 350"/>' + TB("sm sup", 470, 440, "coups de soleil", 2100);
+    s += TB("txb red", 100, 610, "Elles montent ensemble… l'une ne cause pas l'autre.", 3400);
+    s += G(5200, R(180, 640, 340, 56, "bx-amb", 28) + T("txb mid", 350, 676, "cause commune : le soleil"), { k: "pop" });
+    return s;
+  }
+  /* validity vs reliability: two targets */
+  function target(cx, cy, pts, t, lab, sub) {
+    var s = G(t, [130, 92, 54, 18].map(function (r, i) { return '<circle class="' + (i % 2 ? "tg2" : "tg1") + '" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>'; }).join(""), { k: "pop" });
+    pts.forEach(function (p, i) { s += G(t + 600 + i * 150, '<circle class="shot" cx="' + (cx + p[0]) + '" cy="' + (cy + p[1]) + '" r="9"/>', { k: "pop" }); });
+    s += TB("txb mid", cx, cy + 172, lab, t + 1400) + TB("sm mid", cx, cy + 202, sub, t + 1400);
+    return s;
+  }
+
+  var CHAPS = [
+    [1, "Introduction et démarche scientifique", "Introduction and the scientific method"],
+    [6, "La bibliographie", "The bibliography"],
+    [10, "Méthodologie : protocole et analyse", "Methodology: protocol and analysis"],
+    [13, "Rédaction, mémoire et soutenance", "Writing, thesis and defence"],
+    [17, "Quiz", "Quiz"]
+  ];
+  var SC = [
+    /* 1 */ { id: "overview", dur: 9000, hero: true,
+      body: TB("eb", 80, 190, "Master 2 Génie logiciel · GL 342 · Université de Tlemcen · 2026–2027", 0) +
+        TB("hero", 76, 322, "Initiation", 300) + TB("hero", 76, 424, "à la recherche", 600) +
+        TB("sub", 80, 500, "Démarche scientifique, bibliographie, mémoire", 1100) +
+        pill(80, 570, "Cours · Boudefla Amine", 1700) +
+        pill(80, 635, "Examen · lundi 4 janvier 2027 · 10 h 45", 2000) +
+        pill(80, 700, "Cours 0 à 4", 2300) + deck(),
+      fr: ["Présentation", "Ce module, GL 342, apprend à mener une recherche scientifique de bout en bout. Il compte quatre cours : la recherche scientifique, la bibliographie, le mémoire et sa soutenance, puis la méthodologie et la rédaction. L'examen a lieu le lundi 4 janvier 2027 à 10 h 45, juste après celui d'ingénierie des systèmes."],
+      en: ["Overview", "This module, GL 342, teaches you to carry out scientific research from start to finish. It has four lectures: scientific research, bibliography, the thesis and its defence, then methodology and writing. The exam is on Monday 4 January 2027 at 10:45, right after the systems engineering exam."],
+      k: ["4 cours : comprendre la recherche → trouver l'information → construire le mémoire → rédiger avec méthode.", "4 lectures: understand research → find information → build the thesis → write with method."] },
+
+    /* 2 */ { id: "science", dur: 16000, eb: "Cours 1", h: "Qu'est-ce que la recherche scientifique ?",
+      body: TB("tx it", 80, 205, "Une démarche organisée pour produire, vérifier ou approfondir des connaissances.", 300) +
+        flow({ x: 80, y: 230, w: 1440, h: 84, t: 900, gap: 500, items: ["Une question\nclairement définie", "Des méthodes\nexplicites", ["Des résultats\nvérifiables", "bx-acc"]] }) +
+        tiles({ x: 80, y: 350, w: 1440, h: 170, cols: 4, top: true, tf: 28, t: 3200, gap: 400, items: [["Rigoureuse", "une méthode suivie avec soin"], ["Transparente", "on montre comment on a fait"], ["Reproductible", "d'autres peuvent refaire l'étude"], ["Sources fiables", "articles, ouvrages, thèses"]] }) +
+        chips({ x: 80, y: 560, w: 1440, t: 6000, cls: "bx-sup", items: [":En informatique :", "algorithmes", "logiciels", "données", "intelligence artificielle", "réseaux", "interaction homme-machine"] }) +
+        TB("txb", 80, 700, "« Chercher, ce n'est pas seulement trouver une information. » (Cours 0)", 7500),
+      an: "Un détective : une question, des indices vérifiés, une méthode, puis une conclusion que d'autres peuvent contrôler.", anT: 9000,
+      fr: ["La recherche scientifique", "La recherche scientifique est une démarche organisée pour produire, vérifier ou approfondir des connaissances. Elle repose sur une question claire, des méthodes explicites et des résultats vérifiables. Elle doit être rigoureuse, transparente, reproductible autant que possible et fondée sur des sources fiables."],
+      en: ["Scientific research", "Scientific research is an organised process to produce, check or deepen knowledge. It rests on a clear question, explicit methods and verifiable results. It must be rigorous, transparent, reproducible where possible and based on reliable sources."],
+      k: ["Question claire + méthode explicite + résultats vérifiables, avec des sources fiables.", "Clear question + explicit method + verifiable results, with reliable sources."] },
+
+    /* 3 */ { id: "steps", dur: 17000, eb: "Cours 1", h: "Les huit étapes de la démarche",
+      body: flow({ x: 80, y: 190, w: 1440, h: 90, t: 400, gap: 350, items: ["1 · Domaine et\nproblème", "2 · Bibliographie\net état de l'art", "3 · Problématique\net questions", "4 · Hypothèses\nou objectifs"] }) +
+        flow({ x: 80, y: 295, w: 1440, h: 90, t: 1900, gap: 350, items: ["5 · Méthodologie", "6 · Collecte et\nanalyse", "7 · Interprétation\net conclusion", ["8 · Communication\ndes résultats", "bx-acc"]] }) +
+        TB("sm", 80, 440, "Exemple de mini-projet (Cours 1)", 4200) +
+        rows({ x: 80, y: 455, t: 4200, dt: 700, cols: [260, 1180], rh: 54, rg: 8, rows: [
+          ["Sujet", "Comparer deux algorithmes de recherche dans une base de données"],
+          ["Problématique", "Dans quelles conditions l'algorithme A est-il plus efficace que B ?"],
+          ["Méthode", "Jeux de données de tailles différentes, protocole identique, répétitions"],
+          ["Mesures", "Temps d'exécution, consommation mémoire, taux de réussite"]] }) +
+        TB("txb acc", 80, 740, "La recherche commence par une question, pas par une solution déjà choisie.", 8500),
+      an: "Un voyage : on choisit la destination avant le moyen de transport, pas l'inverse.", anT: 10500,
+      fr: ["Les étapes de la démarche", "La démarche suit huit étapes : choisir un domaine et un problème, faire la bibliographie et l'état de l'art, formuler la problématique, définir hypothèses ou objectifs, choisir la méthodologie, collecter et analyser les données, interpréter, puis communiquer les résultats. Exemple : comparer deux algorithmes de recherche dans une base."],
+      en: ["The steps of the method", "The method has eight steps: choose a field and a problem, do the bibliography and state of the art, formulate the research problem, set hypotheses or objectives, choose a methodology, collect and analyse data, interpret, then communicate the results. Example: comparing two search algorithms in a database."],
+      k: ["8 étapes, de la question à la communication · on commence par une question.", "8 steps, from question to communication · start with a question."] },
+
+    /* 4 */ { id: "problem", dur: 17000, eb: "Cours 1 et 4", h: "Du thème à la problématique",
+      body: funnel() +
+        fix({ x: 920, y: 190, w: 600, t: 4800, bad: "« Quel est l'impact de l'intelligence artificielle ? »", good: "« Comment un système de recommandation basé sur l'apprentissage automatique influence-t-il la pertinence des résultats pour un corpus donné ? »" }) +
+        chips({ x: 80, y: 700, w: 1440, t: 9000, cls: "bx-sup", items: [":Une problématique précise délimite :", "le contexte", "la population", "les données", "la période", "les méthodes"] }),
+      an: "Le zoom d'un appareil photo : on part du paysage et on cadre un seul sujet, net.", anT: 11000,
+      fr: ["La problématique", "Le thème est un domaine général, le sujet précise l'objet étudié, et la question de recherche dit exactement ce qu'on veut savoir. « Quel est l'impact de l'IA ? » est trop large. Une bonne problématique est claire, délimitée, pertinente et étudiable : elle fixe le contexte, les données, la période et les méthodes. C'est le fil conducteur du travail."],
+      en: ["The research problem", "The theme is a broad field, the subject narrows down what is studied, and the research question says exactly what you want to find out. \"What is the impact of AI?\" is too broad. A good research problem is clear, bounded, relevant and researchable: it sets the context, data, period and methods. It guides the whole work."],
+      k: ["Thème → sujet → question · une problématique claire, délimitée et étudiable.", "Theme → subject → question · a clear, bounded, researchable problem."] },
+
+    /* 5 */ { id: "objectives", dur: 17000, eb: "Cours 1, 3 et 4", h: "Questions, objectifs, hypothèses",
+      body: panel({ x: 80, y: 190, w: 454, h: 560, t: "Question", tc: "acc", cls: "bx-acc", t0: 400, q: ["Ce qu'on veut savoir"], items: ["Principale : le cœur du problème", "Secondaires : ses dimensions", ["Ex. : quels algorithmes comparer ? quels indicateurs ?", "sm"]] }) +
+        panel({ x: 573, y: 190, w: 454, h: 560, t: "Objectifs", tc: "sup", cls: "bx-sup", t0: 3600, q: ["Ce qu'on veut obtenir"], items: ["Général : le résultat principal", "Spécifiques : les actions pour y arriver", ["Verbes : analyser, comparer, mesurer, évaluer, concevoir", "sm"]] }) +
+        panel({ x: 1066, y: 190, w: 454, h: 560, t: "Hypothèse", cls: "bx", t0: 6800, q: ["Une réponse provisoire"], items: ["Testable avec des données", ["Ex. : la méthode A est plus précise que B sur ce jeu de données", "sm"], "Recherche exploratoire : des questions suffisent"] }),
+      an: "Un voyage : la question est la destination, les objectifs les étapes, l'hypothèse votre pari sur le meilleur trajet.", anT: 10500,
+      fr: ["Questions, objectifs, hypothèses", "La question de recherche dit ce qu'on cherche à comprendre ou mesurer ; elle se décompose en questions secondaires. L'objectif général est le résultat principal, les objectifs spécifiques les actions, avec des verbes précis comme comparer ou mesurer. Une hypothèse est une proposition provisoire et testable. Une recherche exploratoire peut se limiter à des questions."],
+      en: ["Questions, objectives, hypotheses", "The research question says what you want to understand or measure; it breaks down into sub-questions. The general objective is the main result, the specific objectives are the actions, with precise verbs such as compare or measure. A hypothesis is a provisional, testable statement. Exploratory research may use questions only."],
+      k: ["Question = ce qu'on cherche · objectifs = ce qu'on fait · hypothèse = proposition testable.", "Question = what you seek · objectives = what you do · hypothesis = testable statement."] },
+
+    /* 6 */ { id: "search", dur: 17000, eb: "Cours 2", h: "Rechercher des références",
+      body: panel({ x: 80, y: 190, w: 700, h: 560, t: "Comment chercher", tc: "acc", cls: "bx-acc", t0: 300, gap: 600, items: ["Définir les mots-clés du sujet", "Synonymes, en français et en anglais", "Bases spécialisées et bibliothèque universitaire", "Lire les références des articles trouvés", "Suivre les articles qui les citent", "Noter tout de suite la référence complète"] }) +
+        tiles({ x: 820, y: 190, w: 700, h: 260, cols: 2, gp: 12, tf: 24, center: true, t: 4600, gap: 220, items: [["Google Scholar"], ["IEEE Xplore"], ["ACM Digital Library"], ["ScienceDirect"], ["SpringerLink"], ["HAL (archive ouverte)"]] }) +
+        tiles({ x: 820, y: 480, w: 700, h: 270, cols: 2, top: true, tf: 26, t: 7400, gap: 900, items: [["Source primaire", "données ou résultats originaux : expérimentation, jeu de données", "bx-sup"], ["Source secondaire", "synthèse de travaux : revue de littérature, ouvrage", "bx"]] }),
+      an: "Une enquête : on remonte d'un témoin à l'autre, comme on remonte d'une référence à l'autre.", anT: 10500,
+      fr: ["Rechercher des références", "On commence par les mots-clés, avec des synonymes en français et en anglais. On cherche dans Google Scholar, IEEE Xplore, ACM, ScienceDirect, SpringerLink ou HAL, puis on suit les références des articles trouvés et ceux qui les citent. Une source primaire présente des résultats originaux ; une source secondaire synthétise des travaux existants."],
+      en: ["Finding references", "Start with keywords, with synonyms in French and English. Search Google Scholar, IEEE Xplore, ACM, ScienceDirect, SpringerLink or HAL, then follow the references of the papers you find and the papers that cite them. A primary source presents original results; a secondary source summarises existing work."],
+      k: ["Mots-clés FR + EN · bases spécialisées · primaire = original, secondaire = synthèse.", "Keywords in FR + EN · specialised databases · primary = original, secondary = synthesis."] },
+
+    /* 7 */ { id: "sota", dur: 18000, eb: "Cours 1, 2 et 3", h: "Évaluer les sources, construire l'état de l'art",
+      body: panel({ x: 80, y: 190, w: 620, h: 560, t: "Une source est-elle fiable ?", tf: 26, cls: "bx", t0: 300, gap: 450, items: ["Qui est l'auteur ? son affiliation ?", "Où est-ce publié ?", "Évalué par des pairs ?", "Quelle date ?", "Méthodologie clairement présentée ?", "Résultats appuyés par des données ?", "Pertinent pour ma problématique ?"] }) +
+        TB("sm", 740, 205, "État de l'art : comparer, pas résumer (exemple illustratif)", 4800) +
+        rows({ x: 740, y: 222, t: 4800, dt: 650, cols: [190, 150, 210, 230], rh: 62, rg: 8, head: ["Travail", "Méthode", "Données", "Limite"], rows: [
+          ["Article A", "SVM", "anglais", "pas d'arabe"],
+          ["Article B", "CNN", "arabe, petit corpus", "peu de données"],
+          ["Article C", "BERT", "arabe", "calcul coûteux"],
+          { c: [["Lacune", "tdb acc"], "?", "arabe, grand corpus", "précision et temps"], k: "bx-acc", add: "" }] }) +
+        TB("txb", 740, 640, "On trouve une lacune → elle justifie la recherche.", 8500),
+      an: "Avant d'ouvrir un restaurant, on visite ceux du quartier pour voir ce qui manque.", anT: 11000,
+      fr: ["Sources et état de l'art", "Avant de citer une source, on vérifie l'auteur, le lieu de publication, l'évaluation par les pairs, la date, la méthode et les données. L'état de l'art ne consiste pas à aligner des résumés : on compare méthodes, données, résultats et limites des travaux, pour trouver une lacune. Cette lacune justifie la recherche."],
+      en: ["Sources and state of the art", "Before citing a source, check the author, where it was published, peer review, the date, the method and the data. A state of the art is not a list of summaries: you compare the methods, data, results and limits of existing work to find a gap. That gap justifies the research."],
+      k: ["7 questions pour juger une source · état de l'art = comparer pour trouver la lacune.", "7 questions to judge a source · state of the art = compare to find the gap."] },
+
+    /* 8 */ { id: "cite", dur: 18000, eb: "Cours 2", h: "Citer : IEEE ou APA",
+      body: flow({ x: 80, y: 190, w: 1440, h: 84, t: 300, gap: 600, items: ["Citation\nmention dans le texte", "Référence\ndescription normalisée", ["Bibliographie\nliste à la fin", "bx-acc"]] }) +
+        G(2600, R(80, 310, 700, 400, "bx-sup", 12) + T("tile-t sup", 108, 360, "IEEE · informatique, ingénierie") + T("sm", 108, 396, "Dans le texte : un numéro entre crochets")) +
+        TB("mono", 108, 440, "… comme le montre [1].", 3200) +
+        lines({ x: 108, y: 500, w: 640, t: 4000, items: [["[1] A. Dupont and B. Martin, “Méthodes d'analyse des données numériques,” Revue des systèmes informatiques, vol. 12, no. 2, pp. 45–60, 2024.", "td"], ["Liste numérotée dans l'ordre d'apparition.", "sm"]] }) +
+        G(6000, R(820, 310, 700, 400, "bx", 12) + T("tile-t", 848, 360, "APA · auteur-date") + T("sm", 848, 396, "Dans le texte : l'auteur et l'année")) +
+        TB("mono", 848, 440, "(Dupont & Martin, 2024)", 6600) +
+        lines({ x: 848, y: 500, w: 640, t: 7400, items: [["Dupont, A., & Martin, B. (2024). Méthodes d'analyse des données numériques. Revue des systèmes informatiques, 12(2), 45–60.", "td"], ["Liste classée par auteur.", "sm"]] }) +
+        TB("tx", 80, 748, "Citation directe : les mots exacts, entre guillemets · paraphrase : vos mots, toujours avec la source.", 10000),
+      fr: ["Citer ses sources", "Une citation est la mention d'une source dans le texte ; la référence est sa description normalisée ; la bibliographie est la liste à la fin. En IEEE, très utilisé en informatique, on écrit un numéro entre crochets. En APA, on écrit l'auteur et l'année. La paraphrase reformule avec vos mots, mais cite toujours la source."],
+      en: ["Citing sources", "A citation is the mention of a source in the text; the reference is its standard description; the bibliography is the list at the end. In IEEE, common in computing, you write a number in square brackets. In APA, you write the author and year. A paraphrase uses your own words but always cites the source."],
+      k: ["IEEE = [1], liste numérotée · APA = (Auteur, année) · paraphrase = toujours citer.", "IEEE = [1], numbered list · APA = (Author, year) · paraphrase = always cite."] },
+
+    /* 9 */ { id: "plagiarism", dur: 17000, eb: "Cours 1, 2 et 3", h: "Plagiat, intégrité et outils",
+      body: G(300, R(80, 190, 760, 200, "bx-red", 12) + T("tile-t red", 108, 240, "Le plagiat") + ML("tx", 108, 284, "Présenter comme siennes les idées, formulations, données ou productions d'autrui, sans les attribuer.", 700, 32)) +
+        chips({ x: 80, y: 410, w: 760, t: 2200, cls: "bx-red", items: [":Il touche aussi :", "une image", "un tableau", "un programme", "des données"] }) +
+        panel({ x: 80, y: 490, w: 760, h: 260, t: "Intégrité", tf: 26, cls: "bx", t0: 3800, gap: 500, items: ["Ne pas fabriquer ni falsifier les résultats", "Déclarer ses limites ; protéger les données personnelles", "Outils d'IA : selon les règles de l'établissement"] }) +
+        tiles({ x: 880, y: 190, w: 640, h: 330, cols: 1, gp: 12, tf: 26, t: 7000, gap: 450, items: [["Zotero", "collecter, organiser, annoter, générer les références", "bx-sup"], ["Mendeley", "gérer et organiser les références"], ["BibTeX", "le format utilisé avec LaTeX"]] }) +
+        lines({ x: 880, y: 568, w: 640, t: 9000, items: [["Les métadonnées importées peuvent être fausses : vérifier chaque référence.", "txb red"], ["Commencer la bibliographie dès le début, garder le DOI, un seul style.", "tx"]] }),
+      an: "Citer, c'est remercier ceux qui vous ont aidé : on reconnaît leur travail et on gagne en crédibilité.", anT: 11000,
+      fr: ["Plagiat et intégrité", "Le plagiat, c'est présenter comme siennes les idées, phrases, données ou productions d'autrui sans les attribuer ; il touche aussi les images, tableaux et programmes. L'intégrité interdit de fabriquer ou falsifier des résultats. Zotero, Mendeley et BibTeX gèrent les références, mais il faut toujours vérifier ce qu'ils importent."],
+      en: ["Plagiarism and integrity", "Plagiarism means presenting other people's ideas, sentences, data or work as your own without credit; it also covers images, tables and code. Integrity forbids fabricating or falsifying results. Zotero, Mendeley and BibTeX manage references, but always check what they import."],
+      k: ["Toute idée empruntée est citée · ne jamais fabriquer de résultats · vérifier Zotero/BibTeX.", "Every borrowed idea is cited · never fabricate results · check Zotero/BibTeX output."] },
+
+    /* 10 */ { id: "methods", dur: 17000, eb: "Cours 1 et 4", h: "Choisir une approche méthodologique",
+      body: panel({ x: 80, y: 190, w: 454, h: 470, t: "Quantitative", tc: "acc", cls: "bx-acc", t0: 400, q: ["Mesurer"], items: ["Données numériques, statistiques", "Questionnaires structurés, mesures", ["Ex. : comparer les performances d'algorithmes", "sm"]] }) +
+        panel({ x: 573, y: 190, w: 454, h: 470, t: "Qualitative", tc: "sup", cls: "bx-sup", t0: 3400, q: ["Comprendre"], items: ["Perceptions, pratiques, expériences", "Entretiens, observation, documents", ["Ex. : l'expérience d'utilisateurs face à une application", "sm"]] }) +
+        panel({ x: 1066, y: 190, w: 454, h: 470, t: "Mixte", cls: "bx", t0: 6400, q: ["Mesurer et comprendre"], items: ["Les deux, articulés et justifiés", ["Ex. : questionnaire à 200 utilisateurs + entretiens avec quelques-uns", "sm"]] }) +
+        chips({ x: 80, y: 690, w: 1440, t: 9000, items: [":Aussi :", "expérimentation (variables contrôlées)", "étude de cas (un contexte en profondeur)", ":→ le choix dépend de la question de recherche"] }),
+      an: "Le thermomètre mesure la fièvre (quantitatif) ; parler au patient explique ce qu'il ressent (qualitatif).", anT: 10500,
+      fr: ["Les approches méthodologiques", "L'approche quantitative mesure avec des données numériques et des statistiques. L'approche qualitative cherche à comprendre des perceptions ou des pratiques, par entretiens ou observation. L'approche mixte combine les deux de façon justifiée, par exemple un questionnaire à 200 utilisateurs puis des entretiens. Le choix dépend toujours de la question."],
+      en: ["Methodological approaches", "The quantitative approach measures with numerical data and statistics. The qualitative approach seeks to understand perceptions or practices through interviews or observation. The mixed approach combines both with a clear reason, for example a survey of 200 users followed by interviews. The choice always depends on the question."],
+      k: ["Quantitatif = mesurer · qualitatif = comprendre · mixte = les deux, articulés.", "Quantitative = measure · qualitative = understand · mixed = both, linked."] },
+
+    /* 11 */ { id: "protocol", dur: 18000, eb: "Cours 1 et 4", h: "Protocole, variables et données",
+      body: hchain({ x: 80, y: 190, w: 1000, h: 150, ag: 90, t: 400, dt: 1200, items: [["Variable indépendante", "L'algorithme utilisé : A ou B", "bx-sup"], ["Variable dépendante", "Le résultat mesuré : précision, temps", "bx-acc"]] }) +
+        TB("sm", 1120, 205, "Indicateurs", 2600) +
+        chips({ x: 1120, y: 222, w: 400, t: 2800, gap: 120, items: ["précision", "rappel", "F1-score", "temps", "mémoire", "taux d'erreur", "satisfaction"] }) +
+        panel({ x: 80, y: 380, w: 760, h: 370, t: "Un protocole reproductible", tf: 26, cls: "bx", t0: 5200, gap: 450, items: ["Objectif et variables définis", "Données, jeux de test ou participants", "Matériel, logiciels, versions, paramètres", "Plusieurs répétitions, même protocole", "Comparer à une méthode de référence"] }) +
+        TB("sm", 880, 410, "En apprentissage automatique : séparer les données", 8400) +
+        '<rect class="fill b grow" data-t="8600" x="880" y="420" width="448" height="56" rx="6"/>' +
+        G(9200, R(1334, 420, 90, 56, "bx-sup", 6), { k: "fade" }) + G(9500, R(1430, 420, 90, 56, "bx-amb", 6), { k: "fade" }) +
+        TB("sm", 880, 504, "entraînement", 9000) + TB("sm mid", 1379, 504, "valid.", 9300) + TB("sm mid", 1475, 504, "test", 9600) +
+        lines({ x: 880, y: 570, w: 640, t: 10500, items: [["Échantillon : probabiliste (tirage contrôlé) ou non probabiliste (raisonné, par convenance, par quotas).", "tx"], ["Toujours justifier le choix et ses limites.", "txb"]] }),
+      an: "Une recette testée au laboratoire : mêmes ingrédients, même four, même durée, pour que d'autres obtiennent le même gâteau.", anT: 12500,
+      fr: ["Le protocole de recherche", "Le protocole décrit exactement comment l'étude est menée. La variable indépendante est le facteur qu'on fait varier, par exemple l'algorithme ; la variable dépendante est le résultat mesuré, avec des indicateurs comme la précision, le rappel, le F1-score ou le temps. On fixe les données, les versions et les paramètres, on répète, et on sépare données d'entraînement, de validation et de test."],
+      en: ["The research protocol", "The protocol describes exactly how the study is run. The independent variable is the factor you vary, such as the algorithm; the dependent variable is the measured result, with indicators such as precision, recall, F1-score or time. Fix the data, versions and parameters, repeat the runs, and split training, validation and test data."],
+      k: ["Variable indépendante → variable dépendante · protocole documenté = reproductible.", "Independent variable → dependent variable · documented protocol = reproducible."] },
+
+    /* 12 */ { id: "analysis", dur: 18000, eb: "Cours 1 et 4", h: "Analyser sans se tromper",
+      body: corr() +
+        target(1000, 360, [[60, -50], [72, -38], [52, -66], [80, -58], [66, -30]], 6500, "Fiable, pas valide", "mesures stables mais à côté") +
+        target(1360, 360, [[6, -8], [-10, 4], [12, 10], [-4, -14], [2, 12]], 8500, "Fiable et valide", "stable et sur la cible") +
+        chips({ x: 820, y: 640, w: 700, t: 10500, cls: "bx-amb", items: [":Biais :", "sélection", "mesure", "réponse", "données manquantes"] }),
+      an: "Le coq chante avant le lever du soleil : il ne fait pas pour autant lever le soleil.", anT: 12000,
+      fr: ["Analyser et interpréter", "Deux courbes qui montent ensemble ne prouvent pas que l'une cause l'autre : corrélation n'est pas causalité. La validité dit si l'étude répond vraiment à la question ; la fiabilité, si les mesures restent stables. On présente aussi les biais possibles, les résultats inattendus et les limites."],
+      en: ["Analysis and interpretation", "Two curves rising together do not prove that one causes the other: correlation is not causation. Validity says whether the study really answers the question; reliability, whether the measurements stay stable. You also report possible biases, unexpected results and limits."],
+      k: ["Corrélation ≠ causalité · validité = bonne cible · fiabilité = mesures stables.", "Correlation ≠ causation · validity = right target · reliability = stable measurements."] },
+
+    /* 13 */ { id: "writing", dur: 17000, eb: "Cours 1 et 4", h: "La structure d'un travail scientifique",
+      body: flow({ x: 80, y: 190, w: 1440, h: 80, t: 300, gap: 350, items: ["Introduction", "État de l'art", "Méthodologie", "Résultats", ["Discussion", "bx-acc"], "Conclusion", "Références"] }) +
+        tiles({ x: 80, y: 310, w: 1440, h: 300, cols: 3, top: true, tf: 28, t: 3200, gap: 1200, items: [["Introduction", "du général au précis : contexte, problème, problématique, objectifs, méthode, plan"], ["Discussion", "explique les résultats sans les répéter, les compare à la littérature, reste prudente", "bx-acc"], ["Paragraphe", "une idée principale, des arguments ou des données, puis une transition"]] }) +
+        lines({ x: 80, y: 660, t: 7500, items: [["Toute affirmation importante est justifiée : référence, donnée, résultat ou raisonnement.", "txb"], ["Références dans un style cohérent : IEEE, APA ou Vancouver.", "tx"]] }),
+      an: "Un entonnoir : l'introduction part du général vers la question ; la conclusion repart de la réponse vers les perspectives.", anT: 10500,
+      fr: ["Rédiger scientifiquement", "Un travail scientifique suit en général : introduction, état de l'art, méthodologie, résultats, discussion, conclusion et références. L'introduction va du contexte vers la problématique et annonce le plan. La discussion ne répète pas les résultats : elle les explique et les compare à la littérature. Chaque affirmation importante est justifiée."],
+      en: ["Scientific writing", "A scientific paper usually goes: introduction, state of the art, methodology, results, discussion, conclusion and references. The introduction moves from context to the research problem and outlines the plan. The discussion does not repeat the results: it explains them and compares them with the literature. Every important claim is justified."],
+      k: ["Intro → état de l'art → méthodo → résultats → discussion → conclusion → références.", "Intro → state of the art → method → results → discussion → conclusion → references."] },
+
+    /* 14 */ { id: "thesis", dur: 17000, eb: "Cours 3", h: "Le plan du mémoire de fin d'étude",
+      body: G(100, R(80, 190, 620, 560, "bx", 12), { k: "fade" }) + lines({ x: 110, y: 222, t: 300, dt: 350, sp: 6, items: [["Page de couverture", "tx"], ["Remerciements (et dédicace)", "tx"], ["Résumé et mots-clés", "tx"], ["Sommaire / table des matières", "tx"], ["Introduction générale", "txb acc"], ["Chapitres théoriques et méthodologiques", "tx"], ["Résultats et discussion", "txb acc"], ["Conclusion générale et perspectives", "txb acc"], ["Bibliographie", "tx"], ["Annexes, si nécessaire", "tx"]] }) +
+        tiles({ x: 740, y: 190, w: 780, h: 380, cols: 1, top: true, tf: 26, t: 4600, gap: 1500, items: [["Conclusion générale", "rappelle la problématique, donne la réponse, les apports, les limites et les perspectives", "bx-acc"], ["Mémoire en informatique", "architecture, outils, données et protocoles, métriques ; code, versions et paramètres pour la reproductibilité", "bx-sup"]] }) +
+        lines({ x: 740, y: 620, w: 780, t: 8000, items: [["Un projet informatique doit être analysé, pas seulement décrit.", "txb"], ["Figures et tableaux : numérotés, légendés, sources indiquées.", "tx"]] }),
+      an: "Un livre de cuisine : sommaire, introduction, recettes détaillées, photos du résultat, puis l'index.", anT: 10500,
+      fr: ["Le plan du mémoire", "Le mémoire commence par la couverture, les remerciements, le résumé et le sommaire, puis l'introduction générale, les chapitres, les résultats et la discussion, la conclusion générale, la bibliographie et les annexes. La conclusion rappelle la problématique, répond à la question, présente les apports, les limites et les perspectives. En informatique, un projet doit être analysé, pas seulement décrit."],
+      en: ["The thesis outline", "The thesis starts with the cover, acknowledgements, abstract and contents, then the general introduction, the chapters, results and discussion, the general conclusion, the bibliography and appendices. The conclusion recalls the problem, answers the question, and presents contributions, limits and future work. In computing, a project must be analysed, not just described."],
+      k: ["Introduction et conclusion générales se répondent · un projet s'analyse, pas seulement se décrit.", "General introduction and conclusion mirror each other · a project is analysed, not just described."] },
+
+    /* 15 */ { id: "defence", dur: 18000, eb: "Cours 3", h: "Préparer la soutenance",
+      body: flow({ x: 80, y: 190, w: 1440, h: 80, t: 300, gap: 300, items: ["Titre et\nprésentation", "Contexte et\njustification", "Problématique\net objectifs", "Méthodologie", "Principaux\nrésultats"] }) +
+        flow({ x: 80, y: 282, w: 1152, h: 80, t: 1900, gap: 300, items: ["Discussion", "Apports et\nlimites", "Conclusion et\nperspectives", ["Remerciements\n· questions", "bx-acc"]] }) +
+        panel({ x: 80, y: 400, w: 700, h: 350, t: "Un bon PowerPoint", tf: 26, cls: "bx-sup", t0: 3800, gap: 450, items: ["Une idée par diapositive", "Police lisible, peu de texte", "Schémas et graphiques utiles", "Peu d'animations décoratives", "Les diapositives soutiennent la parole"] }) +
+        panel({ x: 820, y: 400, w: 700, h: 350, t: "Questions du jury", tf: 26, cls: "bx-acc", t0: 7200, gap: 450, items: ["Pourquoi ce sujet, cette méthode ?", "Quelles sont vos limites ?", "Votre contribution personnelle ?", "Avec plus de temps, que feriez-vous ?", ["Écouter jusqu'au bout, réfléchir, répondre directement", "txb"]] }),
+      an: "Une bande-annonce : montrer l'essentiel du film en quelques minutes, sans raconter chaque scène.", anT: 11500,
+      fr: ["La soutenance", "La soutenance ne résume pas toutes les pages : elle suit contexte, problème, méthode, résultats, puis conclusion. Les diapositives portent une idée chacune et soutiennent la parole. On répète en respectant le temps. Face au jury, on écoute la question jusqu'au bout, on répond directement et on reconnaît honnêtement une limite."],
+      en: ["The defence", "The defence does not summarise every page: it follows context, problem, method, results, then conclusion. Each slide carries one idea and supports your speech. Rehearse within the time limit. With the jury, listen to the whole question, answer directly and honestly acknowledge a limit."],
+      k: ["Contexte → problème → méthode → résultats → conclusion · une idée par diapositive.", "Context → problem → method → results → conclusion · one idea per slide."] },
+
+    /* 16 */ { id: "mistakes", dur: 16000, eb: "Cours 3 et 4", h: "Les erreurs fréquentes à éviter",
+      body: panel({ x: 80, y: 190, w: 700, h: 560, t: "Dans la méthode", tc: "red", tf: 28, cls: "bx-red", t0: 300, gap: 500, items: ["Problématique trop large", "Objectifs sans lien avec la méthode", "Collecte sans protocole clair", "Sources peu pertinentes", "Confondre résultats et interprétation", "Oublier les limites", "Conclure plus fort que les données"] }) +
+        panel({ x: 820, y: 190, w: 700, h: 560, t: "Pendant la soutenance", tc: "red", tf: 28, cls: "bx-red", t0: 5000, gap: 500, items: ["Lire les diapositives", "Trop de technique sans en dire l'intérêt", "Dépasser le temps", "Mal connaître ses résultats", "Répondre trop longuement", "Ignorer les limites de son travail"] }),
+      an: "Le code de la route : connaître les erreurs classiques, c'est déjà la moitié du permis.", anT: 9500,
+      fr: ["Les erreurs fréquentes", "Côté méthode : une problématique trop large, des objectifs sans lien avec la méthode, une collecte sans protocole, des conclusions plus fortes que les données. Côté soutenance : lire ses diapositives, dépasser le temps, mal connaître ses résultats ou ignorer les limites de son propre travail."],
+      en: ["Common mistakes", "On method: a research problem that is too broad, objectives unrelated to the method, data collection without a protocol, conclusions stronger than the data allow. In the defence: reading your slides, running over time, not knowing your results or ignoring the limits of your own work."],
+      k: ["Grille : problématique claire ? méthode justifiée ? limites présentées ? sources citées ?", "Checklist: clear problem? justified method? limits stated? sources cited?"] },
+
+    /* 17 */ { id: "quiz", dur: 31000, eb: "Testez-vous", h: "Six questions du cours", quiz: [
+        ["« Quel est l'impact de l'IA ? » : est-ce une bonne problématique ?", "Non : trop large, il faut la délimiter."],
+        ["Un numéro [1] dans le texte, une liste numérotée : quel style ?", "IEEE (APA = auteur, année)."],
+        ["Reformuler l'idée d'un auteur sans le citer : est-ce permis ?", "Non : c'est du plagiat."],
+        ["Questionnaire à 200 utilisateurs puis entretiens : quelle approche ?", "Mixte : quantitative + qualitative."],
+        ["Deux mesures montent ensemble : l'une cause-t-elle l'autre ?", "Pas forcément : corrélation ≠ causalité."],
+        ["Une revue de littérature est une source…", "Secondaire : elle synthétise des travaux."]],
+      fr: ["Testez-vous", "Pour finir, testez-vous avec six questions tirées des quatre cours. Trouvez la réponse avant qu'elle n'apparaisse."],
+      en: ["Test yourself", "To finish, test yourself with six questions from the four lectures. Find the answer before it appears."],
+      k: ["Six bonnes réponses : vous êtes prêt pour le lundi 4 janvier à 10 h 45.", "Six right answers: you are ready for Monday 4 January at 10:45."] }
+  ];
+
+  /* ---------------- build the scenes from SC ---------------- */
+  var stage = document.getElementById("stage");
+  var playover = document.getElementById("playover");
+  SC.forEach(function (s) {
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "scene");
+    svg.setAttribute("viewBox", "0 0 1600 900");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", s.fr[0]);
+    svg.setAttribute("data-dur", String(s.dur));
+    var head = s.hero ? "" : TB("eb", 80, 82, s.eb, 0) + TB("h", 80, 146, s.h, 150);
+    svg.innerHTML = head + (s.quiz ? quiz(s.quiz) : s.body) + (s.an ? an(s.an, s.anT || Math.round(s.dur * 0.55)) : "");
+    stage.insertBefore(svg, playover);
+  });
+  var DATA = SC.map(function (s) { return { fr: s.fr, en: s.en }; });
+  var KEYS = SC.map(function (s) { return s.k; });
+
+  /* ---------------- timeline engine ---------------- */
+  var scenes = Array.prototype.slice.call(stage.querySelectorAll(".scene"));
+  var durs = scenes.map(function (s) { return +s.getAttribute("data-dur"); });
+  var idx = 0, t = 0, playing = false, last = 0, lang = "fr", narr = false, speaking = false, speakId = 0, heldSince = 0, started = false, speed = 1;
+
+  function adds(e) {
+    if (e._adds) return e._adds;
+    var raw = e.getAttribute("data-add") || "";
+    e._adds = raw.split(",").map(function (s) { return s.trim(); }).filter(Boolean).map(function (s) {
+      var rm = s.charAt(0) === "-"; var parts = (rm ? s.slice(1) : s).split("@");
+      return { c: parts[0], ms: +parts[1], add: !rm };
+    }).sort(function (a, b) { return a.ms - b.ms; });
+    return e._adds;
+  }
+  function apply(scene, time) {
+    var els = scene._els || (scene._els = Array.prototype.slice.call(scene.querySelectorAll("[data-t],[data-add]")));
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (e.hasAttribute("data-t")) {
+        e.classList.toggle("on", time >= +e.getAttribute("data-t"));
+        if (e.hasAttribute("data-out")) e.classList.toggle("off", time >= +e.getAttribute("data-out"));
+      }
+      var a = adds(e);
+      if (a.length) {
+        var st = {};
+        for (var j = 0; j < a.length; j++) { if (!(a[j].c in st)) st[a[j].c] = false; if (time >= a[j].ms) st[a[j].c] = a[j].add; }
+        for (var c in st) e.classList.toggle(c, st[c]);
+      }
+    }
+  }
+
+  /* ---------------- UI ---------------- */
+  var progress = document.getElementById("progress");
+  var fills = durs.map(function (d, k) {
+    var s = document.createElement("div"); s.className = "s"; s.style.flexGrow = String(d);
+    var i = document.createElement("i"); s.appendChild(i); progress.appendChild(s);
+    s.addEventListener("click", function (ev) {
+      var r = s.getBoundingClientRect(); var f = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+      go(k, f * durs[k]);
+    });
+    return i;
+  });
+  var chapList = document.getElementById("chapList");
+  var CH = (typeof CHAPS !== "undefined" ? CHAPS : [[1, "", ""]]).map(function (c, j, a) {
+    return { from: c[0] - 1, to: (j + 1 < a.length ? a[j + 1][0] - 1 : DATA.length) - 1, fr: c[1], en: c[2] };
+  });
+  function chapOf(k) { for (var j = CH.length - 1; j >= 0; j--) if (k >= CH[j].from) return j; return 0; }
+  var chapHeads = [], chapRanges = [], chapBtns = [];
+  CH.forEach(function (c, j) {
+    var g = document.createElement("div"); g.className = "chgrp";
+    var h = document.createElement("h3"); var rg = document.createElement("p"); rg.className = "rg";
+    var ol = document.createElement("ol");
+    g.appendChild(h); g.appendChild(rg); g.appendChild(ol); chapList.appendChild(g);
+    chapHeads.push(h); chapRanges.push(rg);
+    for (var k = c.from; k <= c.to; k++) (function (k) {
+      var li = document.createElement("li"); var b = document.createElement("button"); b.type = "button";
+      b.addEventListener("click", function () { go(k, 0); setPlaying(true); stage.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+      li.appendChild(b); ol.appendChild(li); chapBtns[k] = b;
+    })(k);
+    if (j > 0 && fills[c.from]) fills[c.from].parentNode.classList.add("chs");
+  });
+
+  function renderText() {
+    var u = UI[lang];
+    var cj = chapOf(idx), fr = lang === "fr";
+    document.getElementById("capChap").textContent = (fr ? "Chapitre " : "Chapter ") + (cj + 1) + " · " + CH[cj][lang] + " · " + u.scene + " " + (idx + 1);
+    CH.forEach(function (c, j) {
+      chapHeads[j].textContent = (fr ? "Chapitre " : "Chapter ") + (j + 1) + " · " + c[lang];
+      chapRanges[j].textContent = c.from === c.to ? u.scene + " " + (c.from + 1) : (fr ? "Scènes " : "Scenes ") + (c.from + 1) + (fr ? " à " : " to ") + (c.to + 1);
+    });
+    document.getElementById("capTitle").textContent = DATA[idx][lang][0];
+    document.getElementById("capText").textContent = DATA[idx][lang][1];
+    var key = KEYS[idx];
+    document.getElementById("capKeyLabel").textContent = u.key;
+    document.getElementById("capKey").textContent = key ? key[lang === "fr" ? 0 : 1] : "";
+    document.getElementById("narrLabel").textContent = u.narr;
+    document.getElementById("chapTitle").textContent = u.chapters;
+    document.getElementById("playoverLabel").textContent = u.over;
+    document.getElementById("pageLede").textContent = u.lede;
+    document.getElementById("note").textContent = u.note;
+    document.documentElement.lang = lang;
+    chapBtns.forEach(function (b, k) {
+      b.innerHTML = "";
+      var n = document.createElement("span"); n.className = "n"; n.textContent = u.scene + " " + (k + 1);
+      var tt = document.createElement("span"); tt.className = "t"; tt.textContent = DATA[k][lang][0];
+      var c = document.createElement("span"); c.className = "c"; c.textContent = KEYS[k][lang === "fr" ? 0 : 1];
+      b.appendChild(n); b.appendChild(tt); b.appendChild(c);
+      b.classList.toggle("cur", k === idx);
+    });
+    fills.forEach(function (f, k) { f.parentNode.title = DATA[k][lang][0]; });
+    updateControls();
+  }
+  function updateControls() {
+    var u = UI[lang];
+    var atEnd = idx === scenes.length - 1 && t >= durs[idx] && !playing;
+    document.getElementById("playLabel").textContent = playing ? u.pause : (atEnd && started ? u.replay : u.play);
+    document.getElementById("playIcon").innerHTML = playing ? '<path d="M4 2h3v12H4zM9 2h3v12H9z"/>' : '<path d="M4 2.5v11l9-5.5z"/>';
+    document.getElementById("counter").textContent = (idx + 1) + " / " + scenes.length;
+    document.getElementById("langFr").setAttribute("aria-pressed", String(lang === "fr"));
+    document.getElementById("langEn").setAttribute("aria-pressed", String(lang === "en"));
+    document.getElementById("narr").setAttribute("aria-pressed", String(narr));
+    playover.hidden = started;
+  }
+  function updateProgress() {
+    fills.forEach(function (f, k) { f.style.width = (k < idx ? 100 : k > idx ? 0 : Math.min(100, t / durs[k] * 100)) + "%"; });
+    progress.setAttribute("aria-valuetext", (idx + 1) + " / " + scenes.length);
+  }
+
+  /* ---------------- narration: the browser's speech synthesis ---------------- */
+  function canSpeak() { try { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined"; } catch (e) { return false; } }
+  function stopSpeech() {
+    speakId++; speaking = false;
+    try { if (canSpeak()) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  function speak() {
+    if (!narr || !canSpeak()) return;
+    stopSpeech();
+    var my = speakId;
+    speaking = true; heldSince = 0;
+    try {
+      var utt = new SpeechSynthesisUtterance(DATA[idx][lang][1]);
+      utt.lang = lang === "fr" ? "fr-FR" : "en-US";
+      var voices = window.speechSynthesis.getVoices() || [];
+      var v = voices.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(lang) === 0; })[0];
+      if (v) utt.voice = v;
+      utt.rate = 1.02 * speed;
+      utt.onend = utt.onerror = function () { if (my === speakId) speaking = false; };
+      window.speechSynthesis.speak(utt);
+    } catch (e) { speaking = false; }
+  }
+
+  /* ---------------- navigation ---------------- */
+  function show(i, time) {
+    scenes.forEach(function (s, k) { s.classList.toggle("active", k === i); });
+    stage.classList.add("instant");
+    apply(scenes[i], time);
+    void stage.offsetWidth;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove("instant"); }); });
+  }
+  function go(i, time) {
+    idx = Math.max(0, Math.min(scenes.length - 1, i));
+    t = time || 0;
+    started = true;
+    show(idx, 0);
+    if (t > 0) apply(scenes[idx], t);
+    stopSpeech();
+    if (playing) speak();
+    renderText(); updateProgress();
+  }
+  function setPlaying(p) {
+    if (p && idx === scenes.length - 1 && t >= durs[idx]) { playing = true; go(0, 0); return; }
+    if (p && !started) { started = true; playing = true; go(0, 0); return; }
+    playing = p; started = true;
+    if (!p) stopSpeech(); else if (narr && t < durs[idx]) speak();
+    last = performance.now();
+    updateControls();
+  }
+  function loop(now) {
+    var dt = Math.min(100, now - last) * speed; last = now;
+    if (playing) {
+      t += dt;
+      if (t >= durs[idx]) {
+        if (narr && speaking) {
+          t = durs[idx];
+          heldSince += dt;
+          if (heldSince > 25000) speaking = false;
+        } else if (idx < scenes.length - 1) {
+          go(idx + 1, 0);
+        } else {
+          t = durs[idx]; playing = false; stopSpeech(); updateControls();
+        }
+      }
+      apply(scenes[idx], t);
+      updateProgress();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------------- wiring ---------------- */
+  document.getElementById("play").addEventListener("click", function () { setPlaying(!playing); });
+  playover.addEventListener("click", function () { started = true; playing = true; go(0, 0); });
+  document.getElementById("prev").addEventListener("click", function () { go(t > 1500 ? idx : idx - 1, 0); });
+  document.getElementById("next").addEventListener("click", function () { if (idx < scenes.length - 1) go(idx + 1, 0); });
+  document.getElementById("langFr").addEventListener("click", function () { lang = "fr"; renderText(); if (playing && narr) speak(); });
+  document.getElementById("langEn").addEventListener("click", function () { lang = "en"; renderText(); if (playing && narr) speak(); });
+  [["sp75", 0.75], ["sp100", 1], ["sp125", 1.25]].forEach(function (s) {
+    document.getElementById(s[0]).addEventListener("click", function () {
+      speed = s[1];
+      ["sp75", "sp100", "sp125"].forEach(function (id) { document.getElementById(id).setAttribute("aria-pressed", String(id === s[0])); });
+      if (playing && narr) speak();
+    });
+  });
+  document.getElementById("narr").addEventListener("click", function () {
+    if (!canSpeak()) { document.getElementById("note").textContent = UI[lang].noVoice; return; }
+    narr = !narr;
+    if (narr && playing) speak(); else stopSpeech();
+    updateControls();
+  });
+  progress.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); if (idx < scenes.length - 1) go(idx + 1, 0); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1, 0); }
+  });
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.key === " " && tag !== "BUTTON") { e.preventDefault(); setPlaying(!playing); }
+    else if (e.key === "ArrowRight" && e.target !== progress) { if (idx < scenes.length - 1) go(idx + 1, 0); }
+    else if (e.key === "ArrowLeft" && e.target !== progress) { go(idx - 1, 0); }
+  });
+  try { if (canSpeak()) window.speechSynthesis.getVoices(); } catch (e) {}
+
+  /* at rest: the title scene is fully drawn, waiting for Play */
+  scenes[0].classList.add("active");
+  stage.classList.add("instant");
+  t = durs[0];
+  apply(scenes[0], t);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove("instant"); }); });
+  renderText(); updateProgress();
+  last = performance.now();
+  requestAnimationFrame(loop);
+  window.explainer = { go: go, count: scenes.length };
+
+}
+</script>
+</body>
+</html>

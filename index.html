@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révisions M2 GL · Explainers et cours</title>
+<style>
+  :root { --bg: #f4f5f7; --card: #fff; --ink: #16181d; --muted: #5b616e; --line: #dde0e6; --a1: #c94000; --a2: #1d3fc4; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111317; --card: #1a1d23; --ink: #eceef2; --muted: #9aa1ad; --line: #2c3039; --a1: #ff7a3d; --a2: #8ea4ff; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 0 0 8px; }
+  .lede { color: var(--muted); margin: 0 0 32px; max-width: 62ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .tag { font-weight: 600; font-size: 13px; }
+  .is .tag { color: var(--a1); } .ir .tag { color: var(--a2); }
+  h2 { margin: 4px 0 4px; font-size: 22px; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  .play { display: block; text-align: center; padding: 12px 16px; border-radius: 10px; font-weight: 700; text-decoration: none; color: #fff; margin-bottom: 18px; }
+  .is .play { background: var(--a1); } .ir .play { background: var(--a2); }
+  .play:focus-visible, li a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  h3 { font-size: 14px; margin: 0 0 6px; color: var(--muted); font-weight: 600; }
+  ul { list-style: none; margin: 0 0 14px; padding: 0; }
+  li a { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  li a:hover { text-decoration: underline; }
+  li a span { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 32px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Révisions Master 2 Génie logiciel</h1>
+  <p class="lede">Explications animées et documents de cours. Examens le lundi 4 janvier 2027 : Ingénierie des systèmes à 8 h 30, Initiation à la recherche à 10 h 45.</p>
+  <div class="grid">
+    <section class="is">
+      <div class="tag">GL 321 · Lundi 4 janvier · 8 h 30</div>
+      <h2>Ingénierie des systèmes</h2>
+      <p class="meta">Mme Yamouni Khelifi Nassima · V&amp;V et gestion des risques</p>
+      <a class="play" href="ingenierie-systemes/">Ouvrir l'explication animée · 19 scènes</a>
+      <h3>Cours</h3>
+      <ul>
+        <li><a href="ingenierie-systemes/docs/cours-vv-exigences.pdf">V&amp;V des exigences <span>PDF</span></a></li>
+        <li><a href="ingenierie-systemes/docs/cours-vv-code.pdf">V&amp;V du code <span>PDF</span></a></li>
+      </ul>
+      <h3>TP</h3>
+      <ul>
+        <li><a href="ingenierie-systemes/docs/tp1-retro-ingenierie-uml.pdf">TP 1 · Rétro-ingénierie et diagrammes UML <span>PDF</span></a></li>
+        <li><a href="ingenierie-systemes/docs/fiche-tp-vv-exigences.pdf">Fiche TP · V&amp;V des exigences <span>PDF</span></a></li>
+        <li><a href="ingenierie-systemes/docs/fiche-tp-vv-code.pdf">Fiche TP · V&amp;V du code <span>PDF</span></a></li>
+        <li><a href="ingenierie-systemes/docs/fiche-tp-vv-code.docx">Fiche TP · V&amp;V du code <span>Word</span></a></li>
+      </ul>
+      <h3>Références</h3>
+      <ul>
+        <li><a href="ingenierie-systemes/docs/canevas-master-gl.pdf">Canevas du Master GL <span>PDF</span></a></li>
+        <li><a href="ingenierie-systemes/docs/nasa-systems-engineering-handbook.pdf">NASA Systems Engineering Handbook <span>PDF · 3,8 Mo</span></a></li>
+      </ul>
+    </section>
+    <section class="ir">
+      <div class="tag">GL 342 · Lundi 4 janvier · 10 h 45</div>
+      <h2>Initiation à la recherche</h2>
+      <p class="meta">Boudefla Amine · démarche, bibliographie, mémoire</p>
+      <a class="play" href="initiation-recherche/">Ouvrir l'explication animée · 17 scènes</a>
+      <h3>Cours</h3>
+      <ul>
+        <li><a href="initiation-recherche/docs/cours-0.pdf">Cours 0 · Présentation du module <span>PDF</span></a></li>
+        <li><a href="initiation-recherche/docs/cours-1.pdf">Cours 1 · La recherche scientifique <span>PDF</span></a></li>
+        <li><a href="initiation-recherche/docs/cours-2.pdf">Cours 2 · La bibliographie <span>PDF</span></a></li>
+        <li><a href="initiation-recherche/docs/cours-3.pdf">Cours 3 · Mémoire et soutenance <span>PDF</span></a></li>
+        <li><a href="initiation-recherche/docs/cours-4.pdf">Cours 4 · Méthodologie et rédaction <span>PDF</span></a></li>
+      </ul>
+    </section>
+  </div>
+  <footer>Université de Tlemcen · Master 2 GL · 2026–2027. La voix off des explications utilise la synthèse vocale du navigateur.</footer>
+</main>
+</body>
+</html>
