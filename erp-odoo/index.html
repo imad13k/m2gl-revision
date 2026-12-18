@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERP avec Odoo</title>
+<meta name="claude:search" content="Explication animée en français du module ERP (Odoo) : entreprise et système d'information, ERP et PGI, Odoo, structure d'un module, modèles, vues, menus, relations, compute et onchange, ORM, wizard, sécurité, rapports QWeb et héritage, en 17 scènes avec sous-titres FR/EN, voix off et quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: a 16:9 stage where each scene builds itself on a timeline, transport controls and a bilingual transcript underneath. */
+:root{color-scheme:light;--page:#f4f1f3;--paper:#fbf9fa;--grid:#e6dfe4;--line:#2e2430;--ink:#1b1420;--muted:#5e5260;--card:#ffffff;--code:#f1ecf0;--accent:#714b67;--sup:#017e84;--an:#ece6ea;--btn:#714b67;--accent-soft:#efe2ec;--sup-soft:#d6eff0;--btn-ink:#ffffff;--amber:#9a6200;--amber-soft:#fbecca;--red:#bf2d27;--red-soft:#f9dcda;--green:#12704a;--green-soft:#d5eee1;--f-display:"Figtree","Segoe UI",system-ui,sans-serif;--f-body:"Figtree","Segoe UI",system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){color-scheme:dark;--page:#141016;--paper:#1b161d;--grid:#2f2630;--line:#d6c9d3;--ink:#f1eaf0;--muted:#a596a3;--card:#221b24;--code:#1e1820;--accent:#d29cc4;--sup:#5fd0d6;--an:#241d26;--btn:#a36a96;--accent-soft:#3a2535;--sup-soft:#123a3c;--btn-ink:#ffffff;--amber:#f2b53f;--amber-soft:#3b2e12;--red:#ff7b72;--red-soft:#4a1f1f;--green:#52c98f;--green-soft:#143a2a}}
+:root[data-theme=dark]{color-scheme:dark;--page:#141016;--paper:#1b161d;--grid:#2f2630;--line:#d6c9d3;--ink:#f1eaf0;--muted:#a596a3;--card:#221b24;--code:#1e1820;--accent:#d29cc4;--sup:#5fd0d6;--an:#241d26;--btn:#a36a96;--accent-soft:#3a2535;--sup-soft:#123a3c;--btn-ink:#ffffff;--amber:#f2b53f;--amber-soft:#3b2e12;--red:#ff7b72;--red-soft:#4a1f1f;--green:#52c98f;--green-soft:#143a2a}
+
+*{box-sizing:border-box;min-width:0}
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; overflow-x: clip; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 28px 16px 56px; display: grid; gap: 18px; }
+header.top { display: grid; gap: 6px; }
+.eyebrow { font: 600 15px var(--f-body); color: var(--accent); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6vw, 50px); line-height: 1.05; margin: 0; text-wrap: balance; color: var(--ink); }
+.lede { margin: 0; color: var(--muted); max-width: 70ch; font-size: 17px; }
+
+/* ---------- stage ---------- */
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; border: 1px solid var(--grid); background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 2.5% 4.444%; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.scene.active { display: block; }
+
+/* SVG typography */
+.h    { font: 700 54px var(--f-display); fill: var(--ink); }
+.hero { font: 700 96px var(--f-display); fill: var(--ink); }
+.eb   { font: 600 22px var(--f-body); fill: var(--accent); }
+.sub  { font: 500 30px var(--f-body); fill: var(--muted); }
+.tx   { font: 400 25px var(--f-body); fill: var(--ink); }
+.txb  { font: 600 25px var(--f-body); fill: var(--ink); }
+.sm   { font: 400 21px var(--f-body); fill: var(--muted); }
+.fl   { font: 500 21px var(--f-body); fill: var(--ink); }
+.td   { font: 400 22px var(--f-body); fill: var(--ink); }
+.tdb  { font: 600 22px var(--f-body); fill: var(--ink); }
+.ans  { font: 600 22px var(--f-body); fill: var(--green); }
+.it   { font-style: italic; }
+.mono { font: 500 21px var(--f-mono); fill: var(--ink); }
+.mt   { font: 600 24px var(--f-mono); fill: var(--ink); }
+.big  { font: 700 72px var(--f-display); fill: var(--accent); }
+.tile-t { font: 700 30px var(--f-display); fill: var(--ink); }
+.mval { font: 600 30px var(--f-mono); fill: var(--ink); }
+.acc  { fill: var(--accent); }
+.sup  { fill: var(--sup); }
+.amb  { fill: var(--amber); }
+.red  { fill: var(--red); }
+.grn  { fill: var(--green); }
+.mut  { fill: var(--muted); }
+.mid  { text-anchor: middle; }
+.end  { text-anchor: end; }
+
+.bx   { fill: var(--card); stroke: var(--line); stroke-width: 2; }
+.bx-acc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
+.bx-sup { fill: var(--sup-soft); stroke: var(--sup); stroke-width: 2.5; }
+.bx-amb { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 2.5; }
+.bx-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 2.5; }
+.bx-grn { fill: var(--green-soft); stroke: var(--green); stroke-width: 2.5; }
+.bx-dash { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 10 8; }
+.bx-code { fill: var(--code); stroke: var(--line); stroke-width: 2; }
+.bx-an { fill: var(--an); stroke: none; }
+.m-l { fill: var(--green-soft); stroke: var(--green); stroke-width: 1.5; }
+.m-m { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 1.5; }
+.m-h { fill: var(--red-soft); stroke: var(--red); stroke-width: 1.5; }
+.ring { fill: none; stroke: var(--accent); stroke-width: 7; }
+.track { fill: var(--grid); }
+.fill { fill: var(--accent); }
+.dot { fill: var(--accent); }
+.sep  { stroke: var(--line); stroke-width: 2; }
+.sep2 { stroke: var(--grid); stroke-width: 2; }
+.ln   { stroke: var(--ink); stroke-width: 2.5; fill: none; }
+.ln-acc { stroke: var(--accent); stroke-width: 4; fill: none; }
+.ln-sup { stroke: var(--sup); stroke-width: 4; fill: none; }
+.ln-red { stroke: var(--red); stroke-width: 4; fill: none; stroke-linecap: round; }
+.ln-dash { stroke: var(--ink); stroke-width: 2.5; fill: none; stroke-dasharray: 9 7; }
+.mk-open { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.mk-acc { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+.mk-sup { fill: none; stroke: var(--sup); stroke-width: 3; stroke-linejoin: round; }
+
+/* Motion: every timed element (.b) rests hidden and eases in when the timeline adds .on */
+.b { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.b.on { opacity: 1; transform: none; }
+.b.pop { transform: scale(.85); transform-box: fill-box; transform-origin: center; }
+.b.pop.on { transform: none; }
+.b.fade { transform: none; }
+.b.grow { opacity: 1; transform: scaleX(0); transform-box: fill-box; transform-origin: left center; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.b.grow.on { transform: none; }
+.b.draw { opacity: 1; transform: none; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s ease; }
+.b.draw.on { stroke-dashoffset: 0; }
+.off, .b.off { opacity: 0 !important; transition: opacity .45s ease !important; }
+.dim { opacity: .25 !important; }
+.hl > rect, .hl > path { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 4; }
+.ok > rect, .ok > path { fill: var(--green-soft); stroke: var(--green); stroke-width: 4; }
+.bad > rect, .bad > path { fill: var(--red-soft); stroke: var(--red); stroke-width: 4; }
+.instant *, .instant { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .b, .b.draw, .b.grow, .off { transition: none !important; } }
+
+/* big play overlay */
+.playover { position: absolute; inset: 0; display: grid; place-items: center; background: transparent; border: 0; cursor: pointer; padding: 0; }
+.playover span { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 14px 18px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font: 600 17px var(--f-body); box-shadow: 0 10px 30px rgba(0, 0, 0, .22); margin-top: 46%; }
+.playover:focus-visible span { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- controls ---------- */
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--grid); background: var(--card); color: var(--ink); font: 500 15px var(--f-body); cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn.primary { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); min-width: 110px; }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.btn svg { width: 16px; height: 16px; fill: currentColor; }
+.counter { font: 500 14px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.spacer { flex: 1 1 auto; }
+.seg { display: inline-flex; border: 1px solid var(--grid); border-radius: 10px; overflow: hidden; }
+.seg .btn { border: 0; border-radius: 0; min-width: 48px; }
+.progress { display: flex; gap: 3px; height: 10px; cursor: pointer; }
+.progress .s { position: relative; flex: 1 1 0; background: var(--grid); border-radius: 3px; overflow: hidden; }
+.progress .s i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); }
+.progress:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.caption { background: var(--card); border: 1px solid var(--grid); border-radius: 12px; padding: 16px 20px; display: grid; gap: 6px; min-height: 120px; }
+.caption .cc { margin: 0; font: 600 13px var(--f-body); color: var(--accent); }
+.chgrp { margin: 0 0 22px; }
+.chgrp h3 { font: 700 19px var(--f-display); margin: 0 0 4px; }
+.chgrp .rg { font: 500 14px var(--f-body); color: var(--muted); margin: 0 0 10px; }
+.progress .s.chs { margin-left: 8px; }
+.caption .ct { font: 700 21px var(--f-display); margin: 0; }
+.caption p { margin: 0; max-width: 76ch; }
+.caption .key { margin-top: 8px; padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); color: var(--ink); font-weight: 500; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.caption .key span:first-child { font: 700 13px var(--f-body); color: var(--accent); }
+
+/* ---------- chapters ---------- */
+.chapters h2 { font: 700 24px var(--f-display); margin: 18px 0 10px; }
+.chapters ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; }
+.chapters li button { width: 100%; height: 100%; text-align: left; display: grid; gap: 4px; align-content: start; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--grid); background: var(--card); color: var(--ink); cursor: pointer; font: inherit; }
+.chapters li button:hover { border-color: var(--accent); }
+.chapters li button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chapters li button.cur { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.chapters .n { font: 600 13px var(--f-body); color: var(--accent); }
+.chapters .t { font: 600 16px var(--f-body); }
+.chapters .c { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.note { font-size: 14px; color: var(--muted); margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Master 2 Génie logiciel · ERP (Odoo) · examen mercredi 6 janvier 2027, 10 h 45</span>
+    <h1>ERP avec Odoo : de l'entreprise au module</h1>
+    <p class="lede" id="pageLede"></p>
+  </header>
+
+  <div class="stage" id="stage">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-open"/></marker>
+        <marker id="arrA" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-acc"/></marker>
+        <marker id="arrS" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-sup"/></marker>
+      </defs>
+    </svg>
+    <button class="playover" id="playover" type="button" aria-label="Lancer l'explication"><span><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><b id="playoverLabel">Lancer l'explication · 6 min</b></span></button>
+  </div>
+
+  <div class="progress" id="progress" role="slider" aria-label="Progression" tabindex="0"></div>
+  <div class="controls">
+    <button class="btn" id="prev" type="button" aria-label="Scène précédente"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2.5v11L6 8z"/></svg></button>
+    <button class="btn primary" id="play" type="button"><svg viewBox="0 0 16 16" id="playIcon"><path d="M4 2.5v11l9-5.5z"/></svg><span id="playLabel">Lecture</span></button>
+    <button class="btn" id="next" type="button" aria-label="Scène suivante"><svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2.5v11L10 8z"/></svg></button>
+    <span class="counter" id="counter"></span>
+    <span class="spacer"></span>
+    <button class="btn" id="narr" type="button" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2zM11 5.5a3.5 3.5 0 0 1 0 5l-.8-.8a2.4 2.4 0 0 0 0-3.4zM12.6 3.9a5.8 5.8 0 0 1 0 8.2l-.8-.8a4.7 4.7 0 0 0 0-6.6z"/></svg><span id="narrLabel">Voix off</span></button>
+    <div class="seg" role="group" aria-label="Vitesse">
+      <button class="btn" id="sp75" type="button" aria-pressed="false">0.75×</button>
+      <button class="btn" id="sp100" type="button" aria-pressed="true">1×</button>
+      <button class="btn" id="sp125" type="button" aria-pressed="false">1.25×</button>
+    </div>
+    <div class="seg" role="group" aria-label="Langue des sous-titres">
+      <button class="btn" id="langFr" type="button" aria-pressed="true">FR</button>
+      <button class="btn" id="langEn" type="button" aria-pressed="false">EN</button>
+    </div>
+  </div>
+
+  <section class="caption" aria-live="polite">
+    <p class="cc" id="capChap"></p>
+    <p class="ct" id="capTitle"></p>
+    <p id="capText"></p>
+    <p class="key"><span id="capKeyLabel">À retenir</span><span id="capKey"></span></p>
+  </section>
+
+  <section class="chapters">
+    <h2 id="chapTitle">Chapitres</h2>
+    <div id="chapList"></div>
+    <p class="note" id="note"></p>
+  </section>
+</div>
+
+<script>
+{
+  /* ---------- SVG builders: every scene is assembled from these small blocks ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  var FS = { tx: 25, txb: 25, sm: 21, mono: 21, mt: 24, "tile-t": 30, td: 22, tdb: 22, ans: 22, fl: 21 };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function wrap(s, px, fs, k) {
+    var max = Math.max(5, Math.floor(px / (fs * (k || 0.53)))), out = [], cur = "";
+    String(s).replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").split(" ").forEach(function (w) {
+      if (!cur) cur = w; else if ((cur + " " + w).length <= max) cur += " " + w; else { out.push(cur); cur = w; }
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function fsOf(cls) { return FS[cls.split(" ")[0]] || 25; }
+  /* plain text / timed text / group / rect */
+  function T(cls, x, y, s, st) { return '<text class="' + cls + '" x="' + x + '" y="' + y + '"' + (st ? ' style="' + st + '"' : "") + ">" + esc(s) + "</text>"; }
+  function at(o) { o = o || {}; return (o.out != null ? ' data-out="' + o.out + '"' : "") + (o.add ? ' data-add="' + o.add + '"' : ""); }
+  function TB(cls, x, y, s, t, o) { o = o || {}; return '<text class="' + cls + " b" + (o.k ? " " + o.k : "") + '" data-t="' + t + '"' + at(o) + ' x="' + x + '" y="' + y + '"' + (o.st ? ' style="' + o.st + '"' : "") + ">" + esc(s) + "</text>"; }
+  function G(t, inner, o) { o = o || {}; return '<g class="b' + (o.k ? " " + o.k : "") + '" data-t="' + t + '"' + at(o) + ">" + inner + "</g>"; }
+  function R(x, y, w, h, cls, rx) { return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx == null ? 8 : rx) + '"/>'; }
+  function P(d, cls, mk) { return '<path class="' + cls + '" d="' + d + '"' + (mk ? ' marker-end="url(#' + mk + ')"' : "") + "/>"; }
+  /* multi-line text, wrapped to px */
+  function ML(cls, x, y, s, px, lh, st) {
+    var fs = fsOf(cls), k = cls.indexOf("mono") === 0 ? 0.6 : 0.53;
+    if (st && /font-size:(\d+)/.test(st)) fs = +RegExp.$1;
+    return wrap(s, px, fs, k).map(function (l, i) { return T(cls, x, y + i * (lh || fs * 1.3), l, st); }).join("");
+  }
+  function nLines(s, px, fs) { return wrap(s, px, fs).length; }
+
+  /* tiles: a grid of cards [title, sub, cls, data-add] */
+  function tiles(o) {
+    var n = o.items.length, c = o.cols || n, r = Math.ceil(n / c), gp = o.gp == null ? 18 : o.gp;
+    var cw = (o.w - (c - 1) * gp) / c, ch = (o.h - (r - 1) * gp) / r, tf = o.tf || 30, s = "";
+    o.items.forEach(function (it, i) {
+      var x = o.x + (i % c) * (cw + gp), y = o.y + Math.floor(i / c) * (ch + gp);
+      var subN = it[1] ? nLines(it[1], cw - 40, 21) : 0;
+      var blockH = tf + (subN ? 12 + subN * 27 : 0);
+      var ty = o.top ? y + tf + 14 : y + (ch - blockH) / 2 + tf * 0.8;
+      var cx = o.center ? x + cw / 2 : x + 20, mid = o.center ? " mid" : "";
+      var inner = R(x, y, cw, ch, it[2] || o.cls || "bx", 10) + T("tile-t" + mid, cx, ty, it[0], tf !== 30 ? "font-size:" + tf + "px" : "");
+      if (it[1]) inner += ML("sm" + mid, cx, ty + 34, it[1], cw - 40, 27);
+      s += G((o.t || 0) + i * (o.gap == null ? 220 : o.gap), inner, { k: o.k || "pop", add: it[3] });
+    });
+    return s;
+  }
+  /* flow: a row of chevrons ["label\nline2", cls, data-add] */
+  function flow(o) {
+    var n = o.items.length, gp = 10, cw = (o.w - (n - 1) * gp) / n, h = o.h || 72, y = o.y, tip = 18, s = "";
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it];
+      var x = o.x + i * (cw + gp);
+      var d = "M" + x + " " + y + "H" + (x + cw - tip) + "L" + (x + cw) + " " + (y + h / 2) + "L" + (x + cw - tip) + " " + (y + h) + "H" + x + (i ? "L" + (x + tip) + " " + (y + h / 2) : "") + "Z";
+      var ls = it[0].split("\n"), mx = Math.max.apply(null, ls.map(function (l) { return l.length; }));
+      var fs = Math.min(o.fs || 21, Math.floor((cw - tip * 2 - 6) / (mx * 0.55)));
+      var cx = (x + (i ? tip : 0) + x + cw - tip) / 2, y0 = y + h / 2 - (ls.length - 1) * fs * 0.6 + fs * 0.36;
+      var inner = P(d, it[1] || o.cls || "bx") + ls.map(function (l, j) { return T("fl mid", cx, y0 + j * fs * 1.2, l, "font-size:" + fs + "px"); }).join("");
+      s += G((o.t || 0) + i * (o.gap == null ? 300 : o.gap), inner, { add: it[2] });
+    });
+    return s;
+  }
+  /* panel: a card with a title, optional lead lines, then bullet items revealed one by one */
+  function panel(o) {
+    var q = o.q || [], inner = R(o.x, o.y, o.w, o.h, o.cls || "bx", 12) + T("tile-t" + (o.tc ? " " + o.tc : ""), o.x + 28, o.y + 52, o.t, o.tf ? "font-size:" + o.tf + "px" : "");
+    q.forEach(function (l, i) { inner += T("tx it", o.x + 28, o.y + 96 + i * 32, l); });
+    var s = G(o.t0 || 0, inner), y = o.y + (q.length ? 120 + q.length * 32 : 104), lh = 31;
+    o.items.forEach(function (it, i) {
+      var cls = "tx", txt = it;
+      if (Array.isArray(it)) { txt = it[0]; cls = it[1]; }
+      var ls = wrap(txt, o.w - 84, fsOf(cls));
+      s += G((o.t0 || 0) + 600 + i * (o.gap || 550), '<circle class="dot" cx="' + (o.x + 38) + '" cy="' + (y - 8) + '" r="5"/>' + ls.map(function (l, j) { return T(cls, o.x + 56, y + j * lh, l); }).join(""));
+      y += ls.length * lh + 13;
+    });
+    return s;
+  }
+  /* chain: vertical boxes linked by arrows [label, value, cls, add] */
+  function chain(o) {
+    var s = "", y = o.y, bh = o.bh || 62, sp = o.sp || 26, lw = o.lw || 220, dt = o.dt || 700;
+    o.items.forEach(function (it, i) {
+      var inner = R(o.x, y, o.w, bh, it[2] || "bx", 8) + T("mt acc", o.x + 20, y + bh / 2 + 8, it[0]) + T("tx", o.x + lw, y + bh / 2 + 9, it[1]);
+      s += G(o.t + i * dt, inner, { add: it[3] });
+      if (i < o.items.length - 1) s += G(o.t + i * dt + 350, P("M" + (o.x + 60) + " " + (y + bh) + "V" + (y + bh + sp - 3), "ln", "arr"), { k: "fade" });
+      y += bh + sp;
+    });
+    return s;
+  }
+  /* hchain: horizontal boxes linked by arrows [label, text, cls] */
+  function hchain(o) {
+    var n = o.items.length, ag = o.ag || 64, bw = (o.w - (n - 1) * ag) / n, s = "", dt = o.dt || 900;
+    o.items.forEach(function (it, i) {
+      var x = o.x + i * (bw + ag);
+      var inner = R(x, o.y, bw, o.h, it[2] || "bx", 10) + T("sm acc", x + 22, o.y + 38, it[0]) + ML("txb", x + 22, o.y + 78, it[1], bw - 44, 32);
+      s += G(o.t + i * dt, inner, { k: "pop" });
+      if (i < n - 1) s += G(o.t + i * dt + 450, P("M" + (x + bw + 8) + " " + (o.y + o.h / 2) + "H" + (x + bw + ag - 10), "ln", "arr"), { k: "fade" });
+    });
+    return s;
+  }
+  /* rows: a table; cells are text or [text, cls]; a row can be {c:[...], k:'bx-acc', add:''} */
+  function rows(o) {
+    var s = "", rh = o.rh || 58, y = o.y, W = o.cols.reduce(function (a, b) { return a + b; }, 0), dt = o.dt || 650;
+    if (o.head) {
+      var x = o.x, h = "";
+      o.head.forEach(function (c, i) { h += T("sm", x + 16, y + 24, c); x += o.cols[i]; });
+      s += G(o.t, h, { k: "fade" }); y += 38;
+    }
+    o.rows.forEach(function (r, ri) {
+      var cells = Array.isArray(r) ? r : r.c, x = o.x, inner = R(o.x, y, W, rh, (!Array.isArray(r) && r.k) || "bx", 6);
+      cells.forEach(function (c, ci) {
+        var txt = Array.isArray(c) ? c[0] : c, cls = Array.isArray(c) ? c[1] : (ci === 0 ? "tdb" : "td");
+        var ls = wrap(txt, o.cols[ci] - 30, 22), y0 = y + rh / 2 - (ls.length - 1) * 14 + 8;
+        ls.forEach(function (l, j) { inner += T(cls, x + 16, y0 + j * 28, l); });
+        if (ci) inner += '<line class="sep2" x1="' + x + '" y1="' + (y + 8) + '" x2="' + x + '" y2="' + (y + rh - 8) + '"/>';
+        x += o.cols[ci];
+      });
+      s += G(o.t + 300 + ri * dt, inner, { add: !Array.isArray(r) ? r.add : null });
+      y += rh + (o.rg == null ? 10 : o.rg);
+    });
+    return s;
+  }
+  /* fix: a vague statement crossed out, then its precise rewrite */
+  function fix(o) {
+    var bl = wrap(o.bad, o.w - 48, 25), gl = wrap(o.good, o.w - 48, 25), bh = 36 + bl.length * 32, gh = 36 + gl.length * 32, gy = o.y + bh + 40, s = "";
+    s += G(o.t, R(o.x, o.y, o.w, bh, "bx-red", 8) + bl.map(function (l, i) { return T("tx", o.x + 24, o.y + 42 + i * 32, l); }).join(""));
+    s += '<line class="ln-red b draw" pathLength="1" data-t="' + (o.t + 1600) + '" x1="' + (o.x + 16) + '" y1="' + (o.y + 34) + '" x2="' + (o.x + Math.min(o.w - 16, 30 + bl[0].length * 13.4)) + '" y2="' + (o.y + 34) + '"/>';
+    if (o.why) s += TB("sm red", o.x + o.w + 18, o.y + 42, o.why, o.t + 1900);
+    s += G(o.t + 2600, P("M" + (o.x + 40) + " " + (o.y + bh + 4) + "V" + (gy - 4), "ln", "arr"), { k: "fade" });
+    s += G(o.t + 3000, R(o.x, gy, o.w, gh, "bx-grn", 8) + gl.map(function (l, i) { return T("tx", o.x + 24, gy + 42 + i * 32, l); }).join(""), { k: "pop" });
+    return s;
+  }
+  /* lines: free text lines [text, cls] revealed one by one */
+  function lines(o) {
+    var s = "", y = o.y;
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it, "tx"];
+      var ls = o.w ? wrap(it[0], o.w, fsOf(it[1])) : [it[0]], lh = o.lh || fsOf(it[1]) * 1.32;
+      s += G((o.t || 0) + i * (o.dt == null ? 600 : o.dt), ls.map(function (l, j) { return T(it[1] + (o.anc ? " " + o.anc : ""), o.x, y + j * lh, l); }).join(""), { k: "fade" });
+      y += ls.length * lh + (o.sp == null ? 10 : o.sp);
+    });
+    return s;
+  }
+  /* chips: pills that wrap onto new rows; a string starting with ':' is a plain label */
+  function chips(o) {
+    var s = "", x = o.x, y = o.y, h = o.h || 46;
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it];
+      var label = it[0], isLab = label.charAt(0) === ":";
+      if (isLab) label = label.slice(1);
+      var w = Math.round(label.length * 21 * 0.54 + (isLab ? 8 : 40));
+      if (x + w > o.x + o.w && x > o.x) { x = o.x; y += h + 12; }
+      var inner = (isLab ? "" : R(x, y, w, h, it[1] || o.cls || "bx", h / 2)) + T(isLab ? "sm" : "fl", isLab ? x : x + 20, y + h / 2 + 7, label);
+      s += G((o.t || 0) + i * (o.gap == null ? 160 : o.gap), inner, { k: isLab ? "fade" : "pop", add: it[2] });
+      x += w + 12;
+    });
+    return s;
+  }
+  /* bars: indicators that grow [label, percent, value] */
+  function bars(o) {
+    var s = "", y = o.y, gp = o.gp || 100;
+    o.items.forEach(function (it, i) {
+      var t = (o.t || 0) + i * (o.dt || 900);
+      s += TB("tx", o.x, y, it[0], t, { k: "fade" });
+      s += G(t, R(o.x, y + 16, o.w, 30, "track", 6), { k: "fade" });
+      s += '<rect class="fill b grow" data-t="' + (t + 300) + '" x="' + o.x + '" y="' + (y + 16) + '" width="' + (o.w * it[1] / 100) + '" height="30" rx="6"/>';
+      s += TB("txb acc end", o.x + o.w, y, it[2], t + 900, { k: "fade" });
+      y += gp;
+    });
+    return s;
+  }
+  /* code: a code box with numbered-free lines [text, cls] */
+  function code(o) {
+    var s = G(o.t, R(o.x, o.y, o.w, o.h, "bx-code", 10) + (o.title ? T("sm", o.x + 24, o.y + 34, o.title) : ""));
+    var y = o.y + (o.title ? 76 : 44);
+    o.lines.forEach(function (l, i) {
+      if (typeof l === "string") l = [l, "mono"];
+      s += TB(l[1], o.x + 24, y, l[0], o.t + 400 + i * (o.dt || 350), { k: "fade", st: "white-space:pre" });
+      y += o.lh || 34;
+    });
+    return s;
+  }
+  /* card: a titled card with label/value pairs */
+  function card(o) {
+    var s = G(o.t, R(o.x, o.y, o.w, o.h, o.cls || "bx", 12) + T("tile-t", o.x + 28, o.y + 50, o.title, "font-size:28px"));
+    var y = o.y + 100;
+    o.pairs.forEach(function (p, i) {
+      var ls = wrap(p[1], o.w - o.lw - 40, 25);
+      s += G(o.t + 500 + i * (o.dt || 600), T("sm acc", o.x + 28, y, p[0]) + ls.map(function (l, j) { return T(p[2] || "tx", o.x + o.lw, y + j * 31, l); }).join(""), { k: "fade" });
+      y += Math.max(1, ls.length) * 31 + (o.sp || 16);
+    });
+    return s;
+  }
+  /* risk matrix: P rows (5 at the top), I columns; marks [P, I, t, out] */
+  function matrix(o) {
+    var c = o.cell, s = "", lvl = function (v) { return v >= 15 ? "m-h" : v >= 8 ? "m-m" : "m-l"; };
+    var g = "";
+    for (var p = 5; p >= 1; p--) for (var i = 1; i <= 5; i++) {
+      var x = o.x + (i - 1) * c, y = o.y + (5 - p) * c;
+      g += R(x + 2, y + 2, c - 4, c - 4, lvl(p * i), 4) + T("mval mid", x + c / 2, y + c / 2 + c * 0.11, String(p * i), "font-size:" + Math.round(c * 0.3) + "px");
+    }
+    for (var k = 1; k <= 5; k++) {
+      g += T("sm mid", o.x - 22, o.y + (5 - k) * c + c / 2 + 7, String(k));
+      g += T("sm mid", o.x + (k - 1) * c + c / 2, o.y + 5 * c + 30, String(k));
+    }
+    g += T("sm", o.x - 34, o.y - 16, "P ↓  ·  I →");
+    s += G(o.t, g, { k: "fade" });
+    (o.marks || []).forEach(function (m) {
+      var x = o.x + (m[1] - 1) * c + c / 2, y = o.y + (5 - m[0]) * c + c / 2;
+      s += G(m[2], '<circle class="ring" cx="' + x + '" cy="' + y + '" r="' + (c * 0.44) + '"/>', { k: "pop", out: m[3] });
+    });
+    return s;
+  }
+  /* analogy band at the bottom of a scene */
+  function an(text, t) {
+    var ls = wrap(text, 1210, 24);
+    var y0 = ls.length > 1 ? 818 : 834;
+    return G(t, R(80, 780, 1440, 92, "bx-an", 14) + T("txb acc", 108, 834, "Analogie") + ls.slice(0, 2).map(function (l, i) { return T("tx", 250, y0 + i * 32, l, "font-size:24px"); }).join(""), { k: "fade" });
+  }
+  /* small pill used on title scenes */
+  function pill(x, y, s, t) {
+    var w = Math.round(s.length * 21 * 0.6 + 48);
+    return G(t, R(x, y, w, 50, "bx", 25) + T("mono", x + 24, y + 33, s));
+  }
+  /* quiz: question cards, each answer pops up a few seconds later */
+  function quiz(qs) {
+    var s = "", cols = 3, w = 460, gp = 30, h = 280;
+    qs.forEach(function (q, i) {
+      var x = 80 + (i % cols) * (w + gp), y = 190 + Math.floor(i / cols) * (h + 20), t = 400 + i * 4800;
+      s += G(t, R(x, y, w, h, "bx", 12) + T("eb", x + 26, y + 44, "Question " + (i + 1)) + ML("tx", x + 26, y + 88, q[0], w - 52, 32));
+      var al = wrap(q[1], w - 72, 22), bh = 24 + al.length * 28, by = y + h - 18 - bh;
+      s += G(t + 3800, R(x + 16, by, w - 32, bh, "bx-grn", 8) + al.map(function (l, j) { return T("ans", x + 34, by + 32 + j * 28, l); }).join(""), { k: "pop" });
+    });
+    return s;
+  }
+
+  /* ================= ERP (Odoo) · scene data ================= */
+  var UI = {
+    fr: { play: "Lecture", pause: "Pause", replay: "Revoir", narr: "Voix off", chapters: "Chapitres", scene: "Scène", key: "À retenir",
+          over: "Lancer l'explication · 6 min", lede: "Le cours d'ERP et les TP Odoo en 17 scènes animées : de l'entreprise au module, modèles, vues, relations, ORM, wizard, sécurité, rapports et héritage, puis un quiz.",
+          note: "Espace : lecture / pause · ← → : scène précédente / suivante. La voix off utilise la synthèse vocale de votre navigateur.", noVoice: "La synthèse vocale n'est pas disponible dans ce navigateur." },
+    en: { play: "Play", pause: "Pause", replay: "Replay", narr: "Narration", chapters: "Chapters", scene: "Scene", key: "Key point",
+          over: "Play the explainer · 6 min", lede: "The ERP course and Odoo labs in 17 animated scenes: from the company to the module, models, views, relations, ORM, wizard, security, reports and inheritance, then a quiz.",
+          note: "Space: play / pause · ← →: previous / next scene. Narration uses your browser's speech synthesis.", noVoice: "Speech synthesis is not available in this browser." }
+  };
+
+  /* ERP wheel: modules around one shared database */
+  function wheel() {
+    var cx = 1180, cy = 470, s = G(300, '<circle class="bx-acc" cx="' + cx + '" cy="' + cy + '" r="95"/>' + T("tile-t mid", cx, cy - 4, "Base de") + T("tile-t mid", cx, cy + 32, "données"), { k: "pop" });
+    ["Ventes", "Achats", "Stock", "Compta", "RH", "CRM"].forEach(function (m, i) {
+      var a = -Math.PI / 2 + i * Math.PI / 3, x = cx + Math.cos(a) * 235, y = cy + Math.sin(a) * 215;
+      s += G(1000 + i * 350, P("M" + (cx + Math.cos(a) * 100) + " " + (cy + Math.sin(a) * 100) + "L" + (x - Math.cos(a) * 66) + " " + (y - Math.sin(a) * 50), "ln") +
+        R(x - 78, y - 32, 156, 64, "bx-sup", 32) + T("tdb mid", x, y + 8, m), { k: "pop" });
+    });
+    return s;
+  }
+
+  var CHAPS = [
+    [1, "L'entreprise et l'ERP", "The company and ERP"],
+    [5, "Odoo et la structure d'un module", "Odoo and module structure"],
+    [9, "Données : recherche, relations, calculs, ORM", "Data: search, relations, computed fields, ORM"],
+    [13, "Wizard, sécurité, rapports et héritage", "Wizard, security, reports and inheritance"],
+    [17, "Quiz", "Quiz"]
+  ];
+
+  var SC = [
+    /* 1 */ { id: "overview", dur: 9000, hero: true,
+      body: TB("eb", 80, 190, "Master 2 Génie logiciel · Université de Tlemcen · 2026–2027", 0) +
+        TB("hero", 76, 322, "ERP", 300) + TB("hero", 76, 424, "avec Odoo", 600) +
+        TB("sub", 80, 500, "De l'entreprise au module Odoo", 1100) +
+        pill(80, 570, "Ferroui · Bouzouina · cours Remaci, Yamouni", 1700) +
+        pill(80, 635, "Examen · mercredi 6 janvier 2027 · 10 h 45", 2000) +
+        pill(80, 700, "TP : module gestion_bibliotheque", 2300) + wheel(),
+      fr: ["Présentation", "Ce module présente les ERP, puis apprend à développer un module Odoo en Python et en XML. Tous les TP construisent le même module, gestion de bibliothèque. L'examen a lieu le mercredi 6 janvier 2027 à 10 h 45. Il mélange des questions de cours et un exercice où l'on code un modèle, une vue, un champ calculé et un bouton."],
+      en: ["Overview", "This module introduces ERP systems, then teaches you to build an Odoo module in Python and XML. All the labs build the same module, a library manager. The exam is on Wednesday 6 January 2027 at 10:45. It mixes course questions and an exercise where you code a model, a view, a computed field and a button."],
+      k: ["Examen = questions de cours + exercice Odoo (modèle, vue, compute, bouton, droits).", "Exam = course questions + Odoo exercise (model, view, compute, button, rights)."] },
+
+    /* 2 */ { id: "company", dur: 16000, eb: "Cours 1", h: "L'entreprise vue comme un système",
+      body: lines({ x: 80, y: 215, w: 1440, t: 200, items: [["Une entreprise : un groupe organisé qui utilise des ressources pour produire et distribuer des richesses.", "tx"]] }) +
+        tiles({ x: 80, y: 270, w: 1440, h: 250, cols: 3, t: 1400, gap: 900, tf: 28, items: [["Système de pilotage", "décide : Amazon investit 10 M$ dans des livres de cuisine végétarienne", "bx-acc"], ["Système d'information", "relie les deux : recherche, panier, paiement, suivi de la commande", "bx-sup"], ["Système opérant", "agit : préparer, stocker et expédier les commandes", "bx"]] }) +
+        lines({ x: 80, y: 600, w: 1440, t: 5200, items: [["Le système d'information transmet les informations entre la décision et l'action.", "txb acc"]] }),
+      an: "Un orchestre : le chef décide, les musiciens jouent, la partition fait passer l'information.", anT: 8500,
+      fr: ["L'entreprise comme système", "Le cours voit l'entreprise comme un système fait de trois sous-systèmes. Le système de pilotage décide. Le système opérant exécute les tâches de tous les jours. Le système d'information relie les deux. Chez Amazon : décider d'une nouvelle gamme, préparer les colis, et le site qui enregistre la commande."],
+      en: ["The company as a system", "The course sees a company as a system made of three subsystems. The steering system decides. The operating system does the daily work. The information system links the two. At Amazon: deciding on a new product line, packing parcels, and the website that records the order."],
+      k: ["Pilotage (décide) · opérant (agit) · information (relie).", "Steering (decides) · operating (acts) · information (links)."] },
+
+    /* 3 */ { id: "erp", dur: 17000, eb: "Cours 1", h: "Du logiciel isolé à l'ERP",
+      body: panel({ x: 80, y: 195, w: 560, h: 330, t: "Logiciels classiques", tc: "red", cls: "bx-red", t0: 300, items: ["manque d'intégration", "données redondantes", "complexité", "pas de vue d'ensemble", "évolutivité limitée"] }) +
+        lines({ x: 80, y: 590, w: 560, t: 3800, items: [["ERP = Enterprise Resource Planning", "txb"], ["PGI = progiciel de gestion intégré", "tx"]] }) +
+        TB("txb", 760, 220, "Architecture modulaire", 4600) + wheel() +
+        TB("sm", 760, 740, "un module par fonction · une seule base partagée · modules compatibles", 7200),
+      an: "Un immeuble avec un seul tableau électrique au lieu d'une prise bricolée par appartement.", anT: 9500,
+      fr: ["Qu'est-ce qu'un ERP", "Les logiciels classiques posent cinq problèmes : pas d'intégration, données en double, complexité, pas de vue d'ensemble et évolution difficile. L'ERP, ou PGI en français, regroupe les grandes fonctions de l'entreprise. Son architecture est modulaire : un module par fonction, tous compatibles et partageant la même base de données."],
+      en: ["What an ERP is", "Classic software has five problems: no integration, duplicated data, complexity, no overall view and hard evolution. An ERP, called PGI in French, gathers the company's main functions. Its architecture is modular: one module per function, all compatible and sharing the same database."],
+      k: ["ERP / PGI : modules indépendants + une base de données commune.", "ERP: independent modules + one shared database."] },
+
+    /* 4 */ { id: "proscons", dur: 15000, eb: "Cours 1", h: "Points forts et points faibles",
+      body: panel({ x: 80, y: 195, w: 690, h: 470, t: "Points forts", tc: "grn", cls: "bx-grn", t0: 300, items: ["Intégration complète", "Automatisation des processus", "Meilleure prise de décision", "Meilleure collaboration"] }) +
+        panel({ x: 830, y: 195, w: 690, h: 470, t: "Points faibles", tc: "red", cls: "bx-red", t0: 3400, items: ["Coût élevé", "Mise en œuvre complexe", "Adaptation aux besoins spécifiques", "Résistance au changement", "Dépendance au fournisseur", "Sécurité des données"] }),
+      an: "Un abonnement tout compris : tout est relié, mais on paie cher et on dépend du fournisseur.", anT: 8500,
+      fr: ["Forces et faiblesses", "Points forts : intégration complète, automatisation, meilleures décisions et meilleure collaboration. Points faibles : un coût élevé, une mise en œuvre complexe, une adaptation difficile aux besoins spécifiques, la résistance au changement, la dépendance au fournisseur et la sécurité des données. L'examen demande souvent d'en citer deux."],
+      en: ["Strengths and weaknesses", "Strengths: full integration, automation, better decisions and better collaboration. Weaknesses: high cost, complex rollout, hard to fit specific needs, resistance to change, vendor lock-in and data security. The exam often asks you to name two."],
+      k: ["4 forces (intégration, automatisation, décision, collaboration) · 6 faiblesses.", "4 strengths (integration, automation, decisions, collaboration) · 6 weaknesses."] },
+
+    /* 5 */ { id: "odoo", dur: 17000, eb: "Cours 1", h: "Odoo : un ERP open source",
+      body: lines({ x: 80, y: 215, w: 720, t: 200, items: [["Anciennement Tiny ERP puis OpenERP.", "tx"], ["Deux langages : Python (objets) et XML (vues, données).", "txb"]] }) +
+        tiles({ x: 80, y: 320, w: 720, h: 170, cols: 2, t: 1800, gap: 600, tf: 26, items: [["Community", "open source et gratuite", "bx-grn"], ["Enterprise", "payante : fonctions en plus et support", "bx-amb"]] }) +
+        hchain({ x: 860, y: 200, w: 660, h: 120, t: 3600, ag: 40, items: [["Client", "navigateur web"], ["Serveur", "Python (Odoo)"], ["Base", "PostgreSQL"]] }) +
+        TB("sm", 860, 360, "échanges en XML-RPC / JSON-RPC", 6000) +
+        card({ x: 860, y: 400, w: 660, h: 230, t: 6600, title: "Fichiers du serveur", lw: 170, pairs: [["odoo.conf", "configure l'installation (ports, base, addons)"], ["odoo.log", "enregistre événements, erreurs et requêtes"]] }) +
+        TB("sm", 80, 560, "Modules dans le dossier addons : sale, crm, account, stock, project…", 5200),
+      an: "Une boîte à outils gratuite, avec une version pro pour ceux qui veulent le service après-vente.", anT: 10000,
+      fr: ["Odoo", "Odoo, autrefois Tiny ERP puis OpenERP, est un ERP open source. Il existe en version Community, gratuite, et Enterprise, payante avec des fonctions en plus. Il repose sur Python pour les objets et XML pour les vues. Le navigateur dialogue avec le serveur Python, qui stocke les données dans PostgreSQL. Le fichier odoo.conf configure l'installation, odoo.log garde la trace des événements et des erreurs."],
+      en: ["Odoo", "Odoo, formerly Tiny ERP then OpenERP, is an open-source ERP. It comes as Community, free, and Enterprise, paid with extra features. It relies on Python for objects and XML for views. The browser talks to the Python server, which stores data in PostgreSQL. odoo.conf configures the installation, odoo.log records events and errors."],
+      k: ["Community (gratuit) / Enterprise (payant) · Python + XML · odoo.conf / odoo.log.", "Community (free) / Enterprise (paid) · Python + XML · odoo.conf / odoo.log."] },
+
+    /* 6 */ { id: "module", dur: 17000, eb: "Cours 2 · TP 1", h: "La structure d'un module",
+      body: tiles({ x: 80, y: 195, w: 1440, h: 420, cols: 4, t: 300, gap: 330, tf: 26, top: true, items: [["models/", "fichiers Python : les objets"], ["views/", "XML : les interfaces"], ["security/", "XML et CSV : droits d'accès"], ["wizard/", "Python et XML des assistants"], ["report/", "XML QWeb : les rapports"], ["data/ · i18n/", "enregistrements · traductions .po"], ["__init__.py", "importe les fichiers Python", "bx-acc"], ["__manifest__.py", "nom, version, depends, data…", "bx-acc"]] }) +
+        lines({ x: 80, y: 680, w: 1440, t: 3800, items: [["Oublier un fichier dans __init__.py ou dans data du manifeste : il n'est jamais chargé.", "txb red"]] }),
+      an: "Un classeur à intercalaires : chaque chose à sa place, et une page de garde qui liste tout.", anT: 8500,
+      fr: ["Un module Odoo", "Un module est un dossier. models contient les objets Python, views les interfaces XML, security les droits d'accès, wizard les assistants, report les rapports QWeb, i18n les traductions. Le fichier __init__ importe les fichiers Python ; le fichier __manifest__ décrit le module : nom, version, dépendances et fichiers XML à charger."],
+      en: ["An Odoo module", "A module is a folder. models holds Python objects, views the XML interfaces, security the access rights, wizard the assistants, report the QWeb reports, i18n the translations. __init__ imports the Python files; __manifest__ describes the module: name, version, dependencies and XML files to load."],
+      k: ["__init__.py = imports Python · __manifest__.py = description + depends + data.", "__init__.py = Python imports · __manifest__.py = description + depends + data."] },
+
+    /* 7 */ { id: "model", dur: 17000, eb: "Cours 2 · TP 1", h: "Déclarer un modèle",
+      body: code({ x: 80, y: 195, w: 820, h: 500, t: 300, title: "models/emprunteur.py", dt: 380, lines: ["from odoo import models, fields, api", "", "class Emprunteur(models.Model):", "    _name = 'emprunteur'", "    _rec_name = 'nom'", "    nom = fields.Char('Nom', required=True)", "    nationalite = fields.Char(default='algérienne')", "    sexe = fields.Selection([('h','Homme'),('f','Femme')])", "    date_naissance = fields.Date()"] }) +
+        card({ x: 950, y: 195, w: 570, h: 500, t: 4200, title: "À connaître", lw: 190, pairs: [["models.Model", "classe héritée par un modèle"], ["_name", "nom technique (une table)"], ["_rec_name", "champ affiché pour l'enregistrement"], ["Types", "Char, Text, Integer, Float, Boolean, Date, Selection, Binary"], ["Options", "required, default, string, readonly"]] }),
+      an: "Une fiche d'inscription : chaque case a un type, certaines sont obligatoires, d'autres préremplies.", anT: 10000,
+      fr: ["Le modèle", "Un objet Odoo est une classe Python qui hérite de models.Model. L'attribut _name donne son nom technique, qui devient une table. _rec_name choisit le champ affiché. Chaque champ a un type, Char, Integer, Date, Selection, et des options comme required ou default. Au TP 1, la nationalité vaut algérienne par défaut."],
+      en: ["The model", "An Odoo object is a Python class inheriting models.Model. The _name attribute gives its technical name, which becomes a table. _rec_name picks the displayed field. Each field has a type, Char, Integer, Date, Selection, and options such as required or default. In lab 1, nationality defaults to Algerian."],
+      k: ["class X(models.Model) · _name · _rec_name · fields.Type(required, default).", "class X(models.Model) · _name · _rec_name · fields.Type(required, default)."] },
+
+    /* 8 */ { id: "views", dur: 18000, eb: "Cours 2 · TP 1", h: "Vue, action, menu",
+      body: hchain({ x: 80, y: 200, w: 1440, h: 150, t: 300, ag: 60, items: [["menuitem", "clic dans le menu (parent → hiérarchie)"], ["ir.actions.act_window", "res_model + view_mode tree,form"], ["ir.ui.view", "form, tree, kanban, search, calendar, graph"]] }) +
+        code({ x: 80, y: 400, w: 1440, h: 300, t: 3600, title: "views/livre_views.xml", dt: 360, lines: ["<menuitem id=\"menu_biblio\" name=\"Bibliothèque\"/>  <!-- TOP MENU -->", "<record id=\"livre_action\" model=\"ir.actions.act_window\">", "  <field name=\"res_model\">livre</field>  <field name=\"view_mode\">tree,form</field>", "</record>", "<menuitem id=\"menu_livre\" parent=\"menu_biblio\" action=\"livre_action\"/>"] }),
+      an: "Le menu est la porte, l'action ouvre la pièce, la vue est la façon dont la pièce est meublée.", anT: 10500,
+      fr: ["Vue, action et menu", "Les vues sont des enregistrements du modèle ir.ui.view : form, tree, kanban, search, et d'autres. Une action, enregistrement de ir.actions.act_window, dit quel modèle ouvrir et dans quelles vues. Les menus forment une hiérarchie : le menu sans parent est le top menu, souvent le nom du module, et un sous-menu pointe vers une action."],
+      en: ["View, action and menu", "Views are records of the ir.ui.view model: form, tree, kanban, search and more. An action, a record of ir.actions.act_window, says which model to open and with which views. Menus form a hierarchy: the menu without a parent is the top menu, usually the module name, and a sub-menu points to an action."],
+      k: ["menuitem → act_window (res_model, view_mode) → ir.ui.view (form, tree…).", "menuitem → act_window (res_model, view_mode) → ir.ui.view (form, tree…)."] },
+
+    /* 9 */ { id: "search", dur: 16000, eb: "Cours 3 · TP 2", h: "Rechercher, filtrer, regrouper",
+      body: code({ x: 80, y: 195, w: 900, h: 420, t: 300, title: "Vue search de l'emprunt", dt: 420, lines: ["<search>", "  <field name=\"emprunteur_ids\"/>        <!-- rechercher -->", "  <field name=\"isbn\"/>", "  <filter name=\"tunisiens\" string=\"Auteurs tunisiens\"", "          domain=\"[('nationalite','=','tunisienne')]\"/>", "  <group string=\"Group By\">", "    <filter name=\"rendu\" context=\"{'group_by': 'rendu'}\"/>", "  </group>", "</search>"] }) +
+        tiles({ x: 1030, y: 195, w: 490, h: 420, cols: 1, t: 4500, gap: 700, tf: 26, items: [["field", "rechercher une valeur"], ["filter + domain", "garder les lignes qui vérifient une condition"], ["context group_by", "regrouper (rendus / non rendus)"]] }),
+      an: "Une bibliothèque : chercher un titre, ne montrer qu'un rayon, ranger par catégorie.", anT: 9000,
+      fr: ["Rechercher, filtrer, regrouper", "La vue search filtre le contenu des autres vues. Un field permet de chercher par valeur, comme l'ISBN ou l'emprunteur. Un filter avec un domain garde les lignes qui vérifient une condition, par exemple les auteurs tunisiens du TP 2. Un filter avec un contexte group_by regroupe, par exemple les emprunts rendus et non rendus."],
+      en: ["Search, filter, group", "The search view filters other views. A field searches by value, such as ISBN or borrower. A filter with a domain keeps rows matching a condition, such as the Tunisian authors in lab 2. A filter with a group_by context groups rows, such as returned and unreturned loans."],
+      k: ["field = rechercher · filter + domain = filtrer · context group_by = regrouper.", "field = search · filter + domain = filter · context group_by = group."] },
+
+    /* 10 */ { id: "relations", dur: 17000, eb: "Cours 3 · TP 2–3", h: "Les trois champs relationnels",
+      body: rows({ x: 80, y: 195, t: 300, cols: [220, 600, 620], head: ["Type", "Déclaration Python", "Sens"], rh: 92, rg: 12, dt: 1400,
+          rows: [["Many2one", ["fields.Many2one('emprunteur')", "mono"], "vers un parent : une clé étrangère"], ["One2many", ["fields.One2many('emprunt_ligne', 'emprunt_id')", "mono"], "vers plusieurs enfants ; liée à un Many2one inverse"], ["Many2many", ["fields.Many2many('livre')", "mono"], "plusieurs à plusieurs, dans les deux sens"]] }) +
+        lines({ x: 80, y: 560, w: 1440, t: 5200, items: [["Dans la vue, <tree editable=\"top\"> permet d'éditer les lignes One2many directement.", "txb"], ["Trois catégories de champs : simples, relationnels, calculés.", "tx"]] }),
+      an: "Un emprunt a un seul emprunteur (Many2one), plusieurs lignes (One2many), et un livre a plusieurs auteurs (Many2many).", anT: 9500,
+      fr: ["Les relations", "L'ORM d'Odoo propose trois champs relationnels. Many2one pointe vers un parent par une clé étrangère. One2many pointe vers plusieurs enfants et repose toujours sur un Many2one inverse. Many2many relie plusieurs à plusieurs dans les deux sens. Dans la vue, l'attribut editable top permet de saisir les lignes One2many directement."],
+      en: ["Relations", "Odoo's ORM offers three relational fields. Many2one points to a parent through a foreign key. One2many points to several children and always relies on an inverse Many2one. Many2many links many to many in both directions. In the view, editable top lets you type One2many lines directly."],
+      k: ["Many2one (clé étrangère) · One2many (+ Many2one inverse) · Many2many.", "Many2one (foreign key) · One2many (+ inverse Many2one) · Many2many."] },
+
+    /* 11 */ { id: "compute", dur: 18000, eb: "Cours 4 · TP 3", h: "compute ou onchange ?",
+      body: code({ x: 80, y: 195, w: 720, h: 330, t: 300, title: "compute + depends", dt: 380, lines: ["nbr_emprunt = fields.Integer(", "    compute='_compute_nbr')", "", "@api.depends('emprunt_ids')", "def _compute_nbr(self):", "    for r in self:", "        r.nbr_emprunt = len(r.emprunt_ids)"] }) +
+        code({ x: 840, y: 195, w: 680, h: 330, t: 3600, title: "onchange", dt: 380, lines: ["@api.onchange('livre_id')", "def _onchange_livre(self):", "    self.isbn = self.livre_id.isbn", "    self.langue = self.livre_id.langue"] }) +
+        rows({ x: 80, y: 560, t: 6600, cols: [300, 560, 580], rh: 56, rg: 8, dt: 700, rows: [["", ["compute", "tdb acc"], ["onchange", "tdb acc"]], ["Déclenché par", "les champs de @api.depends", "une saisie de l'utilisateur"], ["Modifiable ?", "non : lecture seule", "oui, à la main"]] }),
+      an: "compute est une formule de tableur ; onchange est une suggestion qu'on peut encore corriger.", anT: 11000,
+      fr: ["compute et onchange", "Deux façons de calculer un champ. Avec compute, on donne le nom d'une fonction ; le champ devient en lecture seule et se met à jour quand changent les champs listés dans @api.depends. Avec @api.onchange, la valeur change quand l'utilisateur modifie un autre champ, mais il peut encore la corriger. Au TP 3 : remplir l'ISBN quand on choisit un livre, compter les emprunts."],
+      en: ["compute and onchange", "Two ways to compute a field. With compute you give a function name; the field becomes read-only and updates when the fields listed in @api.depends change. With @api.onchange the value changes when the user edits another field, but the user can still correct it. Lab 3: fill the ISBN when a book is picked, count loans."],
+      k: ["compute + @api.depends → lecture seule · @api.onchange → modifiable.", "compute + @api.depends → read-only · @api.onchange → editable."] },
+
+    /* 12 */ { id: "orm", dur: 18000, eb: "Cours 4", h: "Les fonctions de l'ORM et les contraintes",
+      body: rows({ x: 80, y: 195, t: 300, cols: [470, 390], head: ["Appel", "Rôle"], rh: 50, rg: 8, dt: 450,
+          rows: [[["self.env['livre']", "mono"], "accéder au modèle"], [[".create({…})", "mono"], "créer un enregistrement"], [[".write({…})", "mono"], "modifier"], [[".search([domaine])", "mono"], "chercher"], [[".browse(ids)", "mono"], "lire par identifiants"], [[".unlink()", "mono"], "supprimer"]] }) +
+        code({ x: 980, y: 195, w: 540, h: 400, t: 3800, title: "Contrainte (examens)", lh: 32, dt: 330, lines: ["@api.constrains('date_debut',", "                'date_fin')", "def _check_dates(self):", "  for r in self:", "    if r.date_debut > r.date_fin:", "      raise ValidationError(", "        \"Dates incohérentes\")"] }) +
+        TB("sm", 980, 640, "référence unique : _sql_constraints … UNIQUE", 7600) + TB("sm", 980, 672, "taille fixe : fields.Char(size=9)", 8000) +
+        TB("sm", 80, 640, "Décorateurs : @api.multi, @api.one, @api.onchange, @api.depends, @api.constrains", 6200),
+      an: "Un guichet unique : créer, modifier, chercher ou supprimer un dossier, sans écrire de SQL.", anT: 10500,
+      fr: ["L'ORM et les contraintes", "L'ORM fait le lien entre objets Python et tables. self.env donne accès à un modèle ; create crée, write modifie, search cherche, browse lit par identifiant et unlink supprime. Une méthode décorée par @api.constrains vérifie une règle et lève une ValidationError, par exemple si la date de début dépasse la date de fin, un classique des examens."],
+      en: ["The ORM and constraints", "The ORM links Python objects and tables. self.env gives access to a model; create creates, write updates, search searches, browse reads by id and unlink deletes. A method decorated with @api.constrains checks a rule and raises a ValidationError, for example if the start date is after the end date, a classic exam question."],
+      k: ["create · write · search · browse · unlink · @api.constrains + ValidationError.", "create · write · search · browse · unlink · @api.constrains + ValidationError."] },
+
+    /* 13 */ { id: "wizard", dur: 17000, eb: "Cours wizard · TP 4", h: "Le wizard : un assistant temporaire",
+      body: panel({ x: 80, y: 195, w: 720, h: 420, t: "models.TransientModel", tc: "acc", cls: "bx-acc", t0: 300, items: ["enregistrements temporaires, supprimés après un délai", "vue form avec 2 boutons : confirmer / annuler", "action en mode form, target = new (fenêtre)", "TP 4 : « Ajouter emprunts », « Réinitialiser emprunts »"] }) +
+        code({ x: 840, y: 195, w: 680, h: 420, t: 4000, title: "Écrire dans un One2many", dt: 400, lines: ["lignes = []", "for l in self.ligne_ids:", "    lignes.append(l.id)", "emprunt.ligne_ids = [(6, 0, lignes)]", "", "# tout supprimer", "self.emprunteur_id.emprunt_ids.unlink()"] }) +
+        lines({ x: 80, y: 680, w: 1440, t: 7600, items: [["Objet simple : models.Model, stocké · wizard : models.TransientModel, transitoire.", "txb"]] }),
+      an: "Un formulaire de guichet qu'on remplit, qu'on valide, puis qu'on jette.", anT: 10000,
+      fr: ["Le wizard", "Un wizard est un assistant. Il hérite de models.TransientModel : ses enregistrements sont temporaires et supprimés après un délai, contrairement à un objet simple. Sa vue form a deux boutons, confirmer et annuler, et son action s'ouvre dans une nouvelle fenêtre. Au TP 4, on ajoute des emprunts avec la commande six, zéro, liste, et on les supprime avec unlink."],
+      en: ["The wizard", "A wizard is an assistant. It inherits models.TransientModel: its records are temporary and deleted after a while, unlike a simple object. Its form view has two buttons, confirm and cancel, and its action opens in a new window. In lab 4 you add loans with the six, zero, list command and delete them with unlink."],
+      k: ["Wizard = models.TransientModel (temporaire) · target new · (6, 0, ids) · unlink().", "Wizard = models.TransientModel (temporary) · target new · (6, 0, ids) · unlink()."] },
+
+    /* 14 */ { id: "security", dur: 17000, eb: "Sécurité · TP 4", h: "Groupes et droits d'accès",
+      body: lines({ x: 80, y: 215, w: 1440, t: 200, items: [["Utilisateurs → groupes (res.groups, créés en XML, rangés dans une catégorie) → permissions.", "txb"]] }) +
+        code({ x: 80, y: 260, w: 1440, h: 200, t: 1500, title: "security/ir.model.access.csv", dt: 450, lines: ["id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink", "access_emprunt_dir,emprunt,model_emprunt,group_directeur,1,1,1,1", "access_emprunt_sec,emprunt,model_emprunt,group_secretaire,1,1,1,0"] }) +
+        tiles({ x: 80, y: 500, w: 1440, h: 150, cols: 2, t: 4200, gap: 800, tf: 26, items: [["Directeur", "tous les droits + bouton « Réinitialiser emprunts »", "bx-acc"], ["Secrétaire", "consulter tout · créer et modifier les emprunts", "bx-sup"]] }) +
+        TB("mono", 80, 710, "<button name=\"…\" groups=\"module.group_directeur\"/>", 7000),
+      an: "Un badge d'entreprise : selon ton groupe, certaines portes s'ouvrent, d'autres non.", anT: 10000,
+      fr: ["Sécurité", "Odoo gère les droits par groupes. Un groupe est un enregistrement de res.groups, créé en XML et rangé dans une catégorie. Le fichier ir.model.access.csv donne à chaque groupe les droits lire, écrire, créer et supprimer sur chaque modèle. L'attribut groups sur un bouton le réserve à un groupe : au TP 4, seul le directeur voit Réinitialiser."],
+      en: ["Security", "Odoo manages rights through groups. A group is a res.groups record, created in XML and filed under a category. The ir.model.access.csv file gives each group read, write, create and delete rights on each model. The groups attribute on a button reserves it to a group: in lab 4 only the director sees Reset."],
+      k: ["res.groups (XML) · ir.model.access.csv : read, write, create, unlink · groups= sur un bouton.", "res.groups (XML) · ir.model.access.csv: read, write, create, unlink · groups= on a button."] },
+
+    /* 15 */ { id: "reports", dur: 15000, eb: "Cours 5 · TP 5", h: "Les rapports QWeb",
+      body: hchain({ x: 80, y: 200, w: 1440, h: 150, t: 300, ag: 60, items: [["1 · report", "déclare le rapport sur un modèle"], ["2 · template", "le contenu en HTML / QWeb"], ["3 · paperformat", "A4 par défaut, ou format personnalisé"]] }) +
+        code({ x: 80, y: 400, w: 900, h: 300, t: 3600, title: "report/emprunt_template.xml", dt: 380, lines: ["<template id=\"report_emprunt\">", "  <t t-foreach=\"docs\" t-as=\"o\">", "    <h2><span t-field=\"o.reference\"/></h2>", "    <p>Emprunteur : <span t-field=\"o.emprunteur_id\"/></p>", "  </t>", "</template>"] }) +
+        lines({ x: 1030, y: 440, w: 490, t: 6200, items: [["Le langage des rapports : QWeb (HTML).", "txb"], ["Style : CSS (TP 5).", "tx"]] }),
+      an: "Un modèle de lettre avec des trous, rempli automatiquement pour chaque enregistrement.", anT: 9000,
+      fr: ["Les rapports", "Un rapport s'écrit en HTML avec le langage de modèles QWeb. On déclare le rapport sur un modèle, puis son template, dont le contenu boucle sur les documents avec t-foreach et affiche les champs avec t-field. Le format papier est A4 par défaut, mais on peut en créer un sur mesure, comme au TP 5."],
+      en: ["Reports", "A report is written in HTML with the QWeb template language. You declare the report on a model, then its template, which loops over documents with t-foreach and prints fields with t-field. Paper is A4 by default, but you can define a custom format, as in lab 5."],
+      k: ["Rapport = report + template QWeb (t-foreach, t-field) + paperformat.", "Report = report + QWeb template (t-foreach, t-field) + paperformat."] },
+
+    /* 16 */ { id: "inherit", dur: 18000, eb: "Cours 6 · TP 6", h: "Hériter sans toucher au code d'origine",
+      body: rows({ x: 80, y: 195, t: 300, cols: [260, 620, 560], head: ["Héritage", "Comment", "Résultat"], rh: 84, rg: 10, dt: 1300,
+          rows: [["Classique", ["_inherit = 'livre' + _name = 'article'", "mono"], "nouvelle table, champs repris"], ["Extension", ["_inherit = 'hr.employee' (sans _name)", "mono"], "même table, vues existantes compatibles"], ["Vue", ["inherit_id + <xpath expr=…>", "mono"], "positions : inside, before, after, replace, attributes"], ["Rapport", ["<template inherit_id=…>", "mono"], "modifier un rapport existant"]] }) +
+        lines({ x: 80, y: 620, w: 1440, t: 6400, items: [["TP 6 : ajouter hr dans depends, puis des champs dans hr.view_employee_form.", "txb"]] }),
+      an: "Ajouter une étagère à un meuble existant plutôt que de le reconstruire.", anT: 10500,
+      fr: ["L'héritage", "L'héritage classique combine _inherit et un nouveau _name : on obtient une nouvelle table qui reprend les champs, comme article à partir de livre. L'extension n'utilise que _inherit : on ajoute des champs à la même table, comme sur les employés. Une vue hérite par inherit_id et des xpath, avec les positions inside, before, after, replace et attributes. Un rapport hérite aussi par inherit_id."],
+      en: ["Inheritance", "Classic inheritance combines _inherit and a new _name: you get a new table that reuses the fields, like article from book. Extension uses only _inherit: you add fields to the same table, as with employees. A view inherits through inherit_id and xpath, with the positions inside, before, after, replace and attributes. A report also inherits through inherit_id."],
+      k: ["_inherit + _name = nouvelle table · _inherit seul = extension · vues : xpath + position.", "_inherit + _name = new table · _inherit alone = extension · views: xpath + position."] },
+
+    /* 17 */ { id: "quiz", dur: 31000, eb: "Testez-vous", h: "Six questions d'examen", quiz: [
+        ["Que signifie ERP et quel est son nom français ?", "Enterprise Resource Planning · PGI."],
+        ["Quelle classe hérite un modèle wizard ?", "models.TransientModel."],
+        ["Quelle fonction ORM modifie un enregistrement ?", "write()."],
+        ["Les 3 types de champs relationnels ?", "Many2one, One2many, Many2many."],
+        ["Un champ compute peut-il être modifié à la main ?", "Non : il est en lecture seule."],
+        ["Le langage des rapports Odoo ?", "QWeb (HTML)."]],
+      fr: ["Testez-vous", "Pour finir, six questions qui reviennent dans les examens d'ERP. Trouvez la réponse avant qu'elle n'apparaisse."],
+      en: ["Test yourself", "To finish, six questions that keep coming back in ERP exams. Find the answer before it appears."],
+      k: ["Six bonnes réponses : vous êtes prêt pour le mercredi 6 janvier.", "Six right answers: you are ready for Wednesday 6 January."] }
+  ];
+
+  /* ---------------- build the scenes from SC ---------------- */
+  var stage = document.getElementById("stage");
+  var playover = document.getElementById("playover");
+  SC.forEach(function (s) {
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "scene");
+    svg.setAttribute("viewBox", "0 0 1600 900");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", s.fr[0]);
+    svg.setAttribute("data-dur", String(s.dur));
+    var head = s.hero ? "" : TB("eb", 80, 82, s.eb, 0) + TB("h", 80, 146, s.h, 150);
+    svg.innerHTML = head + (s.quiz ? quiz(s.quiz) : s.body) + (s.an ? an(s.an, s.anT || Math.round(s.dur * 0.55)) : "");
+    stage.insertBefore(svg, playover);
+  });
+  var DATA = SC.map(function (s) { return { fr: s.fr, en: s.en }; });
+  var KEYS = SC.map(function (s) { return s.k; });
+
+  /* ---------------- timeline engine ---------------- */
+  var scenes = Array.prototype.slice.call(stage.querySelectorAll(".scene"));
+  var durs = scenes.map(function (s) { return +s.getAttribute("data-dur"); });
+  var idx = 0, t = 0, playing = false, last = 0, lang = "fr", narr = false, speaking = false, speakId = 0, heldSince = 0, started = false, speed = 1;
+
+  function adds(e) {
+    if (e._adds) return e._adds;
+    var raw = e.getAttribute("data-add") || "";
+    e._adds = raw.split(",").map(function (s) { return s.trim(); }).filter(Boolean).map(function (s) {
+      var rm = s.charAt(0) === "-"; var parts = (rm ? s.slice(1) : s).split("@");
+      return { c: parts[0], ms: +parts[1], add: !rm };
+    }).sort(function (a, b) { return a.ms - b.ms; });
+    return e._adds;
+  }
+  function apply(scene, time) {
+    var els = scene._els || (scene._els = Array.prototype.slice.call(scene.querySelectorAll("[data-t],[data-add]")));
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (e.hasAttribute("data-t")) {
+        e.classList.toggle("on", time >= +e.getAttribute("data-t"));
+        if (e.hasAttribute("data-out")) e.classList.toggle("off", time >= +e.getAttribute("data-out"));
+      }
+      var a = adds(e);
+      if (a.length) {
+        var st = {};
+        for (var j = 0; j < a.length; j++) { if (!(a[j].c in st)) st[a[j].c] = false; if (time >= a[j].ms) st[a[j].c] = a[j].add; }
+        for (var c in st) e.classList.toggle(c, st[c]);
+      }
+    }
+  }
+
+  /* ---------------- UI ---------------- */
+  var progress = document.getElementById("progress");
+  var fills = durs.map(function (d, k) {
+    var s = document.createElement("div"); s.className = "s"; s.style.flexGrow = String(d);
+    var i = document.createElement("i"); s.appendChild(i); progress.appendChild(s);
+    s.addEventListener("click", function (ev) {
+      var r = s.getBoundingClientRect(); var f = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+      go(k, f * durs[k]);
+    });
+    return i;
+  });
+  var chapList = document.getElementById("chapList");
+  var CH = (typeof CHAPS !== "undefined" ? CHAPS : [[1, "", ""]]).map(function (c, j, a) {
+    return { from: c[0] - 1, to: (j + 1 < a.length ? a[j + 1][0] - 1 : DATA.length) - 1, fr: c[1], en: c[2] };
+  });
+  function chapOf(k) { for (var j = CH.length - 1; j >= 0; j--) if (k >= CH[j].from) return j; return 0; }
+  var chapHeads = [], chapRanges = [], chapBtns = [];
+  CH.forEach(function (c, j) {
+    var g = document.createElement("div"); g.className = "chgrp";
+    var h = document.createElement("h3"); var rg = document.createElement("p"); rg.className = "rg";
+    var ol = document.createElement("ol");
+    g.appendChild(h); g.appendChild(rg); g.appendChild(ol); chapList.appendChild(g);
+    chapHeads.push(h); chapRanges.push(rg);
+    for (var k = c.from; k <= c.to; k++) (function (k) {
+      var li = document.createElement("li"); var b = document.createElement("button"); b.type = "button";
+      b.addEventListener("click", function () { go(k, 0); setPlaying(true); stage.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+      li.appendChild(b); ol.appendChild(li); chapBtns[k] = b;
+    })(k);
+    if (j > 0 && fills[c.from]) fills[c.from].parentNode.classList.add("chs");
+  });
+
+  function renderText() {
+    var u = UI[lang];
+    var cj = chapOf(idx), fr = lang === "fr";
+    document.getElementById("capChap").textContent = (fr ? "Chapitre " : "Chapter ") + (cj + 1) + " · " + CH[cj][lang] + " · " + u.scene + " " + (idx + 1);
+    CH.forEach(function (c, j) {
+      chapHeads[j].textContent = (fr ? "Chapitre " : "Chapter ") + (j + 1) + " · " + c[lang];
+      chapRanges[j].textContent = c.from === c.to ? u.scene + " " + (c.from + 1) : (fr ? "Scènes " : "Scenes ") + (c.from + 1) + (fr ? " à " : " to ") + (c.to + 1);
+    });
+    document.getElementById("capTitle").textContent = DATA[idx][lang][0];
+    document.getElementById("capText").textContent = DATA[idx][lang][1];
+    var key = KEYS[idx];
+    document.getElementById("capKeyLabel").textContent = u.key;
+    document.getElementById("capKey").textContent = key ? key[lang === "fr" ? 0 : 1] : "";
+    document.getElementById("narrLabel").textContent = u.narr;
+    document.getElementById("chapTitle").textContent = u.chapters;
+    document.getElementById("playoverLabel").textContent = u.over;
+    document.getElementById("pageLede").textContent = u.lede;
+    document.getElementById("note").textContent = u.note;
+    document.documentElement.lang = lang;
+    chapBtns.forEach(function (b, k) {
+      b.innerHTML = "";
+      var n = document.createElement("span"); n.className = "n"; n.textContent = u.scene + " " + (k + 1);
+      var tt = document.createElement("span"); tt.className = "t"; tt.textContent = DATA[k][lang][0];
+      var c = document.createElement("span"); c.className = "c"; c.textContent = KEYS[k][lang === "fr" ? 0 : 1];
+      b.appendChild(n); b.appendChild(tt); b.appendChild(c);
+      b.classList.toggle("cur", k === idx);
+    });
+    fills.forEach(function (f, k) { f.parentNode.title = DATA[k][lang][0]; });
+    updateControls();
+  }
+  function updateControls() {
+    var u = UI[lang];
+    var atEnd = idx === scenes.length - 1 && t >= durs[idx] && !playing;
+    document.getElementById("playLabel").textContent = playing ? u.pause : (atEnd && started ? u.replay : u.play);
+    document.getElementById("playIcon").innerHTML = playing ? '<path d="M4 2h3v12H4zM9 2h3v12H9z"/>' : '<path d="M4 2.5v11l9-5.5z"/>';
+    document.getElementById("counter").textContent = (idx + 1) + " / " + scenes.length;
+    document.getElementById("langFr").setAttribute("aria-pressed", String(lang === "fr"));
+    document.getElementById("langEn").setAttribute("aria-pressed", String(lang === "en"));
+    document.getElementById("narr").setAttribute("aria-pressed", String(narr));
+    playover.hidden = started;
+  }
+  function updateProgress() {
+    fills.forEach(function (f, k) { f.style.width = (k < idx ? 100 : k > idx ? 0 : Math.min(100, t / durs[k] * 100)) + "%"; });
+    progress.setAttribute("aria-valuetext", (idx + 1) + " / " + scenes.length);
+  }
+
+  /* ---------------- narration: the browser's speech synthesis ---------------- */
+  function canSpeak() { try { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined"; } catch (e) { return false; } }
+  function stopSpeech() {
+    speakId++; speaking = false;
+    try { if (canSpeak()) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  function speak() {
+    if (!narr || !canSpeak()) return;
+    stopSpeech();
+    var my = speakId;
+    speaking = true; heldSince = 0;
+    try {
+      var utt = new SpeechSynthesisUtterance(DATA[idx][lang][1]);
+      utt.lang = lang === "fr" ? "fr-FR" : "en-US";
+      var voices = window.speechSynthesis.getVoices() || [];
+      var v = voices.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(lang) === 0; })[0];
+      if (v) utt.voice = v;
+      utt.rate = 1.02 * speed;
+      utt.onend = utt.onerror = function () { if (my === speakId) speaking = false; };
+      window.speechSynthesis.speak(utt);
+    } catch (e) { speaking = false; }
+  }
+
+  /* ---------------- navigation ---------------- */
+  function show(i, time) {
+    scenes.forEach(function (s, k) { s.classList.toggle("active", k === i); });
+    stage.classList.add("instant");
+    apply(scenes[i], time);
+    void stage.offsetWidth;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove("instant"); }); });
+  }
+  function go(i, time) {
+    idx = Math.max(0, Math.min(scenes.length - 1, i));
+    t = time || 0;
+    started = true;
+    show(idx, 0);
+    if (t > 0) apply(scenes[idx], t);
+    stopSpeech();
+    if (playing) speak();
+    renderText(); updateProgress();
+  }
+  function setPlaying(p) {
+    if (p && idx === scenes.length - 1 && t >= durs[idx]) { playing = true; go(0, 0); return; }
+    if (p && !started) { started = true; playing = true; go(0, 0); return; }
+    playing = p; started = true;
+    if (!p) stopSpeech(); else if (narr && t < durs[idx]) speak();
+    last = performance.now();
+    updateControls();
+  }
+  function loop(now) {
+    var dt = Math.min(100, now - last) * speed; last = now;
+    if (playing) {
+      t += dt;
+      if (t >= durs[idx]) {
+        if (narr && speaking) {
+          t = durs[idx];
+          heldSince += dt;
+          if (heldSince > 25000) speaking = false;
+        } else if (idx < scenes.length - 1) {
+          go(idx + 1, 0);
+        } else {
+          t = durs[idx]; playing = false; stopSpeech(); updateControls();
+        }
+      }
+      apply(scenes[idx], t);
+      updateProgress();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------------- wiring ---------------- */
+  document.getElementById("play").addEventListener("click", function () { setPlaying(!playing); });
+  playover.addEventListener("click", function () { started = true; playing = true; go(0, 0); });
+  document.getElementById("prev").addEventListener("click", function () { go(t > 1500 ? idx : idx - 1, 0); });
+  document.getElementById("next").addEventListener("click", function () { if (idx < scenes.length - 1) go(idx + 1, 0); });
+  document.getElementById("langFr").addEventListener("click", function () { lang = "fr"; renderText(); if (playing && narr) speak(); });
+  document.getElementById("langEn").addEventListener("click", function () { lang = "en"; renderText(); if (playing && narr) speak(); });
+  [["sp75", 0.75], ["sp100", 1], ["sp125", 1.25]].forEach(function (s) {
+    document.getElementById(s[0]).addEventListener("click", function () {
+      speed = s[1];
+      ["sp75", "sp100", "sp125"].forEach(function (id) { document.getElementById(id).setAttribute("aria-pressed", String(id === s[0])); });
+      if (playing && narr) speak();
+    });
+  });
+  document.getElementById("narr").addEventListener("click", function () {
+    if (!canSpeak()) { document.getElementById("note").textContent = UI[lang].noVoice; return; }
+    narr = !narr;
+    if (narr && playing) speak(); else stopSpeech();
+    updateControls();
+  });
+  progress.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); if (idx < scenes.length - 1) go(idx + 1, 0); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1, 0); }
+  });
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.key === " " && tag !== "BUTTON") { e.preventDefault(); setPlaying(!playing); }
+    else if (e.key === "ArrowRight" && e.target !== progress) { if (idx < scenes.length - 1) go(idx + 1, 0); }
+    else if (e.key === "ArrowLeft" && e.target !== progress) { go(idx - 1, 0); }
+  });
+  try { if (canSpeak()) window.speechSynthesis.getVoices(); } catch (e) {}
+
+  /* at rest: the title scene is fully drawn, waiting for Play */
+  scenes[0].classList.add("active");
+  stage.classList.add("instant");
+  t = durs[0];
+  apply(scenes[0], t);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove("instant"); }); });
+  renderText(); updateProgress();
+  last = performance.now();
+  requestAnimationFrame(loop);
+  window.explainer = { go: go, count: scenes.length };
+
+}
+</script>
+</body>
+</html>

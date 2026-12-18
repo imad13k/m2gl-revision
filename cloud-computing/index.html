@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Computing</title>
+<meta name="claude:search" content="Explication animée en français du module Cloud Computing (Settouti) : virtualisation, hyperviseurs hébergés et natifs, conteneurisation, architecture en pile, IaaS PaaS SaaS, paravirtualisation, TP conteneurisation, questions de projet et microservices, en 16 scènes avec sous-titres FR/EN, voix off et quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fira+Code:wght@500;600&display=swap">
+<style>
+/* Layout: a 16:9 stage where each scene builds itself on a timeline, transport controls and a bilingual transcript underneath. */
+:root{color-scheme:light;--page:#eef4f8;--paper:#f8fbfd;--grid:#dbe6ee;--line:#20303c;--ink:#0d1b26;--muted:#4f6170;--card:#ffffff;--code:#eaf1f6;--accent:#0369a1;--sup:#c2410c;--an:#e4edf3;--btn:#0ea5e9;--accent-soft:#d6ebf7;--sup-soft:#fbe3d6;--btn-ink:#0d1b26;--amber:#9a6200;--amber-soft:#fbecca;--red:#bf2d27;--red-soft:#f9dcda;--green:#12704a;--green-soft:#d5eee1;--f-display:"Manrope","Segoe UI",system-ui,sans-serif;--f-body:"Manrope","Segoe UI",system-ui,sans-serif;--f-mono:"Fira Code",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){color-scheme:dark;--page:#0b141b;--paper:#101c25;--grid:#1f303d;--line:#c7d6e1;--ink:#eaf2f7;--muted:#93a7b6;--card:#152330;--code:#122029;--accent:#5cc4f5;--sup:#ff9b6a;--an:#172732;--btn:#0ea5e9;--accent-soft:#123247;--sup-soft:#432113;--btn-ink:#0d1b26;--amber:#f2b53f;--amber-soft:#3b2e12;--red:#ff7b72;--red-soft:#4a1f1f;--green:#52c98f;--green-soft:#143a2a}}
+:root[data-theme=dark]{color-scheme:dark;--page:#0b141b;--paper:#101c25;--grid:#1f303d;--line:#c7d6e1;--ink:#eaf2f7;--muted:#93a7b6;--card:#152330;--code:#122029;--accent:#5cc4f5;--sup:#ff9b6a;--an:#172732;--btn:#0ea5e9;--accent-soft:#123247;--sup-soft:#432113;--btn-ink:#0d1b26;--amber:#f2b53f;--amber-soft:#3b2e12;--red:#ff7b72;--red-soft:#4a1f1f;--green:#52c98f;--green-soft:#143a2a}
+
+*{box-sizing:border-box;min-width:0}
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; overflow-x: clip; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 28px 16px 56px; display: grid; gap: 18px; }
+header.top { display: grid; gap: 6px; }
+.eyebrow { font: 600 15px var(--f-body); color: var(--accent); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6vw, 50px); line-height: 1.05; margin: 0; text-wrap: balance; color: var(--ink); }
+.lede { margin: 0; color: var(--muted); max-width: 70ch; font-size: 17px; }
+
+/* ---------- stage ---------- */
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; border: 1px solid var(--grid); background-color: var(--paper); background-image: radial-gradient(var(--grid) 1.5px, transparent 1.5px); background-size: 2.5% 4.444%; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.scene.active { display: block; }
+
+/* SVG typography */
+.h    { font: 700 54px var(--f-display); fill: var(--ink); }
+.hero { font: 700 96px var(--f-display); fill: var(--ink); }
+.eb   { font: 600 22px var(--f-body); fill: var(--accent); }
+.sub  { font: 500 30px var(--f-body); fill: var(--muted); }
+.tx   { font: 400 25px var(--f-body); fill: var(--ink); }
+.txb  { font: 600 25px var(--f-body); fill: var(--ink); }
+.sm   { font: 400 21px var(--f-body); fill: var(--muted); }
+.fl   { font: 500 21px var(--f-body); fill: var(--ink); }
+.td   { font: 400 22px var(--f-body); fill: var(--ink); }
+.tdb  { font: 600 22px var(--f-body); fill: var(--ink); }
+.ans  { font: 600 22px var(--f-body); fill: var(--green); }
+.it   { font-style: italic; }
+.mono { font: 500 21px var(--f-mono); fill: var(--ink); }
+.mt   { font: 600 24px var(--f-mono); fill: var(--ink); }
+.big  { font: 700 72px var(--f-display); fill: var(--accent); }
+.tile-t { font: 700 30px var(--f-display); fill: var(--ink); }
+.mval { font: 600 30px var(--f-mono); fill: var(--ink); }
+.acc  { fill: var(--accent); }
+.sup  { fill: var(--sup); }
+.amb  { fill: var(--amber); }
+.red  { fill: var(--red); }
+.grn  { fill: var(--green); }
+.mut  { fill: var(--muted); }
+.mid  { text-anchor: middle; }
+.end  { text-anchor: end; }
+
+.bx   { fill: var(--card); stroke: var(--line); stroke-width: 2; }
+.bx-acc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
+.bx-sup { fill: var(--sup-soft); stroke: var(--sup); stroke-width: 2.5; }
+.bx-amb { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 2.5; }
+.bx-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 2.5; }
+.bx-grn { fill: var(--green-soft); stroke: var(--green); stroke-width: 2.5; }
+.bx-dash { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 10 8; }
+.bx-code { fill: var(--code); stroke: var(--line); stroke-width: 2; }
+.bx-an { fill: var(--an); stroke: none; }
+.m-l { fill: var(--green-soft); stroke: var(--green); stroke-width: 1.5; }
+.m-m { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 1.5; }
+.m-h { fill: var(--red-soft); stroke: var(--red); stroke-width: 1.5; }
+.ring { fill: none; stroke: var(--accent); stroke-width: 7; }
+.track { fill: var(--grid); }
+.fill { fill: var(--accent); }
+.dot { fill: var(--accent); }
+.sep  { stroke: var(--line); stroke-width: 2; }
+.sep2 { stroke: var(--grid); stroke-width: 2; }
+.ln   { stroke: var(--ink); stroke-width: 2.5; fill: none; }
+.ln-acc { stroke: var(--accent); stroke-width: 4; fill: none; }
+.ln-sup { stroke: var(--sup); stroke-width: 4; fill: none; }
+.ln-red { stroke: var(--red); stroke-width: 4; fill: none; stroke-linecap: round; }
+.ln-dash { stroke: var(--ink); stroke-width: 2.5; fill: none; stroke-dasharray: 9 7; }
+.mk-open { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.mk-acc { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+.mk-sup { fill: none; stroke: var(--sup); stroke-width: 3; stroke-linejoin: round; }
+
+/* Motion: every timed element (.b) rests hidden and eases in when the timeline adds .on */
+.b { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.b.on { opacity: 1; transform: none; }
+.b.pop { transform: scale(.85); transform-box: fill-box; transform-origin: center; }
+.b.pop.on { transform: none; }
+.b.fade { transform: none; }
+.b.grow { opacity: 1; transform: scaleX(0); transform-box: fill-box; transform-origin: left center; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.b.grow.on { transform: none; }
+.b.draw { opacity: 1; transform: none; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s ease; }
+.b.draw.on { stroke-dashoffset: 0; }
+.off, .b.off { opacity: 0 !important; transition: opacity .45s ease !important; }
+.dim { opacity: .25 !important; }
+.hl > rect, .hl > path { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 4; }
+.ok > rect, .ok > path { fill: var(--green-soft); stroke: var(--green); stroke-width: 4; }
+.bad > rect, .bad > path { fill: var(--red-soft); stroke: var(--red); stroke-width: 4; }
+.instant *, .instant { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .b, .b.draw, .b.grow, .off { transition: none !important; } }
+
+/* big play overlay */
+.playover { position: absolute; inset: 0; display: grid; place-items: center; background: transparent; border: 0; cursor: pointer; padding: 0; }
+.playover span { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 14px 18px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font: 600 17px var(--f-body); box-shadow: 0 10px 30px rgba(0, 0, 0, .22); margin-top: 46%; }
+.playover:focus-visible span { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- controls ---------- */
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--grid); background: var(--card); color: var(--ink); font: 500 15px var(--f-body); cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn.primary { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); min-width: 110px; }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.btn svg { width: 16px; height: 16px; fill: currentColor; }
+.counter { font: 500 14px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.spacer { flex: 1 1 auto; }
+.seg { display: inline-flex; border: 1px solid var(--grid); border-radius: 10px; overflow: hidden; }
+.seg .btn { border: 0; border-radius: 0; min-width: 48px; }
+.progress { display: flex; gap: 3px; height: 10px; cursor: pointer; }
+.progress .s { position: relative; flex: 1 1 0; background: var(--grid); border-radius: 3px; overflow: hidden; }
+.progress .s i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); }
+.progress:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.caption { background: var(--card); border: 1px solid var(--grid); border-radius: 12px; padding: 16px 20px; display: grid; gap: 6px; min-height: 120px; }
+.caption .cc { margin: 0; font: 600 13px var(--f-body); color: var(--accent); }
+.chgrp { margin: 0 0 22px; }
+.chgrp h3 { font: 700 19px var(--f-display); margin: 0 0 4px; }
+.chgrp .rg { font: 500 14px var(--f-body); color: var(--muted); margin: 0 0 10px; }
+.progress .s.chs { margin-left: 8px; }
+.caption .ct { font: 700 21px var(--f-display); margin: 0; }
+.caption p { margin: 0; max-width: 76ch; }
+.caption .key { margin-top: 8px; padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); color: var(--ink); font-weight: 500; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.caption .key span:first-child { font: 700 13px var(--f-body); color: var(--accent); }
+
+/* ---------- chapters ---------- */
+.chapters h2 { font: 700 24px var(--f-display); margin: 18px 0 10px; }
+.chapters ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; }
+.chapters li button { width: 100%; height: 100%; text-align: left; display: grid; gap: 4px; align-content: start; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--grid); background: var(--card); color: var(--ink); cursor: pointer; font: inherit; }
+.chapters li button:hover { border-color: var(--accent); }
+.chapters li button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chapters li button.cur { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.chapters .n { font: 600 13px var(--f-body); color: var(--accent); }
+.chapters .t { font: 600 16px var(--f-body); }
+.chapters .c { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.note { font-size: 14px; color: var(--muted); margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Master 2 Génie logiciel · Cloud Computing · examen mercredi 6 janvier 2027, 8 h 30</span>
+    <h1>Cloud Computing : le service vu par le fournisseur</h1>
+    <p class="lede" id="pageLede"></p>
+  </header>
+
+  <div class="stage" id="stage">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-open"/></marker>
+        <marker id="arrA" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-acc"/></marker>
+        <marker id="arrS" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-sup"/></marker>
+      </defs>
+    </svg>
+    <button class="playover" id="playover" type="button" aria-label="Lancer l'explication"><span><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><b id="playoverLabel">Lancer l'explication · 6 min</b></span></button>
+  </div>
+
+  <div class="progress" id="progress" role="slider" aria-label="Progression" tabindex="0"></div>
+  <div class="controls">
+    <button class="btn" id="prev" type="button" aria-label="Scène précédente"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2.5v11L6 8z"/></svg></button>
+    <button class="btn primary" id="play" type="button"><svg viewBox="0 0 16 16" id="playIcon"><path d="M4 2.5v11l9-5.5z"/></svg><span id="playLabel">Lecture</span></button>
+    <button class="btn" id="next" type="button" aria-label="Scène suivante"><svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2.5v11L10 8z"/></svg></button>
+    <span class="counter" id="counter"></span>
+    <span class="spacer"></span>
+    <button class="btn" id="narr" type="button" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2zM11 5.5a3.5 3.5 0 0 1 0 5l-.8-.8a2.4 2.4 0 0 0 0-3.4zM12.6 3.9a5.8 5.8 0 0 1 0 8.2l-.8-.8a4.7 4.7 0 0 0 0-6.6z"/></svg><span id="narrLabel">Voix off</span></button>
+    <div class="seg" role="group" aria-label="Vitesse">
+      <button class="btn" id="sp75" type="button" aria-pressed="false">0.75×</button>
+      <button class="btn" id="sp100" type="button" aria-pressed="true">1×</button>
+      <button class="btn" id="sp125" type="button" aria-pressed="false">1.25×</button>
+    </div>
+    <div class="seg" role="group" aria-label="Langue des sous-titres">
+      <button class="btn" id="langFr" type="button" aria-pressed="true">FR</button>
+      <button class="btn" id="langEn" type="button" aria-pressed="false">EN</button>
+    </div>
+  </div>
+
+  <section class="caption" aria-live="polite">
+    <p class="cc" id="capChap"></p>
+    <p class="ct" id="capTitle"></p>
+    <p id="capText"></p>
+    <p class="key"><span id="capKeyLabel">À retenir</span><span id="capKey"></span></p>
+  </section>
+
+  <section class="chapters">
+    <h2 id="chapTitle">Chapitres</h2>
+    <div id="chapList"></div>
+    <p class="note" id="note"></p>
+  </section>
+</div>
+
+<script>
+{
+  /* ---------- SVG builders: every scene is assembled from these small blocks ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  var FS = { tx: 25, txb: 25, sm: 21, mono: 21, mt: 24, "tile-t": 30, td: 22, tdb: 22, ans: 22, fl: 21 };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function wrap(s, px, fs, k) {
+    var max = Math.max(5, Math.floor(px / (fs * (k || 0.53)))), out = [], cur = "";
+    String(s).replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").split(" ").forEach(function (w) {
+      if (!cur) cur = w; else if ((cur + " " + w).length <= max) cur += " " + w; else { out.push(cur); cur = w; }
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function fsOf(cls) { return FS[cls.split(" ")[0]] || 25; }
+  /* plain text / timed text / group / rect */
+  function T(cls, x, y, s, st) { return '<text class="' + cls + '" x="' + x + '" y="' + y + '"' + (st ? ' style="' + st + '"' : "") + ">" + esc(s) + "</text>"; }
+  function at(o) { o = o || {}; return (o.out != null ? ' data-out="' + o.out + '"' : "") + (o.add ? ' data-add="' + o.add + '"' : ""); }
+  function TB(cls, x, y, s, t, o) { o = o || {}; return '<text class="' + cls + " b" + (o.k ? " " + o.k : "") + '" data-t="' + t + '"' + at(o) + ' x="' + x + '" y="' + y + '"' + (o.st ? ' style="' + o.st + '"' : "") + ">" + esc(s) + "</text>"; }
+  function G(t, inner, o) { o = o || {}; return '<g class="b' + (o.k ? " " + o.k : "") + '" data-t="' + t + '"' + at(o) + ">" + inner + "</g>"; }
+  function R(x, y, w, h, cls, rx) { return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx == null ? 8 : rx) + '"/>'; }
+  function P(d, cls, mk) { return '<path class="' + cls + '" d="' + d + '"' + (mk ? ' marker-end="url(#' + mk + ')"' : "") + "/>"; }
+  /* multi-line text, wrapped to px */
+  function ML(cls, x, y, s, px, lh, st) {
+    var fs = fsOf(cls), k = cls.indexOf("mono") === 0 ? 0.6 : 0.53;
+    if (st && /font-size:(\d+)/.test(st)) fs = +RegExp.$1;
+    return wrap(s, px, fs, k).map(function (l, i) { return T(cls, x, y + i * (lh || fs * 1.3), l, st); }).join("");
+  }
+  function nLines(s, px, fs) { return wrap(s, px, fs).length; }
+
+  /* tiles: a grid of cards [title, sub, cls, data-add] */
+  function tiles(o) {
+    var n = o.items.length, c = o.cols || n, r = Math.ceil(n / c), gp = o.gp == null ? 18 : o.gp;
+    var cw = (o.w - (c - 1) * gp) / c, ch = (o.h - (r - 1) * gp) / r, tf = o.tf || 30, s = "";
+    o.items.forEach(function (it, i) {
+      var x = o.x + (i % c) * (cw + gp), y = o.y + Math.floor(i / c) * (ch + gp);
+      var subN = it[1] ? nLines(it[1], cw - 40, 21) : 0;
+      var blockH = tf + (subN ? 12 + subN * 27 : 0);
+      var ty = o.top ? y + tf + 14 : y + (ch - blockH) / 2 + tf * 0.8;
+      var cx = o.center ? x + cw / 2 : x + 20, mid = o.center ? " mid" : "";
+      var inner = R(x, y, cw, ch, it[2] || o.cls || "bx", 10) + T("tile-t" + mid, cx, ty, it[0], tf !== 30 ? "font-size:" + tf + "px" : "");
+      if (it[1]) inner += ML("sm" + mid, cx, ty + 34, it[1], cw - 40, 27);
+      s += G((o.t || 0) + i * (o.gap == null ? 220 : o.gap), inner, { k: o.k || "pop", add: it[3] });
+    });
+    return s;
+  }
+  /* flow: a row of chevrons ["label\nline2", cls, data-add] */
+  function flow(o) {
+    var n = o.items.length, gp = 10, cw = (o.w - (n - 1) * gp) / n, h = o.h || 72, y = o.y, tip = 18, s = "";
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it];
+      var x = o.x + i * (cw + gp);
+      var d = "M" + x + " " + y + "H" + (x + cw - tip) + "L" + (x + cw) + " " + (y + h / 2) + "L" + (x + cw - tip) + " " + (y + h) + "H" + x + (i ? "L" + (x + tip) + " " + (y + h / 2) : "") + "Z";
+      var ls = it[0].split("\n"), mx = Math.max.apply(null, ls.map(function (l) { return l.length; }));
+      var fs = Math.min(o.fs || 21, Math.floor((cw - tip * 2 - 6) / (mx * 0.55)));
+      var cx = (x + (i ? tip : 0) + x + cw - tip) / 2, y0 = y + h / 2 - (ls.length - 1) * fs * 0.6 + fs * 0.36;
+      var inner = P(d, it[1] || o.cls || "bx") + ls.map(function (l, j) { return T("fl mid", cx, y0 + j * fs * 1.2, l, "font-size:" + fs + "px"); }).join("");
+      s += G((o.t || 0) + i * (o.gap == null ? 300 : o.gap), inner, { add: it[2] });
+    });
+    return s;
+  }
+  /* panel: a card with a title, optional lead lines, then bullet items revealed one by one */
+  function panel(o) {
+    var q = o.q || [], inner = R(o.x, o.y, o.w, o.h, o.cls || "bx", 12) + T("tile-t" + (o.tc ? " " + o.tc : ""), o.x + 28, o.y + 52, o.t, o.tf ? "font-size:" + o.tf + "px" : "");
+    q.forEach(function (l, i) { inner += T("tx it", o.x + 28, o.y + 96 + i * 32, l); });
+    var s = G(o.t0 || 0, inner), y = o.y + (q.length ? 120 + q.length * 32 : 104), lh = 31;
+    o.items.forEach(function (it, i) {
+      var cls = "tx", txt = it;
+      if (Array.isArray(it)) { txt = it[0]; cls = it[1]; }
+      var ls = wrap(txt, o.w - 84, fsOf(cls));
+      s += G((o.t0 || 0) + 600 + i * (o.gap || 550), '<circle class="dot" cx="' + (o.x + 38) + '" cy="' + (y - 8) + '" r="5"/>' + ls.map(function (l, j) { return T(cls, o.x + 56, y + j * lh, l); }).join(""));
+      y += ls.length * lh + 13;
+    });
+    return s;
+  }
+  /* chain: vertical boxes linked by arrows [label, value, cls, add] */
+  function chain(o) {
+    var s = "", y = o.y, bh = o.bh || 62, sp = o.sp || 26, lw = o.lw || 220, dt = o.dt || 700;
+    o.items.forEach(function (it, i) {
+      var inner = R(o.x, y, o.w, bh, it[2] || "bx", 8) + T("mt acc", o.x + 20, y + bh / 2 + 8, it[0]) + T("tx", o.x + lw, y + bh / 2 + 9, it[1]);
+      s += G(o.t + i * dt, inner, { add: it[3] });
+      if (i < o.items.length - 1) s += G(o.t + i * dt + 350, P("M" + (o.x + 60) + " " + (y + bh) + "V" + (y + bh + sp - 3), "ln", "arr"), { k: "fade" });
+      y += bh + sp;
+    });
+    return s;
+  }
+  /* hchain: horizontal boxes linked by arrows [label, text, cls] */
+  function hchain(o) {
+    var n = o.items.length, ag = o.ag || 64, bw = (o.w - (n - 1) * ag) / n, s = "", dt = o.dt || 900;
+    o.items.forEach(function (it, i) {
+      var x = o.x + i * (bw + ag);
+      var inner = R(x, o.y, bw, o.h, it[2] || "bx", 10) + T("sm acc", x + 22, o.y + 38, it[0]) + ML("txb", x + 22, o.y + 78, it[1], bw - 44, 32);
+      s += G(o.t + i * dt, inner, { k: "pop" });
+      if (i < n - 1) s += G(o.t + i * dt + 450, P("M" + (x + bw + 8) + " " + (o.y + o.h / 2) + "H" + (x + bw + ag - 10), "ln", "arr"), { k: "fade" });
+    });
+    return s;
+  }
+  /* rows: a table; cells are text or [text, cls]; a row can be {c:[...], k:'bx-acc', add:''} */
+  function rows(o) {
+    var s = "", rh = o.rh || 58, y = o.y, W = o.cols.reduce(function (a, b) { return a + b; }, 0), dt = o.dt || 650;
+    if (o.head) {
+      var x = o.x, h = "";
+      o.head.forEach(function (c, i) { h += T("sm", x + 16, y + 24, c); x += o.cols[i]; });
+      s += G(o.t, h, { k: "fade" }); y += 38;
+    }
+    o.rows.forEach(function (r, ri) {
+      var cells = Array.isArray(r) ? r : r.c, x = o.x, inner = R(o.x, y, W, rh, (!Array.isArray(r) && r.k) || "bx", 6);
+      cells.forEach(function (c, ci) {
+        var txt = Array.isArray(c) ? c[0] : c, cls = Array.isArray(c) ? c[1] : (ci === 0 ? "tdb" : "td");
+        var ls = wrap(txt, o.cols[ci] - 30, 22), y0 = y + rh / 2 - (ls.length - 1) * 14 + 8;
+        ls.forEach(function (l, j) { inner += T(cls, x + 16, y0 + j * 28, l); });
+        if (ci) inner += '<line class="sep2" x1="' + x + '" y1="' + (y + 8) + '" x2="' + x + '" y2="' + (y + rh - 8) + '"/>';
+        x += o.cols[ci];
+      });
+      s += G(o.t + 300 + ri * dt, inner, { add: !Array.isArray(r) ? r.add : null });
+      y += rh + (o.rg == null ? 10 : o.rg);
+    });
+    return s;
+  }
+  /* fix: a vague statement crossed out, then its precise rewrite */
+  function fix(o) {
+    var bl = wrap(o.bad, o.w - 48, 25), gl = wrap(o.good, o.w - 48, 25), bh = 36 + bl.length * 32, gh = 36 + gl.length * 32, gy = o.y + bh + 40, s = "";
+    s += G(o.t, R(o.x, o.y, o.w, bh, "bx-red", 8) + bl.map(function (l, i) { return T("tx", o.x + 24, o.y + 42 + i * 32, l); }).join(""));
+    s += '<line class="ln-red b draw" pathLength="1" data-t="' + (o.t + 1600) + '" x1="' + (o.x + 16) + '" y1="' + (o.y + 34) + '" x2="' + (o.x + Math.min(o.w - 16, 30 + bl[0].length * 13.4)) + '" y2="' + (o.y + 34) + '"/>';
+    if (o.why) s += TB("sm red", o.x + o.w + 18, o.y + 42, o.why, o.t + 1900);
+    s += G(o.t + 2600, P("M" + (o.x + 40) + " " + (o.y + bh + 4) + "V" + (gy - 4), "ln", "arr"), { k: "fade" });
+    s += G(o.t + 3000, R(o.x, gy, o.w, gh, "bx-grn", 8) + gl.map(function (l, i) { return T("tx", o.x + 24, gy + 42 + i * 32, l); }).join(""), { k: "pop" });
+    return s;
+  }
+  /* lines: free text lines [text, cls] revealed one by one */
+  function lines(o) {
+    var s = "", y = o.y;
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it, "tx"];
+      var ls = o.w ? wrap(it[0], o.w, fsOf(it[1])) : [it[0]], lh = o.lh || fsOf(it[1]) * 1.32;
+      s += G((o.t || 0) + i * (o.dt == null ? 600 : o.dt), ls.map(function (l, j) { return T(it[1] + (o.anc ? " " + o.anc : ""), o.x, y + j * lh, l); }).join(""), { k: "fade" });
+      y += ls.length * lh + (o.sp == null ? 10 : o.sp);
+    });
+    return s;
+  }
+  /* chips: pills that wrap onto new rows; a string starting with ':' is a plain label */
+  function chips(o) {
+    var s = "", x = o.x, y = o.y, h = o.h || 46;
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it];
+      var label = it[0], isLab = label.charAt(0) === ":";
+      if (isLab) label = label.slice(1);
+      var w = Math.round(label.length * 21 * 0.54 + (isLab ? 8 : 40));
+      if (x + w > o.x + o.w && x > o.x) { x = o.x; y += h + 12; }
+      var inner = (isLab ? "" : R(x, y, w, h, it[1] || o.cls || "bx", h / 2)) + T(isLab ? "sm" : "fl", isLab ? x : x + 20, y + h / 2 + 7, label);
+      s += G((o.t || 0) + i * (o.gap == null ? 160 : o.gap), inner, { k: isLab ? "fade" : "pop", add: it[2] });
+      x += w + 12;
+    });
+    return s;
+  }
+  /* bars: indicators that grow [label, percent, value] */
+  function bars(o) {
+    var s = "", y = o.y, gp = o.gp || 100;
+    o.items.forEach(function (it, i) {
+      var t = (o.t || 0) + i * (o.dt || 900);
+      s += TB("tx", o.x, y, it[0], t, { k: "fade" });
+      s += G(t, R(o.x, y + 16, o.w, 30, "track", 6), { k: "fade" });
+      s += '<rect class="fill b grow" data-t="' + (t + 300) + '" x="' + o.x + '" y="' + (y + 16) + '" width="' + (o.w * it[1] / 100) + '" height="30" rx="6"/>';
+      s += TB("txb acc end", o.x + o.w, y, it[2], t + 900, { k: "fade" });
+      y += gp;
+    });
+    return s;
+  }
+  /* code: a code box with numbered-free lines [text, cls] */
+  function code(o) {
+    var s = G(o.t, R(o.x, o.y, o.w, o.h, "bx-code", 10) + (o.title ? T("sm", o.x + 24, o.y + 34, o.title) : ""));
+    var y = o.y + (o.title ? 76 : 44);
+    o.lines.forEach(function (l, i) {
+      if (typeof l === "string") l = [l, "mono"];
+      s += TB(l[1], o.x + 24, y, l[0], o.t + 400 + i * (o.dt || 350), { k: "fade", st: "white-space:pre" });
+      y += o.lh || 34;
+    });
+    return s;
+  }
+  /* card: a titled card with label/value pairs */
+  function card(o) {
+    var s = G(o.t, R(o.x, o.y, o.w, o.h, o.cls || "bx", 12) + T("tile-t", o.x + 28, o.y + 50, o.title, "font-size:28px"));
+    var y = o.y + 100;
+    o.pairs.forEach(function (p, i) {
+      var ls = wrap(p[1], o.w - o.lw - 40, 25);
+      s += G(o.t + 500 + i * (o.dt || 600), T("sm acc", o.x + 28, y, p[0]) + ls.map(function (l, j) { return T(p[2] || "tx", o.x + o.lw, y + j * 31, l); }).join(""), { k: "fade" });
+      y += Math.max(1, ls.length) * 31 + (o.sp || 16);
+    });
+    return s;
+  }
+  /* risk matrix: P rows (5 at the top), I columns; marks [P, I, t, out] */
+  function matrix(o) {
+    var c = o.cell, s = "", lvl = function (v) { return v >= 15 ? "m-h" : v >= 8 ? "m-m" : "m-l"; };
+    var g = "";
+    for (var p = 5; p >= 1; p--) for (var i = 1; i <= 5; i++) {
+      var x = o.x + (i - 1) * c, y = o.y + (5 - p) * c;
+      g += R(x + 2, y + 2, c - 4, c - 4, lvl(p * i), 4) + T("mval mid", x + c / 2, y + c / 2 + c * 0.11, String(p * i), "font-size:" + Math.round(c * 0.3) + "px");
+    }
+    for (var k = 1; k <= 5; k++) {
+      g += T("sm mid", o.x - 22, o.y + (5 - k) * c + c / 2 + 7, String(k));
+      g += T("sm mid", o.x + (k - 1) * c + c / 2, o.y + 5 * c + 30, String(k));
+    }
+    g += T("sm", o.x - 34, o.y - 16, "P ↓  ·  I →");
+    s += G(o.t, g, { k: "fade" });
+    (o.marks || []).forEach(function (m) {
+      var x = o.x + (m[1] - 1) * c + c / 2, y = o.y + (5 - m[0]) * c + c / 2;
+      s += G(m[2], '<circle class="ring" cx="' + x + '" cy="' + y + '" r="' + (c * 0.44) + '"/>', { k: "pop", out: m[3] });
+    });
+    return s;
+  }
+  /* analogy band at the bottom of a scene */
+  function an(text, t) {
+    var ls = wrap(text, 1210, 24);
+    var y0 = ls.length > 1 ? 818 : 834;
+    return G(t, R(80, 780, 1440, 92, "bx-an", 14) + T("txb acc", 108, 834, "Analogie") + ls.slice(0, 2).map(function (l, i) { return T("tx", 250, y0 + i * 32, l, "font-size:24px"); }).join(""), { k: "fade" });
+  }
+  /* small pill used on title scenes */
+  function pill(x, y, s, t) {
+    var w = Math.round(s.length * 21 * 0.6 + 48);
+    return G(t, R(x, y, w, 50, "bx", 25) + T("mono", x + 24, y + 33, s));
+  }
+  /* quiz: question cards, each answer pops up a few seconds later */
+  function quiz(qs) {
+    var s = "", cols = 3, w = 460, gp = 30, h = 280;
+    qs.forEach(function (q, i) {
+      var x = 80 + (i % cols) * (w + gp), y = 190 + Math.floor(i / cols) * (h + 20), t = 400 + i * 4800;
+      s += G(t, R(x, y, w, h, "bx", 12) + T("eb", x + 26, y + 44, "Question " + (i + 1)) + ML("tx", x + 26, y + 88, q[0], w - 52, 32));
+      var al = wrap(q[1], w - 72, 22), bh = 24 + al.length * 28, by = y + h - 18 - bh;
+      s += G(t + 3800, R(x + 16, by, w - 32, bh, "bx-grn", 8) + al.map(function (l, j) { return T("ans", x + 34, by + 32 + j * 28, l); }).join(""), { k: "pop" });
+    });
+    return s;
+  }
+
+  /* ================= Cloud Computing · scene data ================= */
+  var UI = {
+    fr: { play: "Lecture", pause: "Pause", replay: "Revoir", narr: "Voix off", chapters: "Chapitres", scene: "Scène", key: "À retenir",
+          over: "Lancer l'explication · 6 min", lede: "Le cloud vu par le fournisseur en 16 scènes animées : virtualisation, hyperviseurs, conteneurs, architecture en pile, IaaS/PaaS/SaaS, TP 03, questions de projet et microservices, puis un quiz.",
+          note: "Espace : lecture / pause · ← → : scène précédente / suivante. La voix off utilise la synthèse vocale de votre navigateur.", noVoice: "La synthèse vocale n'est pas disponible dans ce navigateur." },
+    en: { play: "Play", pause: "Pause", replay: "Replay", narr: "Narration", chapters: "Chapters", scene: "Scene", key: "Key point",
+          over: "Play the explainer · 6 min", lede: "The cloud from the provider's side in 16 animated scenes: virtualisation, hypervisors, containers, stack architecture, IaaS/PaaS/SaaS, lab 03, project questions and microservices, then a quiz.",
+          note: "Space: play / pause · ← →: previous / next scene. Narration uses your browser's speech synthesis.", noVoice: "Speech synthesis is not available in this browser." }
+  };
+
+  /* stacked layers, bottom first: [label, sub, cls] */
+  function stack(x, y, w, h, items, t, dt) {
+    var s = "";
+    items.forEach(function (it, i) {
+      var yy = y - i * (h + 8);
+      s += G(t + i * (dt || 450), R(x, yy, w, h, it[2] || "bx", 8) + T("tdb", x + 20, yy + h / 2 + 8, it[0]) + (it[1] ? T("sm end", x + w - 18, yy + h / 2 + 7, it[1]) : ""), { k: "pop" });
+    });
+    return s;
+  }
+
+  var CHAPS = [
+    [1, "Introduction et virtualisation", "Introduction and virtualisation"],
+    [6, "Le service vu par le fournisseur", "The service from the provider's side"],
+    [10, "Questions de projet", "Project questions"],
+    [15, "Exposé : microservices ou monolithe modulaire", "Talk: microservices or modular monolith"],
+    [16, "Quiz", "Quiz"]
+  ];
+
+  var SC = [
+    /* 1 */ { id: "overview", dur: 9000, hero: true,
+      body: TB("eb", 80, 190, "Master 2 Génie logiciel · Université de Tlemcen · 2026–2027", 0) +
+        TB("hero", 76, 322, "Cloud", 300) + TB("hero", 76, 424, "Computing", 600) +
+        TB("sub", 80, 500, "Le service vu du côté du fournisseur", 1100) +
+        pill(80, 570, "A.K.Y. Settouti · commun M2 GL et IA", 1700) +
+        pill(80, 635, "Examen · mercredi 6 janvier 2027 · 8 h 30", 2000) +
+        pill(80, 700, "Cours, TD, TP + questions de projet", 2300) +
+        stack(980, 640, 540, 62, [["Infrastructure", "serveurs, stockage, réseau", "bx-sup"], ["Virtualisation", "hyperviseur, conteneurs", "bx-acc"], ["Ressources virtuelles", "VM, conteneurs"], ["Application", "choix du client"]], 2600, 500),
+      fr: ["Présentation", "Cette explication suit le polycopié 04 du cours de M. Settouti : le cloud vu par le fournisseur, avec la virtualisation, les hyperviseurs et les conteneurs. Elle reprend aussi le TP 03 sur la conteneurisation et les questions de projet, car l'examen du mercredi 6 janvier 2027 à 8 h 30 inclut toutes les questions de projet liées au cours."],
+      en: ["Overview", "This explainer follows handout 04 of Mr Settouti's course: the cloud from the provider's side, with virtualisation, hypervisors and containers. It also covers lab 03 on containers and the project questions, because the exam on Wednesday 6 January 2027 at 8:30 includes every course-related project question."],
+      k: ["Examen : cours + TD + TP + toutes les questions de projet.", "Exam: course + tutorials + labs + all project questions."] },
+
+    /* 2 */ { id: "prereq", dur: 14000, eb: "Polycopié 04 · I", h: "Le prérequis du cloud : la virtualisation",
+      body: tiles({ x: 80, y: 200, w: 1440, h: 180, cols: 2, t: 300, gap: 900, tf: 30, items: [["Côté client (chapitre 01)", "comment le client voit le service qu'il utilise", "bx-sup"], ["Côté fournisseur (chapitre 04)", "comment le fournisseur construit ce service", "bx-acc"]] }) +
+        lines({ x: 80, y: 460, w: 1440, t: 2800, items: [["La virtualisation ne fait pas partie du cloud, mais sans elle il est pratiquement impossible de déployer un service cloud.", "txb"], "Virtualiser = rendre virtuel quelque chose qui existe physiquement, pour le manipuler plus facilement."] }),
+      an: "Un hôtel : le client voit sa chambre ; le gérant voit les murs, les cloisons mobiles et la répartition des chambres.", anT: 8000,
+      fr: ["La virtualisation", "Comme tout service web, le cloud a un client et un fournisseur. Le polycopié 04 se place du côté du fournisseur. Son prérequis est la virtualisation : elle ne fait pas partie du cloud, mais sans elle il est pratiquement impossible de déployer un service cloud. Virtualiser, c'est rendre virtuel un objet physique pour le manipuler plus facilement."],
+      en: ["Virtualisation", "Like any web service, the cloud has a client and a provider. Handout 04 takes the provider's side. Its prerequisite is virtualisation: it is not part of the cloud, but without it deploying a cloud service is practically impossible. Virtualising means making a physical object virtual so it is easier to handle."],
+      k: ["Cloud côté fournisseur : la virtualisation est indispensable, sans faire partie du cloud.", "Provider side: virtualisation is essential, without being part of the cloud."] },
+
+    /* 3 */ { id: "types", dur: 15000, eb: "Polycopié 04 · Figure 1", h: "Les types de virtualisation",
+      body: G(300, R(620, 200, 360, 70, "bx-acc", 10) + T("tile-t mid", 800, 246, "Virtualisation"), { k: "pop" }) +
+        G(1300, P("M760 270L420 340", "ln", "arr") + R(240, 345, 360, 70, "bx-sup", 10) + T("tile-t mid", 420, 391, "Virtualisation matérielle"), { k: "pop" }) +
+        G(2300, P("M420 415V480", "ln", "arr") + R(240, 485, 360, 70, "bx", 10) + T("tile-t mid", 420, 531, "Virtualisation complète"), { k: "pop" }) +
+        G(3300, P("M840 270L1180 340", "ln", "arr") + R(1000, 345, 360, 70, "bx-sup", 10) + T("tile-t mid", 1180, 391, "Conteneurisation"), { k: "pop" }) +
+        G(4300, P("M1120 415L980 480", "ln", "arr") + R(800, 485, 330, 70, "bx", 10) + T("tdb mid", 965, 528, "d'application") +
+          P("M1240 415L1380 480", "ln", "arr") + R(1220, 485, 300, 70, "bx", 10) + T("tdb mid", 1370, 528, "d'environnement"), { k: "pop" }) +
+        lines({ x: 80, y: 640, w: 1440, t: 6000, items: [["Matérielle : copie virtuelle d'un matériel (un ordinateur ou une partie).", "tx"], ["Complète : copie virtuelle d'un ordinateur entier sur une machine physique.", "tx"]] }),
+      an: "Photocopier tout un bureau (machine complète) ou seulement le tiroir dont on a besoin (conteneur).", anT: 9500,
+      fr: ["Les types", "La virtualisation est le concept général. La virtualisation matérielle crée la copie virtuelle d'un matériel, et la virtualisation complète, qui en fait partie, copie un ordinateur entier. De l'autre côté, la conteneurisation crée une capsule pour des applications ; elle est d'application ou d'environnement."],
+      en: ["The types", "Virtualisation is the general concept. Hardware virtualisation creates a virtual copy of hardware, and full virtualisation, a part of it, copies a whole computer. On the other side, containerisation creates a capsule for applications; it is either application or environment containerisation."],
+      k: ["Virtualisation → matérielle → complète · conteneurisation → d'application / d'environnement.", "Virtualisation → hardware → full · containerisation → application / environment."] },
+
+    /* 4 */ { id: "hypervisor", dur: 17000, eb: "Polycopié 04 · Figure 2", h: "Virtualisation complète et hyperviseurs",
+      body: card({ x: 80, y: 195, w: 600, h: 330, t: 300, title: "Vocabulaire", lw: 230, pairs: [["Machine hôte", "l'ordinateur physique"], ["Système hôte", "son système d'exploitation"], ["Système invité", "l'OS de la machine virtuelle"], ["Hyperviseur", "l'outil qui virtualise"]] }) +
+        TB("tile-t mid", 935, 395, "Hébergé", 2600) + stack(760, 640, 350, 64, [["Matériel", "", "bx-sup"], ["Système hôte", "", "bx"], ["Hyperviseur", "", "bx-acc"], ["VM · OS invité", ""]], 2800, 400) +
+        TB("tile-t mid", 1345, 395, "Natif (bare-metal)", 4800) + stack(1170, 640, 350, 64, [["Matériel", "", "bx-sup"], ["Hyperviseur", "", "bx-acc"], ["VM · OS invité", ""]], 5000, 400) +
+        lines({ x: 80, y: 590, w: 600, t: 7200, items: [["L'hyperviseur natif n'a pas besoin de système hôte ; l'hébergé, si.", "txb acc"], ["TP 02 : VirtualBox (hébergé) · Q07 : bare-metal", "sm"]] }),
+      an: "Un locataire (hébergé) loge chez quelqu'un ; un propriétaire (natif) a sa maison directement sur le terrain.", anT: 11000,
+      fr: ["Hyperviseurs", "La virtualisation complète copie un ordinateur entier. L'ordinateur physique est la machine hôte et son système, le système hôte ; l'OS de la machine virtuelle est le système invité. L'outil s'appelle un hyperviseur. Il en existe deux classes : l'hyperviseur hébergé tourne au-dessus d'un système hôte, comme VirtualBox ; l'hyperviseur natif, ou bare-metal, s'installe directement sur le matériel."],
+      en: ["Hypervisors", "Full virtualisation copies a whole computer. The physical computer is the host machine and its OS the host system; the virtual machine's OS is the guest system. The tool is called a hypervisor. There are two classes: a hosted hypervisor runs on top of a host OS, like VirtualBox; a native, or bare-metal, hypervisor installs directly on the hardware."],
+      k: ["Hôte / invité · hyperviseur hébergé (besoin d'un OS hôte) vs natif (bare-metal).", "Host / guest · hosted hypervisor (needs a host OS) vs native (bare-metal)."] },
+
+    /* 5 */ { id: "containers", dur: 15000, eb: "Polycopié 04", h: "La conteneurisation",
+      body: lines({ x: 80, y: 225, w: 1440, t: 200, items: [["Une capsule virtuelle avec une ou plusieurs applications, sans virtualiser une machine complète.", "txb"]] }) +
+        tiles({ x: 80, y: 290, w: 1440, h: 200, cols: 2, t: 1800, gap: 1200, tf: 30, items: [["Conteneur d'application", "une seule application dedans", "bx-acc"], ["Conteneur d'environnement", "plusieurs applications : tout un environnement", "bx-sup"]] }) +
+        chips({ x: 80, y: 560, w: 1440, t: 4600, items: [":Outils cités au TP 03 :", "Docker", "LXC", "Podman", ":Images : Docker Hub"] }),
+      an: "Une boîte à repas : juste ce qu'il faut pour un plat, sans emporter toute la cuisine.", anT: 8000,
+      fr: ["La conteneurisation", "La conteneurisation crée une capsule virtuelle qui contient une ou plusieurs applications. Contrairement à la virtualisation complète, elle ne virtualise pas une machine entière pour donner accès à une simple application. Un conteneur qui contient une seule application relève de la conteneurisation d'application ; sinon, c'est de la conteneurisation d'environnement. Outils : Docker, LXC, Podman."],
+      en: ["Containerisation", "Containerisation creates a virtual capsule holding one or more applications. Unlike full virtualisation, it does not virtualise a whole machine just to give access to an application. A container with a single application is application containerisation; otherwise it is environment containerisation. Tools: Docker, LXC, Podman."],
+      k: ["Conteneur = pas de machine complète · 1 appli = d'application · plusieurs = d'environnement.", "Container = no full machine · 1 app = application · several = environment."] },
+
+    /* 6 */ { id: "stack", dur: 15000, eb: "Polycopié 04 · II · Figure 3", h: "La nouvelle architecture en pile",
+      body: stack(80, 690, 760, 64, [["Infrastructure", "serveurs, stockage, réseau", "bx-sup"], ["Virtualisation", "nouvelle couche", "bx-acc"], ["Ressources virtuelles", ""], ["Outils de développement", ""], ["Données", ""], ["Application", ""]], 300, 550) +
+        lines({ x: 900, y: 260, w: 620, t: 4000, items: [["La virtualisation se place au-dessus de l'infrastructure et en dessous des ressources.", "txb"], "Elle a besoin d'un support matériel pour fonctionner…", ["…et elle produit des ressources, qui sont donc virtuelles.", "txb acc"]] }),
+      an: "Un immeuble : les fondations (matériel), les cloisons (virtualisation), puis les appartements qu'on loue.", anT: 9000,
+      fr: ["L'architecture en pile", "Le chapitre précédent décrivait un service cloud comme une pile. On y ajoute une couche : la virtualisation, placée au-dessus de l'infrastructure, c'est-à-dire les serveurs, le stockage et le réseau, et en dessous des ressources. Elle a donc besoin du matériel pour fonctionner, et elle produit des ressources virtuelles."],
+      en: ["The stack architecture", "The previous chapter described a cloud service as a stack. A layer is added: virtualisation, placed above the infrastructure, meaning servers, storage and network, and below the resources. So it needs hardware to run, and it produces virtual resources."],
+      k: ["Infrastructure → virtualisation → ressources virtuelles → outils → données → application.", "Infrastructure → virtualisation → virtual resources → tools → data → application."] },
+
+    /* 7 */ { id: "levels", dur: 18000, eb: "Polycopié 04 · III · Tableau 1", h: "IaaS, PaaS, SaaS : qui contrôle quoi ?",
+      body: rows({ x: 80, y: 195, t: 300, cols: [300, 380, 380, 380], head: ["Couche", "IaaS", "PaaS", "SaaS"], rh: 66, rg: 8, dt: 900,
+          rows: [["Au-dessus", ["choix du client", "td grn"], ["choix du client", "td grn"], "application"], ["Ressources", "VM · OS invités", "environnement isolé", "application isolée"], { c: ["Virtualisation", "complète (hôte + hyperviseur, ou natif)", "conteneurisation d'environnement", "conteneurisation d'application"], k: "bx-acc" }, ["Infrastructure", "serveurs, stockage, réseau", "serveurs, stockage, réseau", "serveurs, stockage, réseau"]] }) +
+        lines({ x: 80, y: 610, w: 1440, t: 5200, items: [["IaaS → machines virtuelles · PaaS → conteneurs d'environnement · SaaS → conteneurs d'applications.", "txb"], ["« Choix du client » : le fournisseur ne s'occupe pas de ce que le client contrôle.", "tx"]] }),
+      an: "Louer un terrain (IaaS), une cuisine équipée (PaaS) ou un plat déjà servi (SaaS).", anT: 11000,
+      fr: ["Répartition du contrôle", "Le tableau 1 montre ce que le fournisseur gère à chaque niveau. L'infrastructure est la même partout. En IaaS, il utilise la virtualisation complète et produit des machines virtuelles. En PaaS, la conteneurisation d'environnement donne des environnements isolés. En SaaS, la conteneurisation d'application donne des applications isolées. Le reste est le choix du client."],
+      en: ["Sharing control", "Table 1 shows what the provider manages at each level. The infrastructure is the same everywhere. In IaaS it uses full virtualisation and produces virtual machines. In PaaS, environment containerisation gives isolated environments. In SaaS, application containerisation gives isolated applications. The rest is the client's choice."],
+      k: ["IaaS = virtualisation complète (VM) · PaaS = conteneurs d'environnement · SaaS = conteneurs d'application.", "IaaS = full virtualisation (VMs) · PaaS = environment containers · SaaS = application containers."] },
+
+    /* 8 */ { id: "para", dur: 17000, eb: "Question de projet 08", h: "Complète, paravirtualisation, conteneur",
+      body: rows({ x: 80, y: 195, t: 300, cols: [260, 400, 400, 380], head: ["", "Virtualisation complète", "Paravirtualisation", "Conteneurisation"], rh: 60, rg: 8, dt: 700,
+          rows: [["OS invité", "complet, non modifié", "complet, modifié (hypercalls)", "aucun : noyau de l'hôte"], ["Performance", "la plus lente", "proche du natif", "quasi native"], ["Isolation", "forte", "forte", "plus faible"], ["Démarrage", "minutes", "minutes", "secondes"], ["Exemple", "VirtualBox (TP 02)", "Xen", "Docker (TP 03)"]] }) +
+        lines({ x: 80, y: 600, w: 1440, t: 5600, items: [["Performance : conteneur > para > complète.", "txb acc"], "Vieille appli Windows XP sur un serveur Linux → complète · 50 copies d'une API en secondes → conteneurs."] }),
+      an: "Un invité qui ignore qu'il est chez quelqu'un (complète), un invité prévenu qui demande directement (para), un colocataire qui partage la cuisine (conteneur).", anT: 10500,
+      fr: ["Question 08", "En virtualisation complète, l'OS invité est complet et non modifié : c'est le plus lent. En paravirtualisation, l'OS invité est modifié et appelle directement l'hyperviseur par des hypercalls, comme avec Xen : c'est proche du natif. Le conteneur n'a pas d'OS invité et partage le noyau de l'hôte : il démarre en quelques secondes, mais l'isolation est plus faible."],
+      en: ["Question 08", "In full virtualisation the guest OS is complete and unmodified: the slowest. In paravirtualisation the guest OS is modified and calls the hypervisor directly through hypercalls, as with Xen: close to native. A container has no guest OS and shares the host kernel: it starts in seconds, but isolation is weaker."],
+      k: ["Complète = OS non modifié · para = OS modifié (hypercalls, Xen) · conteneur = noyau partagé.", "Full = unmodified OS · para = modified OS (hypercalls, Xen) · container = shared kernel."] },
+
+    /* 9 */ { id: "tp3", dur: 17000, eb: "T.P. mi-mensuel 03", h: "Une architecture 3-tiers en conteneurs",
+      body: hchain({ x: 80, y: 200, w: 1440, h: 130, t: 300, ag: 70, items: [["Client", "ta machine physique (navigateur)"], ["Back-end", "Apache + PHP (script qui lit 2 lignes)"], ["Base", "MySQL (table de 2 colonnes)"]] }) +
+        rows({ x: 80, y: 380, t: 3200, cols: [420, 1020], rh: 62, rg: 10, dt: 1000,
+          rows: [["a) et d) · 1 conteneur", "Apache, PHP et MySQL dans le même conteneur (importé ou créé)"], ["b) et e) · 2 conteneurs", "un pour MySQL, un pour Apache/PHP, reliés par le réseau"], { c: ["c) et f) · 3 conteneurs ?", "possible si PHP tourne à part (PHP-FPM) et qu'Apache lui transmet les requêtes ; avec mod_php, PHP vit dans Apache"], k: "bx-acc" }] }) +
+        TB("sm", 80, 720, "Importer = partir d'une image (Docker Hub) · créer = construire sa propre image", 7400),
+      an: "Un restaurant : la salle (client), la cuisine (Apache/PHP) et la réserve (MySQL), dans un, deux ou trois bâtiments.", anT: 10500,
+      fr: ["Le TP 03", "Le TP 03 construit une architecture trois tiers avec des conteneurs : la machine physique joue le client, Apache et PHP le back-end, MySQL la base. On le fait avec un conteneur, puis deux, en important des images puis en les créant. Trois conteneurs, un par service, sont possibles si PHP tourne à part, par exemple en PHP-FPM, et qu'Apache lui transmet les requêtes ; il faut le justifier."],
+      en: ["Lab 03", "Lab 03 builds a three-tier architecture with containers: the physical machine is the client, Apache and PHP the back end, MySQL the database. You do it with one container, then two, first importing images then creating them. Three containers, one per service, are possible if PHP runs separately, for example as PHP-FPM, and Apache forwards requests to it; you must justify it."],
+      k: ["1 conteneur (tout) · 2 (MySQL | Apache+PHP) · 3 possibles avec PHP-FPM séparé.", "1 container (all) · 2 (MySQL | Apache+PHP) · 3 possible with separate PHP-FPM."] },
+
+    /* 10 */ { id: "q01", dur: 16000, eb: "Question de projet 01", h: "On-Demand Computing",
+      body: panel({ x: 80, y: 195, w: 690, h: 400, t: "Avant : les problèmes", tc: "red", cls: "bx-red", t0: 300, items: ["acheter matériel et licences", "serveurs sous-utilisés hors du pic", "des semaines pour un nouveau serveur", "prix au forfait"] }) +
+        panel({ x: 830, y: 195, w: 690, h: 400, t: "À la demande", tc: "grn", cls: "bx-grn", t0: 3400, items: ["ressource fournie dès qu'on la demande", "dans la quantité demandée", "on loue, on n'achète pas", "on paie seulement ce qu'on consomme"] }) +
+        lines({ x: 80, y: 650, w: 1440, t: 6600, items: [["Tout service cloud est à la demande, mais l'inverse est faux : c'est 1 caractéristique du cloud sur 7.", "txb acc"]] }),
+      an: "Le taxi plutôt que la voiture achetée : on paie le trajet, quand on en a besoin.", anT: 9500,
+      fr: ["On-Demand Computing", "Autrefois, il fallait acheter le matériel, dimensionner pour le pic, attendre des semaines et payer au forfait. L'informatique à la demande fournit la ressource dès qu'on la demande, dans la quantité voulue, en location, et on paie ce qu'on consomme. C'est un modèle commercial ; dans le cloud, l'accès à la demande n'est qu'une caractéristique sur sept."],
+      en: ["On-Demand Computing", "In the past you had to buy hardware, size for the peak, wait weeks and pay a flat fee. On-demand computing provides the resource as soon as it is requested, in the amount wanted, rented, and you pay for what you use. It is a business model; in the cloud, on-demand access is only one characteristic out of seven."],
+      k: ["À la demande = louer, payer à l'usage · cloud ⊃ on-demand (1 caractéristique sur 7).", "On demand = rent, pay per use · cloud ⊃ on demand (1 characteristic of 7)."] },
+
+    /* 11 */ { id: "q02", dur: 16000, eb: "Question de projet 02", h: "Client léger ou client lourd",
+      body: rows({ x: 80, y: 195, t: 300, cols: [330, 550, 560], head: ["", "Client lourd", "Client léger"], rh: 58, rg: 8, dt: 650,
+          rows: [["Traitements", "sur le poste client", "sur le serveur"], ["Installation", "oui", "non (navigateur)"], ["Hors ligne", "possible", "impossible"], ["Matériel", "puissant", "modeste"], ["Mises à jour", "sur chaque poste", "sur le serveur"], ["Exemples", "2-tiers, client riche (appli mobile)", "terminaux, 3-tiers, N-tiers, bureau à distance"]] }) +
+        lines({ x: 80, y: 650, w: 1440, t: 5200, items: [["Les deux sont les bienvenus dans le cloud : Google Drive dans le navigateur (léger) ou en application (lourd).", "txb acc"]] }),
+      an: "Cuisiner chez soi (lourd) ou se faire livrer un plat prêt (léger).", anT: 9500,
+      fr: ["Question 02", "Dans l'architecture client-serveur, le client envoie une requête et le serveur répond. Un client lourd fait les traitements sur le poste : il s'installe, marche hors ligne et demande un poste puissant. Un client léger laisse le serveur travailler : un simple navigateur suffit et les mises à jour se font sur le serveur. Le cloud accepte les deux."],
+      en: ["Question 02", "In a client-server architecture the client sends a request and the server answers. A thick client does the processing on the workstation: it is installed, works offline and needs a strong machine. A thin client lets the server work: a browser is enough and updates happen on the server. The cloud accepts both."],
+      k: ["Lourd = traitements chez le client · léger = traitements sur le serveur · les deux dans le cloud.", "Thick = processing on the client · thin = processing on the server · both in the cloud."] },
+
+    /* 12 */ { id: "q03", dur: 16000, eb: "Question de projet 03", h: "Nuage privé : on-premises ou off-premises",
+      body: lines({ x: 80, y: 225, w: 1440, t: 200, items: [["Privé = réservé à une seule entreprise, géré par elle ou par un tiers (pas par le fournisseur du service).", "txb"]] }) +
+        tiles({ x: 80, y: 280, w: 1440, h: 190, cols: 2, t: 1600, gap: 900, tf: 30, items: [["On-premises", "dans les locaux du client, géré par lui · ex. le « Google Drive de l'université »", "bx-acc"], ["Off-premises", "chez un tiers qui le gère, toujours réservé au client · ex. OVHcloud Hosted Private Cloud", "bx-sup"]] }) +
+        rows({ x: 80, y: 500, t: 4200, cols: [300, 570, 570], rh: 50, rg: 8, dt: 500, rows: [["Contrôle", "total", "partiel (contrat)"], ["Coût", "élevé : achat, salle, personnel", "moindre : location"], ["Sécurité", "maximale, données chez soi", "confiance envers le tiers"], ["Maintenance", "par l'entreprise", "par le tiers"]] }),
+      an: "Avoir son coffre-fort à la maison, ou louer un coffre à la banque qui n'est qu'à toi.", anT: 10500,
+      fr: ["Question 03", "Premises veut dire les locaux. Un nuage privé est réservé à une entreprise. On-premises, il est dans ses locaux et elle le gère : contrôle et sécurité maximum, mais coût élevé. Off-premises, il est chez un tiers qui le gère, tout en restant réservé au client : moins cher et maintenu par le tiers, mais il faut lui faire confiance."],
+      en: ["Question 03", "Premises means the company's buildings. A private cloud is reserved to one company. On-premises, it sits in its buildings and it manages it: maximum control and security, but high cost. Off-premises, it sits at a third party that manages it, still reserved to the client: cheaper and maintained by the third party, but you must trust it."],
+      k: ["On-premises = chez soi, géré par soi · off-premises = chez un tiers, réservé à soi.", "On-premises = at home, self-managed · off-premises = at a third party, still yours."] },
+
+    /* 13 */ { id: "q04", dur: 16000, eb: "Question de projet 04", h: "Multi-tenancy",
+      body: G(300, R(80, 200, 640, 340, "bx-acc", 14) + T("tile-t", 110, 250, "Une instance partagée"), { k: "pop" }) +
+        [0, 1, 2].map(function (i) { return G(1200 + i * 500, R(110 + i * 200, 290, 180, 210, "bx", 10) + T("tdb mid", 200 + i * 200, 340, "Locataire " + (i + 1)) + T("sm mid", 200 + i * 200, 380, "ses données") + T("sm mid", 200 + i * 200, 410, "seulement"), { k: "pop" }); }).join("") +
+        lines({ x: 780, y: 230, w: 740, t: 3200, items: [["Tenant = locataire.", "txb"], "Multi : partage, coût faible · single : instance dédiée, coût élevé.", "Réalise : ressources partagées, élasticité, service mesuré.", "Isolation par virtualisation et conteneurisation.", ["OpenStack : tenant = projet (Keystone, quotas Nova, réseaux Neutron).", "txb acc"]] }) +
+        TB("txb", 80, 620, "Sans multi-tenancy, ce n'est plus vraiment le cloud : on revient à l'hébergement dédié.", 7600),
+      an: "Un immeuble d'appartements : un seul bâtiment, chacun a sa clé et ne voit pas chez les voisins.", anT: 10000,
+      fr: ["Question 04", "Tenant veut dire locataire. La multi-tenancy, c'est une même instance partagée par plusieurs clients isolés, chacun ne voyant que ses données. Elle réalise des caractéristiques du cloud : ressources partagées, élasticité, service mesuré, coût réduit. Dans OpenStack, un tenant s'appelle un projet. Sans elle, on revient à l'hébergement dédié."],
+      en: ["Question 04", "Tenant means renter. Multi-tenancy is one instance shared by several isolated clients, each seeing only its own data. It delivers cloud characteristics: shared resources, elasticity, measured service, lower cost. In OpenStack a tenant is called a project. Without it, you are back to dedicated hosting."],
+      k: ["Multi-tenancy = 1 instance, plusieurs locataires isolés · OpenStack : tenant = projet.", "Multi-tenancy = 1 instance, many isolated tenants · OpenStack: tenant = project."] },
+
+    /* 14 */ { id: "q06", dur: 15000, eb: "Questions de projet 06 et 09", h: "Au-delà de IaaS, PaaS, SaaS",
+      body: tiles({ x: 80, y: 200, w: 1440, h: 170, cols: 3, t: 300, gap: 700, tf: 30, items: [["DBaaS", "une base de données gérée (Autonomous Database)"], ["CaaS", "conteneurs ou Kubernetes géré (OKE)"], ["FaaS", "seulement une fonction, exécutée à chaque appel"]] }) +
+        TB("txb", 80, 440, "Contrôle laissé au client, du plus grand au plus petit :", 2800) +
+        flow({ x: 80, y: 470, w: 1440, h: 80, t: 3200, gap: 300, items: ["IaaS", "CaaS", "PaaS ≈ DBaaS", "FaaS", "SaaS"] }) +
+        chips({ x: 80, y: 620, w: 1440, t: 5600, items: [":Q09 · plateformes :", "OpenStack", "VMware vSphere", "CloudStack", "Proxmox", "OpenShift", "Virtuozzo"] }) +
+        TB("sm", 80, 735, "Ces deux questions ne viennent pas du polycopié : à connaître dans les grandes lignes.", 6800),
+      an: "Plus on monte, moins on a de choses à gérer soi-même.", anT: 9000,
+      fr: ["Questions 06 et 09", "Oracle Cloud ajoute trois niveaux : DBaaS, une base gérée ; CaaS, des conteneurs ou un Kubernetes géré ; FaaS, où l'on n'envoie qu'une fonction. Ce qui distingue les niveaux reste le contrôle laissé au client, du plus grand en IaaS au plus petit en SaaS. La question 09 compare les plateformes de gestion : OpenStack, vSphere, CloudStack, Proxmox, OpenShift et Virtuozzo."],
+      en: ["Questions 06 and 09", "Oracle Cloud adds three levels: DBaaS, a managed database; CaaS, containers or managed Kubernetes; FaaS, where you only send a function. What separates the levels is still the control left to the client, from the most in IaaS to the least in SaaS. Question 09 compares management platforms: OpenStack, vSphere, CloudStack, Proxmox, OpenShift and Virtuozzo."],
+      k: ["Contrôle client : IaaS > CaaS > PaaS ≈ DBaaS > FaaS > SaaS.", "Client control: IaaS > CaaS > PaaS ≈ DBaaS > FaaS > SaaS."] },
+
+    /* 15 */ { id: "micro", dur: 18000, eb: "Exposé", h: "Microservices ou monolithe modulaire ?",
+      body: panel({ x: 80, y: 195, w: 690, h: 290, t: "Microservices", tc: "acc", cls: "bx-acc", t0: 300, items: ["petits services, chacun sa base", "déploiement et mise à l'échelle ciblés", ["coût : réseau (ns → ms), pas d'ACID global → Sagas, observabilité ×N", "sm red"]] }) +
+        panel({ x: 830, y: 195, w: 690, h: 290, t: "Monolithe modulaire", tc: "sup", cls: "bx-sup", t0: 3000, items: ["une seule unité de déploiement", "frontières de modules strictes", "transactions ACID locales, refactoring facile"] }) +
+        lines({ x: 80, y: 540, w: 1440, t: 6000, items: [["Saga : commander → débiter → réserver ; si la réservation échoue, on rembourse et on annule (compensation).", "tx"], ["Règle d'or : commencer par un monolithe modulaire propre, extraire un service quand une vraie pression apparaît.", "txb acc"]] }),
+      an: "Une maison bien cloisonnée avant de construire un village de petites maisons reliées par des routes.", anT: 11000,
+      fr: ["Microservices", "Les microservices découpent l'application en petits services, chacun avec sa base : on déploie et on met à l'échelle chaque service séparément. Mais la complexité passe dans le réseau : latence, pas de transaction globale, donc des Sagas avec compensation, et une observabilité multipliée. Le monolithe modulaire garde une seule unité de déploiement avec des frontières strictes. Règle d'or : commencer par lui."],
+      en: ["Microservices", "Microservices split the application into small services, each with its own database: each one deploys and scales on its own. But complexity moves into the network: latency, no global transaction, hence Sagas with compensation, and multiplied observability. The modular monolith keeps one deployment unit with strict boundaries. Golden rule: start with it."],
+      k: ["Microservices = autonomie mais coût réseau et Sagas · commencer par un monolithe modulaire.", "Microservices = autonomy but network cost and Sagas · start with a modular monolith."] },
+
+    /* 16 */ { id: "quiz", dur: 31000, eb: "Testez-vous", h: "Six questions du cours et du projet", quiz: [
+        ["Quel hyperviseur n'a pas besoin de système hôte ?", "L'hyperviseur natif (bare-metal)."],
+        ["Un conteneur avec une seule application ?", "Conteneurisation d'application."],
+        ["Quel niveau utilise la virtualisation complète ?", "IaaS : il produit des machines virtuelles."],
+        ["OS invité modifié qui fait des hypercalls ?", "La paravirtualisation (ex. Xen)."],
+        ["Dans OpenStack, comment s'appelle un tenant ?", "Un projet."],
+        ["Client léger : où se font les traitements ?", "Sur le serveur."]],
+      fr: ["Testez-vous", "Pour finir, six questions tirées du polycopié et des questions de projet. Trouvez la réponse avant qu'elle n'apparaisse."],
+      en: ["Test yourself", "To finish, six questions from the handout and the project questions. Find the answer before it appears."],
+      k: ["Six bonnes réponses : vous êtes prêt pour le mercredi 6 janvier.", "Six right answers: you are ready for Wednesday 6 January."] }
+  ];
+
+  /* ---------------- build the scenes from SC ---------------- */
+  var stage = document.getElementById("stage");
+  var playover = document.getElementById("playover");
+  SC.forEach(function (s) {
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "scene");
+    svg.setAttribute("viewBox", "0 0 1600 900");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", s.fr[0]);
+    svg.setAttribute("data-dur", String(s.dur));
+    var head = s.hero ? "" : TB("eb", 80, 82, s.eb, 0) + TB("h", 80, 146, s.h, 150);
+    svg.innerHTML = head + (s.quiz ? quiz(s.quiz) : s.body) + (s.an ? an(s.an, s.anT || Math.round(s.dur * 0.55)) : "");
+    stage.insertBefore(svg, playover);
+  });
+  var DATA = SC.map(function (s) { return { fr: s.fr, en: s.en }; });
+  var KEYS = SC.map(function (s) { return s.k; });
+
+  /* ---------------- timeline engine ---------------- */
+  var scenes = Array.prototype.slice.call(stage.querySelectorAll(".scene"));
+  var durs = scenes.map(function (s) { return +s.getAttribute("data-dur"); });
+  var idx = 0, t = 0, playing = false, last = 0, lang = "fr", narr = false, speaking = false, speakId = 0, heldSince = 0, started = false, speed = 1;
+
+  function adds(e) {
+    if (e._adds) return e._adds;
+    var raw = e.getAttribute("data-add") || "";
+    e._adds = raw.split(",").map(function (s) { return s.trim(); }).filter(Boolean).map(function (s) {
+      var rm = s.charAt(0) === "-"; var parts = (rm ? s.slice(1) : s).split("@");
+      return { c: parts[0], ms: +parts[1], add: !rm };
+    }).sort(function (a, b) { return a.ms - b.ms; });
+    return e._adds;
+  }
+  function apply(scene, time) {
+    var els = scene._els || (scene._els = Array.prototype.slice.call(scene.querySelectorAll("[data-t],[data-add]")));
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (e.hasAttribute("data-t")) {
+        e.classList.toggle("on", time >= +e.getAttribute("data-t"));
+        if (e.hasAttribute("data-out")) e.classList.toggle("off", time >= +e.getAttribute("data-out"));
+      }
+      var a = adds(e);
+      if (a.length) {
+        var st = {};
+        for (var j = 0; j < a.length; j++) { if (!(a[j].c in st)) st[a[j].c] = false; if (time >= a[j].ms) st[a[j].c] = a[j].add; }
+        for (var c in st) e.classList.toggle(c, st[c]);
+      }
+    }
+  }
+
+  /* ---------------- UI ---------------- */
+  var progress = document.getElementById("progress");
+  var fills = durs.map(function (d, k) {
+    var s = document.createElement("div"); s.className = "s"; s.style.flexGrow = String(d);
+    var i = document.createElement("i"); s.appendChild(i); progress.appendChild(s);
+    s.addEventListener("click", function (ev) {
+      var r = s.getBoundingClientRect(); var f = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+      go(k, f * durs[k]);
+    });
+    return i;
+  });
+  var chapList = document.getElementById("chapList");
+  var CH = (typeof CHAPS !== "undefined" ? CHAPS : [[1, "", ""]]).map(function (c, j, a) {
+    return { from: c[0] - 1, to: (j + 1 < a.length ? a[j + 1][0] - 1 : DATA.length) - 1, fr: c[1], en: c[2] };
+  });
+  function chapOf(k) { for (var j = CH.length - 1; j >= 0; j--) if (k >= CH[j].from) return j; return 0; }
+  var chapHeads = [], chapRanges = [], chapBtns = [];
+  CH.forEach(function (c, j) {
+    var g = document.createElement("div"); g.className = "chgrp";
+    var h = document.createElement("h3"); var rg = document.createElement("p"); rg.className = "rg";
+    var ol = document.createElement("ol");
+    g.appendChild(h); g.appendChild(rg); g.appendChild(ol); chapList.appendChild(g);
+    chapHeads.push(h); chapRanges.push(rg);
+    for (var k = c.from; k <= c.to; k++) (function (k) {
+      var li = document.createElement("li"); var b = document.createElement("button"); b.type = "button";
+      b.addEventListener("click", function () { go(k, 0); setPlaying(true); stage.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+      li.appendChild(b); ol.appendChild(li); chapBtns[k] = b;
+    })(k);
+    if (j > 0 && fills[c.from]) fills[c.from].parentNode.classList.add("chs");
+  });
+
+  function renderText() {
+    var u = UI[lang];
+    var cj = chapOf(idx), fr = lang === "fr";
+    document.getElementById("capChap").textContent = (fr ? "Chapitre " : "Chapter ") + (cj + 1) + " · " + CH[cj][lang] + " · " + u.scene + " " + (idx + 1);
+    CH.forEach(function (c, j) {
+      chapHeads[j].textContent = (fr ? "Chapitre " : "Chapter ") + (j + 1) + " · " + c[lang];
+      chapRanges[j].textContent = c.from === c.to ? u.scene + " " + (c.from + 1) : (fr ? "Scènes " : "Scenes ") + (c.from + 1) + (fr ? " à " : " to ") + (c.to + 1);
+    });
+    document.getElementById("capTitle").textContent = DATA[idx][lang][0];
+    document.getElementById("capText").textContent = DATA[idx][lang][1];
+    var key = KEYS[idx];
+    document.getElementById("capKeyLabel").textContent = u.key;
+    document.getElementById("capKey").textContent = key ? key[lang === "fr" ? 0 : 1] : "";
+    document.getElementById("narrLabel").textContent = u.narr;
+    document.getElementById("chapTitle").textContent = u.chapters;
+    document.getElementById("playoverLabel").textContent = u.over;
+    document.getElementById("pageLede").textContent = u.lede;
+    document.getElementById("note").textContent = u.note;
+    document.documentElement.lang = lang;
+    chapBtns.forEach(function (b, k) {
+      b.innerHTML = "";
+      var n = document.createElement("span"); n.className = "n"; n.textContent = u.scene + " " + (k + 1);
+      var tt = document.createElement("span"); tt.className = "t"; tt.textContent = DATA[k][lang][0];
+      var c = document.createElement("span"); c.className = "c"; c.textContent = KEYS[k][lang === "fr" ? 0 : 1];
+      b.appendChild(n); b.appendChild(tt); b.appendChild(c);
+      b.classList.toggle("cur", k === idx);
+    });
+    fills.forEach(function (f, k) { f.parentNode.title = DATA[k][lang][0]; });
+    updateControls();
+  }
+  function updateControls() {
+    var u = UI[lang];
+    var atEnd = idx === scenes.length - 1 && t >= durs[idx] && !playing;
+    document.getElementById("playLabel").textContent = playing ? u.pause : (atEnd && started ? u.replay : u.play);
+    document.getElementById("playIcon").innerHTML = playing ? '<path d="M4 2h3v12H4zM9 2h3v12H9z"/>' : '<path d="M4 2.5v11l9-5.5z"/>';
+    document.getElementById("counter").textContent = (idx + 1) + " / " + scenes.length;
+    document.getElementById("langFr").setAttribute("aria-pressed", String(lang === "fr"));
+    document.getElementById("langEn").setAttribute("aria-pressed", String(lang === "en"));
+    document.getElementById("narr").setAttribute("aria-pressed", String(narr));
+    playover.hidden = started;
+  }
+  function updateProgress() {
+    fills.forEach(function (f, k) { f.style.width = (k < idx ? 100 : k > idx ? 0 : Math.min(100, t / durs[k] * 100)) + "%"; });
+    progress.setAttribute("aria-valuetext", (idx + 1) + " / " + scenes.length);
+  }
+
+  /* ---------------- narration: the browser's speech synthesis ---------------- */
+  function canSpeak() { try { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined"; } catch (e) { return false; } }
+  function stopSpeech() {
+    speakId++; speaking = false;
+    try { if (canSpeak()) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  function speak() {
+    if (!narr || !canSpeak()) return;
+    stopSpeech();
+    var my = speakId;
+    speaking = true; heldSince = 0;
+    try {
+      var utt = new SpeechSynthesisUtterance(DATA[idx][lang][1]);
+      utt.lang = lang === "fr" ? "fr-FR" : "en-US";
+      var voices = window.speechSynthesis.getVoices() || [];
+      var v = voices.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(lang) === 0; })[0];
+      if (v) utt.voice = v;
+      utt.rate = 1.02 * speed;
+      utt.onend = utt.onerror = function () { if (my === speakId) speaking = false; };
+      window.speechSynthesis.speak(utt);
+    } catch (e) { speaking = false; }
+  }
+
+  /* ---------------- navigation ---------------- */
+  function show(i, time) {
+    scenes.forEach(function (s, k) { s.classList.toggle("active", k === i); });
+    stage.classList.add("instant");
+    apply(scenes[i], time);
+    void stage.offsetWidth;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove("instant"); }); });
+  }
+  function go(i, time) {
+    idx = Math.max(0, Math.min(scenes.length - 1, i));
+    t = time || 0;
+    started = true;
+    show(idx, 0);
+    if (t > 0) apply(scenes[idx], t);
+    stopSpeech();
+    if (playing) speak();
+    renderText(); updateProgress();
+  }
+  function setPlaying(p) {
+    if (p && idx === scenes.length - 1 && t >= durs[idx]) { playing = true; go(0, 0); return; }
+    if (p && !started) { started = true; playing = true; go(0, 0); return; }
+    playing = p; started = true;
+    if (!p) stopSpeech(); else if (narr && t < durs[idx]) speak();
+    last = performance.now();
+    updateControls();
+  }
+  function loop(now) {
+    var dt = Math.min(100, now - last) * speed; last = now;
+    if (playing) {
+      t += dt;
+      if (t >= durs[idx]) {
+        if (narr && speaking) {
+          t = durs[idx];
+          heldSince += dt;
+          if (heldSince > 25000) speaking = false;
+        } else if (idx < scenes.length - 1) {
+          go(idx + 1, 0);
+        } else {
+          t = durs[idx]; playing = false; stopSpeech(); updateControls();
+        }
+      }
+      apply(scenes[idx], t);
+      updateProgress();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------------- wiring ---------------- */
+  document.getElementById("play").addEventListener("click", function () { setPlaying(!playing); });
+  playover.addEventListener("click", function () { started = true; playing = true; go(0, 0); });
+  document.getElementById("prev").addEventListener("click", function () { go(t > 1500 ? idx : idx - 1, 0); });
+  document.getElementById("next").addEventListener("click", function () { if (idx < scenes.length - 1) go(idx + 1, 0); });
+  document.getElementById("langFr").addEventListener("click", function () { lang = "fr"; renderText(); if (playing && narr) speak(); });
+  document.getElementById("langEn").addEventListener("click", function () { lang = "en"; renderText(); if (playing && narr) speak(); });
+  [["sp75", 0.75], ["sp100", 1], ["sp125", 1.25]].forEach(function (s) {
+    document.getElementById(s[0]).addEventListener("click", function () {
+      speed = s[1];
+      ["sp75", "sp100", "sp125"].forEach(function (id) { document.getElementById(id).setAttribute("aria-pressed", String(id === s[0])); });
+      if (playing && narr) speak();
+    });
+  });
+  document.getElementById("narr").addEventListener("click", function () {
+    if (!canSpeak()) { document.getElementById("note").textContent = UI[lang].noVoice; return; }
+    narr = !narr;
+    if (narr && playing) speak(); else stopSpeech();
+    updateControls();
+  });
+  progress.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); if (idx < scenes.length - 1) go(idx + 1, 0); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1, 0); }
+  });
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.key === " " && tag !== "BUTTON") { e.preventDefault(); setPlaying(!playing); }
+    else if (e.key === "ArrowRight" && e.target !== progress) { if (idx < scenes.length - 1) go(idx + 1, 0); }
+    else if (e.key === "ArrowLeft" && e.target !== progress) { go(idx - 1, 0); }
+  });
+  try { if (canSpeak()) window.speechSynthesis.getVoices(); } catch (e) {}
+
+  /* at rest: the title scene is fully drawn, waiting for Play */
+  scenes[0].classList.add("active");
+  stage.classList.add("instant");
+  t = durs[0];
+  apply(scenes[0], t);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove("instant"); }); });
+  renderText(); updateProgress();
+  last = performance.now();
+  requestAnimationFrame(loop);
+  window.explainer = { go: go, count: scenes.length };
+
+}
+</script>
+</body>
+</html>

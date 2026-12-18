@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EJB : session beans et entity beans</title>
+<meta name="claude:search" content="Explication animée en français des cours 5 et 6 d'architectures logicielles avancées (Seladji) : composants, serveur et conteneur EJB, session beans stateless et stateful, interfaces Remote et Local, callbacks, entity beans JPA, annotations, relations, persistence.xml, EntityManager, TP agence de presse et projet FSTBank, en 16 scènes avec sous-titres FR/EN, voix off et quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: a 16:9 stage where each scene builds itself on a timeline, transport controls and a bilingual transcript underneath. */
+:root{color-scheme:light;--page:#f1f0fa;--paper:#f9f8fe;--grid:#dfdcf2;--line:#29254a;--ink:#16132e;--muted:#5d5980;--card:#ffffff;--code:#ecebf8;--accent:#4338ca;--sup:#b45309;--an:#eae8f6;--btn:#4338ca;--accent-soft:#e0defa;--sup-soft:#fbe9d0;--btn-ink:#ffffff;--amber:#9a6200;--amber-soft:#fbecca;--red:#bf2d27;--red-soft:#f9dcda;--green:#12704a;--green-soft:#d5eee1;--f-display:"Outfit","Segoe UI",system-ui,sans-serif;--f-body:"Outfit","Segoe UI",system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){color-scheme:dark;--page:#100f1c;--paper:#161527;--grid:#28263f;--line:#cfcde6;--ink:#eeedf9;--muted:#a19fc2;--card:#1c1a31;--code:#18172b;--accent:#9d97ff;--sup:#f5b45a;--an:#211f38;--btn:#9d97ff;--accent-soft:#25224d;--sup-soft:#3a2810;--btn-ink:#100f1c;--amber:#f2b53f;--amber-soft:#3b2e12;--red:#ff7b72;--red-soft:#4a1f1f;--green:#52c98f;--green-soft:#143a2a}}
+:root[data-theme=dark]{color-scheme:dark;--page:#100f1c;--paper:#161527;--grid:#28263f;--line:#cfcde6;--ink:#eeedf9;--muted:#a19fc2;--card:#1c1a31;--code:#18172b;--accent:#9d97ff;--sup:#f5b45a;--an:#211f38;--btn:#9d97ff;--accent-soft:#25224d;--sup-soft:#3a2810;--btn-ink:#100f1c;--amber:#f2b53f;--amber-soft:#3b2e12;--red:#ff7b72;--red-soft:#4a1f1f;--green:#52c98f;--green-soft:#143a2a}
+
+*{box-sizing:border-box;min-width:0}
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; overflow-x: clip; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 28px 16px 56px; display: grid; gap: 18px; }
+header.top { display: grid; gap: 6px; }
+.eyebrow { font: 600 15px var(--f-body); color: var(--accent); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6vw, 50px); line-height: 1.05; margin: 0; text-wrap: balance; color: var(--ink); }
+.lede { margin: 0; color: var(--muted); max-width: 70ch; font-size: 17px; }
+
+/* ---------- stage ---------- */
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; border: 1px solid var(--grid); background-color: var(--paper); background-image: radial-gradient(var(--grid) 1.5px, transparent 1.5px); background-size: 2.5% 4.444%; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.scene.active { display: block; }
+
+/* SVG typography */
+.h    { font: 700 54px var(--f-display); fill: var(--ink); }
+.hero { font: 700 96px var(--f-display); fill: var(--ink); }
+.eb   { font: 600 22px var(--f-body); fill: var(--accent); }
+.sub  { font: 500 30px var(--f-body); fill: var(--muted); }
+.tx   { font: 400 25px var(--f-body); fill: var(--ink); }
+.txb  { font: 600 25px var(--f-body); fill: var(--ink); }
+.sm   { font: 400 21px var(--f-body); fill: var(--muted); }
+.fl   { font: 500 21px var(--f-body); fill: var(--ink); }
+.td   { font: 400 22px var(--f-body); fill: var(--ink); }
+.tdb  { font: 600 22px var(--f-body); fill: var(--ink); }
+.ans  { font: 600 22px var(--f-body); fill: var(--green); }
+.it   { font-style: italic; }
+.mono { font: 500 21px var(--f-mono); fill: var(--ink); }
+.mt   { font: 600 24px var(--f-mono); fill: var(--ink); }
+.big  { font: 700 72px var(--f-display); fill: var(--accent); }
+.tile-t { font: 700 30px var(--f-display); fill: var(--ink); }
+.mval { font: 600 30px var(--f-mono); fill: var(--ink); }
+.acc  { fill: var(--accent); }
+.sup  { fill: var(--sup); }
+.amb  { fill: var(--amber); }
+.red  { fill: var(--red); }
+.grn  { fill: var(--green); }
+.mut  { fill: var(--muted); }
+.mid  { text-anchor: middle; }
+.end  { text-anchor: end; }
+
+.bx   { fill: var(--card); stroke: var(--line); stroke-width: 2; }
+.bx-acc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
+.bx-sup { fill: var(--sup-soft); stroke: var(--sup); stroke-width: 2.5; }
+.bx-amb { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 2.5; }
+.bx-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 2.5; }
+.bx-grn { fill: var(--green-soft); stroke: var(--green); stroke-width: 2.5; }
+.bx-dash { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 10 8; }
+.bx-code { fill: var(--code); stroke: var(--line); stroke-width: 2; }
+.bx-an { fill: var(--an); stroke: none; }
+.m-l { fill: var(--green-soft); stroke: var(--green); stroke-width: 1.5; }
+.m-m { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 1.5; }
+.m-h { fill: var(--red-soft); stroke: var(--red); stroke-width: 1.5; }
+.ring { fill: none; stroke: var(--accent); stroke-width: 7; }
+.track { fill: var(--grid); }
+.fill { fill: var(--accent); }
+.dot { fill: var(--accent); }
+.sep  { stroke: var(--line); stroke-width: 2; }
+.sep2 { stroke: var(--grid); stroke-width: 2; }
+.ln   { stroke: var(--ink); stroke-width: 2.5; fill: none; }
+.ln-acc { stroke: var(--accent); stroke-width: 4; fill: none; }
+.ln-sup { stroke: var(--sup); stroke-width: 4; fill: none; }
+.ln-red { stroke: var(--red); stroke-width: 4; fill: none; stroke-linecap: round; }
+.ln-dash { stroke: var(--ink); stroke-width: 2.5; fill: none; stroke-dasharray: 9 7; }
+.mk-open { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.mk-acc { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+.mk-sup { fill: none; stroke: var(--sup); stroke-width: 3; stroke-linejoin: round; }
+
+/* Motion: every timed element (.b) rests hidden and eases in when the timeline adds .on */
+.b { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.b.on { opacity: 1; transform: none; }
+.b.pop { transform: scale(.85); transform-box: fill-box; transform-origin: center; }
+.b.pop.on { transform: none; }
+.b.fade { transform: none; }
+.b.grow { opacity: 1; transform: scaleX(0); transform-box: fill-box; transform-origin: left center; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.b.grow.on { transform: none; }
+.b.draw { opacity: 1; transform: none; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s ease; }
+.b.draw.on { stroke-dashoffset: 0; }
+.off, .b.off { opacity: 0 !important; transition: opacity .45s ease !important; }
+.dim { opacity: .25 !important; }
+.hl > rect, .hl > path { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 4; }
+.ok > rect, .ok > path { fill: var(--green-soft); stroke: var(--green); stroke-width: 4; }
+.bad > rect, .bad > path { fill: var(--red-soft); stroke: var(--red); stroke-width: 4; }
+.instant *, .instant { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .b, .b.draw, .b.grow, .off { transition: none !important; } }
+
+/* big play overlay */
+.playover { position: absolute; inset: 0; display: grid; place-items: center; background: transparent; border: 0; cursor: pointer; padding: 0; }
+.playover span { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 14px 18px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font: 600 17px var(--f-body); box-shadow: 0 10px 30px rgba(0, 0, 0, .22); margin-top: 46%; }
+.playover:focus-visible span { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- controls ---------- */
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--grid); background: var(--card); color: var(--ink); font: 500 15px var(--f-body); cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn.primary { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); min-width: 110px; }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.btn svg { width: 16px; height: 16px; fill: currentColor; }
+.counter { font: 500 14px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.spacer { flex: 1 1 auto; }
+.seg { display: inline-flex; border: 1px solid var(--grid); border-radius: 10px; overflow: hidden; }
+.seg .btn { border: 0; border-radius: 0; min-width: 48px; }
+.progress { display: flex; gap: 3px; height: 10px; cursor: pointer; }
+.progress .s { position: relative; flex: 1 1 0; background: var(--grid); border-radius: 3px; overflow: hidden; }
+.progress .s i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); }
+.progress:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.caption { background: var(--card); border: 1px solid var(--grid); border-radius: 12px; padding: 16px 20px; display: grid; gap: 6px; min-height: 120px; }
+.caption .cc { margin: 0; font: 600 13px var(--f-body); color: var(--accent); }
+.chgrp { margin: 0 0 22px; }
+.chgrp h3 { font: 700 19px var(--f-display); margin: 0 0 4px; }
+.chgrp .rg { font: 500 14px var(--f-body); color: var(--muted); margin: 0 0 10px; }
+.progress .s.chs { margin-left: 8px; }
+.caption .ct { font: 700 21px var(--f-display); margin: 0; }
+.caption p { margin: 0; max-width: 76ch; }
+.caption .key { margin-top: 8px; padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); color: var(--ink); font-weight: 500; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.caption .key span:first-child { font: 700 13px var(--f-body); color: var(--accent); }
+
+/* ---------- chapters ---------- */
+.chapters h2 { font: 700 24px var(--f-display); margin: 18px 0 10px; }
+.chapters ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; }
+.chapters li button { width: 100%; height: 100%; text-align: left; display: grid; gap: 4px; align-content: start; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--grid); background: var(--card); color: var(--ink); cursor: pointer; font: inherit; }
+.chapters li button:hover { border-color: var(--accent); }
+.chapters li button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chapters li button.cur { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.chapters .n { font: 600 13px var(--f-body); color: var(--accent); }
+.chapters .t { font: 600 16px var(--f-body); }
+.chapters .c { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.note { font-size: 14px; color: var(--muted); margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Master 2 Génie logiciel · Architectures logicielles avancées · examen dimanche 10 janvier 2027, 10 h 45</span>
+    <h1>EJB : session beans et entity beans</h1>
+    <p class="lede" id="pageLede"></p>
+  </header>
+
+  <div class="stage" id="stage">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-open"/></marker>
+        <marker id="arrA" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-acc"/></marker>
+        <marker id="arrS" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-sup"/></marker>
+      </defs>
+    </svg>
+    <button class="playover" id="playover" type="button" aria-label="Lancer l'explication"><span><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><b id="playoverLabel">Lancer l'explication · 6 min</b></span></button>
+  </div>
+
+  <div class="progress" id="progress" role="slider" aria-label="Progression" tabindex="0"></div>
+  <div class="controls">
+    <button class="btn" id="prev" type="button" aria-label="Scène précédente"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2.5v11L6 8z"/></svg></button>
+    <button class="btn primary" id="play" type="button"><svg viewBox="0 0 16 16" id="playIcon"><path d="M4 2.5v11l9-5.5z"/></svg><span id="playLabel">Lecture</span></button>
+    <button class="btn" id="next" type="button" aria-label="Scène suivante"><svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2.5v11L10 8z"/></svg></button>
+    <span class="counter" id="counter"></span>
+    <span class="spacer"></span>
+    <button class="btn" id="narr" type="button" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2zM11 5.5a3.5 3.5 0 0 1 0 5l-.8-.8a2.4 2.4 0 0 0 0-3.4zM12.6 3.9a5.8 5.8 0 0 1 0 8.2l-.8-.8a4.7 4.7 0 0 0 0-6.6z"/></svg><span id="narrLabel">Voix off</span></button>
+    <div class="seg" role="group" aria-label="Vitesse">
+      <button class="btn" id="sp75" type="button" aria-pressed="false">0.75×</button>
+      <button class="btn" id="sp100" type="button" aria-pressed="true">1×</button>
+      <button class="btn" id="sp125" type="button" aria-pressed="false">1.25×</button>
+    </div>
+    <div class="seg" role="group" aria-label="Langue des sous-titres">
+      <button class="btn" id="langFr" type="button" aria-pressed="true">FR</button>
+      <button class="btn" id="langEn" type="button" aria-pressed="false">EN</button>
+    </div>
+  </div>
+
+  <section class="caption" aria-live="polite">
+    <p class="cc" id="capChap"></p>
+    <p class="ct" id="capTitle"></p>
+    <p id="capText"></p>
+    <p class="key"><span id="capKeyLabel">À retenir</span><span id="capKey"></span></p>
+  </section>
+
+  <section class="chapters">
+    <h2 id="chapTitle">Chapitres</h2>
+    <div id="chapList"></div>
+    <p class="note" id="note"></p>
+  </section>
+</div>
+
+<script>
+{
+  /* ---------- SVG builders: every scene is assembled from these small blocks ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  var FS = { tx: 25, txb: 25, sm: 21, mono: 21, mt: 24, "tile-t": 30, td: 22, tdb: 22, ans: 22, fl: 21 };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function wrap(s, px, fs, k) {
+    var max = Math.max(5, Math.floor(px / (fs * (k || 0.53)))), out = [], cur = "";
+    String(s).replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").split(" ").forEach(function (w) {
+      if (!cur) cur = w; else if ((cur + " " + w).length <= max) cur += " " + w; else { out.push(cur); cur = w; }
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function fsOf(cls) { return FS[cls.split(" ")[0]] || 25; }
+  /* plain text / timed text / group / rect */
+  function T(cls, x, y, s, st) { return '<text class="' + cls + '" x="' + x + '" y="' + y + '"' + (st ? ' style="' + st + '"' : "") + ">" + esc(s) + "</text>"; }
+  function at(o) { o = o || {}; return (o.out != null ? ' data-out="' + o.out + '"' : "") + (o.add ? ' data-add="' + o.add + '"' : ""); }
+  function TB(cls, x, y, s, t, o) { o = o || {}; return '<text class="' + cls + " b" + (o.k ? " " + o.k : "") + '" data-t="' + t + '"' + at(o) + ' x="' + x + '" y="' + y + '"' + (o.st ? ' style="' + o.st + '"' : "") + ">" + esc(s) + "</text>"; }
+  function G(t, inner, o) { o = o || {}; return '<g class="b' + (o.k ? " " + o.k : "") + '" data-t="' + t + '"' + at(o) + ">" + inner + "</g>"; }
+  function R(x, y, w, h, cls, rx) { return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx == null ? 8 : rx) + '"/>'; }
+  function P(d, cls, mk) { return '<path class="' + cls + '" d="' + d + '"' + (mk ? ' marker-end="url(#' + mk + ')"' : "") + "/>"; }
+  /* multi-line text, wrapped to px */
+  function ML(cls, x, y, s, px, lh, st) {
+    var fs = fsOf(cls), k = cls.indexOf("mono") === 0 ? 0.6 : 0.53;
+    if (st && /font-size:(\d+)/.test(st)) fs = +RegExp.$1;
+    return wrap(s, px, fs, k).map(function (l, i) { return T(cls, x, y + i * (lh || fs * 1.3), l, st); }).join("");
+  }
+  function nLines(s, px, fs) { return wrap(s, px, fs).length; }
+
+  /* tiles: a grid of cards [title, sub, cls, data-add] */
+  function tiles(o) {
+    var n = o.items.length, c = o.cols || n, r = Math.ceil(n / c), gp = o.gp == null ? 18 : o.gp;
+    var cw = (o.w - (c - 1) * gp) / c, ch = (o.h - (r - 1) * gp) / r, tf = o.tf || 30, s = "";
+    o.items.forEach(function (it, i) {
+      var x = o.x + (i % c) * (cw + gp), y = o.y + Math.floor(i / c) * (ch + gp);
+      var subN = it[1] ? nLines(it[1], cw - 40, 21) : 0;
+      var blockH = tf + (subN ? 12 + subN * 27 : 0);
+      var ty = o.top ? y + tf + 14 : y + (ch - blockH) / 2 + tf * 0.8;
+      var cx = o.center ? x + cw / 2 : x + 20, mid = o.center ? " mid" : "";
+      var inner = R(x, y, cw, ch, it[2] || o.cls || "bx", 10) + T("tile-t" + mid, cx, ty, it[0], tf !== 30 ? "font-size:" + tf + "px" : "");
+      if (it[1]) inner += ML("sm" + mid, cx, ty + 34, it[1], cw - 40, 27);
+      s += G((o.t || 0) + i * (o.gap == null ? 220 : o.gap), inner, { k: o.k || "pop", add: it[3] });
+    });
+    return s;
+  }
+  /* flow: a row of chevrons ["label\nline2", cls, data-add] */
+  function flow(o) {
+    var n = o.items.length, gp = 10, cw = (o.w - (n - 1) * gp) / n, h = o.h || 72, y = o.y, tip = 18, s = "";
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it];
+      var x = o.x + i * (cw + gp);
+      var d = "M" + x + " " + y + "H" + (x + cw - tip) + "L" + (x + cw) + " " + (y + h / 2) + "L" + (x + cw - tip) + " " + (y + h) + "H" + x + (i ? "L" + (x + tip) + " " + (y + h / 2) : "") + "Z";
+      var ls = it[0].split("\n"), mx = Math.max.apply(null, ls.map(function (l) { return l.length; }));
+      var fs = Math.min(o.fs || 21, Math.floor((cw - tip * 2 - 6) / (mx * 0.55)));
+      var cx = (x + (i ? tip : 0) + x + cw - tip) / 2, y0 = y + h / 2 - (ls.length - 1) * fs * 0.6 + fs * 0.36;
+      var inner = P(d, it[1] || o.cls || "bx") + ls.map(function (l, j) { return T("fl mid", cx, y0 + j * fs * 1.2, l, "font-size:" + fs + "px"); }).join("");
+      s += G((o.t || 0) + i * (o.gap == null ? 300 : o.gap), inner, { add: it[2] });
+    });
+    return s;
+  }
+  /* panel: a card with a title, optional lead lines, then bullet items revealed one by one */
+  function panel(o) {
+    var q = o.q || [], inner = R(o.x, o.y, o.w, o.h, o.cls || "bx", 12) + T("tile-t" + (o.tc ? " " + o.tc : ""), o.x + 28, o.y + 52, o.t, o.tf ? "font-size:" + o.tf + "px" : "");
+    q.forEach(function (l, i) { inner += T("tx it", o.x + 28, o.y + 96 + i * 32, l); });
+    var s = G(o.t0 || 0, inner), y = o.y + (q.length ? 120 + q.length * 32 : 104), lh = 31;
+    o.items.forEach(function (it, i) {
+      var cls = "tx", txt = it;
+      if (Array.isArray(it)) { txt = it[0]; cls = it[1]; }
+      var ls = wrap(txt, o.w - 84, fsOf(cls));
+      s += G((o.t0 || 0) + 600 + i * (o.gap || 550), '<circle class="dot" cx="' + (o.x + 38) + '" cy="' + (y - 8) + '" r="5"/>' + ls.map(function (l, j) { return T(cls, o.x + 56, y + j * lh, l); }).join(""));
+      y += ls.length * lh + 13;
+    });
+    return s;
+  }
+  /* chain: vertical boxes linked by arrows [label, value, cls, add] */
+  function chain(o) {
+    var s = "", y = o.y, bh = o.bh || 62, sp = o.sp || 26, lw = o.lw || 220, dt = o.dt || 700;
+    o.items.forEach(function (it, i) {
+      var inner = R(o.x, y, o.w, bh, it[2] || "bx", 8) + T("mt acc", o.x + 20, y + bh / 2 + 8, it[0]) + T("tx", o.x + lw, y + bh / 2 + 9, it[1]);
+      s += G(o.t + i * dt, inner, { add: it[3] });
+      if (i < o.items.length - 1) s += G(o.t + i * dt + 350, P("M" + (o.x + 60) + " " + (y + bh) + "V" + (y + bh + sp - 3), "ln", "arr"), { k: "fade" });
+      y += bh + sp;
+    });
+    return s;
+  }
+  /* hchain: horizontal boxes linked by arrows [label, text, cls] */
+  function hchain(o) {
+    var n = o.items.length, ag = o.ag || 64, bw = (o.w - (n - 1) * ag) / n, s = "", dt = o.dt || 900;
+    o.items.forEach(function (it, i) {
+      var x = o.x + i * (bw + ag);
+      var inner = R(x, o.y, bw, o.h, it[2] || "bx", 10) + T("sm acc", x + 22, o.y + 38, it[0]) + ML("txb", x + 22, o.y + 78, it[1], bw - 44, 32);
+      s += G(o.t + i * dt, inner, { k: "pop" });
+      if (i < n - 1) s += G(o.t + i * dt + 450, P("M" + (x + bw + 8) + " " + (o.y + o.h / 2) + "H" + (x + bw + ag - 10), "ln", "arr"), { k: "fade" });
+    });
+    return s;
+  }
+  /* rows: a table; cells are text or [text, cls]; a row can be {c:[...], k:'bx-acc', add:''} */
+  function rows(o) {
+    var s = "", rh = o.rh || 58, y = o.y, W = o.cols.reduce(function (a, b) { return a + b; }, 0), dt = o.dt || 650;
+    if (o.head) {
+      var x = o.x, h = "";
+      o.head.forEach(function (c, i) { h += T("sm", x + 16, y + 24, c); x += o.cols[i]; });
+      s += G(o.t, h, { k: "fade" }); y += 38;
+    }
+    o.rows.forEach(function (r, ri) {
+      var cells = Array.isArray(r) ? r : r.c, x = o.x, inner = R(o.x, y, W, rh, (!Array.isArray(r) && r.k) || "bx", 6);
+      cells.forEach(function (c, ci) {
+        var txt = Array.isArray(c) ? c[0] : c, cls = Array.isArray(c) ? c[1] : (ci === 0 ? "tdb" : "td");
+        var ls = wrap(txt, o.cols[ci] - 30, 22), y0 = y + rh / 2 - (ls.length - 1) * 14 + 8;
+        ls.forEach(function (l, j) { inner += T(cls, x + 16, y0 + j * 28, l); });
+        if (ci) inner += '<line class="sep2" x1="' + x + '" y1="' + (y + 8) + '" x2="' + x + '" y2="' + (y + rh - 8) + '"/>';
+        x += o.cols[ci];
+      });
+      s += G(o.t + 300 + ri * dt, inner, { add: !Array.isArray(r) ? r.add : null });
+      y += rh + (o.rg == null ? 10 : o.rg);
+    });
+    return s;
+  }
+  /* fix: a vague statement crossed out, then its precise rewrite */
+  function fix(o) {
+    var bl = wrap(o.bad, o.w - 48, 25), gl = wrap(o.good, o.w - 48, 25), bh = 36 + bl.length * 32, gh = 36 + gl.length * 32, gy = o.y + bh + 40, s = "";
+    s += G(o.t, R(o.x, o.y, o.w, bh, "bx-red", 8) + bl.map(function (l, i) { return T("tx", o.x + 24, o.y + 42 + i * 32, l); }).join(""));
+    s += '<line class="ln-red b draw" pathLength="1" data-t="' + (o.t + 1600) + '" x1="' + (o.x + 16) + '" y1="' + (o.y + 34) + '" x2="' + (o.x + Math.min(o.w - 16, 30 + bl[0].length * 13.4)) + '" y2="' + (o.y + 34) + '"/>';
+    if (o.why) s += TB("sm red", o.x + o.w + 18, o.y + 42, o.why, o.t + 1900);
+    s += G(o.t + 2600, P("M" + (o.x + 40) + " " + (o.y + bh + 4) + "V" + (gy - 4), "ln", "arr"), { k: "fade" });
+    s += G(o.t + 3000, R(o.x, gy, o.w, gh, "bx-grn", 8) + gl.map(function (l, i) { return T("tx", o.x + 24, gy + 42 + i * 32, l); }).join(""), { k: "pop" });
+    return s;
+  }
+  /* lines: free text lines [text, cls] revealed one by one */
+  function lines(o) {
+    var s = "", y = o.y;
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it, "tx"];
+      var ls = o.w ? wrap(it[0], o.w, fsOf(it[1])) : [it[0]], lh = o.lh || fsOf(it[1]) * 1.32;
+      s += G((o.t || 0) + i * (o.dt == null ? 600 : o.dt), ls.map(function (l, j) { return T(it[1] + (o.anc ? " " + o.anc : ""), o.x, y + j * lh, l); }).join(""), { k: "fade" });
+      y += ls.length * lh + (o.sp == null ? 10 : o.sp);
+    });
+    return s;
+  }
+  /* chips: pills that wrap onto new rows; a string starting with ':' is a plain label */
+  function chips(o) {
+    var s = "", x = o.x, y = o.y, h = o.h || 46;
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it];
+      var label = it[0], isLab = label.charAt(0) === ":";
+      if (isLab) label = label.slice(1);
+      var w = Math.round(label.length * 21 * 0.54 + (isLab ? 8 : 40));
+      if (x + w > o.x + o.w && x > o.x) { x = o.x; y += h + 12; }
+      var inner = (isLab ? "" : R(x, y, w, h, it[1] || o.cls || "bx", h / 2)) + T(isLab ? "sm" : "fl", isLab ? x : x + 20, y + h / 2 + 7, label);
+      s += G((o.t || 0) + i * (o.gap == null ? 160 : o.gap), inner, { k: isLab ? "fade" : "pop", add: it[2] });
+      x += w + 12;
+    });
+    return s;
+  }
+  /* bars: indicators that grow [label, percent, value] */
+  function bars(o) {
+    var s = "", y = o.y, gp = o.gp || 100;
+    o.items.forEach(function (it, i) {
+      var t = (o.t || 0) + i * (o.dt || 900);
+      s += TB("tx", o.x, y, it[0], t, { k: "fade" });
+      s += G(t, R(o.x, y + 16, o.w, 30, "track", 6), { k: "fade" });
+      s += '<rect class="fill b grow" data-t="' + (t + 300) + '" x="' + o.x + '" y="' + (y + 16) + '" width="' + (o.w * it[1] / 100) + '" height="30" rx="6"/>';
+      s += TB("txb acc end", o.x + o.w, y, it[2], t + 900, { k: "fade" });
+      y += gp;
+    });
+    return s;
+  }
+  /* code: a code box with numbered-free lines [text, cls] */
+  function code(o) {
+    var s = G(o.t, R(o.x, o.y, o.w, o.h, "bx-code", 10) + (o.title ? T("sm", o.x + 24, o.y + 34, o.title) : ""));
+    var y = o.y + (o.title ? 76 : 44);
+    o.lines.forEach(function (l, i) {
+      if (typeof l === "string") l = [l, "mono"];
+      s += TB(l[1], o.x + 24, y, l[0], o.t + 400 + i * (o.dt || 350), { k: "fade", st: "white-space:pre" });
+      y += o.lh || 34;
+    });
+    return s;
+  }
+  /* card: a titled card with label/value pairs */
+  function card(o) {
+    var s = G(o.t, R(o.x, o.y, o.w, o.h, o.cls || "bx", 12) + T("tile-t", o.x + 28, o.y + 50, o.title, "font-size:28px"));
+    var y = o.y + 100;
+    o.pairs.forEach(function (p, i) {
+      var ls = wrap(p[1], o.w - o.lw - 40, 25);
+      s += G(o.t + 500 + i * (o.dt || 600), T("sm acc", o.x + 28, y, p[0]) + ls.map(function (l, j) { return T(p[2] || "tx", o.x + o.lw, y + j * 31, l); }).join(""), { k: "fade" });
+      y += Math.max(1, ls.length) * 31 + (o.sp || 16);
+    });
+    return s;
+  }
+  /* risk matrix: P rows (5 at the top), I columns; marks [P, I, t, out] */
+  function matrix(o) {
+    var c = o.cell, s = "", lvl = function (v) { return v >= 15 ? "m-h" : v >= 8 ? "m-m" : "m-l"; };
+    var g = "";
+    for (var p = 5; p >= 1; p--) for (var i = 1; i <= 5; i++) {
+      var x = o.x + (i - 1) * c, y = o.y + (5 - p) * c;
+      g += R(x + 2, y + 2, c - 4, c - 4, lvl(p * i), 4) + T("mval mid", x + c / 2, y + c / 2 + c * 0.11, String(p * i), "font-size:" + Math.round(c * 0.3) + "px");
+    }
+    for (var k = 1; k <= 5; k++) {
+      g += T("sm mid", o.x - 22, o.y + (5 - k) * c + c / 2 + 7, String(k));
+      g += T("sm mid", o.x + (k - 1) * c + c / 2, o.y + 5 * c + 30, String(k));
+    }
+    g += T("sm", o.x - 34, o.y - 16, "P ↓  ·  I →");
+    s += G(o.t, g, { k: "fade" });
+    (o.marks || []).forEach(function (m) {
+      var x = o.x + (m[1] - 1) * c + c / 2, y = o.y + (5 - m[0]) * c + c / 2;
+      s += G(m[2], '<circle class="ring" cx="' + x + '" cy="' + y + '" r="' + (c * 0.44) + '"/>', { k: "pop", out: m[3] });
+    });
+    return s;
+  }
+  /* analogy band at the bottom of a scene */
+  function an(text, t) {
+    var ls = wrap(text, 1210, 24);
+    var y0 = ls.length > 1 ? 818 : 834;
+    return G(t, R(80, 780, 1440, 92, "bx-an", 14) + T("txb acc", 108, 834, "Analogie") + ls.slice(0, 2).map(function (l, i) { return T("tx", 250, y0 + i * 32, l, "font-size:24px"); }).join(""), { k: "fade" });
+  }
+  /* small pill used on title scenes */
+  function pill(x, y, s, t) {
+    var w = Math.round(s.length * 21 * 0.6 + 48);
+    return G(t, R(x, y, w, 50, "bx", 25) + T("mono", x + 24, y + 33, s));
+  }
+  /* quiz: question cards, each answer pops up a few seconds later */
+  function quiz(qs) {
+    var s = "", cols = 3, w = 460, gp = 30, h = 280;
+    qs.forEach(function (q, i) {
+      var x = 80 + (i % cols) * (w + gp), y = 190 + Math.floor(i / cols) * (h + 20), t = 400 + i * 4800;
+      s += G(t, R(x, y, w, h, "bx", 12) + T("eb", x + 26, y + 44, "Question " + (i + 1)) + ML("tx", x + 26, y + 88, q[0], w - 52, 32));
+      var al = wrap(q[1], w - 72, 22), bh = 24 + al.length * 28, by = y + h - 18 - bh;
+      s += G(t + 3800, R(x + 16, by, w - 32, bh, "bx-grn", 8) + al.map(function (l, j) { return T("ans", x + 34, by + 32 + j * 28, l); }).join(""), { k: "pop" });
+    });
+    return s;
+  }
+
+  /* ================= EJB · Session beans & Entity beans · scene data ================= */
+  var UI = {
+    fr: { play: "Lecture", pause: "Pause", replay: "Revoir", narr: "Voix off", chapters: "Chapitres", scene: "Scène", key: "À retenir",
+          over: "Lancer l'explication · 6 min", lede: "Les cours 5 et 6 de Mme Seladji en 16 scènes animées : composants, serveur et conteneur EJB, session beans stateless et stateful, entity beans et JPA, EntityManager, puis le TP agence de presse et le projet FSTBank, avec un quiz.",
+          note: "Espace : lecture / pause · ← → : scène précédente / suivante. La voix off utilise la synthèse vocale de votre navigateur.", noVoice: "La synthèse vocale n'est pas disponible dans ce navigateur." },
+    en: { play: "Play", pause: "Pause", replay: "Replay", narr: "Narration", chapters: "Chapters", scene: "Scene", key: "Key point",
+          over: "Play the explainer · 6 min", lede: "Lectures 5 and 6 by Ms Seladji in 16 animated scenes: components, the EJB server and container, stateless and stateful session beans, entity beans and JPA, the EntityManager, then the press agency lab and the FSTBank project, with a quiz.",
+          note: "Space: play / pause · ← →: previous / next scene. Narration uses your browser's speech synthesis.", noVoice: "Speech synthesis is not available in this browser." }
+  };
+
+  var CHAPS = [
+    [1, "Composants et EJB", "Components and EJB"],
+    [5, "Les session beans", "Session beans"],
+    [9, "Les entity beans (JPA)", "Entity beans (JPA)"],
+    [14, "TP et projet", "Lab and project"],
+    [16, "Quiz", "Quiz"]
+  ];
+
+  var SC = [
+    /* 1 */ { id: "overview", dur: 9000, hero: true,
+      body: TB("eb", 80, 190, "Master 2 Génie logiciel · Université de Tlemcen · 2026–2027", 0) +
+        TB("hero", 76, 322, "Enterprise", 300) + TB("hero", 76, 424, "JavaBeans", 600) +
+        TB("sub", 80, 500, "Programmation par composants côté serveur", 1100) +
+        pill(80, 570, "Y. Seladji · cours 5 et 6 · TP EJB", 1700) +
+        pill(80, 635, "Examen · dimanche 10 janvier 2027 · 10 h 45", 2000) +
+        pill(80, 700, "Suite de l'explication GL 311 (patterns, JavaBeans)", 2300) +
+        code({ x: 980, y: 230, w: 540, h: 400, t: 2600, title: "CompteBean.java", dt: 380, lines: ["@Stateless", "public class CompteBean", "    implements CompteLocal {", "  @PersistenceContext", "  EntityManager em;", "  public void ajouter(Compte c) {", "    em.persist(c);", "  }", "}"] }),
+      fr: ["Présentation", "Cette explication couvre les cours 5 et 6 de Mme Seladji sur les Enterprise JavaBeans, puis le TP EJB et le projet FSTBank. Elle complète l'explication GL 311, qui traitait des design patterns et des JavaBeans. L'examen d'architectures logicielles avancées a lieu le dimanche 10 janvier 2027 à 10 h 45."],
+      en: ["Overview", "This explainer covers Ms Seladji's lectures 5 and 6 on Enterprise JavaBeans, then the EJB lab and the FSTBank project. It extends the GL 311 explainer, which covered design patterns and JavaBeans. The advanced software architecture exam is on Sunday 10 January 2027 at 10:45."],
+      k: ["Cours 5 : session beans · cours 6 : entity beans · TP agence de presse · projet FSTBank.", "Lecture 5: session beans · lecture 6: entity beans · press agency lab · FSTBank project."] },
+
+    /* 2 */ { id: "component", dur: 14000, eb: "Cours 5 · Introduction", h: "Un composant est à l'objet ce que l'atome est à la molécule",
+      body: lines({ x: 80, y: 225, w: 1440, t: 200, items: [["Programmer par composants = emboîter des composants pour former un programme.", "txb"]] }) +
+        tiles({ x: 80, y: 280, w: 1440, h: 200, cols: 2, t: 1600, gap: 1000, tf: 30, items: [["Composants généraux", "côté client / IHM : les JavaBeans", "bx-sup"], ["Composants serveur / métier", "les EJB : Enterprise JavaBeans", "bx-acc"]] }) +
+        hchain({ x: 80, y: 540, w: 1440, h: 150, t: 3800, ag: 60, items: [["Présentation", "client riche (fenêtres) ou léger (navigateur)"], ["Logique métier", "les EJB, côté serveur, en N-tiers"], ["Données", "la base de données"]] }),
+      an: "Des briques Lego : chacune a une forme standard et s'emboîte avec les autres.", anT: 9000,
+      fr: ["Les composants", "Un composant est à l'objet ce que l'atome est à la molécule : on emboîte des composants pour former un programme. Il en existe deux catégories : les composants généraux, côté client, comme les JavaBeans, et les composants serveur, les EJB. Dans une architecture en couches, les EJB vivent dans la couche logique métier, côté serveur."],
+      en: ["Components", "A component is to an object what an atom is to a molecule: you fit components together to build a program. There are two categories: general components on the client side, like JavaBeans, and server components, the EJBs. In a layered architecture, EJBs live in the business logic layer, on the server."],
+      k: ["JavaBeans = composants client · EJB = composants métier côté serveur.", "JavaBeans = client components · EJB = server-side business components."] },
+
+    /* 3 */ { id: "container", dur: 16000, eb: "Cours 5 · La couche application", h: "Le serveur et le conteneur EJB",
+      body: G(300, R(80, 200, 760, 470, "bx-sup", 14) + T("tile-t", 110, 250, "Serveur d'application"), { k: "pop" }) +
+        G(1200, R(120, 280, 680, 360, "bx-acc", 12) + T("tile-t", 150, 330, "Conteneur EJB"), { k: "pop" }) +
+        [0, 1, 2].map(function (i) { return G(2000 + i * 400, R(150 + i * 215, 370, 195, 90, "bx", 10) + T("tdb mid", 247 + i * 215, 424, ["Session", "Entity", "Message"][i]), { k: "pop" }); }).join("") +
+        TB("sm", 150, 520, "cycle de vie · accès · sécurité · concurrence · transactions", 3400) +
+        lines({ x: 900, y: 240, w: 620, t: 3800, items: [["Le serveur dirige les services, aiguille les requêtes et gère les conteneurs.", "tx"], ["Le conteneur prend en charge le technique.", "tx"], ["Le développeur se concentre sur la logique métier.", "txb acc"]] }) +
+        chips({ x: 900, y: 560, w: 620, t: 5400, items: [":Serveurs :", "JBoss", "GlassFish", "JOnAS", "WebLogic", "WebSphere"] }),
+      an: "Un hôtel qui gère ménage, sécurité et réservations : le cuisinier (ton bean) ne fait que cuisiner.", anT: 9500,
+      fr: ["Serveur et conteneur", "Le serveur d'application dirige les services, aiguille les requêtes et gère les conteneurs. Le conteneur EJB fournit l'environnement d'exécution des beans : cycle de vie, accès, sécurité, accès concurrents et transactions. Le développeur sépare ainsi le code métier du code technique. Serveurs libres : JBoss, GlassFish, JOnAS."],
+      en: ["Server and container", "The application server runs the services, routes requests and manages the containers. The EJB container provides the beans' runtime: lifecycle, access, security, concurrency and transactions. Developers thus separate business code from technical code. Open-source servers: JBoss, GlassFish, JOnAS."],
+      k: ["Conteneur = cycle de vie, sécurité, concurrence, transactions · le bean = le métier.", "Container = lifecycle, security, concurrency, transactions · the bean = business logic."] },
+
+    /* 4 */ { id: "kinds", dur: 15000, eb: "Cours 5 · EJB 3", h: "Trois sortes de beans",
+      body: tiles({ x: 80, y: 200, w: 1440, h: 260, cols: 3, t: 300, gap: 900, tf: 30, top: true, items: [["Session bean", "un service : prolongement du client sur le serveur, pont entre clients et données", "bx-acc"], ["Entity bean", "une donnée : représente une ligne de la base et sert à y accéder", "bx-sup"], ["Bean orienté message", "gestion asynchrone des événements"]] }) +
+        rows({ x: 80, y: 510, t: 3400, cols: [520, 920], rh: 62, rg: 10, dt: 900, rows: [["Faire un virement", "un service → session bean"], ["Récupérer le solde d'un compte", "une donnée → entity bean"]] }) +
+        TB("sm", 80, 700, "EJB 3.0 utilise des annotations Java pour cacher les détails ; EJB 2.x aide à comprendre le fonctionnement.", 5600),
+      an: "À la banque : le guichetier rend un service (session), le dossier du client est une donnée (entity).", anT: 8500,
+      fr: ["Les sortes de beans", "Il y a trois sortes d'EJB. Le session bean rend un service : c'est un prolongement du client sur le serveur. L'entity bean représente une donnée de la base. Le bean orienté message traite des événements de façon asynchrone. Exemple bancaire : un virement est un service, donc un session bean ; le solde est une donnée, donc un entity bean."],
+      en: ["Kinds of beans", "There are three kinds of EJB. A session bean provides a service: an extension of the client on the server. An entity bean represents data from the database. A message-driven bean handles events asynchronously. Banking example: a transfer is a service, so a session bean; the balance is data, so an entity bean."],
+      k: ["Service → session bean · donnée → entity bean · événement asynchrone → message bean.", "Service → session bean · data → entity bean · async event → message bean."] },
+
+    /* 5 */ { id: "session", dur: 15000, eb: "Cours 5 · Session bean", h: "Stateless ou stateful ?",
+      body: panel({ x: 80, y: 195, w: 690, h: 400, t: "Stateless (sans état)", tc: "acc", cls: "bx-acc", t0: 300, items: ["aucun état gardé entre deux appels", "partagé par plusieurs clients", "tâches génériques, lecture seule", "ex. convertir dinars → euros"] }) +
+        panel({ x: 830, y: 195, w: 690, h: 400, t: "Stateful (avec état)", tc: "sup", cls: "bx-sup", t0: 3200, items: ["garde l'état de la conversation", "un seul client, toutes ses méthodes", "médiateur vers les entity beans", "ex. un panier, un formulaire en étapes"] }) +
+        lines({ x: 80, y: 650, w: 1440, t: 6200, items: [["Le bean est supprimé quand le client n'en a plus besoin.", "tx"]] }),
+      an: "Un distributeur de billets (sans état, pour tous) face à un conseiller attitré qui se souvient de toi (avec état).", anT: 9500,
+      fr: ["Stateless ou stateful", "Un session bean fournit des services métier aux clients. Sans état, stateless, il ne garde rien entre deux appels : il est général et partagé par plusieurs clients, par exemple pour convertir des dinars en euros. Avec état, stateful, il garde l'état de la conversation avec un seul client, comme un panier, et sert de médiateur vers les entity beans."],
+      en: ["Stateless or stateful", "A session bean provides business services to clients. Stateless, it keeps nothing between two calls: it is generic and shared by many clients, for example to convert dinars into euros. Stateful, it keeps the conversation state with a single client, like a cart, and mediates towards entity beans."],
+      k: ["Stateless = aucun état, plusieurs clients · stateful = état d'un seul client.", "Stateless = no state, many clients · stateful = one client's state."] },
+
+    /* 6 */ { id: "interfaces", dur: 16000, eb: "Cours 5 · Écrire un session bean", h: "Interfaces Remote, Local et la classe",
+      body: code({ x: 80, y: 195, w: 720, h: 480, t: 300, title: "Convertisseur.java", dt: 330, lines: ["@Remote", "public interface ConvRemote {", "  double enEuro(double dinars); }", "", "@Local", "public interface ConvLocal {", "  double enEuro(double dinars); }", "", "@Stateless", "public class ConvBean", "  implements ConvRemote, ConvLocal { … }"] }) +
+        lines({ x: 860, y: 240, w: 660, t: 4400, items: [["Remote : méthodes accessibles à distance.", "tx"], ["Local : méthodes accessibles en local.", "tx"], ["La classe du bean implémente les deux.", "txb"], "Une seule interface → elle doit être locale.", ["Aucune interface → la classe joue le rôle d'interface locale.", "txb acc"]] }),
+      an: "Une porte côté rue (Remote) et une porte intérieure (Local) vers la même pièce.", anT: 10500,
+      fr: ["Les interfaces", "Un session bean se compose d'une interface Remote, qui déclare les méthodes accessibles à distance, d'une interface Local, pour les méthodes accessibles en local, et de la classe du bean qui implémente les deux. Si le bean n'implémente qu'une interface, elle doit être locale ; s'il n'en implémente aucune, la classe joue le rôle d'interface locale."],
+      en: ["Interfaces", "A session bean is made of a Remote interface, declaring methods callable remotely, a Local interface for local calls, and the bean class implementing both. If the bean implements only one interface, it must be local; if it implements none, the class itself acts as the local interface."],
+      k: ["@Remote = à distance · @Local = en local · une seule interface → locale.", "@Remote = remote · @Local = local · a single interface → local."] },
+
+    /* 7 */ { id: "lifecycle", dur: 16000, eb: "Cours 5 · Cycle de vie", h: "Les méthodes callbacks",
+      body: rows({ x: 80, y: 205, t: 0, cols: [250, 470], rh: 84, rg: 14, dt: 1100, rows: [[["création", "tdb acc"], "le conteneur crée le bean et injecte ses dépendances"], { c: [["@PostConstruct", "mono"], "appelée juste après l'initialisation"], k: "bx-acc" }, [["appels", "tdb acc"], "un stateless sert un client le temps d'une méthode"], { c: [["@PreDestroy", "mono"], "appelée juste avant la suppression"], k: "bx-acc" }] }) +
+        panel({ x: 840, y: 205, w: 680, h: 380, t: "Stateful en plus", tc: "sup", cls: "bx-sup", t0: 5200, items: ["annoté @Stateful", "associé au client après le 1er appel", "@Remove : le client n'a plus besoin du bean"] }) +
+        TB("sm", 80, 720, "Forme d'une callback : void nomMethode(); avec l'annotation javax.annotation.*", 7600),
+      an: "Allumer la machine à café le matin (@PostConstruct) et la nettoyer avant de fermer (@PreDestroy).", anT: 10000,
+      fr: ["Le cycle de vie", "Le conteneur gère le cycle de vie avec des méthodes callbacks de la forme void nomMethode, annotées. PostConstruct est appelée juste après l'initialisation du composant, PreDestroy juste avant sa suppression. Un stateless n'est associé à un client que le temps d'une méthode. Un stateful est associé au client après le premier appel, et une méthode annotée Remove indique qu'il n'est plus nécessaire."],
+      en: ["Lifecycle", "The container manages the lifecycle through annotated callback methods of the form void methodName. PostConstruct runs right after the component is initialised, PreDestroy right before it is removed. A stateless bean is tied to a client only for one method. A stateful bean is tied to its client after the first call, and a method annotated Remove says it is no longer needed."],
+      k: ["@PostConstruct après création · @PreDestroy avant suppression · @Remove (stateful).", "@PostConstruct after creation · @PreDestroy before removal · @Remove (stateful)."] },
+
+    /* 8 */ { id: "ex5", dur: 15000, eb: "Cours 5 · Exercices", h: "Quel session bean choisir ?",
+      body: rows({ x: 80, y: 195, t: 300, cols: [600, 300, 540], head: ["Exercice", "Choix", "Pourquoi"], rh: 96, rg: 14, dt: 1800,
+          rows: [["1 · convertir un montant en dinars vers euro, dollar…", ["Stateless", "tdb acc"], "chaque conversion est indépendante : aucun état à garder"], ["2 · lire un formulaire et créer le compte du client", ["Stateful", "tdb sup"], "il faut garder les données saisies au fil des étapes pour ce client"]] }) +
+        lines({ x: 80, y: 480, w: 1440, t: 4800, items: [["Callbacks : @PostConstruct pour charger les taux de change, @Remove quand le compte est créé.", "tx"], ["À l'examen, toujours justifier le choix du bean.", "txb acc"]] }),
+      an: "Une calculatrice n'a pas besoin de mémoire ; un formulaire en plusieurs pages, si.", anT: 9500,
+      fr: ["Les exercices", "Le cours se termine par deux exercices. Pour convertir un montant en dinars vers d'autres monnaies, un stateless suffit : chaque conversion est indépendante. Pour récupérer un formulaire et créer le compte d'un client, on garde les données de ce client : un stateful convient mieux. On définit les callbacks si nécessaire, et on justifie toujours son choix."],
+      en: ["Exercises", "The lecture ends with two exercises. To convert an amount in dinars to other currencies, a stateless bean is enough: each conversion is independent. To collect a form and create a client's account, that client's data must be kept: a stateful bean fits better. Define callbacks if needed, and always justify the choice."],
+      k: ["Conversion → stateless · formulaire d'un client → stateful · toujours justifier.", "Conversion → stateless · one client's form → stateful · always justify."] },
+
+    /* 9 */ { id: "entity", dur: 15000, eb: "Cours 6 · Entity bean", h: "La passerelle vers les données",
+      body: hchain({ x: 80, y: 200, w: 1440, h: 120, t: 300, ag: 70, items: [["Client", "appelle un service"], ["Session bean", "le pont vers la logique métier"], ["Entity bean", "la passerelle vers les données"], ["Base", "une table par entité"]] }) +
+        panel({ x: 80, y: 380, w: 690, h: 320, t: "Un JavaBean qui…", tc: "acc", cls: "bx", t0: 3200, items: ["implémente java.io.Serializable", "a un constructeur sans argument", "a des attributs private", "a des getters et setters"] }) +
+        lines({ x: 830, y: 420, w: 690, t: 5400, items: [["Mapping objet/relationnel : chaque entity bean est mappé à une table.", "txb"], "Un compte = objet persistant → entity bean.", "Ajouter un compte = service → session bean."] }),
+      an: "Un traducteur entre le monde des objets Java et le monde des tables SQL.", anT: 9500,
+      fr: ["L'entity bean", "Les session beans font le pont entre le client et la logique métier ; les entity beans font la passerelle entre la logique et les données. Un entity bean est un JavaBean sérialisable, avec un constructeur sans argument, des attributs privés, des getters et setters. Grâce au mapping objet-relationnel, chaque entity bean correspond à une table."],
+      en: ["The entity bean", "Session beans bridge the client and the business logic; entity beans bridge the logic and the data. An entity bean is a serialisable JavaBean, with a no-argument constructor, private fields, getters and setters. Through object-relational mapping, each entity bean matches a table."],
+      k: ["Entity bean = JavaBean sérialisable mappé à une table (mapping objet/relationnel).", "Entity bean = serialisable JavaBean mapped to a table (O/R mapping)."] },
+
+    /* 10 */ { id: "annot", dur: 17000, eb: "Cours 6 · Écrire une entité", h: "Les annotations de base",
+      body: code({ x: 80, y: 195, w: 720, h: 520, t: 300, title: "Video.java", dt: 330, lines: ["@Entity", "@Table(name = \"VIDEOS\")", "public class Video implements Serializable {", "  @Id @GeneratedValue", "  private Long id;", "  @Column(name = \"NOM\", nullable = false)", "  private String nom;", "  private long taille;", "  @Temporal(TemporalType.DATE)", "  private Date ajout;", "  @Enumerated(EnumType.STRING)", "  private Format format;  /* + getters, setters */ }"] }) +
+        rows({ x: 860, y: 205, t: 4600, cols: [260, 400], rh: 54, rg: 8, dt: 450, rows: [["@Entity", "classe persistante, non finale"], ["@Table", "autre nom de table"], ["@Id", "clé primaire unique"], ["@GeneratedValue", "stratégie de génération"], ["@Column", "name, nullable, updatable…"], ["@Basic · @Lob", "défaut · grande taille"], ["@Temporal", "DATE, TIME, TIMESTAMP"], ["@Enumerated", "STRING ou ORDINAL"]] }),
+      an: "Des étiquettes collées sur la classe pour dire à la base comment la ranger.", anT: 11500,
+      fr: ["Les annotations", "Une entité est précédée de Entity ; sa classe, ses méthodes et attributs ne doivent pas être finals. Table donne un autre nom de table. Id marque la clé primaire, GeneratedValue sa stratégie de génération. Column règle le nom, nullable ou updatable. Lob signale un grand objet, Temporal une date ou une heure, Enumerated une énumération stockée en texte ou en entier."],
+      en: ["Annotations", "An entity is marked with Entity; its class, methods and fields must not be final. Table sets another table name. Id marks the primary key, GeneratedValue its generation strategy. Column sets name, nullable or updatable. Lob flags a large object, Temporal a date or time, Enumerated an enum stored as text or integer."],
+      k: ["@Entity · @Table · @Id + @GeneratedValue · @Column · @Temporal · @Enumerated.", "@Entity · @Table · @Id + @GeneratedValue · @Column · @Temporal · @Enumerated."] },
+
+    /* 11 */ { id: "relations", dur: 14000, eb: "Cours 6 · Champs relationnels", h: "Relier les entités entre elles",
+      body: tiles({ x: 80, y: 200, w: 1440, h: 330, cols: 4, t: 300, gap: 700, tf: 30, top: true, items: [["@OneToOne", "deux entités uniques indissociables · ex. client ↔ carte"], ["@ManyToOne", "plusieurs B vers un seul A · ex. comptes → banquier", "bx-acc"], ["@OneToMany", "un A vers plusieurs B · ex. client → comptes", "bx-acc"], ["@ManyToMany", "plusieurs vers plusieurs · ex. comptes partagés ↔ clients"]] }) +
+        lines({ x: 80, y: 590, w: 1440, t: 3800, items: [["Un champ relationnel = un attribut dont le type est une autre entité = une clé étrangère en base.", "txb"]] }),
+      an: "Des liens de parenté : un enfant a un seul père (ManyToOne), un père peut avoir plusieurs enfants (OneToMany).", anT: 8000,
+      fr: ["Les relations", "Un champ relationnel est un attribut dont le type est une autre entité ; en base, c'est une clé étrangère. OneToOne relie deux entités uniques, ManyToOne relie plusieurs instances à une seule, OneToMany l'inverse, et ManyToMany relie des groupes entre eux, comme les comptes partagés entre plusieurs clients de FSTBank."],
+      en: ["Relationships", "A relationship field is an attribute whose type is another entity; in the database it is a foreign key. OneToOne links two unique entities, ManyToOne links many instances to one, OneToMany the reverse, and ManyToMany links groups together, like FSTBank accounts shared by several clients."],
+      k: ["Champ relationnel = clé étrangère · 1-1, N-1, 1-N, N-N.", "Relationship field = foreign key · 1-1, N-1, 1-N, N-N."] },
+
+    /* 12 */ { id: "pu", dur: 16000, eb: "Cours 6 · Unité de persistance", h: "persistence.xml",
+      body: panel({ x: 80, y: 195, w: 640, h: 300, t: "Une unité de persistance =", tc: "acc", cls: "bx-acc", t0: 300, items: ["un ensemble d'entity beans", "un fournisseur (provider, ex. Hibernate)", "une source de données (datasource)"] }) +
+        code({ x: 780, y: 195, w: 740, h: 360, t: 2400, title: "META-INF/persistence.xml", dt: 380, lines: ["<persistence-unit name=\"names\">", "  <jta-data-source>", "    java:/dsnames", "  </jta-data-source>", "  <property name=\"hibernate.hbm2ddl.auto\"", "            value=\"update\"/>", "</persistence-unit>"] }) +
+        lines({ x: 80, y: 560, w: 1440, t: 6000, items: [["Elle sait où et comment stocker, garantit l'unicité de chaque instance et gère leur cycle de vie (EntityManager).", "tx"], ["update : Hibernate crée les tables et les met à jour ; JBoss les crée au déploiement.", "txb acc"]] }),
+      an: "Le contrat de stockage : quels objets, quel entrepôt, quel transporteur.", anT: 10500,
+      fr: ["L'unité de persistance", "Les entity beans sont gérés par une unité de persistance : un ensemble d'entités, un fournisseur comme Hibernate et une source de données. Elle est configurée dans META-INF slash persistence.xml. La valeur update de hibernate.hbm2ddl.auto demande à Hibernate de créer les tables et de les mettre à jour ; le nom de l'unité sert dans le session bean pour déclarer l'EntityManager."],
+      en: ["The persistence unit", "Entity beans are managed by a persistence unit: a set of entities, a provider such as Hibernate and a data source. It is configured in META-INF slash persistence.xml. The update value of hibernate.hbm2ddl.auto tells Hibernate to create and update the tables; the unit's name is used in the session bean to declare the EntityManager."],
+      k: ["Unité = entités + provider + datasource · persistence.xml · hbm2ddl.auto = update.", "Unit = entities + provider + datasource · persistence.xml · hbm2ddl.auto = update."] },
+
+    /* 13 */ { id: "em", dur: 17000, eb: "Cours 6 · Gestionnaire d'entités", h: "persist, find, merge, remove",
+      body: tiles({ x: 80, y: 200, w: 1440, h: 160, cols: 4, t: 300, gap: 600, tf: 30, center: true, items: [["persist()", "insérer en base", "bx-acc"], ["find()", "récupérer"], ["merge()", "modifier"], ["remove()", "supprimer", "bx-red"]] }) +
+        code({ x: 80, y: 400, w: 760, h: 300, t: 3000, title: "GestionVideosBean.java", dt: 350, lines: ["@PersistenceContext(unitName = \"names\")", "EntityManager em;", "public void ajouter(Video v) { em.persist(v); }", "public Video chercher(Long id) {", "  return em.find(Video.class, id); }"] }) +
+        rows({ x: 900, y: 400, t: 5200, cols: [300, 320], rh: 54, rg: 8, dt: 500, rows: [["@PrePersist", "avant persist()"], ["@PostPersist", "après persist()"], ["@PreRemove", "avant remove()"], ["@PreUpdate · @PostUpdate", "autour d'une mise à jour"]] }),
+      an: "Le magasinier de l'entrepôt : il range, retrouve, met à jour ou jette les cartons.", anT: 11000,
+      fr: ["L'EntityManager", "Le gestionnaire d'entités gère le cycle de vie de la persistance : persist enregistre une entité en base, find la récupère, merge la modifie et remove la supprime. On l'injecte dans un session bean avec PersistenceContext. Des callbacks d'entité s'exécutent autour de ces opérations : PrePersist, PostPersist, PreRemove, PostRemove, PreUpdate et PostUpdate."],
+      en: ["The EntityManager", "The entity manager runs the persistence lifecycle: persist saves an entity, find retrieves it, merge updates it and remove deletes it. It is injected into a session bean with PersistenceContext. Entity callbacks run around these operations: PrePersist, PostPersist, PreRemove, PostRemove, PreUpdate and PostUpdate."],
+      k: ["persist = insérer · find = lire · merge = modifier · remove = supprimer.", "persist = insert · find = read · merge = update · remove = delete."] },
+
+    /* 14 */ { id: "tp", dur: 17000, eb: "TP EJB · agence de presse", h: "Abonnés, articles et notifications",
+      body: card({ x: 80, y: 195, w: 560, h: 330, t: 300, title: "Entités (JPA)", lw: 170, pairs: [["Abonne", "id, nom, prenom, adresseMail, centreInteret"], ["Article", "id, titre, contenu, datePublication, categorie"], ["Categorie", "ECONOMIE · POLITIQUE · SPORT"]] }) +
+        rows({ x: 700, y: 195, t: 2300, cols: [220, 600], rh: 104, rg: 12, dt: 1000, rows: [{ c: [["@Stateless", "mono"], "GestionAbonnesBean : ajouterAbonne, supprimerAbonne, modifierCentreInteret, rechercherAbonnesParInteret"], k: "bx-acc" }, [["@EJB", "mono"], "AgencePresseBean injecte GestionAbonnesBean"], { c: [["publierArticle", "mono"], "enregistre l'article, cherche les abonnés de sa catégorie, les notifie dans la console"], k: "bx-acc" }] }) +
+        lines({ x: 80, y: 600, w: 1440, t: 6400, items: [["Client de test : seuls les abonnés de la catégorie sont notifiés ; un abonné supprimé ne l'est plus.", "txb"]] }),
+      an: "Une newsletter : tu ne reçois que les articles des rubriques que tu as choisies.", anT: 11000,
+      fr: ["Le TP", "Le TP construit une agence de presse. On écrit les entités Abonne et Article, avec une énumération Categorie : économie, politique, sport. GestionAbonnesBean, un stateless, gère les abonnés avec l'EntityManager. AgencePresseBean l'injecte avec l'annotation EJB et, à chaque publication, notifie uniquement les abonnés de la catégorie de l'article."],
+      en: ["The lab", "The lab builds a press agency. You write the Abonne and Article entities, with a Categorie enum: economy, politics, sport. GestionAbonnesBean, a stateless bean, manages subscribers with the EntityManager. AgencePresseBean injects it with the EJB annotation and, on each publication, notifies only subscribers of the article's category."],
+      k: ["Entités Abonne / Article / Categorie · 2 stateless · @EJB pour injecter · notification par catégorie.", "Abonne / Article / Categorie entities · 2 stateless · @EJB to inject · notify by category."] },
+
+    /* 15 */ { id: "fstbank", dur: 16000, eb: "Projet FSTBank", h: "Une banque en EJB 3",
+      body: rows({ x: 80, y: 195, t: 300, cols: [330, 1110], rh: 64, rg: 10, dt: 900,
+          rows: [["Comptes", "particulier (privé, ou partagé par 10 personnes au plus) · professionnel"], ["Banquier", "crée le client, lui attribue des comptes, consulte solde et historique ; pas de virement ni de retrait"], ["Client", "consulte ses soldes, fait un virement ou un retrait, imprime ses relevés"], { c: ["Partie 1", "conception modulaire avec au moins 3 design patterns, justifiés"], k: "bx-acc" }, { c: ["Partie 2", "EJB 3 en 3-tiers : serveur JBoss, base SQLite, un main de test"], k: "bx-acc" }] }) +
+        lines({ x: 80, y: 600, w: 1440, t: 5600, items: [["Bien définir les entity beans dès le début : chacun est une table, l'intégrité de la base en dépend.", "txb"]] }),
+      an: "Le projet relie tout : patterns (GL 311), entity beans pour les comptes, session beans pour les opérations.", anT: 10000,
+      fr: ["Le projet FSTBank", "Le projet FSTBank gère des comptes bancaires particuliers, privés ou partagés jusqu'à dix personnes, et professionnels. Le banquier crée les clients et consulte leurs comptes, sans faire de virement ni de retrait ; le client consulte, vire, retire et imprime ses relevés. On conçoit d'abord avec au moins trois design patterns, puis on implémente en EJB 3, en trois tiers, avec JBoss et une base."],
+      en: ["The FSTBank project", "FSTBank manages bank accounts: personal ones, private or shared by up to ten people, and business ones. The banker creates clients and views their accounts, without transfers or withdrawals; the client views, transfers, withdraws and prints statements. You first design with at least three design patterns, then implement in EJB 3, three-tier, with JBoss and a database."],
+      k: ["Conception : ≥ 3 patterns justifiés · implémentation : EJB 3, 3-tiers, entités = tables.", "Design: ≥ 3 justified patterns · build: EJB 3, three-tier, entities = tables."] },
+
+    /* 16 */ { id: "quiz", dur: 31000, eb: "Testez-vous", h: "Six questions des cours 5 et 6", quiz: [
+        ["Un service de conversion de devises ?", "Session bean stateless."],
+        ["Un bean n'implémente qu'une interface : laquelle ?", "Elle doit être locale (@Local)."],
+        ["Callback appelée juste après l'initialisation ?", "@PostConstruct."],
+        ["Annotation de la clé primaire ?", "@Id (avec @GeneratedValue)."],
+        ["Méthode de l'EntityManager pour modifier ?", "merge()."],
+        ["Fichier de l'unité de persistance ?", "META-INF/persistence.xml."]],
+      fr: ["Testez-vous", "Pour finir, six questions tirées des cours 5 et 6. Trouvez la réponse avant qu'elle n'apparaisse."],
+      en: ["Test yourself", "To finish, six questions from lectures 5 and 6. Find the answer before it appears."],
+      k: ["Six bonnes réponses : vous êtes prêt pour le dimanche 10 janvier à 10 h 45.", "Six right answers: you are ready for Sunday 10 January at 10:45."] }
+  ];
+
+  /* ---------------- build the scenes from SC ---------------- */
+  var stage = document.getElementById("stage");
+  var playover = document.getElementById("playover");
+  SC.forEach(function (s) {
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "scene");
+    svg.setAttribute("viewBox", "0 0 1600 900");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", s.fr[0]);
+    svg.setAttribute("data-dur", String(s.dur));
+    var head = s.hero ? "" : TB("eb", 80, 82, s.eb, 0) + TB("h", 80, 146, s.h, 150);
+    svg.innerHTML = head + (s.quiz ? quiz(s.quiz) : s.body) + (s.an ? an(s.an, s.anT || Math.round(s.dur * 0.55)) : "");
+    stage.insertBefore(svg, playover);
+  });
+  var DATA = SC.map(function (s) { return { fr: s.fr, en: s.en }; });
+  var KEYS = SC.map(function (s) { return s.k; });
+
+  /* ---------------- timeline engine ---------------- */
+  var scenes = Array.prototype.slice.call(stage.querySelectorAll(".scene"));
+  var durs = scenes.map(function (s) { return +s.getAttribute("data-dur"); });
+  var idx = 0, t = 0, playing = false, last = 0, lang = "fr", narr = false, speaking = false, speakId = 0, heldSince = 0, started = false, speed = 1;
+
+  function adds(e) {
+    if (e._adds) return e._adds;
+    var raw = e.getAttribute("data-add") || "";
+    e._adds = raw.split(",").map(function (s) { return s.trim(); }).filter(Boolean).map(function (s) {
+      var rm = s.charAt(0) === "-"; var parts = (rm ? s.slice(1) : s).split("@");
+      return { c: parts[0], ms: +parts[1], add: !rm };
+    }).sort(function (a, b) { return a.ms - b.ms; });
+    return e._adds;
+  }
+  function apply(scene, time) {
+    var els = scene._els || (scene._els = Array.prototype.slice.call(scene.querySelectorAll("[data-t],[data-add]")));
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (e.hasAttribute("data-t")) {
+        e.classList.toggle("on", time >= +e.getAttribute("data-t"));
+        if (e.hasAttribute("data-out")) e.classList.toggle("off", time >= +e.getAttribute("data-out"));
+      }
+      var a = adds(e);
+      if (a.length) {
+        var st = {};
+        for (var j = 0; j < a.length; j++) { if (!(a[j].c in st)) st[a[j].c] = false; if (time >= a[j].ms) st[a[j].c] = a[j].add; }
+        for (var c in st) e.classList.toggle(c, st[c]);
+      }
+    }
+  }
+
+  /* ---------------- UI ---------------- */
+  var progress = document.getElementById("progress");
+  var fills = durs.map(function (d, k) {
+    var s = document.createElement("div"); s.className = "s"; s.style.flexGrow = String(d);
+    var i = document.createElement("i"); s.appendChild(i); progress.appendChild(s);
+    s.addEventListener("click", function (ev) {
+      var r = s.getBoundingClientRect(); var f = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+      go(k, f * durs[k]);
+    });
+    return i;
+  });
+  var chapList = document.getElementById("chapList");
+  var CH = (typeof CHAPS !== "undefined" ? CHAPS : [[1, "", ""]]).map(function (c, j, a) {
+    return { from: c[0] - 1, to: (j + 1 < a.length ? a[j + 1][0] - 1 : DATA.length) - 1, fr: c[1], en: c[2] };
+  });
+  function chapOf(k) { for (var j = CH.length - 1; j >= 0; j--) if (k >= CH[j].from) return j; return 0; }
+  var chapHeads = [], chapRanges = [], chapBtns = [];
+  CH.forEach(function (c, j) {
+    var g = document.createElement("div"); g.className = "chgrp";
+    var h = document.createElement("h3"); var rg = document.createElement("p"); rg.className = "rg";
+    var ol = document.createElement("ol");
+    g.appendChild(h); g.appendChild(rg); g.appendChild(ol); chapList.appendChild(g);
+    chapHeads.push(h); chapRanges.push(rg);
+    for (var k = c.from; k <= c.to; k++) (function (k) {
+      var li = document.createElement("li"); var b = document.createElement("button"); b.type = "button";
+      b.addEventListener("click", function () { go(k, 0); setPlaying(true); stage.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+      li.appendChild(b); ol.appendChild(li); chapBtns[k] = b;
+    })(k);
+    if (j > 0 && fills[c.from]) fills[c.from].parentNode.classList.add("chs");
+  });
+
+  function renderText() {
+    var u = UI[lang];
+    var cj = chapOf(idx), fr = lang === "fr";
+    document.getElementById("capChap").textContent = (fr ? "Chapitre " : "Chapter ") + (cj + 1) + " · " + CH[cj][lang] + " · " + u.scene + " " + (idx + 1);
+    CH.forEach(function (c, j) {
+      chapHeads[j].textContent = (fr ? "Chapitre " : "Chapter ") + (j + 1) + " · " + c[lang];
+      chapRanges[j].textContent = c.from === c.to ? u.scene + " " + (c.from + 1) : (fr ? "Scènes " : "Scenes ") + (c.from + 1) + (fr ? " à " : " to ") + (c.to + 1);
+    });
+    document.getElementById("capTitle").textContent = DATA[idx][lang][0];
+    document.getElementById("capText").textContent = DATA[idx][lang][1];
+    var key = KEYS[idx];
+    document.getElementById("capKeyLabel").textContent = u.key;
+    document.getElementById("capKey").textContent = key ? key[lang === "fr" ? 0 : 1] : "";
+    document.getElementById("narrLabel").textContent = u.narr;
+    document.getElementById("chapTitle").textContent = u.chapters;
+    document.getElementById("playoverLabel").textContent = u.over;
+    document.getElementById("pageLede").textContent = u.lede;
+    document.getElementById("note").textContent = u.note;
+    document.documentElement.lang = lang;
+    chapBtns.forEach(function (b, k) {
+      b.innerHTML = "";
+      var n = document.createElement("span"); n.className = "n"; n.textContent = u.scene + " " + (k + 1);
+      var tt = document.createElement("span"); tt.className = "t"; tt.textContent = DATA[k][lang][0];
+      var c = document.createElement("span"); c.className = "c"; c.textContent = KEYS[k][lang === "fr" ? 0 : 1];
+      b.appendChild(n); b.appendChild(tt); b.appendChild(c);
+      b.classList.toggle("cur", k === idx);
+    });
+    fills.forEach(function (f, k) { f.parentNode.title = DATA[k][lang][0]; });
+    updateControls();
+  }
+  function updateControls() {
+    var u = UI[lang];
+    var atEnd = idx === scenes.length - 1 && t >= durs[idx] && !playing;
+    document.getElementById("playLabel").textContent = playing ? u.pause : (atEnd && started ? u.replay : u.play);
+    document.getElementById("playIcon").innerHTML = playing ? '<path d="M4 2h3v12H4zM9 2h3v12H9z"/>' : '<path d="M4 2.5v11l9-5.5z"/>';
+    document.getElementById("counter").textContent = (idx + 1) + " / " + scenes.length;
+    document.getElementById("langFr").setAttribute("aria-pressed", String(lang === "fr"));
+    document.getElementById("langEn").setAttribute("aria-pressed", String(lang === "en"));
+    document.getElementById("narr").setAttribute("aria-pressed", String(narr));
+    playover.hidden = started;
+  }
+  function updateProgress() {
+    fills.forEach(function (f, k) { f.style.width = (k < idx ? 100 : k > idx ? 0 : Math.min(100, t / durs[k] * 100)) + "%"; });
+    progress.setAttribute("aria-valuetext", (idx + 1) + " / " + scenes.length);
+  }
+
+  /* ---------------- narration: the browser's speech synthesis ---------------- */
+  function canSpeak() { try { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined"; } catch (e) { return false; } }
+  function stopSpeech() {
+    speakId++; speaking = false;
+    try { if (canSpeak()) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  function speak() {
+    if (!narr || !canSpeak()) return;
+    stopSpeech();
+    var my = speakId;
+    speaking = true; heldSince = 0;
+    try {
+      var utt = new SpeechSynthesisUtterance(DATA[idx][lang][1]);
+      utt.lang = lang === "fr" ? "fr-FR" : "en-US";
+      var voices = window.speechSynthesis.getVoices() || [];
+      var v = voices.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(lang) === 0; })[0];
+      if (v) utt.voice = v;
+      utt.rate = 1.02 * speed;
+      utt.onend = utt.onerror = function () { if (my === speakId) speaking = false; };
+      window.speechSynthesis.speak(utt);
+    } catch (e) { speaking = false; }
+  }
+
+  /* ---------------- navigation ---------------- */
+  function show(i, time) {
+    scenes.forEach(function (s, k) { s.classList.toggle("active", k === i); });
+    stage.classList.add("instant");
+    apply(scenes[i], time);
+    void stage.offsetWidth;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove("instant"); }); });
+  }
+  function go(i, time) {
+    idx = Math.max(0, Math.min(scenes.length - 1, i));
+    t = time || 0;
+    started = true;
+    show(idx, 0);
+    if (t > 0) apply(scenes[idx], t);
+    stopSpeech();
+    if (playing) speak();
+    renderText(); updateProgress();
+  }
+  function setPlaying(p) {
+    if (p && idx === scenes.length - 1 && t >= durs[idx]) { playing = true; go(0, 0); return; }
+    if (p && !started) { started = true; playing = true; go(0, 0); return; }
+    playing = p; started = true;
+    if (!p) stopSpeech(); else if (narr && t < durs[idx]) speak();
+    last = performance.now();
+    updateControls();
+  }
+  function loop(now) {
+    var dt = Math.min(100, now - last) * speed; last = now;
+    if (playing) {
+      t += dt;
+      if (t >= durs[idx]) {
+        if (narr && speaking) {
+          t = durs[idx];
+          heldSince += dt;
+          if (heldSince > 25000) speaking = false;
+        } else if (idx < scenes.length - 1) {
+          go(idx + 1, 0);
+        } else {
+          t = durs[idx]; playing = false; stopSpeech(); updateControls();
+        }
+      }
+      apply(scenes[idx], t);
+      updateProgress();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------------- wiring ---------------- */
+  document.getElementById("play").addEventListener("click", function () { setPlaying(!playing); });
+  playover.addEventListener("click", function () { started = true; playing = true; go(0, 0); });
+  document.getElementById("prev").addEventListener("click", function () { go(t > 1500 ? idx : idx - 1, 0); });
+  document.getElementById("next").addEventListener("click", function () { if (idx < scenes.length - 1) go(idx + 1, 0); });
+  document.getElementById("langFr").addEventListener("click", function () { lang = "fr"; renderText(); if (playing && narr) speak(); });
+  document.getElementById("langEn").addEventListener("click", function () { lang = "en"; renderText(); if (playing && narr) speak(); });
+  [["sp75", 0.75], ["sp100", 1], ["sp125", 1.25]].forEach(function (s) {
+    document.getElementById(s[0]).addEventListener("click", function () {
+      speed = s[1];
+      ["sp75", "sp100", "sp125"].forEach(function (id) { document.getElementById(id).setAttribute("aria-pressed", String(id === s[0])); });
+      if (playing && narr) speak();
+    });
+  });
+  document.getElementById("narr").addEventListener("click", function () {
+    if (!canSpeak()) { document.getElementById("note").textContent = UI[lang].noVoice; return; }
+    narr = !narr;
+    if (narr && playing) speak(); else stopSpeech();
+    updateControls();
+  });
+  progress.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); if (idx < scenes.length - 1) go(idx + 1, 0); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1, 0); }
+  });
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.key === " " && tag !== "BUTTON") { e.preventDefault(); setPlaying(!playing); }
+    else if (e.key === "ArrowRight" && e.target !== progress) { if (idx < scenes.length - 1) go(idx + 1, 0); }
+    else if (e.key === "ArrowLeft" && e.target !== progress) { go(idx - 1, 0); }
+  });
+  try { if (canSpeak()) window.speechSynthesis.getVoices(); } catch (e) {}
+
+  /* at rest: the title scene is fully drawn, waiting for Play */
+  scenes[0].classList.add("active");
+  stage.classList.add("instant");
+  t = durs[0];
+  apply(scenes[0], t);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove("instant"); }); });
+  renderText(); updateProgress();
+  last = performance.now();
+  requestAnimationFrame(loop);
+  window.explainer = { go: go, count: scenes.length };
+
+}
+</script>
+</body>
+</html>

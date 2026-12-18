@@ -42,7 +42,7 @@
   .count { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 40px; }
   .cd { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-width: 250px; flex: 1 1 250px; backdrop-filter: blur(8px); }
   .cd .lbl { font-size: 13px; font-weight: 600; }
-  .cd.is .lbl { color: var(--a1); } .cd.ir .lbl { color: var(--a2); }
+  .cd .lbl { color: var(--acc); }
   .cd .nums { display: flex; gap: 10px; margin-top: 6px; }
   .cd .u { text-align: center; min-width: 46px; }
   .cd .u b { display: block; font: 700 26px/1.1 ui-monospace, "Cascadia Mono", Consolas, monospace; font-variant-numeric: tabular-nums; }
@@ -57,6 +57,14 @@
   section.card.in { animation: up .9s cubic-bezier(.2,.8,.2,1) forwards; }
   section.card:hover { border-color: var(--acc); box-shadow: 0 18px 50px -20px var(--acc); }
   .is { --acc: var(--a1); --accs: var(--a1s); } .ir { --acc: var(--a2); --accs: var(--a2s); }
+  .eth { --acc: #f07a98; --accs: rgba(240,122,152,.14); } .cc { --acc: #38bdf8; --accs: rgba(56,189,248,.14); } .erp { --acc: #d08ac4; --accs: rgba(208,138,196,.15); }
+  .vv { --acc: #34d399; --accs: rgba(52,211,153,.14); } .al { --acc: #9d97ff; --accs: rgba(157,151,255,.15); } .bd { --acc: #ffc21a; --accs: rgba(255,194,26,.14); }
+  @media (prefers-color-scheme: light) { .eth { --acc: #8a1c3b; } .cc { --acc: #0369a1; } .erp { --acc: #714b67; } .vv { --acc: #0b7a52; } .al { --acc: #4338ca; } .bd { --acc: #946300; } }
+  .bd .play { color: #15171c; } .bd .play .tri { border-left-color: #15171c; }
+  .day { grid-column: 1 / -1; margin: 18px 0 -6px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 12px; }
+  .day::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .play2 { display: flex; justify-content: center; padding: 10px 16px; border-radius: 12px; font-weight: 600; text-decoration: none; color: var(--acc); border: 1px solid var(--acc); margin: -8px 0 18px; }
+  .play2:hover { background: var(--accs); }
   .art { height: 130px; margin: -6px -6px 14px; border-radius: 12px; background: var(--accs); overflow: hidden; }
   .art svg { width: 100%; height: 100%; display: block; }
   .tag { font-weight: 600; font-size: 13px; color: var(--acc); }
@@ -106,14 +114,21 @@
 <main>
   <span class="eyebrow fade" style="animation-delay:.05s"><span class="dot"></span>Université de Tlemcen · Master 2 GL · 2026–2027</span>
   <h1><span class="w" style="animation-delay:.15s">Révisions</span> <span class="w" style="animation-delay:.27s">Master&nbsp;2</span><br><span class="w grad" style="animation-delay:.39s">Génie&nbsp;logiciel</span></h1>
-  <p class="lede fade" style="animation-delay:.6s">Des explications animées, une idée par scène, puis tous les cours à portée de main. Examens le lundi 4 janvier 2027.</p>
+  <p class="lede fade" style="animation-delay:.6s">Des explications animées, une idée par scène, puis tous les cours à portée de main. Huit modules, du lundi 4 au jeudi 14 janvier 2027.</p>
 
   <div class="count fade" style="animation-delay:.75s">
-    <div class="cd is" data-at="2027-01-04T08:30:00+01:00"><div class="lbl">Ingénierie des systèmes · 8 h 30</div><div class="nums"></div></div>
-    <div class="cd ir" data-at="2027-01-04T10:45:00+01:00"><div class="lbl">Initiation à la recherche · 10 h 45</div><div class="nums"></div></div>
+    <div class="cd is" data-at="2027-01-04T08:30:00+01:00"><div class="lbl">Ingénierie des systèmes · lun. 8 h 30</div><div class="nums"></div></div>
+    <div class="cd ir" data-at="2027-01-04T10:45:00+01:00"><div class="lbl">Initiation à la recherche · lun. 10 h 45</div><div class="nums"></div></div>
+    <div class="cd eth" data-at="2027-01-04T13:00:00+01:00"><div class="lbl">Éthique et déontologie · lun. 13 h</div><div class="nums"></div></div>
+    <div class="cd cc" data-at="2027-01-06T08:30:00+01:00"><div class="lbl">Cloud Computing · mer. 8 h 30</div><div class="nums"></div></div>
+    <div class="cd erp" data-at="2027-01-06T10:45:00+01:00"><div class="lbl">ERP Odoo · mer. 10 h 45</div><div class="nums"></div></div>
+    <div class="cd vv" data-at="2027-01-10T08:30:00+01:00"><div class="lbl">Validation et vérification · dim. 8 h 30</div><div class="nums"></div></div>
+    <div class="cd al" data-at="2027-01-10T10:45:00+01:00"><div class="lbl">Architectures logicielles · dim. 10 h 45</div><div class="nums"></div></div>
+    <div class="cd bd" data-at="2027-01-14T13:00:00+01:00"><div class="lbl">Big Data · jeu. 13 h</div><div class="nums"></div></div>
   </div>
 
   <div class="grid">
+    <div class="day">Lundi 4 janvier</div>
     <section class="card is">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 440 130" preserveAspectRatio="xMidYMid meet">
@@ -188,6 +203,127 @@
         <li><a href="initiation-recherche/docs/cours-4.pdf">Cours 4 · Méthodologie et rédaction <span>PDF</span></a></li>
       </ul>
     </section>
+    <section class="card eth">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 440 130" preserveAspectRatio="xMidYMid meet"><g transform="translate(220 66)"><path d="M0 -46V40M-70 -30H70" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><g class="page"><path d="M-70 -30L-96 16H-44Z" fill="none" stroke="var(--acc)" stroke-width="3"/><circle cx="-70" cy="16" r="6" fill="var(--acc)"/></g><g class="page" style="animation-delay:1s"><path d="M70 -30L44 16H96Z" fill="none" stroke="var(--acc)" stroke-width="3"/><circle cx="70" cy="16" r="6" fill="var(--acc)"/></g><rect x="-30" y="40" width="60" height="8" rx="3" fill="var(--acc)"/><circle cy="-50" r="8" fill="var(--acc)" class="pulse"/></g><g font-size="11" font-weight="700" fill="var(--muted)"><text x="30" y="40">valeurs</text><text x="350" y="40">loi 90-11</text></g></svg>
+      </div>
+      <div class="tag">Lundi 4 janvier · 13 h · commun aux 4 promotions</div>
+      <h2>Éthique et déontologie</h2>
+      <p class="meta">Matallah · valeurs et loi 90-11 sur le travail</p>
+      <a class="play" href="ethique-deontologie/"><span class="tri"></span>Ouvrir l'explication animée · 15 scènes</a>
+      <h3>Cours</h3>
+      <ul>
+        <li><a href="ethique-deontologie/docs/cours-ethique-deontologie.pdf">Cours complet · valeurs et loi 90-11 <span>PDF</span></a></li>
+      </ul>
+    </section>
+    <div class="day">Mercredi 6 janvier</div>
+    <section class="card cc">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 440 130" preserveAspectRatio="xMidYMid meet"><g transform="translate(220 62)"><path class="page" d="M-80 26a30 30 0 0 1 8-58a42 42 0 0 1 80-6a34 34 0 0 1 60 22a26 26 0 0 1-4 42Z" fill="var(--accs)" stroke="var(--acc)" stroke-width="3"/></g><g transform="translate(150 98)" fill="var(--card)" stroke="var(--acc)" stroke-width="2"><rect width="36" height="22" rx="3" class="pulse"/><rect x="52" width="36" height="22" rx="3" class="pulse" style="animation-delay:.6s"/><rect x="104" width="36" height="22" rx="3" class="pulse" style="animation-delay:1.2s"/></g><g font-size="11" font-weight="700" fill="var(--muted)"><text x="24" y="40">IaaS</text><text x="24" y="64">PaaS</text><text x="24" y="88">SaaS</text></g></svg>
+      </div>
+      <div class="tag">Mercredi 6 janvier · 8 h 30</div>
+      <h2>Cloud Computing</h2>
+      <p class="meta">A.K.Y. Settouti · le cloud vu par le fournisseur</p>
+      <a class="play" href="cloud-computing/"><span class="tri"></span>Ouvrir l'explication animée · 16 scènes</a>
+      <h3>Cours</h3>
+      <ul>
+        <li><a href="cloud-computing/docs/polycopie-04-cote-fournisseur.pdf">Polycopié 04 · côté fournisseur <span>PDF</span></a></li>
+      </ul>
+      <h3>TP et exposé</h3>
+      <ul>
+        <li><a href="cloud-computing/docs/tp3-conteneurisation.pdf">TP 03 · Conteneurisation <span>PDF</span></a></li>
+        <li><a href="cloud-computing/docs/microservices-vs-monolithe-modulaire.pdf">Microservices ou monolithe modulaire <span>PDF</span></a></li>
+      </ul>
+    </section>
+    <section class="card erp">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 440 130" preserveAspectRatio="xMidYMid meet"><g transform="translate(220 65)"><g class="orbit"><circle cx="52" cy="0" r="12" fill="var(--card)" stroke="var(--acc)" stroke-width="2"/><circle cx="26" cy="45" r="12" fill="var(--card)" stroke="var(--acc)" stroke-width="2"/><circle cx="-26" cy="45" r="12" fill="var(--card)" stroke="var(--acc)" stroke-width="2"/><circle cx="-52" cy="0" r="12" fill="var(--card)" stroke="var(--acc)" stroke-width="2"/><circle cx="-26" cy="-45" r="12" fill="var(--card)" stroke="var(--acc)" stroke-width="2"/><circle cx="26" cy="-45" r="12" fill="var(--card)" stroke="var(--acc)" stroke-width="2"/></g><circle r="26" fill="var(--acc)" class="pulse"/><text y="5" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">ERP</text></g><g font-family="ui-monospace, monospace" font-size="11" fill="var(--muted)"><text x="320" y="44">_name</text><text x="320" y="64">_inherit</text><text x="320" y="84" fill="var(--acc)">@api</text></g></svg>
+      </div>
+      <div class="tag">Mercredi 6 janvier · 10 h 45</div>
+      <h2>ERP avec Odoo</h2>
+      <p class="meta">Ferroui · Bouzouina · de l'entreprise au module</p>
+      <a class="play" href="erp-odoo/"><span class="tri"></span>Ouvrir l'explication animée · 17 scènes</a>
+      <h3>Cours</h3>
+      <ul>
+        <li><a href="erp-odoo/docs/cours-1-3-erp.pdf">Cours 1 à 3 · ERP <span>PDF</span></a></li>
+        <li><a href="erp-odoo/docs/cours-5-6-erp.pdf">Cours 5 et 6 · ERP <span>PDF</span></a></li>
+        <li><a href="erp-odoo/docs/cours-wizard.pdf">Cours · Wizard <span>PDF</span></a></li>
+        <li><a href="erp-odoo/docs/resume-odoo.pdf">Résumé Odoo <span>PDF</span></a></li>
+      </ul>
+      <h3>TP</h3>
+      <ul>
+        <li><a href="erp-odoo/docs/tp1.pdf">TP 1 <span>PDF</span></a></li>
+        <li><a href="erp-odoo/docs/tp2.pdf">TP 2 <span>PDF</span></a></li>
+        <li><a href="erp-odoo/docs/tp3.pdf">TP 3 <span>PDF</span></a></li>
+        <li><a href="erp-odoo/docs/tp4.pdf">TP 4 <span>PDF</span></a></li>
+        <li><a href="erp-odoo/docs/tp5.pdf">TP 5 <span>PDF</span></a></li>
+        <li><a href="erp-odoo/docs/tp6.pdf">TP 6 <span>PDF</span></a></li>
+      </ul>
+    </section>
+    <div class="day">Dimanche 10 janvier</div>
+    <section class="card vv">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 440 130" preserveAspectRatio="xMidYMid meet"><g transform="translate(40 30)" font-family="ui-monospace, monospace" font-size="12" fill="var(--muted)"><text y="10">@Test</text><text y="30">assertEquals(</text><text y="50">  26, m.add(n));</text><text y="74" fill="var(--acc)">✓ 12 tests, 0 échec</text></g><g transform="translate(300 65)"><circle r="40" fill="none" stroke="var(--line)" stroke-width="10"/><circle r="40" fill="none" stroke="var(--acc)" stroke-width="10" stroke-dasharray="210 252" transform="rotate(-90)" class="line"/><text y="5" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">83 %</text></g></svg>
+      </div>
+      <div class="tag">Dimanche 10 janvier · 8 h 30</div>
+      <h2>Validation et vérification</h2>
+      <p class="meta">Seladji · Khiat · tests, JUnit, couverture, mocks</p>
+      <a class="play" href="validation-verification/"><span class="tri"></span>Ouvrir l'explication animée · 17 scènes</a>
+      <h3>Cours</h3>
+      <ul>
+        <li><a href="validation-verification/docs/cours-tests-specifications.pdf">Tests grâce aux spécifications <span>PDF</span></a></li>
+        <li><a href="validation-verification/docs/cours-tests-integration.pdf">Tests d'intégration <span>PDF</span></a></li>
+      </ul>
+      <h3>TP</h3>
+      <ul>
+        <li><a href="validation-verification/docs/tp-junit-1.pdf">TP JUnit 1 <span>PDF</span></a></li>
+        <li><a href="validation-verification/docs/tp-junit-2-exceptions.pdf">TP JUnit 2 · exceptions <span>PDF</span></a></li>
+        <li><a href="validation-verification/docs/tp-junit-3.pdf">TP JUnit 3 <span>PDF</span></a></li>
+        <li><a href="validation-verification/docs/tp-junit-3-renvoi-27-11.pdf">TP JUnit 3 · version du 27-11 <span>PDF</span></a></li>
+        <li><a href="validation-verification/docs/tp-couverture.pdf">TP Couverture <span>PDF</span></a></li>
+        <li><a href="validation-verification/docs/tp-mock.pdf">TP Mock <span>PDF</span></a></li>
+      </ul>
+    </section>
+    <section class="card al">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 440 130" preserveAspectRatio="xMidYMid meet"><g transform="translate(110 20)" fill="var(--card)" stroke="var(--acc)" stroke-width="2"><rect width="220" height="90" rx="10" stroke-dasharray="6 6" class="dash"/><rect x="18" y="34" width="56" height="40" rx="6" class="page"/><rect x="82" y="34" width="56" height="40" rx="6" class="page" style="animation-delay:.7s"/><rect x="146" y="34" width="56" height="40" rx="6" class="page" style="animation-delay:1.4s"/></g><g font-size="11" font-weight="700" fill="var(--muted)" text-anchor="middle"><text x="220" y="44">conteneur EJB</text><text x="156" y="98">Session</text><text x="220" y="98">Entity</text><text x="284" y="98">Message</text></g></svg>
+      </div>
+      <div class="tag">Dimanche 10 janvier · 10 h 45</div>
+      <h2>Architectures logicielles avancées</h2>
+      <p class="meta">Seladji · design patterns, JavaBeans, EJB</p>
+      <a class="play" href="architecture-logicielle/"><span class="tri"></span>Ouvrir l'explication animée · 16 scènes</a>
+      <a class="play2" href="architecture-logicielle/design-patterns.html">2ᵉ explication · design patterns et JavaBeans (GL 311)</a>
+      <h3>Cours</h3>
+      <ul>
+        <li><a href="architecture-logicielle/docs/cours-1.pdf">Cours 1 <span>PDF</span></a></li>
+        <li><a href="architecture-logicielle/docs/cours-2.pdf">Cours 2 <span>PDF</span></a></li>
+        <li><a href="architecture-logicielle/docs/cours-5-ejb-session-beans.pdf">Cours 5 · EJB et session beans <span>PDF</span></a></li>
+        <li><a href="architecture-logicielle/docs/cours-6-entity-beans.pdf">Cours 6 · Entity beans <span>PDF</span></a></li>
+        <li><a href="architecture-logicielle/docs/pattern-singleton-java.pdf">Pattern Singleton en Java <span>PDF</span></a></li>
+      </ul>
+      <h3>TP et projet</h3>
+      <ul>
+        <li><a href="architecture-logicielle/docs/tp1-factory.pdf">TP 1 · Factory <span>PDF</span></a></li>
+        <li><a href="architecture-logicielle/docs/tp2-design-patterns.pdf">TP 2 · Design patterns <span>PDF</span></a></li>
+        <li><a href="architecture-logicielle/docs/tp-javabeans.pdf">TP JavaBeans <span>PDF</span></a></li>
+        <li><a href="architecture-logicielle/docs/tp-ejb.pdf">TP EJB · agence de presse <span>PDF</span></a></li>
+        <li><a href="architecture-logicielle/docs/projet-fstbank.pdf">Projet FSTBank <span>PDF</span></a></li>
+      </ul>
+    </section>
+    <div class="day">Jeudi 14 janvier</div>
+    <section class="card bd">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 440 130" preserveAspectRatio="xMidYMid meet"><g transform="translate(60 26)"><g transform="translate(0 0)"><rect width="64" height="78" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="10" y="10" width="44" height="14" rx="3" fill="var(--acc)" opacity="1" class="pulse" style="animation-delay:0.0s"/><rect x="10" y="32" width="44" height="14" rx="3" fill="var(--acc)" opacity="0.55" class="pulse" style="animation-delay:0.4s"/><rect x="10" y="54" width="44" height="14" rx="3" fill="var(--acc)" opacity="0.3" class="pulse" style="animation-delay:0.8s"/></g><g transform="translate(84 0)"><rect width="64" height="78" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="10" y="10" width="44" height="14" rx="3" fill="var(--acc)" opacity="0.55" class="pulse" style="animation-delay:0.4s"/><rect x="10" y="32" width="44" height="14" rx="3" fill="var(--acc)" opacity="0.3" class="pulse" style="animation-delay:0.8s"/><rect x="10" y="54" width="44" height="14" rx="3" fill="var(--acc)" opacity="1" class="pulse" style="animation-delay:1.2000000000000002s"/></g><g transform="translate(168 0)"><rect width="64" height="78" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="10" y="10" width="44" height="14" rx="3" fill="var(--acc)" opacity="0.3" class="pulse" style="animation-delay:0.8s"/><rect x="10" y="32" width="44" height="14" rx="3" fill="var(--acc)" opacity="1" class="pulse" style="animation-delay:1.2000000000000002s"/><rect x="10" y="54" width="44" height="14" rx="3" fill="var(--acc)" opacity="0.55" class="pulse" style="animation-delay:1.6s"/></g><g transform="translate(252 0)"><rect width="64" height="78" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="10" y="10" width="44" height="14" rx="3" fill="var(--acc)" opacity="1" class="pulse" style="animation-delay:1.2000000000000002s"/><rect x="10" y="32" width="44" height="14" rx="3" fill="var(--acc)" opacity="0.55" class="pulse" style="animation-delay:1.6s"/><rect x="10" y="54" width="44" height="14" rx="3" fill="var(--acc)" opacity="0.3" class="pulse" style="animation-delay:2.0s"/></g></g><text x="220" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">blocs de 128 Mo · réplication × 3</text></svg>
+      </div>
+      <div class="tag">Jeudi 14 janvier · 13 h · salles N002–N004</div>
+      <h2>Big Data et HDFS</h2>
+      <p class="meta">Matallah · Mesmoudi · Berrahou · stockage distribué</p>
+      <a class="play" href="big-data/"><span class="tri"></span>Ouvrir l'explication animée · 13 scènes</a>
+      <h3>Cours</h3>
+      <ul>
+        <li><a href="big-data/docs/cm1-hdfs.pdf">CM 1 · HDFS <span>PDF</span></a></li>
+      </ul>
+    </section>
   </div>
   <footer class="fade" style="animation-delay:1.2s">La voix off des explications utilise la synthèse vocale du navigateur. Espace : lecture / pause · ← → : scène précédente / suivante.</footer>
 </main>
@@ -217,7 +353,7 @@
     var now = Date.now();
     cds.forEach(function (c) {
       var left = Math.max(0, Math.floor((c.at - now) / 1000));
-      if (left === 0) { c.nums.textContent = "C'est le jour J. Bon courage !"; return; }
+      if (left === 0) { c.nums.textContent = now - c.at > 4 * 3600e3 ? "Examen passé ✓" : "C'est le jour J. Bon courage !"; return; }
       units.forEach(function (u, k) {
         var v = Math.floor(left / u[1]); left -= v * u[1];
         var s = k === 0 ? String(v) : String(v).padStart(2, "0");

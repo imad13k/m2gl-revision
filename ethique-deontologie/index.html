@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Éthique et déontologie</title>
+<meta name="claude:search" content="Explication animée en français du module Éthique et déontologie (Matallah) : éthique, morale, déontologie, valeurs sociales, communautaires, professionnelles et individuelles, loi 90-11 sur les relations de travail, en 15 scènes avec sous-titres FR/EN, voix off et quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Lora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a 16:9 stage where each scene builds itself on a timeline, transport controls and a bilingual transcript underneath. */
+:root{color-scheme:light;--page:#f6f0ea;--paper:#fbf7f3;--grid:#e8dcd2;--line:#3a2a2a;--ink:#231616;--muted:#6e5a56;--card:#ffffff;--code:#f3ebe4;--accent:#8a1c3b;--sup:#2f6b4f;--an:#efe6de;--btn:#8a1c3b;--accent-soft:#f4dde3;--sup-soft:#dcefe5;--btn-ink:#ffffff;--amber:#9a6200;--amber-soft:#fbecca;--red:#bf2d27;--red-soft:#f9dcda;--green:#12704a;--green-soft:#d5eee1;--f-display:"Fraunces",Georgia,serif;--f-body:"Lora",Georgia,serif;--f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){color-scheme:dark;--page:#170f11;--paper:#1e1417;--grid:#33252a;--line:#dccbc8;--ink:#f4e9e6;--muted:#b39d99;--card:#25191d;--code:#21171a;--accent:#f07a98;--sup:#7fcfa6;--an:#2a1e22;--btn:#f07a98;--accent-soft:#3d1a25;--sup-soft:#173326;--btn-ink:#170f11;--amber:#f2b53f;--amber-soft:#3b2e12;--red:#ff7b72;--red-soft:#4a1f1f;--green:#52c98f;--green-soft:#143a2a}}
+:root[data-theme=dark]{color-scheme:dark;--page:#170f11;--paper:#1e1417;--grid:#33252a;--line:#dccbc8;--ink:#f4e9e6;--muted:#b39d99;--card:#25191d;--code:#21171a;--accent:#f07a98;--sup:#7fcfa6;--an:#2a1e22;--btn:#f07a98;--accent-soft:#3d1a25;--sup-soft:#173326;--btn-ink:#170f11;--amber:#f2b53f;--amber-soft:#3b2e12;--red:#ff7b72;--red-soft:#4a1f1f;--green:#52c98f;--green-soft:#143a2a}
+
+*{box-sizing:border-box;min-width:0}
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; overflow-x: clip; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 28px 16px 56px; display: grid; gap: 18px; }
+header.top { display: grid; gap: 6px; }
+.eyebrow { font: 600 15px var(--f-body); color: var(--accent); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6vw, 50px); line-height: 1.05; margin: 0; text-wrap: balance; color: var(--ink); }
+.lede { margin: 0; color: var(--muted); max-width: 70ch; font-size: 17px; }
+
+/* ---------- stage ---------- */
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; border: 1px solid var(--grid); background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px); background-size: 100% 6.667%; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.scene.active { display: block; }
+
+/* SVG typography */
+.h    { font: 700 54px var(--f-display); fill: var(--ink); }
+.hero { font: 700 96px var(--f-display); fill: var(--ink); }
+.eb   { font: 600 22px var(--f-body); fill: var(--accent); }
+.sub  { font: 500 30px var(--f-body); fill: var(--muted); }
+.tx   { font: 400 25px var(--f-body); fill: var(--ink); }
+.txb  { font: 600 25px var(--f-body); fill: var(--ink); }
+.sm   { font: 400 21px var(--f-body); fill: var(--muted); }
+.fl   { font: 500 21px var(--f-body); fill: var(--ink); }
+.td   { font: 400 22px var(--f-body); fill: var(--ink); }
+.tdb  { font: 600 22px var(--f-body); fill: var(--ink); }
+.ans  { font: 600 22px var(--f-body); fill: var(--green); }
+.it   { font-style: italic; }
+.mono { font: 500 21px var(--f-mono); fill: var(--ink); }
+.mt   { font: 600 24px var(--f-mono); fill: var(--ink); }
+.big  { font: 700 72px var(--f-display); fill: var(--accent); }
+.tile-t { font: 700 30px var(--f-display); fill: var(--ink); }
+.mval { font: 600 30px var(--f-mono); fill: var(--ink); }
+.acc  { fill: var(--accent); }
+.sup  { fill: var(--sup); }
+.amb  { fill: var(--amber); }
+.red  { fill: var(--red); }
+.grn  { fill: var(--green); }
+.mut  { fill: var(--muted); }
+.mid  { text-anchor: middle; }
+.end  { text-anchor: end; }
+
+.bx   { fill: var(--card); stroke: var(--line); stroke-width: 2; }
+.bx-acc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
+.bx-sup { fill: var(--sup-soft); stroke: var(--sup); stroke-width: 2.5; }
+.bx-amb { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 2.5; }
+.bx-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 2.5; }
+.bx-grn { fill: var(--green-soft); stroke: var(--green); stroke-width: 2.5; }
+.bx-dash { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 10 8; }
+.bx-code { fill: var(--code); stroke: var(--line); stroke-width: 2; }
+.bx-an { fill: var(--an); stroke: none; }
+.m-l { fill: var(--green-soft); stroke: var(--green); stroke-width: 1.5; }
+.m-m { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 1.5; }
+.m-h { fill: var(--red-soft); stroke: var(--red); stroke-width: 1.5; }
+.ring { fill: none; stroke: var(--accent); stroke-width: 7; }
+.track { fill: var(--grid); }
+.fill { fill: var(--accent); }
+.dot { fill: var(--accent); }
+.sep  { stroke: var(--line); stroke-width: 2; }
+.sep2 { stroke: var(--grid); stroke-width: 2; }
+.ln   { stroke: var(--ink); stroke-width: 2.5; fill: none; }
+.ln-acc { stroke: var(--accent); stroke-width: 4; fill: none; }
+.ln-sup { stroke: var(--sup); stroke-width: 4; fill: none; }
+.ln-red { stroke: var(--red); stroke-width: 4; fill: none; stroke-linecap: round; }
+.ln-dash { stroke: var(--ink); stroke-width: 2.5; fill: none; stroke-dasharray: 9 7; }
+.mk-open { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.mk-acc { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+.mk-sup { fill: none; stroke: var(--sup); stroke-width: 3; stroke-linejoin: round; }
+
+/* Motion: every timed element (.b) rests hidden and eases in when the timeline adds .on */
+.b { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.b.on { opacity: 1; transform: none; }
+.b.pop { transform: scale(.85); transform-box: fill-box; transform-origin: center; }
+.b.pop.on { transform: none; }
+.b.fade { transform: none; }
+.b.grow { opacity: 1; transform: scaleX(0); transform-box: fill-box; transform-origin: left center; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.b.grow.on { transform: none; }
+.b.draw { opacity: 1; transform: none; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s ease; }
+.b.draw.on { stroke-dashoffset: 0; }
+.off, .b.off { opacity: 0 !important; transition: opacity .45s ease !important; }
+.dim { opacity: .25 !important; }
+.hl > rect, .hl > path { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 4; }
+.ok > rect, .ok > path { fill: var(--green-soft); stroke: var(--green); stroke-width: 4; }
+.bad > rect, .bad > path { fill: var(--red-soft); stroke: var(--red); stroke-width: 4; }
+.instant *, .instant { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .b, .b.draw, .b.grow, .off { transition: none !important; } }
+
+/* big play overlay */
+.playover { position: absolute; inset: 0; display: grid; place-items: center; background: transparent; border: 0; cursor: pointer; padding: 0; }
+.playover span { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 14px 18px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font: 600 17px var(--f-body); box-shadow: 0 10px 30px rgba(0, 0, 0, .22); margin-top: 46%; }
+.playover:focus-visible span { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- controls ---------- */
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--grid); background: var(--card); color: var(--ink); font: 500 15px var(--f-body); cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn.primary { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); min-width: 110px; }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.btn svg { width: 16px; height: 16px; fill: currentColor; }
+.counter { font: 500 14px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.spacer { flex: 1 1 auto; }
+.seg { display: inline-flex; border: 1px solid var(--grid); border-radius: 10px; overflow: hidden; }
+.seg .btn { border: 0; border-radius: 0; min-width: 48px; }
+.progress { display: flex; gap: 3px; height: 10px; cursor: pointer; }
+.progress .s { position: relative; flex: 1 1 0; background: var(--grid); border-radius: 3px; overflow: hidden; }
+.progress .s i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); }
+.progress:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.caption { background: var(--card); border: 1px solid var(--grid); border-radius: 12px; padding: 16px 20px; display: grid; gap: 6px; min-height: 120px; }
+.caption .cc { margin: 0; font: 600 13px var(--f-body); color: var(--accent); }
+.chgrp { margin: 0 0 22px; }
+.chgrp h3 { font: 700 19px var(--f-display); margin: 0 0 4px; }
+.chgrp .rg { font: 500 14px var(--f-body); color: var(--muted); margin: 0 0 10px; }
+.progress .s.chs { margin-left: 8px; }
+.caption .ct { font: 700 21px var(--f-display); margin: 0; }
+.caption p { margin: 0; max-width: 76ch; }
+.caption .key { margin-top: 8px; padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); color: var(--ink); font-weight: 500; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.caption .key span:first-child { font: 700 13px var(--f-body); color: var(--accent); }
+
+/* ---------- chapters ---------- */
+.chapters h2 { font: 700 24px var(--f-display); margin: 18px 0 10px; }
+.chapters ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; }
+.chapters li button { width: 100%; height: 100%; text-align: left; display: grid; gap: 4px; align-content: start; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--grid); background: var(--card); color: var(--ink); cursor: pointer; font: inherit; }
+.chapters li button:hover { border-color: var(--accent); }
+.chapters li button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chapters li button.cur { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.chapters .n { font: 600 13px var(--f-body); color: var(--accent); }
+.chapters .t { font: 600 16px var(--f-body); }
+.chapters .c { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.note { font-size: 14px; color: var(--muted); margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Master 2 Informatique · Éthique et déontologie · examen lundi 4 janvier 2027, 13 h</span>
+    <h1>Éthique et déontologie : les valeurs et la loi du travail</h1>
+    <p class="lede" id="pageLede"></p>
+  </header>
+
+  <div class="stage" id="stage">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-open"/></marker>
+        <marker id="arrA" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-acc"/></marker>
+        <marker id="arrS" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-sup"/></marker>
+      </defs>
+    </svg>
+    <button class="playover" id="playover" type="button" aria-label="Lancer l'explication"><span><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><b id="playoverLabel">Lancer l'explication · 5 min</b></span></button>
+  </div>
+
+  <div class="progress" id="progress" role="slider" aria-label="Progression" tabindex="0"></div>
+  <div class="controls">
+    <button class="btn" id="prev" type="button" aria-label="Scène précédente"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2.5v11L6 8z"/></svg></button>
+    <button class="btn primary" id="play" type="button"><svg viewBox="0 0 16 16" id="playIcon"><path d="M4 2.5v11l9-5.5z"/></svg><span id="playLabel">Lecture</span></button>
+    <button class="btn" id="next" type="button" aria-label="Scène suivante"><svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2.5v11L10 8z"/></svg></button>
+    <span class="counter" id="counter"></span>
+    <span class="spacer"></span>
+    <button class="btn" id="narr" type="button" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2zM11 5.5a3.5 3.5 0 0 1 0 5l-.8-.8a2.4 2.4 0 0 0 0-3.4zM12.6 3.9a5.8 5.8 0 0 1 0 8.2l-.8-.8a4.7 4.7 0 0 0 0-6.6z"/></svg><span id="narrLabel">Voix off</span></button>
+    <div class="seg" role="group" aria-label="Vitesse">
+      <button class="btn" id="sp75" type="button" aria-pressed="false">0.75×</button>
+      <button class="btn" id="sp100" type="button" aria-pressed="true">1×</button>
+      <button class="btn" id="sp125" type="button" aria-pressed="false">1.25×</button>
+    </div>
+    <div class="seg" role="group" aria-label="Langue des sous-titres">
+      <button class="btn" id="langFr" type="button" aria-pressed="true">FR</button>
+      <button class="btn" id="langEn" type="button" aria-pressed="false">EN</button>
+    </div>
+  </div>
+
+  <section class="caption" aria-live="polite">
+    <p class="cc" id="capChap"></p>
+    <p class="ct" id="capTitle"></p>
+    <p id="capText"></p>
+    <p class="key"><span id="capKeyLabel">À retenir</span><span id="capKey"></span></p>
+  </section>
+
+  <section class="chapters">
+    <h2 id="chapTitle">Chapitres</h2>
+    <div id="chapList"></div>
+    <p class="note" id="note"></p>
+  </section>
+</div>
+
+<script>
+{
+  /* ---------- SVG builders: every scene is assembled from these small blocks ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  var FS = { tx: 25, txb: 25, sm: 21, mono: 21, mt: 24, "tile-t": 30, td: 22, tdb: 22, ans: 22, fl: 21 };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function wrap(s, px, fs, k) {
+    var max = Math.max(5, Math.floor(px / (fs * (k || 0.53)))), out = [], cur = "";
+    String(s).replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").split(" ").forEach(function (w) {
+      if (!cur) cur = w; else if ((cur + " " + w).length <= max) cur += " " + w; else { out.push(cur); cur = w; }
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function fsOf(cls) { return FS[cls.split(" ")[0]] || 25; }
+  /* plain text / timed text / group / rect */
+  function T(cls, x, y, s, st) { return '<text class="' + cls + '" x="' + x + '" y="' + y + '"' + (st ? ' style="' + st + '"' : "") + ">" + esc(s) + "</text>"; }
+  function at(o) { o = o || {}; return (o.out != null ? ' data-out="' + o.out + '"' : "") + (o.add ? ' data-add="' + o.add + '"' : ""); }
+  function TB(cls, x, y, s, t, o) { o = o || {}; return '<text class="' + cls + " b" + (o.k ? " " + o.k : "") + '" data-t="' + t + '"' + at(o) + ' x="' + x + '" y="' + y + '"' + (o.st ? ' style="' + o.st + '"' : "") + ">" + esc(s) + "</text>"; }
+  function G(t, inner, o) { o = o || {}; return '<g class="b' + (o.k ? " " + o.k : "") + '" data-t="' + t + '"' + at(o) + ">" + inner + "</g>"; }
+  function R(x, y, w, h, cls, rx) { return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx == null ? 8 : rx) + '"/>'; }
+  function P(d, cls, mk) { return '<path class="' + cls + '" d="' + d + '"' + (mk ? ' marker-end="url(#' + mk + ')"' : "") + "/>"; }
+  /* multi-line text, wrapped to px */
+  function ML(cls, x, y, s, px, lh, st) {
+    var fs = fsOf(cls), k = cls.indexOf("mono") === 0 ? 0.6 : 0.53;
+    if (st && /font-size:(\d+)/.test(st)) fs = +RegExp.$1;
+    return wrap(s, px, fs, k).map(function (l, i) { return T(cls, x, y + i * (lh || fs * 1.3), l, st); }).join("");
+  }
+  function nLines(s, px, fs) { return wrap(s, px, fs).length; }
+
+  /* tiles: a grid of cards [title, sub, cls, data-add] */
+  function tiles(o) {
+    var n = o.items.length, c = o.cols || n, r = Math.ceil(n / c), gp = o.gp == null ? 18 : o.gp;
+    var cw = (o.w - (c - 1) * gp) / c, ch = (o.h - (r - 1) * gp) / r, tf = o.tf || 30, s = "";
+    o.items.forEach(function (it, i) {
+      var x = o.x + (i % c) * (cw + gp), y = o.y + Math.floor(i / c) * (ch + gp);
+      var subN = it[1] ? nLines(it[1], cw - 40, 21) : 0;
+      var blockH = tf + (subN ? 12 + subN * 27 : 0);
+      var ty = o.top ? y + tf + 14 : y + (ch - blockH) / 2 + tf * 0.8;
+      var cx = o.center ? x + cw / 2 : x + 20, mid = o.center ? " mid" : "";
+      var inner = R(x, y, cw, ch, it[2] || o.cls || "bx", 10) + T("tile-t" + mid, cx, ty, it[0], tf !== 30 ? "font-size:" + tf + "px" : "");
+      if (it[1]) inner += ML("sm" + mid, cx, ty + 34, it[1], cw - 40, 27);
+      s += G((o.t || 0) + i * (o.gap == null ? 220 : o.gap), inner, { k: o.k || "pop", add: it[3] });
+    });
+    return s;
+  }
+  /* flow: a row of chevrons ["label\nline2", cls, data-add] */
+  function flow(o) {
+    var n = o.items.length, gp = 10, cw = (o.w - (n - 1) * gp) / n, h = o.h || 72, y = o.y, tip = 18, s = "";
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it];
+      var x = o.x + i * (cw + gp);
+      var d = "M" + x + " " + y + "H" + (x + cw - tip) + "L" + (x + cw) + " " + (y + h / 2) + "L" + (x + cw - tip) + " " + (y + h) + "H" + x + (i ? "L" + (x + tip) + " " + (y + h / 2) : "") + "Z";
+      var ls = it[0].split("\n"), mx = Math.max.apply(null, ls.map(function (l) { return l.length; }));
+      var fs = Math.min(o.fs || 21, Math.floor((cw - tip * 2 - 6) / (mx * 0.55)));
+      var cx = (x + (i ? tip : 0) + x + cw - tip) / 2, y0 = y + h / 2 - (ls.length - 1) * fs * 0.6 + fs * 0.36;
+      var inner = P(d, it[1] || o.cls || "bx") + ls.map(function (l, j) { return T("fl mid", cx, y0 + j * fs * 1.2, l, "font-size:" + fs + "px"); }).join("");
+      s += G((o.t || 0) + i * (o.gap == null ? 300 : o.gap), inner, { add: it[2] });
+    });
+    return s;
+  }
+  /* panel: a card with a title, optional lead lines, then bullet items revealed one by one */
+  function panel(o) {
+    var q = o.q || [], inner = R(o.x, o.y, o.w, o.h, o.cls || "bx", 12) + T("tile-t" + (o.tc ? " " + o.tc : ""), o.x + 28, o.y + 52, o.t, o.tf ? "font-size:" + o.tf + "px" : "");
+    q.forEach(function (l, i) { inner += T("tx it", o.x + 28, o.y + 96 + i * 32, l); });
+    var s = G(o.t0 || 0, inner), y = o.y + (q.length ? 120 + q.length * 32 : 104), lh = 31;
+    o.items.forEach(function (it, i) {
+      var cls = "tx", txt = it;
+      if (Array.isArray(it)) { txt = it[0]; cls = it[1]; }
+      var ls = wrap(txt, o.w - 84, fsOf(cls));
+      s += G((o.t0 || 0) + 600 + i * (o.gap || 550), '<circle class="dot" cx="' + (o.x + 38) + '" cy="' + (y - 8) + '" r="5"/>' + ls.map(function (l, j) { return T(cls, o.x + 56, y + j * lh, l); }).join(""));
+      y += ls.length * lh + 13;
+    });
+    return s;
+  }
+  /* chain: vertical boxes linked by arrows [label, value, cls, add] */
+  function chain(o) {
+    var s = "", y = o.y, bh = o.bh || 62, sp = o.sp || 26, lw = o.lw || 220, dt = o.dt || 700;
+    o.items.forEach(function (it, i) {
+      var inner = R(o.x, y, o.w, bh, it[2] || "bx", 8) + T("mt acc", o.x + 20, y + bh / 2 + 8, it[0]) + T("tx", o.x + lw, y + bh / 2 + 9, it[1]);
+      s += G(o.t + i * dt, inner, { add: it[3] });
+      if (i < o.items.length - 1) s += G(o.t + i * dt + 350, P("M" + (o.x + 60) + " " + (y + bh) + "V" + (y + bh + sp - 3), "ln", "arr"), { k: "fade" });
+      y += bh + sp;
+    });
+    return s;
+  }
+  /* hchain: horizontal boxes linked by arrows [label, text, cls] */
+  function hchain(o) {
+    var n = o.items.length, ag = o.ag || 64, bw = (o.w - (n - 1) * ag) / n, s = "", dt = o.dt || 900;
+    o.items.forEach(function (it, i) {
+      var x = o.x + i * (bw + ag);
+      var inner = R(x, o.y, bw, o.h, it[2] || "bx", 10) + T("sm acc", x + 22, o.y + 38, it[0]) + ML("txb", x + 22, o.y + 78, it[1], bw - 44, 32);
+      s += G(o.t + i * dt, inner, { k: "pop" });
+      if (i < n - 1) s += G(o.t + i * dt + 450, P("M" + (x + bw + 8) + " " + (o.y + o.h / 2) + "H" + (x + bw + ag - 10), "ln", "arr"), { k: "fade" });
+    });
+    return s;
+  }
+  /* rows: a table; cells are text or [text, cls]; a row can be {c:[...], k:'bx-acc', add:''} */
+  function rows(o) {
+    var s = "", rh = o.rh || 58, y = o.y, W = o.cols.reduce(function (a, b) { return a + b; }, 0), dt = o.dt || 650;
+    if (o.head) {
+      var x = o.x, h = "";
+      o.head.forEach(function (c, i) { h += T("sm", x + 16, y + 24, c); x += o.cols[i]; });
+      s += G(o.t, h, { k: "fade" }); y += 38;
+    }
+    o.rows.forEach(function (r, ri) {
+      var cells = Array.isArray(r) ? r : r.c, x = o.x, inner = R(o.x, y, W, rh, (!Array.isArray(r) && r.k) || "bx", 6);
+      cells.forEach(function (c, ci) {
+        var txt = Array.isArray(c) ? c[0] : c, cls = Array.isArray(c) ? c[1] : (ci === 0 ? "tdb" : "td");
+        var ls = wrap(txt, o.cols[ci] - 30, 22), y0 = y + rh / 2 - (ls.length - 1) * 14 + 8;
+        ls.forEach(function (l, j) { inner += T(cls, x + 16, y0 + j * 28, l); });
+        if (ci) inner += '<line class="sep2" x1="' + x + '" y1="' + (y + 8) + '" x2="' + x + '" y2="' + (y + rh - 8) + '"/>';
+        x += o.cols[ci];
+      });
+      s += G(o.t + 300 + ri * dt, inner, { add: !Array.isArray(r) ? r.add : null });
+      y += rh + (o.rg == null ? 10 : o.rg);
+    });
+    return s;
+  }
+  /* fix: a vague statement crossed out, then its precise rewrite */
+  function fix(o) {
+    var bl = wrap(o.bad, o.w - 48, 25), gl = wrap(o.good, o.w - 48, 25), bh = 36 + bl.length * 32, gh = 36 + gl.length * 32, gy = o.y + bh + 40, s = "";
+    s += G(o.t, R(o.x, o.y, o.w, bh, "bx-red", 8) + bl.map(function (l, i) { return T("tx", o.x + 24, o.y + 42 + i * 32, l); }).join(""));
+    s += '<line class="ln-red b draw" pathLength="1" data-t="' + (o.t + 1600) + '" x1="' + (o.x + 16) + '" y1="' + (o.y + 34) + '" x2="' + (o.x + Math.min(o.w - 16, 30 + bl[0].length * 13.4)) + '" y2="' + (o.y + 34) + '"/>';
+    if (o.why) s += TB("sm red", o.x + o.w + 18, o.y + 42, o.why, o.t + 1900);
+    s += G(o.t + 2600, P("M" + (o.x + 40) + " " + (o.y + bh + 4) + "V" + (gy - 4), "ln", "arr"), { k: "fade" });
+    s += G(o.t + 3000, R(o.x, gy, o.w, gh, "bx-grn", 8) + gl.map(function (l, i) { return T("tx", o.x + 24, gy + 42 + i * 32, l); }).join(""), { k: "pop" });
+    return s;
+  }
+  /* lines: free text lines [text, cls] revealed one by one */
+  function lines(o) {
+    var s = "", y = o.y;
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it, "tx"];
+      var ls = o.w ? wrap(it[0], o.w, fsOf(it[1])) : [it[0]], lh = o.lh || fsOf(it[1]) * 1.32;
+      s += G((o.t || 0) + i * (o.dt == null ? 600 : o.dt), ls.map(function (l, j) { return T(it[1] + (o.anc ? " " + o.anc : ""), o.x, y + j * lh, l); }).join(""), { k: "fade" });
+      y += ls.length * lh + (o.sp == null ? 10 : o.sp);
+    });
+    return s;
+  }
+  /* chips: pills that wrap onto new rows; a string starting with ':' is a plain label */
+  function chips(o) {
+    var s = "", x = o.x, y = o.y, h = o.h || 46;
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it];
+      var label = it[0], isLab = label.charAt(0) === ":";
+      if (isLab) label = label.slice(1);
+      var w = Math.round(label.length * 21 * 0.54 + (isLab ? 8 : 40));
+      if (x + w > o.x + o.w && x > o.x) { x = o.x; y += h + 12; }
+      var inner = (isLab ? "" : R(x, y, w, h, it[1] || o.cls || "bx", h / 2)) + T(isLab ? "sm" : "fl", isLab ? x : x + 20, y + h / 2 + 7, label);
+      s += G((o.t || 0) + i * (o.gap == null ? 160 : o.gap), inner, { k: isLab ? "fade" : "pop", add: it[2] });
+      x += w + 12;
+    });
+    return s;
+  }
+  /* bars: indicators that grow [label, percent, value] */
+  function bars(o) {
+    var s = "", y = o.y, gp = o.gp || 100;
+    o.items.forEach(function (it, i) {
+      var t = (o.t || 0) + i * (o.dt || 900);
+      s += TB("tx", o.x, y, it[0], t, { k: "fade" });
+      s += G(t, R(o.x, y + 16, o.w, 30, "track", 6), { k: "fade" });
+      s += '<rect class="fill b grow" data-t="' + (t + 300) + '" x="' + o.x + '" y="' + (y + 16) + '" width="' + (o.w * it[1] / 100) + '" height="30" rx="6"/>';
+      s += TB("txb acc end", o.x + o.w, y, it[2], t + 900, { k: "fade" });
+      y += gp;
+    });
+    return s;
+  }
+  /* code: a code box with numbered-free lines [text, cls] */
+  function code(o) {
+    var s = G(o.t, R(o.x, o.y, o.w, o.h, "bx-code", 10) + (o.title ? T("sm", o.x + 24, o.y + 34, o.title) : ""));
+    var y = o.y + (o.title ? 76 : 44);
+    o.lines.forEach(function (l, i) {
+      if (typeof l === "string") l = [l, "mono"];
+      s += TB(l[1], o.x + 24, y, l[0], o.t + 400 + i * (o.dt || 350), { k: "fade", st: "white-space:pre" });
+      y += o.lh || 34;
+    });
+    return s;
+  }
+  /* card: a titled card with label/value pairs */
+  function card(o) {
+    var s = G(o.t, R(o.x, o.y, o.w, o.h, o.cls || "bx", 12) + T("tile-t", o.x + 28, o.y + 50, o.title, "font-size:28px"));
+    var y = o.y + 100;
+    o.pairs.forEach(function (p, i) {
+      var ls = wrap(p[1], o.w - o.lw - 40, 25);
+      s += G(o.t + 500 + i * (o.dt || 600), T("sm acc", o.x + 28, y, p[0]) + ls.map(function (l, j) { return T(p[2] || "tx", o.x + o.lw, y + j * 31, l); }).join(""), { k: "fade" });
+      y += Math.max(1, ls.length) * 31 + (o.sp || 16);
+    });
+    return s;
+  }
+  /* risk matrix: P rows (5 at the top), I columns; marks [P, I, t, out] */
+  function matrix(o) {
+    var c = o.cell, s = "", lvl = function (v) { return v >= 15 ? "m-h" : v >= 8 ? "m-m" : "m-l"; };
+    var g = "";
+    for (var p = 5; p >= 1; p--) for (var i = 1; i <= 5; i++) {
+      var x = o.x + (i - 1) * c, y = o.y + (5 - p) * c;
+      g += R(x + 2, y + 2, c - 4, c - 4, lvl(p * i), 4) + T("mval mid", x + c / 2, y + c / 2 + c * 0.11, String(p * i), "font-size:" + Math.round(c * 0.3) + "px");
+    }
+    for (var k = 1; k <= 5; k++) {
+      g += T("sm mid", o.x - 22, o.y + (5 - k) * c + c / 2 + 7, String(k));
+      g += T("sm mid", o.x + (k - 1) * c + c / 2, o.y + 5 * c + 30, String(k));
+    }
+    g += T("sm", o.x - 34, o.y - 16, "P ↓  ·  I →");
+    s += G(o.t, g, { k: "fade" });
+    (o.marks || []).forEach(function (m) {
+      var x = o.x + (m[1] - 1) * c + c / 2, y = o.y + (5 - m[0]) * c + c / 2;
+      s += G(m[2], '<circle class="ring" cx="' + x + '" cy="' + y + '" r="' + (c * 0.44) + '"/>', { k: "pop", out: m[3] });
+    });
+    return s;
+  }
+  /* analogy band at the bottom of a scene */
+  function an(text, t) {
+    var ls = wrap(text, 1210, 24);
+    var y0 = ls.length > 1 ? 818 : 834;
+    return G(t, R(80, 780, 1440, 92, "bx-an", 14) + T("txb acc", 108, 834, "Analogie") + ls.slice(0, 2).map(function (l, i) { return T("tx", 250, y0 + i * 32, l, "font-size:24px"); }).join(""), { k: "fade" });
+  }
+  /* small pill used on title scenes */
+  function pill(x, y, s, t) {
+    var w = Math.round(s.length * 21 * 0.6 + 48);
+    return G(t, R(x, y, w, 50, "bx", 25) + T("mono", x + 24, y + 33, s));
+  }
+  /* quiz: question cards, each answer pops up a few seconds later */
+  function quiz(qs) {
+    var s = "", cols = 3, w = 460, gp = 30, h = 280;
+    qs.forEach(function (q, i) {
+      var x = 80 + (i % cols) * (w + gp), y = 190 + Math.floor(i / cols) * (h + 20), t = 400 + i * 4800;
+      s += G(t, R(x, y, w, h, "bx", 12) + T("eb", x + 26, y + 44, "Question " + (i + 1)) + ML("tx", x + 26, y + 88, q[0], w - 52, 32));
+      var al = wrap(q[1], w - 72, 22), bh = 24 + al.length * 28, by = y + h - 18 - bh;
+      s += G(t + 3800, R(x + 16, by, w - 32, bh, "bx-grn", 8) + al.map(function (l, j) { return T("ans", x + 34, by + 32 + j * 28, l); }).join(""), { k: "pop" });
+    });
+    return s;
+  }
+
+  /* ================= Éthique et déontologie · scene data ================= */
+  var UI = {
+    fr: { play: "Lecture", pause: "Pause", replay: "Revoir", narr: "Voix off", chapters: "Chapitres", scene: "Scène", key: "À retenir",
+          over: "Lancer l'explication · 5 min", lede: "Le cours d'éthique et déontologie en 15 scènes animées : définitions, les quatre familles de valeurs, puis la loi 90-11 sur les relations de travail, et un quiz.",
+          note: "Espace : lecture / pause · ← → : scène précédente / suivante. La voix off utilise la synthèse vocale de votre navigateur.", noVoice: "La synthèse vocale n'est pas disponible dans ce navigateur." },
+    en: { play: "Play", pause: "Pause", replay: "Replay", narr: "Narration", chapters: "Chapters", scene: "Scene", key: "Key point",
+          over: "Play the explainer · 5 min", lede: "The ethics and professional conduct course in 15 animated scenes: definitions, the four families of values, then Law 90-11 on labour relations, and a quiz.",
+          note: "Space: play / pause · ← →: previous / next scene. Narration uses your browser's speech synthesis.", noVoice: "Speech synthesis is not available in this browser." }
+  };
+
+  /* a value card: name + short meaning */
+  function vals(o) { return tiles({ x: 80, y: o.y || 200, w: 1440, h: o.h || 470, cols: o.cols || 4, t: o.t || 300, gap: o.gap || 380, tf: 26, top: true, items: o.items }); }
+
+  var CHAPS = [
+    [1, "Éthique, morale, déontologie", "Ethics, morals, professional codes"],
+    [4, "Les quatre familles de valeurs", "The four families of values"],
+    [10, "La loi 90-11 sur les relations de travail", "Law 90-11 on labour relations"],
+    [15, "Quiz", "Quiz"]
+  ];
+
+  var SC = [
+    /* 1 */ { id: "overview", dur: 9000, hero: true,
+      body: TB("eb", 80, 190, "Master 2 Informatique · Université de Tlemcen · 2026–2027", 0) +
+        TB("hero", 76, 322, "Éthique", 300) + TB("hero", 76, 424, "et déontologie", 600) +
+        TB("sub", 80, 500, "Les valeurs, puis la loi sur le travail", 1100) +
+        pill(80, 570, "Matallah · S3 · crédit 1 · coefficient 1", 1700) +
+        pill(80, 635, "Examen · lundi 4 janvier 2027 · 13 h", 2000) +
+        pill(80, 700, "Commun aux 4 promotions", 2300) +
+        tiles({ x: 1000, y: 230, w: 520, h: 440, cols: 2, t: 2600, gap: 300, tf: 26, center: true, items: [["Sociales", "", "bx-acc"], ["Communautaires", "", "bx-sup"], ["Professionnelles", "", "bx-sup"], ["Individuelles", "", "bx-acc"]] }),
+      fr: ["Présentation", "Ce module d'un crédit apprend à conduire son action en tenant compte des valeurs en jeu, et à connaître ses devoirs et responsabilités au travail. Le cours a deux parties : un guide des valeurs, puis la loi algérienne 90-11 sur les relations de travail. L'évaluation est un examen final, le lundi 4 janvier 2027 à 13 h."],
+      en: ["Overview", "This one-credit module teaches you to act with the values at stake in mind, and to know your duties and responsibilities at work. The course has two parts: a guide to values, then Algerian Law 90-11 on labour relations. Assessment is a final exam, on Monday 4 January 2027 at 13:00."],
+      k: ["Partie 1 : les valeurs · partie 2 : la loi 90-11 · examen final seul.", "Part 1: values · part 2: Law 90-11 · final exam only."] },
+
+    /* 2 */ { id: "ethics", dur: 15000, eb: "Définitions", h: "D'où vient le mot « éthique » ?",
+      body: TB("big", 80, 290, "ethos", 300) + TB("tx", 380, 278, "en grec : caractère, coutume, mœurs", 900) +
+        lines({ x: 80, y: 370, w: 1440, t: 1800, items: [["Une discipline philosophique sur les jugements de valeur.", "txb"], "La réflexion de fond sur laquelle la morale établit ses normes, ses limites et ses devoirs.", "Larousse : partie de la philosophie qui étudie les fondements de la morale ; principes à la base de la conduite de quelqu'un."] }) +
+        chips({ x: 80, y: 620, w: 1440, t: 5200, items: [":Éthiques appliquées :", "professionnelle", "des affaires", "médicale", "journalisme", "universitaire", "informatique"] }),
+      an: "La boussole intérieure qui aide à choisir le bon chemin quand aucune loi ne le dit.", anT: 8500,
+      fr: ["L'éthique", "Le mot éthique vient du grec ethos : caractère, coutume, mœurs. C'est une discipline philosophique qui porte sur les jugements de valeur : la réflexion de fond sur laquelle la morale établit ses normes et ses devoirs. Il existe des éthiques appliquées : professionnelle, des affaires, médicale, universitaire, ou informatique."],
+      en: ["Ethics", "The word ethics comes from the Greek ethos: character, custom, mores. It is a philosophical discipline about value judgements: the underlying reflection on which morals set their norms and duties. There are applied ethics: professional, business, medical, academic, or computing ethics."],
+      k: ["Éthique ← ethos (caractère, mœurs) · réflexion sur les valeurs, base de la morale.", "Ethics ← ethos (character, mores) · reflection on values, the basis of morals."] },
+
+    /* 3 */ { id: "three", dur: 17000, eb: "Définitions", h: "Éthique, morale, déontologie",
+      body: rows({ x: 80, y: 195, t: 300, cols: [250, 520, 330, 340], head: ["", "Définition", "Interdictions ?", "Sanctions ?"], rh: 110, rg: 14, dt: 1600,
+          rows: [[["Éthique", "tdb acc"], "l'art de diriger la conduite individuelle et collective ; chacun face à sa conscience", "non : elle incite à l'exemplarité", "non"], [["Morale", "tdb acc"], "les règles d'une société donnée ; chaque peuple a la sienne", "oui", "sociales"], [["Déontologie", "tdb acc"], "les règles de conduite d'une profession (ex. enseignants universitaires)", "oui", ["oui : elle est contraignante", "td red"]]] }) +
+        lines({ x: 80, y: 640, w: 1440, t: 6400, items: [["Code de déontologie = un texte proche d'un texte juridique.", "txb"]] }),
+      an: "Éthique : ce que ta conscience te dit · morale : ce que ta société attend · déontologie : le règlement de ton métier.", anT: 10500,
+      fr: ["Trois notions", "L'éthique est l'art de diriger sa conduite ; elle pousse à l'exemplarité et laisse chacun face à sa conscience. La morale est l'ensemble des règles d'une société donnée, avec des interdits. La déontologie regroupe les règles de conduite d'une profession ; elle est contraignante : qui ne la respecte pas s'expose à des sanctions."],
+      en: ["Three notions", "Ethics is the art of guiding one's conduct; it encourages exemplary behaviour and leaves each person to their conscience. Morals are the rules of a given society, with prohibitions. Professional codes, déontologie, are the conduct rules of a profession; they are binding: breaking them exposes you to sanctions."],
+      k: ["Éthique = conscience · morale = règles d'une société · déontologie = règles d'une profession, avec sanctions.", "Ethics = conscience · morals = a society's rules · code = a profession's rules, with sanctions."] },
+
+    /* 4 */ { id: "families", dur: 13000, eb: "Partie 1 · Guide des valeurs", h: "Quatre familles de valeurs",
+      body: lines({ x: 80, y: 225, w: 1440, t: 200, items: [["Traditionnellement, l'éthique est un discours sur les valeurs.", "txb"]] }) +
+        tiles({ x: 80, y: 280, w: 1440, h: 330, cols: 4, t: 1400, gap: 700, tf: 30, center: true, items: [["Sociales", "la société tout entière", "bx-acc"], ["Communautaires", "le groupe dont on fait partie", "bx-sup"], ["Professionnelles", "l'exercice de son métier", "bx-acc"], ["Individuelles", "le rapport à chaque personne", "bx-sup"]] }) +
+        TB("sm", 80, 680, "Le programme ajoute : promotion et protection des valeurs, puis la loi du travail.", 4800),
+      an: "Des cercles qui s'emboîtent : la société, la communauté, le métier, puis chaque personne.", anT: 7000,
+      fr: ["Les familles de valeurs", "Le guide classe les valeurs en quatre familles : sociales, pour la société ; communautaires, pour le groupe auquel on appartient ; professionnelles, pour l'exercice du métier ; et individuelles, pour le rapport à chaque personne. Les scènes suivantes les passent en revue."],
+      en: ["Families of values", "The guide sorts values into four families: social, for society; community, for the group one belongs to; professional, for practising one's job; and individual, for how we treat each person. The next scenes go through them."],
+      k: ["Sociales · communautaires · professionnelles · individuelles.", "Social · community · professional · individual."] },
+
+    /* 5 */ { id: "social", dur: 16000, eb: "Valeurs sociales", h: "Ce qui fait vivre une société",
+      body: vals({ items: [["Éducation", "former l'être humain et son esprit"], ["Culture", "sens critique, goût, jugement"], ["Pluralisme", "la diversité des opinions est une richesse"], ["Multiculturalisme", "ouverture et respect des autres cultures"], ["Travail", "rémunéré ou bénévole, il a une valeur sociale"], ["Solidarité", "servir et aider les membres de la société"], ["Vie et santé", "respecter ses obligations envers elles"], ["Environnement", "un patrimoine dont on est les gardiens"]] }) +
+        TB("sm", 80, 720, "Aussi : le développement technologique (pour ses retombées sociales) et le bien-être.", 4200),
+      an: "Les fondations communes d'une maison où tout le monde habite.", anT: 9000,
+      fr: ["Valeurs sociales", "Les valeurs sociales concernent la société entière : l'éducation, qui forme l'être humain ; la culture, qui développe le sens critique ; le pluralisme et le multiculturalisme, qui respectent la diversité ; le travail, rémunéré ou bénévole ; la solidarité ; la vie et la santé ; le bien-être ; le développement technologique et l'environnement, dont nous sommes les gardiens."],
+      en: ["Social values", "Social values concern society as a whole: education, which shapes people; culture, which builds critical sense; pluralism and multiculturalism, which respect diversity; work, paid or voluntary; solidarity; life and health; well-being; technological development and the environment, of which we are the guardians."],
+      k: ["Éducation, culture, pluralisme, multiculturalisme, travail, solidarité, santé, environnement.", "Education, culture, pluralism, multiculturalism, work, solidarity, health, environment."] },
+
+    /* 6 */ { id: "community", dur: 15000, eb: "Valeurs communautaires", h: "Vivre et travailler ensemble",
+      body: vals({ cols: 3, h: 420, items: [["Loyauté", "fidèle à ses engagements envers la communauté"], ["Solidarité", "assister les membres de la communauté"], ["Collaboration", "le travail en commun, l'interdisciplinarité"], ["Dialogue", "discuter quand les positions s'opposent"], ["Engagement", "passer de spectateur à acteur"], ["Entraide", "aider un membre pour atteindre les objectifs communs"]] }),
+      an: "Une équipe de projet : on tient parole, on discute, on s'entraide jusqu'à la livraison.", anT: 8500,
+      fr: ["Valeurs communautaires", "Dans une communauté, comme une équipe ou une université : la loyauté envers ses engagements, la solidarité, la collaboration, le dialogue quand les positions s'opposent, l'engagement, qui fait passer de spectateur à acteur, et l'entraide pour atteindre les objectifs communs."],
+      en: ["Community values", "Within a community, such as a team or a university: loyalty to one's commitments, solidarity, collaboration, dialogue when positions clash, commitment, which turns a spectator into an actor, and mutual help to reach shared goals."],
+      k: ["Loyauté, solidarité, collaboration, dialogue, engagement, entraide.", "Loyalty, solidarity, collaboration, dialogue, commitment, mutual help."] },
+
+    /* 7 */ { id: "pro1", dur: 16000, eb: "Valeurs professionnelles (1/2)", h: "Bien exercer son métier",
+      body: vals({ items: [["Compétence", "des connaissances reconnues qui donnent le droit de juger"], ["Assiduité", "exercer son emploi au mieux, avec régularité"], ["Intégrité scientifique", "sauvegarder les valeurs de la recherche"], ["Propriété intellectuelle", "droits exclusifs sur les créations de l'esprit"], ["Probité", "honnêteté, justice et intégrité absolues"], ["Transparence", "rendre compte de ses actes sans rien cacher"], ["Continuité", "transmettre tout ce qu'il faut à son successeur"], ["Efficience", "le meilleur rendement avec le moins de ressources"]] }),
+      an: "Un développeur qui documente son code avant de partir : c'est la continuité.", anT: 9000,
+      fr: ["Valeurs professionnelles, 1", "Au travail : la compétence, l'assiduité, l'intégrité scientifique, le respect de la propriété intellectuelle, la probité, c'est-à-dire une honnêteté totale, la transparence sur ses actes, la continuité quand on passe la main, et l'efficience, qui donne le meilleur rendement avec le moins de ressources."],
+      en: ["Professional values, 1", "At work: competence, diligence in attendance, scientific integrity, respect for intellectual property, probity, meaning complete honesty, transparency about one's acts, continuity when handing over, and efficiency, the best output with the fewest resources."],
+      k: ["Compétence, assiduité, intégrité, propriété intellectuelle, probité, transparence, continuité, efficience.", "Competence, attendance, integrity, IP, probity, transparency, continuity, efficiency."] },
+
+    /* 8 */ { id: "pro2", dur: 16000, eb: "Valeurs professionnelles (2/2)", h: "Soin, règles et secret",
+      body: vals({ items: [["Diligence", "travailler vite mais avec soin et minutie"], ["Conformité", "respecter les lois et règlements"], ["Équilibre", "juste usage des moyens selon les ressources"], ["Désintéressement", "se détacher de tout intérêt personnel"], ["Confidentialité", "ne divulguer que l'indispensable"], ["Imputabilité", "être responsable de ses actions"], ["Service exclusif", "servir son employeur seul, sauf accord écrit"], ["En informatique", "données clients, code de l'employeur, licences", "bx-acc"]] }),
+      an: "L'administrateur qui voit tous les mots de passe et n'en parle à personne : confidentialité.", anT: 9000,
+      fr: ["Valeurs professionnelles, 2", "Suite de la liste : la diligence, qui allie rapidité et soin ; la conformité aux lois ; l'équilibre dans l'usage des moyens ; le désintéressement ; la confidentialité, ne divulguer que l'indispensable ; l'imputabilité, être responsable de ses actes ; et le service exclusif à l'employeur, sauf accord écrit. En informatique, cela touche les données des clients, le code et les licences."],
+      en: ["Professional values, 2", "The list continues: diligence, combining speed and care; compliance with laws; balance in using resources; disinterestedness; confidentiality, disclosing only what is essential; accountability for one's actions; and exclusive service to the employer, unless agreed in writing. In computing this covers client data, code and licences."],
+      k: ["Diligence, conformité, équilibre, désintéressement, confidentialité, imputabilité, service exclusif.", "Diligence, compliance, balance, disinterest, confidentiality, accountability, exclusive service."] },
+
+    /* 9 */ { id: "individual", dur: 16000, eb: "Valeurs individuelles", h: "Le respect de chaque personne",
+      body: vals({ cols: 3, h: 380, items: [["Égalité", "même rang, mêmes droits"], ["Dignité · respect", "considération, politesse, courtoisie"], ["Discrétion", "garder les secrets d'autrui"], ["Liberté", "d'opinion et d'expression"], ["Justice · équité", "traiter chacun sans distinction de sexe, âge, religion, origine…"], ["Impartialité", "aucune préférence ni parti pris"]] }) +
+        lines({ x: 80, y: 640, w: 1440, t: 4800, items: [["Égalité : les mêmes droits · équité : un traitement juste, sans discrimination.", "txb acc"]] }),
+      an: "Un jury d'examen : même barème pour tous, sans regarder les noms.", anT: 9000,
+      fr: ["Valeurs individuelles", "Envers chaque personne : l'égalité, même rang et mêmes droits ; la dignité et le respect ; la discrétion ; la fraternité ; la liberté d'opinion et d'expression ; la justice et l'équité, un traitement juste sans distinction de sexe, d'âge, de religion ou d'origine ; et l'impartialité, sans parti pris."],
+      en: ["Individual values", "Towards each person: equality, same rank and same rights; dignity and respect; discretion; fraternity; freedom of opinion and expression; justice and equity, fair treatment without distinction of sex, age, religion or origin; and impartiality, without bias."],
+      k: ["Égalité, dignité, respect, discrétion, fraternité, liberté, justice, équité, impartialité.", "Equality, dignity, respect, discretion, fraternity, freedom, justice, equity, impartiality."] },
+
+    /* 10 */ { id: "law", dur: 16000, eb: "Partie 2 · Loi n° 90-11 du 21 avril 1990", h: "Les relations de travail en Algérie",
+      body: lines({ x: 80, y: 220, w: 1440, t: 200, items: [["Elle régit les relations individuelles et collectives entre travailleurs salariés et employeurs (modifiée en 1997).", "txb"]] }) +
+        panel({ x: 80, y: 270, w: 690, h: 440, t: "Droits (art. 5)", tc: "grn", cls: "bx-grn", t0: 1600, items: ["droit syndical, négociation collective", "participation dans l'organisme employeur", "sécurité sociale et retraite", "hygiène, sécurité, médecine du travail", "repos, grève"] }) +
+        panel({ x: 830, y: 270, w: 690, h: 440, t: "Obligations (art. 7)", tc: "acc", cls: "bx-acc", t0: 4400, items: ["accomplir son travail avec soin et assiduité", "respecter le règlement intérieur et les consignes", "ne pas divulguer les informations professionnelles", "suivre les formations organisées par l'employeur"] }),
+      an: "Un contrat à deux colonnes : ce que l'employeur te doit, ce que tu lui dois.", anT: 9500,
+      fr: ["La loi 90-11", "La loi 90-11 du 21 avril 1990, modifiée en 1997, régit les relations de travail entre salariés et employeurs. L'article 5 donne aux travailleurs des droits : syndicat, négociation collective, participation, sécurité sociale et retraite, hygiène et sécurité, repos, grève. L'article 7 fixe leurs obligations, comme travailler avec soin, respecter le règlement et se former."],
+      en: ["Law 90-11", "Law 90-11 of 21 April 1990, amended in 1997, governs labour relations between employees and employers. Article 5 grants workers rights: union, collective bargaining, participation, social security and pension, health and safety, rest, strike. Article 7 sets their duties, such as working carefully, following the rules and training."],
+      k: ["Loi 90-11 (21/04/1990) · art. 5 = droits · art. 7 = obligations.", "Law 90-11 (21/04/1990) · art. 5 = rights · art. 7 = duties."] },
+
+    /* 11 */ { id: "contract", dur: 16000, eb: "Loi 90-11 · Titre III", h: "Le contrat et la période d'essai",
+      body: rows({ x: 80, y: 195, t: 300, cols: [200, 1240], rh: 76, rg: 12, dt: 1300,
+          rows: [["Art. 8", "la relation de travail naît d'un contrat écrit ou non écrit, du seul fait de travailler pour un employeur"], ["Art. 12", "contrat à durée déterminée seulement dans les cas prévus (travaux non renouvelables, remplacement, travaux saisonniers…)"], ["Art. 13", "durée indéterminée à temps partiel possible"], { c: ["Art. 18", "période d'essai : 6 mois au plus, 12 mois pour les postes de haute qualification"], k: "bx-acc" }, ["Art. 20", "pendant l'essai, rupture à tout moment, sans indemnité ni préavis"]] }),
+      an: "Une période d'essai, c'est comme un premier rendez-vous : chacun peut partir sans se justifier.", anT: 9500,
+      fr: ["Le contrat", "La relation de travail naît d'un contrat écrit ou non, du simple fait de travailler pour un employeur. Le contrat à durée déterminée n'est permis que dans des cas prévus. La période d'essai dure au plus six mois, douze pour les postes de haute qualification, et pendant ce temps chacun peut rompre sans indemnité ni préavis."],
+      en: ["The contract", "The working relationship arises from a contract, written or not, simply by working for an employer. Fixed-term contracts are only allowed in listed cases. The trial period lasts at most six months, twelve for highly qualified posts, and during it either side can end the contract without compensation or notice."],
+      k: ["Contrat écrit ou non · essai ≤ 6 mois (12 si haute qualification) · rupture libre pendant l'essai.", "Written or unwritten contract · trial ≤ 6 months (12 if highly qualified) · free termination during trial."] },
+
+    /* 12 */ { id: "time", dur: 16000, eb: "Loi 90-11 · durée du travail et congés", h: "Les chiffres à retenir",
+      body: tiles({ x: 80, y: 200, w: 1440, h: 420, cols: 3, t: 300, gap: 700, tf: 40, center: true, items: [["40 h", "par semaine, sur au moins 5 jours (art. 22)", "bx-acc"], ["21 h → 5 h", "c'est le travail de nuit (art. 27)", "bx-sup"], ["Heures sup.", "nécessité absolue et caractère exceptionnel (art. 31)"], ["2,5 jours", "de congé payé par mois travaillé (art. 41)", "bx-acc"], ["30 jours", "au plus de congé annuel par an (art. 41)", "bx-sup"], ["Repos", "un jour de repos travaillé = repos compensateur (art. 36)"]] }),
+      an: "Le tableau de bord d'un salarié : heures, nuits, congés.", anT: 9000,
+      fr: ["Temps de travail et congés", "La durée légale est de quarante heures par semaine, réparties sur au moins cinq jours. Le travail de nuit va de 21 h à 5 h. Les heures supplémentaires doivent répondre à une nécessité absolue et rester exceptionnelles. Le congé payé est de deux jours et demi par mois de travail, sans dépasser trente jours par an."],
+      en: ["Working time and leave", "Legal working time is forty hours a week, spread over at least five days. Night work runs from 9 pm to 5 am. Overtime must meet an absolute need and stay exceptional. Paid leave is two and a half days per month worked, up to thirty days a year."],
+      k: ["40 h / 5 jours · nuit 21 h–5 h · congé 2,5 j/mois, 30 j max.", "40 h / 5 days · night 9 pm–5 am · leave 2.5 days/month, 30 max."] },
+
+    /* 13 */ { id: "end", dur: 16000, eb: "Loi 90-11 · cessation", h: "Comment finit une relation de travail",
+      body: chips({ x: 80, y: 200, w: 1440, t: 300, items: [":Art. 66 :", "nullité du contrat", "fin d'un CDD", "démission", "licenciement", "incapacité totale", "retraite", "décès"] }) +
+        panel({ x: 80, y: 300, w: 690, h: 330, t: "Démission (art. 68)", tc: "acc", cls: "bx", t0: 2400, items: ["un droit du travailleur", "présentée par écrit", "on part après un préavis"] }) +
+        panel({ x: 830, y: 300, w: 690, h: 330, t: "Licenciement disciplinaire (art. 73)", tc: "red", cls: "bx-red", t0: 4600, items: ["pour faute grave", "ex. divulguer des informations professionnelles internes", "procédure : notification écrite, audition du travailleur"] }),
+      an: "Quitter un club proprement : une lettre et un préavis ; en être exclu : seulement pour faute grave et après avoir été entendu.", anT: 9500,
+      fr: ["La cessation", "La relation de travail cesse notamment par la fin d'un contrat à durée déterminée, la démission, le licenciement, l'incapacité, la retraite ou le décès. La démission est un droit : elle se fait par écrit et on part après un préavis. Le licenciement disciplinaire n'est possible que pour faute grave, comme divulguer des informations internes, avec notification écrite et audition du travailleur."],
+      en: ["Ending the relationship", "Employment ends notably through the end of a fixed-term contract, resignation, dismissal, incapacity, retirement or death. Resignation is a right: it is made in writing and you leave after notice. Disciplinary dismissal is only possible for serious misconduct, such as disclosing internal information, with written notice and a hearing."],
+      k: ["Démission = droit, par écrit + préavis · licenciement disciplinaire = faute grave + procédure.", "Resignation = right, in writing + notice · disciplinary dismissal = serious misconduct + procedure."] },
+
+    /* 14 */ { id: "rules", dur: 15000, eb: "Loi 90-11 · règlement, salaire, participation", h: "Règlement intérieur et participation",
+      body: rows({ x: 80, y: 195, t: 300, cols: [200, 1240], rh: 76, rg: 12, dt: 1200,
+          rows: [["Art. 75", "20 travailleurs et plus : l'employeur doit établir un règlement intérieur"], ["Art. 78", "une clause qui réduit les droits des travailleurs est nulle"], ["Art. 84", "à travail de valeur égale, rémunération égale"], ["Art. 87", "le SNMG (salaire minimum) est fixé par décret"], ["Art. 91 · 99", "délégués du personnel dès 20 travailleurs : 1 délégué de 20 à 50, 2 de 51 à 150…"]] }),
+      an: "Le règlement de la maison ne peut jamais retirer les droits que la loi te donne.", anT: 9000,
+      fr: ["Règlement et participation", "À partir de vingt travailleurs, l'employeur doit établir un règlement intérieur, et toute clause qui réduit les droits des travailleurs est nulle. Pour un travail de valeur égale, la rémunération doit être égale, et le salaire minimum, le SNMG, est fixé par décret. Dès vingt travailleurs, des délégués du personnel représentent les salariés."],
+      en: ["Rules and participation", "From twenty workers, the employer must draw up internal rules, and any clause that reduces workers' rights is void. Equal work requires equal pay, and the minimum wage, the SNMG, is set by decree. From twenty workers, staff delegates represent employees."],
+      k: ["≥ 20 travailleurs : règlement intérieur + délégués · clause restrictive = nulle · SNMG par décret.", "≥ 20 workers: internal rules + delegates · restrictive clause = void · SNMG by decree."] },
+
+    /* 15 */ { id: "quiz", dur: 31000, eb: "Testez-vous", h: "Six questions du cours", quiz: [
+        ["Laquelle est contraignante, avec sanctions ?", "La déontologie."],
+        ["D'où vient le mot éthique ?", "Du grec ethos : caractère, mœurs."],
+        ["Garder les secrets d'autrui : quelle valeur ?", "La discrétion (valeur individuelle)."],
+        ["Durée maximale de la période d'essai ?", "6 mois, 12 pour la haute qualification."],
+        ["Durée légale du travail par semaine ?", "40 heures, sur au moins 5 jours."],
+        ["Jours de congé payé par mois travaillé ?", "2,5 jours (30 jours par an au plus)."]],
+      fr: ["Testez-vous", "Pour finir, six questions tirées des deux parties du cours. Trouvez la réponse avant qu'elle n'apparaisse."],
+      en: ["Test yourself", "To finish, six questions from both parts of the course. Find the answer before it appears."],
+      k: ["Six bonnes réponses : vous êtes prêt pour le lundi 4 janvier à 13 h.", "Six right answers: you are ready for Monday 4 January at 13:00."] }
+  ];
+
+  /* ---------------- build the scenes from SC ---------------- */
+  var stage = document.getElementById("stage");
+  var playover = document.getElementById("playover");
+  SC.forEach(function (s) {
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "scene");
+    svg.setAttribute("viewBox", "0 0 1600 900");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", s.fr[0]);
+    svg.setAttribute("data-dur", String(s.dur));
+    var head = s.hero ? "" : TB("eb", 80, 82, s.eb, 0) + TB("h", 80, 146, s.h, 150);
+    svg.innerHTML = head + (s.quiz ? quiz(s.quiz) : s.body) + (s.an ? an(s.an, s.anT || Math.round(s.dur * 0.55)) : "");
+    stage.insertBefore(svg, playover);
+  });
+  var DATA = SC.map(function (s) { return { fr: s.fr, en: s.en }; });
+  var KEYS = SC.map(function (s) { return s.k; });
+
+  /* ---------------- timeline engine ---------------- */
+  var scenes = Array.prototype.slice.call(stage.querySelectorAll(".scene"));
+  var durs = scenes.map(function (s) { return +s.getAttribute("data-dur"); });
+  var idx = 0, t = 0, playing = false, last = 0, lang = "fr", narr = false, speaking = false, speakId = 0, heldSince = 0, started = false, speed = 1;
+
+  function adds(e) {
+    if (e._adds) return e._adds;
+    var raw = e.getAttribute("data-add") || "";
+    e._adds = raw.split(",").map(function (s) { return s.trim(); }).filter(Boolean).map(function (s) {
+      var rm = s.charAt(0) === "-"; var parts = (rm ? s.slice(1) : s).split("@");
+      return { c: parts[0], ms: +parts[1], add: !rm };
+    }).sort(function (a, b) { return a.ms - b.ms; });
+    return e._adds;
+  }
+  function apply(scene, time) {
+    var els = scene._els || (scene._els = Array.prototype.slice.call(scene.querySelectorAll("[data-t],[data-add]")));
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (e.hasAttribute("data-t")) {
+        e.classList.toggle("on", time >= +e.getAttribute("data-t"));
+        if (e.hasAttribute("data-out")) e.classList.toggle("off", time >= +e.getAttribute("data-out"));
+      }
+      var a = adds(e);
+      if (a.length) {
+        var st = {};
+        for (var j = 0; j < a.length; j++) { if (!(a[j].c in st)) st[a[j].c] = false; if (time >= a[j].ms) st[a[j].c] = a[j].add; }
+        for (var c in st) e.classList.toggle(c, st[c]);
+      }
+    }
+  }
+
+  /* ---------------- UI ---------------- */
+  var progress = document.getElementById("progress");
+  var fills = durs.map(function (d, k) {
+    var s = document.createElement("div"); s.className = "s"; s.style.flexGrow = String(d);
+    var i = document.createElement("i"); s.appendChild(i); progress.appendChild(s);
+    s.addEventListener("click", function (ev) {
+      var r = s.getBoundingClientRect(); var f = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+      go(k, f * durs[k]);
+    });
+    return i;
+  });
+  var chapList = document.getElementById("chapList");
+  var CH = (typeof CHAPS !== "undefined" ? CHAPS : [[1, "", ""]]).map(function (c, j, a) {
+    return { from: c[0] - 1, to: (j + 1 < a.length ? a[j + 1][0] - 1 : DATA.length) - 1, fr: c[1], en: c[2] };
+  });
+  function chapOf(k) { for (var j = CH.length - 1; j >= 0; j--) if (k >= CH[j].from) return j; return 0; }
+  var chapHeads = [], chapRanges = [], chapBtns = [];
+  CH.forEach(function (c, j) {
+    var g = document.createElement("div"); g.className = "chgrp";
+    var h = document.createElement("h3"); var rg = document.createElement("p"); rg.className = "rg";
+    var ol = document.createElement("ol");
+    g.appendChild(h); g.appendChild(rg); g.appendChild(ol); chapList.appendChild(g);
+    chapHeads.push(h); chapRanges.push(rg);
+    for (var k = c.from; k <= c.to; k++) (function (k) {
+      var li = document.createElement("li"); var b = document.createElement("button"); b.type = "button";
+      b.addEventListener("click", function () { go(k, 0); setPlaying(true); stage.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+      li.appendChild(b); ol.appendChild(li); chapBtns[k] = b;
+    })(k);
+    if (j > 0 && fills[c.from]) fills[c.from].parentNode.classList.add("chs");
+  });
+
+  function renderText() {
+    var u = UI[lang];
+    var cj = chapOf(idx), fr = lang === "fr";
+    document.getElementById("capChap").textContent = (fr ? "Chapitre " : "Chapter ") + (cj + 1) + " · " + CH[cj][lang] + " · " + u.scene + " " + (idx + 1);
+    CH.forEach(function (c, j) {
+      chapHeads[j].textContent = (fr ? "Chapitre " : "Chapter ") + (j + 1) + " · " + c[lang];
+      chapRanges[j].textContent = c.from === c.to ? u.scene + " " + (c.from + 1) : (fr ? "Scènes " : "Scenes ") + (c.from + 1) + (fr ? " à " : " to ") + (c.to + 1);
+    });
+    document.getElementById("capTitle").textContent = DATA[idx][lang][0];
+    document.getElementById("capText").textContent = DATA[idx][lang][1];
+    var key = KEYS[idx];
+    document.getElementById("capKeyLabel").textContent = u.key;
+    document.getElementById("capKey").textContent = key ? key[lang === "fr" ? 0 : 1] : "";
+    document.getElementById("narrLabel").textContent = u.narr;
+    document.getElementById("chapTitle").textContent = u.chapters;
+    document.getElementById("playoverLabel").textContent = u.over;
+    document.getElementById("pageLede").textContent = u.lede;
+    document.getElementById("note").textContent = u.note;
+    document.documentElement.lang = lang;
+    chapBtns.forEach(function (b, k) {
+      b.innerHTML = "";
+      var n = document.createElement("span"); n.className = "n"; n.textContent = u.scene + " " + (k + 1);
+      var tt = document.createElement("span"); tt.className = "t"; tt.textContent = DATA[k][lang][0];
+      var c = document.createElement("span"); c.className = "c"; c.textContent = KEYS[k][lang === "fr" ? 0 : 1];
+      b.appendChild(n); b.appendChild(tt); b.appendChild(c);
+      b.classList.toggle("cur", k === idx);
+    });
+    fills.forEach(function (f, k) { f.parentNode.title = DATA[k][lang][0]; });
+    updateControls();
+  }
+  function updateControls() {
+    var u = UI[lang];
+    var atEnd = idx === scenes.length - 1 && t >= durs[idx] && !playing;
+    document.getElementById("playLabel").textContent = playing ? u.pause : (atEnd && started ? u.replay : u.play);
+    document.getElementById("playIcon").innerHTML = playing ? '<path d="M4 2h3v12H4zM9 2h3v12H9z"/>' : '<path d="M4 2.5v11l9-5.5z"/>';
+    document.getElementById("counter").textContent = (idx + 1) + " / " + scenes.length;
+    document.getElementById("langFr").setAttribute("aria-pressed", String(lang === "fr"));
+    document.getElementById("langEn").setAttribute("aria-pressed", String(lang === "en"));
+    document.getElementById("narr").setAttribute("aria-pressed", String(narr));
+    playover.hidden = started;
+  }
+  function updateProgress() {
+    fills.forEach(function (f, k) { f.style.width = (k < idx ? 100 : k > idx ? 0 : Math.min(100, t / durs[k] * 100)) + "%"; });
+    progress.setAttribute("aria-valuetext", (idx + 1) + " / " + scenes.length);
+  }
+
+  /* ---------------- narration: the browser's speech synthesis ---------------- */
+  function canSpeak() { try { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined"; } catch (e) { return false; } }
+  function stopSpeech() {
+    speakId++; speaking = false;
+    try { if (canSpeak()) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  function speak() {
+    if (!narr || !canSpeak()) return;
+    stopSpeech();
+    var my = speakId;
+    speaking = true; heldSince = 0;
+    try {
+      var utt = new SpeechSynthesisUtterance(DATA[idx][lang][1]);
+      utt.lang = lang === "fr" ? "fr-FR" : "en-US";
+      var voices = window.speechSynthesis.getVoices() || [];
+      var v = voices.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(lang) === 0; })[0];
+      if (v) utt.voice = v;
+      utt.rate = 1.02 * speed;
+      utt.onend = utt.onerror = function () { if (my === speakId) speaking = false; };
+      window.speechSynthesis.speak(utt);
+    } catch (e) { speaking = false; }
+  }
+
+  /* ---------------- navigation ---------------- */
+  function show(i, time) {
+    scenes.forEach(function (s, k) { s.classList.toggle("active", k === i); });
+    stage.classList.add("instant");
+    apply(scenes[i], time);
+    void stage.offsetWidth;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove("instant"); }); });
+  }
+  function go(i, time) {
+    idx = Math.max(0, Math.min(scenes.length - 1, i));
+    t = time || 0;
+    started = true;
+    show(idx, 0);
+    if (t > 0) apply(scenes[idx], t);
+    stopSpeech();
+    if (playing) speak();
+    renderText(); updateProgress();
+  }
+  function setPlaying(p) {
+    if (p && idx === scenes.length - 1 && t >= durs[idx]) { playing = true; go(0, 0); return; }
+    if (p && !started) { started = true; playing = true; go(0, 0); return; }
+    playing = p; started = true;
+    if (!p) stopSpeech(); else if (narr && t < durs[idx]) speak();
+    last = performance.now();
+    updateControls();
+  }
+  function loop(now) {
+    var dt = Math.min(100, now - last) * speed; last = now;
+    if (playing) {
+      t += dt;
+      if (t >= durs[idx]) {
+        if (narr && speaking) {
+          t = durs[idx];
+          heldSince += dt;
+          if (heldSince > 25000) speaking = false;
+        } else if (idx < scenes.length - 1) {
+          go(idx + 1, 0);
+        } else {
+          t = durs[idx]; playing = false; stopSpeech(); updateControls();
+        }
+      }
+      apply(scenes[idx], t);
+      updateProgress();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------------- wiring ---------------- */
+  document.getElementById("play").addEventListener("click", function () { setPlaying(!playing); });
+  playover.addEventListener("click", function () { started = true; playing = true; go(0, 0); });
+  document.getElementById("prev").addEventListener("click", function () { go(t > 1500 ? idx : idx - 1, 0); });
+  document.getElementById("next").addEventListener("click", function () { if (idx < scenes.length - 1) go(idx + 1, 0); });
+  document.getElementById("langFr").addEventListener("click", function () { lang = "fr"; renderText(); if (playing && narr) speak(); });
+  document.getElementById("langEn").addEventListener("click", function () { lang = "en"; renderText(); if (playing && narr) speak(); });
+  [["sp75", 0.75], ["sp100", 1], ["sp125", 1.25]].forEach(function (s) {
+    document.getElementById(s[0]).addEventListener("click", function () {
+      speed = s[1];
+      ["sp75", "sp100", "sp125"].forEach(function (id) { document.getElementById(id).setAttribute("aria-pressed", String(id === s[0])); });
+      if (playing && narr) speak();
+    });
+  });
+  document.getElementById("narr").addEventListener("click", function () {
+    if (!canSpeak()) { document.getElementById("note").textContent = UI[lang].noVoice; return; }
+    narr = !narr;
+    if (narr && playing) speak(); else stopSpeech();
+    updateControls();
+  });
+  progress.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); if (idx < scenes.length - 1) go(idx + 1, 0); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1, 0); }
+  });
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.key === " " && tag !== "BUTTON") { e.preventDefault(); setPlaying(!playing); }
+    else if (e.key === "ArrowRight" && e.target !== progress) { if (idx < scenes.length - 1) go(idx + 1, 0); }
+    else if (e.key === "ArrowLeft" && e.target !== progress) { go(idx - 1, 0); }
+  });
+  try { if (canSpeak()) window.speechSynthesis.getVoices(); } catch (e) {}
+
+  /* at rest: the title scene is fully drawn, waiting for Play */
+  scenes[0].classList.add("active");
+  stage.classList.add("instant");
+  t = durs[0];
+  apply(scenes[0], t);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove("instant"); }); });
+  renderText(); updateProgress();
+  last = performance.now();
+  requestAnimationFrame(loop);
+  window.explainer = { go: go, count: scenes.length };
+
+}
+</script>
+</body>
+</html>

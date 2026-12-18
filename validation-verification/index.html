@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation et vérification</title>
+<meta name="claude:search" content="Explication animée en français du module Validation et vérification : tests grâce aux spécifications (all singles, all pairs, classes d'équivalence, limites), JUnit, exceptions, couverture, tests d'intégration, stubs, mocks et Mockito, en 17 scènes avec sous-titres FR/EN, voix off du navigateur et quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: a 16:9 stage where each scene builds itself on a timeline, transport controls and a bilingual transcript underneath. */
+:root{color-scheme:light;--page:#eef3f0;--paper:#f8fbf9;--grid:#dbe5df;--line:#23302a;--ink:#0f1a15;--muted:#4f5d56;--card:#ffffff;--code:#eaf1ed;--accent:#0b7a52;--sup:#6b3fa0;--an:#e3ebe6;--btn:#12b76a;--accent-soft:#d3efe2;--sup-soft:#ebe1f6;--btn-ink:#0f1a15;--amber:#9a6200;--amber-soft:#fbecca;--red:#bf2d27;--red-soft:#f9dcda;--green:#12704a;--green-soft:#d5eee1;--f-display:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){color-scheme:dark;--page:#0d1512;--paper:#121c18;--grid:#22302a;--line:#c4d3cb;--ink:#e9f2ed;--muted:#93a59c;--card:#18241f;--code:#142019;--accent:#4fd69a;--sup:#c4a3f0;--an:#1a2722;--btn:#12b76a;--accent-soft:#143a2a;--sup-soft:#2c1f40;--btn-ink:#0f1a15;--amber:#f2b53f;--amber-soft:#3b2e12;--red:#ff7b72;--red-soft:#4a1f1f;--green:#52c98f;--green-soft:#143a2a}}
+:root[data-theme=dark]{color-scheme:dark;--page:#0d1512;--paper:#121c18;--grid:#22302a;--line:#c4d3cb;--ink:#e9f2ed;--muted:#93a59c;--card:#18241f;--code:#142019;--accent:#4fd69a;--sup:#c4a3f0;--an:#1a2722;--btn:#12b76a;--accent-soft:#143a2a;--sup-soft:#2c1f40;--btn-ink:#0f1a15;--amber:#f2b53f;--amber-soft:#3b2e12;--red:#ff7b72;--red-soft:#4a1f1f;--green:#52c98f;--green-soft:#143a2a}
+
+*{box-sizing:border-box;min-width:0}
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; overflow-x: clip; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 28px 16px 56px; display: grid; gap: 18px; }
+header.top { display: grid; gap: 6px; }
+.eyebrow { font: 600 15px var(--f-body); color: var(--accent); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6vw, 50px); line-height: 1.05; margin: 0; text-wrap: balance; color: var(--ink); }
+.lede { margin: 0; color: var(--muted); max-width: 70ch; font-size: 17px; }
+
+/* ---------- stage ---------- */
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; border: 1px solid var(--grid); background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 2.5% 4.444%; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.scene.active { display: block; }
+
+/* SVG typography */
+.h    { font: 700 54px var(--f-display); fill: var(--ink); }
+.hero { font: 700 96px var(--f-display); fill: var(--ink); }
+.eb   { font: 600 22px var(--f-body); fill: var(--accent); }
+.sub  { font: 500 30px var(--f-body); fill: var(--muted); }
+.tx   { font: 400 25px var(--f-body); fill: var(--ink); }
+.txb  { font: 600 25px var(--f-body); fill: var(--ink); }
+.sm   { font: 400 21px var(--f-body); fill: var(--muted); }
+.fl   { font: 500 21px var(--f-body); fill: var(--ink); }
+.td   { font: 400 22px var(--f-body); fill: var(--ink); }
+.tdb  { font: 600 22px var(--f-body); fill: var(--ink); }
+.ans  { font: 600 22px var(--f-body); fill: var(--green); }
+.it   { font-style: italic; }
+.mono { font: 500 21px var(--f-mono); fill: var(--ink); }
+.mt   { font: 600 24px var(--f-mono); fill: var(--ink); }
+.big  { font: 700 72px var(--f-display); fill: var(--accent); }
+.tile-t { font: 700 30px var(--f-display); fill: var(--ink); }
+.mval { font: 600 30px var(--f-mono); fill: var(--ink); }
+.acc  { fill: var(--accent); }
+.sup  { fill: var(--sup); }
+.amb  { fill: var(--amber); }
+.red  { fill: var(--red); }
+.grn  { fill: var(--green); }
+.mut  { fill: var(--muted); }
+.mid  { text-anchor: middle; }
+.end  { text-anchor: end; }
+
+.bx   { fill: var(--card); stroke: var(--line); stroke-width: 2; }
+.bx-acc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
+.bx-sup { fill: var(--sup-soft); stroke: var(--sup); stroke-width: 2.5; }
+.bx-amb { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 2.5; }
+.bx-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 2.5; }
+.bx-grn { fill: var(--green-soft); stroke: var(--green); stroke-width: 2.5; }
+.bx-dash { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 10 8; }
+.bx-code { fill: var(--code); stroke: var(--line); stroke-width: 2; }
+.bx-an { fill: var(--an); stroke: none; }
+.m-l { fill: var(--green-soft); stroke: var(--green); stroke-width: 1.5; }
+.m-m { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 1.5; }
+.m-h { fill: var(--red-soft); stroke: var(--red); stroke-width: 1.5; }
+.ring { fill: none; stroke: var(--accent); stroke-width: 7; }
+.track { fill: var(--grid); }
+.fill { fill: var(--accent); }
+.dot { fill: var(--accent); }
+.sep  { stroke: var(--line); stroke-width: 2; }
+.sep2 { stroke: var(--grid); stroke-width: 2; }
+.ln   { stroke: var(--ink); stroke-width: 2.5; fill: none; }
+.ln-acc { stroke: var(--accent); stroke-width: 4; fill: none; }
+.ln-sup { stroke: var(--sup); stroke-width: 4; fill: none; }
+.ln-red { stroke: var(--red); stroke-width: 4; fill: none; stroke-linecap: round; }
+.ln-dash { stroke: var(--ink); stroke-width: 2.5; fill: none; stroke-dasharray: 9 7; }
+.mk-open { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.mk-acc { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+.mk-sup { fill: none; stroke: var(--sup); stroke-width: 3; stroke-linejoin: round; }
+
+/* Motion: every timed element (.b) rests hidden and eases in when the timeline adds .on */
+.b { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.b.on { opacity: 1; transform: none; }
+.b.pop { transform: scale(.85); transform-box: fill-box; transform-origin: center; }
+.b.pop.on { transform: none; }
+.b.fade { transform: none; }
+.b.grow { opacity: 1; transform: scaleX(0); transform-box: fill-box; transform-origin: left center; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.b.grow.on { transform: none; }
+.b.draw { opacity: 1; transform: none; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s ease; }
+.b.draw.on { stroke-dashoffset: 0; }
+.off, .b.off { opacity: 0 !important; transition: opacity .45s ease !important; }
+.dim { opacity: .25 !important; }
+.hl > rect, .hl > path { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 4; }
+.ok > rect, .ok > path { fill: var(--green-soft); stroke: var(--green); stroke-width: 4; }
+.bad > rect, .bad > path { fill: var(--red-soft); stroke: var(--red); stroke-width: 4; }
+.instant *, .instant { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .b, .b.draw, .b.grow, .off { transition: none !important; } }
+
+/* big play overlay */
+.playover { position: absolute; inset: 0; display: grid; place-items: center; background: transparent; border: 0; cursor: pointer; padding: 0; }
+.playover span { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 14px 18px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font: 600 17px var(--f-body); box-shadow: 0 10px 30px rgba(0, 0, 0, .22); margin-top: 46%; }
+.playover:focus-visible span { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- controls ---------- */
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--grid); background: var(--card); color: var(--ink); font: 500 15px var(--f-body); cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn.primary { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); min-width: 110px; }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.btn svg { width: 16px; height: 16px; fill: currentColor; }
+.counter { font: 500 14px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.spacer { flex: 1 1 auto; }
+.seg { display: inline-flex; border: 1px solid var(--grid); border-radius: 10px; overflow: hidden; }
+.seg .btn { border: 0; border-radius: 0; min-width: 48px; }
+.progress { display: flex; gap: 3px; height: 10px; cursor: pointer; }
+.progress .s { position: relative; flex: 1 1 0; background: var(--grid); border-radius: 3px; overflow: hidden; }
+.progress .s i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); }
+.progress:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.caption { background: var(--card); border: 1px solid var(--grid); border-radius: 12px; padding: 16px 20px; display: grid; gap: 6px; min-height: 120px; }
+.caption .cc { margin: 0; font: 600 13px var(--f-body); color: var(--accent); }
+.chgrp { margin: 0 0 22px; }
+.chgrp h3 { font: 700 19px var(--f-display); margin: 0 0 4px; }
+.chgrp .rg { font: 500 14px var(--f-body); color: var(--muted); margin: 0 0 10px; }
+.progress .s.chs { margin-left: 8px; }
+.caption .ct { font: 700 21px var(--f-display); margin: 0; }
+.caption p { margin: 0; max-width: 76ch; }
+.caption .key { margin-top: 8px; padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); color: var(--ink); font-weight: 500; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.caption .key span:first-child { font: 700 13px var(--f-body); color: var(--accent); }
+
+/* ---------- chapters ---------- */
+.chapters h2 { font: 700 24px var(--f-display); margin: 18px 0 10px; }
+.chapters ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; }
+.chapters li button { width: 100%; height: 100%; text-align: left; display: grid; gap: 4px; align-content: start; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--grid); background: var(--card); color: var(--ink); cursor: pointer; font: inherit; }
+.chapters li button:hover { border-color: var(--accent); }
+.chapters li button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chapters li button.cur { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.chapters .n { font: 600 13px var(--f-body); color: var(--accent); }
+.chapters .t { font: 600 16px var(--f-body); }
+.chapters .c { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.note { font-size: 14px; color: var(--muted); margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Master 2 Génie logiciel · Validation et vérification · examen dimanche 10 janvier 2027, 8 h 30</span>
+    <h1>Validation et vérification : concevoir les tests, puis intégrer</h1>
+    <p class="lede" id="pageLede"></p>
+  </header>
+
+  <div class="stage" id="stage">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-open"/></marker>
+        <marker id="arrA" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-acc"/></marker>
+        <marker id="arrS" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-sup"/></marker>
+      </defs>
+    </svg>
+    <button class="playover" id="playover" type="button" aria-label="Lancer l'explication"><span><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><b id="playoverLabel">Lancer l'explication · 6 min</b></span></button>
+  </div>
+
+  <div class="progress" id="progress" role="slider" aria-label="Progression" tabindex="0"></div>
+  <div class="controls">
+    <button class="btn" id="prev" type="button" aria-label="Scène précédente"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2.5v11L6 8z"/></svg></button>
+    <button class="btn primary" id="play" type="button"><svg viewBox="0 0 16 16" id="playIcon"><path d="M4 2.5v11l9-5.5z"/></svg><span id="playLabel">Lecture</span></button>
+    <button class="btn" id="next" type="button" aria-label="Scène suivante"><svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2.5v11L10 8z"/></svg></button>
+    <span class="counter" id="counter"></span>
+    <span class="spacer"></span>
+    <button class="btn" id="narr" type="button" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2zM11 5.5a3.5 3.5 0 0 1 0 5l-.8-.8a2.4 2.4 0 0 0 0-3.4zM12.6 3.9a5.8 5.8 0 0 1 0 8.2l-.8-.8a4.7 4.7 0 0 0 0-6.6z"/></svg><span id="narrLabel">Voix off</span></button>
+    <div class="seg" role="group" aria-label="Vitesse">
+      <button class="btn" id="sp75" type="button" aria-pressed="false">0.75×</button>
+      <button class="btn" id="sp100" type="button" aria-pressed="true">1×</button>
+      <button class="btn" id="sp125" type="button" aria-pressed="false">1.25×</button>
+    </div>
+    <div class="seg" role="group" aria-label="Langue des sous-titres">
+      <button class="btn" id="langFr" type="button" aria-pressed="true">FR</button>
+      <button class="btn" id="langEn" type="button" aria-pressed="false">EN</button>
+    </div>
+  </div>
+
+  <section class="caption" aria-live="polite">
+    <p class="cc" id="capChap"></p>
+    <p class="ct" id="capTitle"></p>
+    <p id="capText"></p>
+    <p class="key"><span id="capKeyLabel">À retenir</span><span id="capKey"></span></p>
+  </section>
+
+  <section class="chapters">
+    <h2 id="chapTitle">Chapitres</h2>
+    <div id="chapList"></div>
+    <p class="note" id="note"></p>
+  </section>
+</div>
+
+<script>
+{
+  /* ---------- SVG builders: every scene is assembled from these small blocks ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  var FS = { tx: 25, txb: 25, sm: 21, mono: 21, mt: 24, "tile-t": 30, td: 22, tdb: 22, ans: 22, fl: 21 };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function wrap(s, px, fs, k) {
+    var max = Math.max(5, Math.floor(px / (fs * (k || 0.53)))), out = [], cur = "";
+    String(s).replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").split(" ").forEach(function (w) {
+      if (!cur) cur = w; else if ((cur + " " + w).length <= max) cur += " " + w; else { out.push(cur); cur = w; }
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function fsOf(cls) { return FS[cls.split(" ")[0]] || 25; }
+  /* plain text / timed text / group / rect */
+  function T(cls, x, y, s, st) { return '<text class="' + cls + '" x="' + x + '" y="' + y + '"' + (st ? ' style="' + st + '"' : "") + ">" + esc(s) + "</text>"; }
+  function at(o) { o = o || {}; return (o.out != null ? ' data-out="' + o.out + '"' : "") + (o.add ? ' data-add="' + o.add + '"' : ""); }
+  function TB(cls, x, y, s, t, o) { o = o || {}; return '<text class="' + cls + " b" + (o.k ? " " + o.k : "") + '" data-t="' + t + '"' + at(o) + ' x="' + x + '" y="' + y + '"' + (o.st ? ' style="' + o.st + '"' : "") + ">" + esc(s) + "</text>"; }
+  function G(t, inner, o) { o = o || {}; return '<g class="b' + (o.k ? " " + o.k : "") + '" data-t="' + t + '"' + at(o) + ">" + inner + "</g>"; }
+  function R(x, y, w, h, cls, rx) { return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx == null ? 8 : rx) + '"/>'; }
+  function P(d, cls, mk) { return '<path class="' + cls + '" d="' + d + '"' + (mk ? ' marker-end="url(#' + mk + ')"' : "") + "/>"; }
+  /* multi-line text, wrapped to px */
+  function ML(cls, x, y, s, px, lh, st) {
+    var fs = fsOf(cls), k = cls.indexOf("mono") === 0 ? 0.6 : 0.53;
+    if (st && /font-size:(\d+)/.test(st)) fs = +RegExp.$1;
+    return wrap(s, px, fs, k).map(function (l, i) { return T(cls, x, y + i * (lh || fs * 1.3), l, st); }).join("");
+  }
+  function nLines(s, px, fs) { return wrap(s, px, fs).length; }
+
+  /* tiles: a grid of cards [title, sub, cls, data-add] */
+  function tiles(o) {
+    var n = o.items.length, c = o.cols || n, r = Math.ceil(n / c), gp = o.gp == null ? 18 : o.gp;
+    var cw = (o.w - (c - 1) * gp) / c, ch = (o.h - (r - 1) * gp) / r, tf = o.tf || 30, s = "";
+    o.items.forEach(function (it, i) {
+      var x = o.x + (i % c) * (cw + gp), y = o.y + Math.floor(i / c) * (ch + gp);
+      var subN = it[1] ? nLines(it[1], cw - 40, 21) : 0;
+      var blockH = tf + (subN ? 12 + subN * 27 : 0);
+      var ty = o.top ? y + tf + 14 : y + (ch - blockH) / 2 + tf * 0.8;
+      var cx = o.center ? x + cw / 2 : x + 20, mid = o.center ? " mid" : "";
+      var inner = R(x, y, cw, ch, it[2] || o.cls || "bx", 10) + T("tile-t" + mid, cx, ty, it[0], tf !== 30 ? "font-size:" + tf + "px" : "");
+      if (it[1]) inner += ML("sm" + mid, cx, ty + 34, it[1], cw - 40, 27);
+      s += G((o.t || 0) + i * (o.gap == null ? 220 : o.gap), inner, { k: o.k || "pop", add: it[3] });
+    });
+    return s;
+  }
+  /* flow: a row of chevrons ["label\nline2", cls, data-add] */
+  function flow(o) {
+    var n = o.items.length, gp = 10, cw = (o.w - (n - 1) * gp) / n, h = o.h || 72, y = o.y, tip = 18, s = "";
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it];
+      var x = o.x + i * (cw + gp);
+      var d = "M" + x + " " + y + "H" + (x + cw - tip) + "L" + (x + cw) + " " + (y + h / 2) + "L" + (x + cw - tip) + " " + (y + h) + "H" + x + (i ? "L" + (x + tip) + " " + (y + h / 2) : "") + "Z";
+      var ls = it[0].split("\n"), mx = Math.max.apply(null, ls.map(function (l) { return l.length; }));
+      var fs = Math.min(o.fs || 21, Math.floor((cw - tip * 2 - 6) / (mx * 0.55)));
+      var cx = (x + (i ? tip : 0) + x + cw - tip) / 2, y0 = y + h / 2 - (ls.length - 1) * fs * 0.6 + fs * 0.36;
+      var inner = P(d, it[1] || o.cls || "bx") + ls.map(function (l, j) { return T("fl mid", cx, y0 + j * fs * 1.2, l, "font-size:" + fs + "px"); }).join("");
+      s += G((o.t || 0) + i * (o.gap == null ? 300 : o.gap), inner, { add: it[2] });
+    });
+    return s;
+  }
+  /* panel: a card with a title, optional lead lines, then bullet items revealed one by one */
+  function panel(o) {
+    var q = o.q || [], inner = R(o.x, o.y, o.w, o.h, o.cls || "bx", 12) + T("tile-t" + (o.tc ? " " + o.tc : ""), o.x + 28, o.y + 52, o.t, o.tf ? "font-size:" + o.tf + "px" : "");
+    q.forEach(function (l, i) { inner += T("tx it", o.x + 28, o.y + 96 + i * 32, l); });
+    var s = G(o.t0 || 0, inner), y = o.y + (q.length ? 120 + q.length * 32 : 104), lh = 31;
+    o.items.forEach(function (it, i) {
+      var cls = "tx", txt = it;
+      if (Array.isArray(it)) { txt = it[0]; cls = it[1]; }
+      var ls = wrap(txt, o.w - 84, fsOf(cls));
+      s += G((o.t0 || 0) + 600 + i * (o.gap || 550), '<circle class="dot" cx="' + (o.x + 38) + '" cy="' + (y - 8) + '" r="5"/>' + ls.map(function (l, j) { return T(cls, o.x + 56, y + j * lh, l); }).join(""));
+      y += ls.length * lh + 13;
+    });
+    return s;
+  }
+  /* chain: vertical boxes linked by arrows [label, value, cls, add] */
+  function chain(o) {
+    var s = "", y = o.y, bh = o.bh || 62, sp = o.sp || 26, lw = o.lw || 220, dt = o.dt || 700;
+    o.items.forEach(function (it, i) {
+      var inner = R(o.x, y, o.w, bh, it[2] || "bx", 8) + T("mt acc", o.x + 20, y + bh / 2 + 8, it[0]) + T("tx", o.x + lw, y + bh / 2 + 9, it[1]);
+      s += G(o.t + i * dt, inner, { add: it[3] });
+      if (i < o.items.length - 1) s += G(o.t + i * dt + 350, P("M" + (o.x + 60) + " " + (y + bh) + "V" + (y + bh + sp - 3), "ln", "arr"), { k: "fade" });
+      y += bh + sp;
+    });
+    return s;
+  }
+  /* hchain: horizontal boxes linked by arrows [label, text, cls] */
+  function hchain(o) {
+    var n = o.items.length, ag = o.ag || 64, bw = (o.w - (n - 1) * ag) / n, s = "", dt = o.dt || 900;
+    o.items.forEach(function (it, i) {
+      var x = o.x + i * (bw + ag);
+      var inner = R(x, o.y, bw, o.h, it[2] || "bx", 10) + T("sm acc", x + 22, o.y + 38, it[0]) + ML("txb", x + 22, o.y + 78, it[1], bw - 44, 32);
+      s += G(o.t + i * dt, inner, { k: "pop" });
+      if (i < n - 1) s += G(o.t + i * dt + 450, P("M" + (x + bw + 8) + " " + (o.y + o.h / 2) + "H" + (x + bw + ag - 10), "ln", "arr"), { k: "fade" });
+    });
+    return s;
+  }
+  /* rows: a table; cells are text or [text, cls]; a row can be {c:[...], k:'bx-acc', add:''} */
+  function rows(o) {
+    var s = "", rh = o.rh || 58, y = o.y, W = o.cols.reduce(function (a, b) { return a + b; }, 0), dt = o.dt || 650;
+    if (o.head) {
+      var x = o.x, h = "";
+      o.head.forEach(function (c, i) { h += T("sm", x + 16, y + 24, c); x += o.cols[i]; });
+      s += G(o.t, h, { k: "fade" }); y += 38;
+    }
+    o.rows.forEach(function (r, ri) {
+      var cells = Array.isArray(r) ? r : r.c, x = o.x, inner = R(o.x, y, W, rh, (!Array.isArray(r) && r.k) || "bx", 6);
+      cells.forEach(function (c, ci) {
+        var txt = Array.isArray(c) ? c[0] : c, cls = Array.isArray(c) ? c[1] : (ci === 0 ? "tdb" : "td");
+        var ls = wrap(txt, o.cols[ci] - 30, 22), y0 = y + rh / 2 - (ls.length - 1) * 14 + 8;
+        ls.forEach(function (l, j) { inner += T(cls, x + 16, y0 + j * 28, l); });
+        if (ci) inner += '<line class="sep2" x1="' + x + '" y1="' + (y + 8) + '" x2="' + x + '" y2="' + (y + rh - 8) + '"/>';
+        x += o.cols[ci];
+      });
+      s += G(o.t + 300 + ri * dt, inner, { add: !Array.isArray(r) ? r.add : null });
+      y += rh + (o.rg == null ? 10 : o.rg);
+    });
+    return s;
+  }
+  /* fix: a vague statement crossed out, then its precise rewrite */
+  function fix(o) {
+    var bl = wrap(o.bad, o.w - 48, 25), gl = wrap(o.good, o.w - 48, 25), bh = 36 + bl.length * 32, gh = 36 + gl.length * 32, gy = o.y + bh + 40, s = "";
+    s += G(o.t, R(o.x, o.y, o.w, bh, "bx-red", 8) + bl.map(function (l, i) { return T("tx", o.x + 24, o.y + 42 + i * 32, l); }).join(""));
+    s += '<line class="ln-red b draw" pathLength="1" data-t="' + (o.t + 1600) + '" x1="' + (o.x + 16) + '" y1="' + (o.y + 34) + '" x2="' + (o.x + Math.min(o.w - 16, 30 + bl[0].length * 13.4)) + '" y2="' + (o.y + 34) + '"/>';
+    if (o.why) s += TB("sm red", o.x + o.w + 18, o.y + 42, o.why, o.t + 1900);
+    s += G(o.t + 2600, P("M" + (o.x + 40) + " " + (o.y + bh + 4) + "V" + (gy - 4), "ln", "arr"), { k: "fade" });
+    s += G(o.t + 3000, R(o.x, gy, o.w, gh, "bx-grn", 8) + gl.map(function (l, i) { return T("tx", o.x + 24, gy + 42 + i * 32, l); }).join(""), { k: "pop" });
+    return s;
+  }
+  /* lines: free text lines [text, cls] revealed one by one */
+  function lines(o) {
+    var s = "", y = o.y;
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it, "tx"];
+      var ls = o.w ? wrap(it[0], o.w, fsOf(it[1])) : [it[0]], lh = o.lh || fsOf(it[1]) * 1.32;
+      s += G((o.t || 0) + i * (o.dt == null ? 600 : o.dt), ls.map(function (l, j) { return T(it[1] + (o.anc ? " " + o.anc : ""), o.x, y + j * lh, l); }).join(""), { k: "fade" });
+      y += ls.length * lh + (o.sp == null ? 10 : o.sp);
+    });
+    return s;
+  }
+  /* chips: pills that wrap onto new rows; a string starting with ':' is a plain label */
+  function chips(o) {
+    var s = "", x = o.x, y = o.y, h = o.h || 46;
+    o.items.forEach(function (it, i) {
+      if (typeof it === "string") it = [it];
+      var label = it[0], isLab = label.charAt(0) === ":";
+      if (isLab) label = label.slice(1);
+      var w = Math.round(label.length * 21 * 0.54 + (isLab ? 8 : 40));
+      if (x + w > o.x + o.w && x > o.x) { x = o.x; y += h + 12; }
+      var inner = (isLab ? "" : R(x, y, w, h, it[1] || o.cls || "bx", h / 2)) + T(isLab ? "sm" : "fl", isLab ? x : x + 20, y + h / 2 + 7, label);
+      s += G((o.t || 0) + i * (o.gap == null ? 160 : o.gap), inner, { k: isLab ? "fade" : "pop", add: it[2] });
+      x += w + 12;
+    });
+    return s;
+  }
+  /* bars: indicators that grow [label, percent, value] */
+  function bars(o) {
+    var s = "", y = o.y, gp = o.gp || 100;
+    o.items.forEach(function (it, i) {
+      var t = (o.t || 0) + i * (o.dt || 900);
+      s += TB("tx", o.x, y, it[0], t, { k: "fade" });
+      s += G(t, R(o.x, y + 16, o.w, 30, "track", 6), { k: "fade" });
+      s += '<rect class="fill b grow" data-t="' + (t + 300) + '" x="' + o.x + '" y="' + (y + 16) + '" width="' + (o.w * it[1] / 100) + '" height="30" rx="6"/>';
+      s += TB("txb acc end", o.x + o.w, y, it[2], t + 900, { k: "fade" });
+      y += gp;
+    });
+    return s;
+  }
+  /* code: a code box with numbered-free lines [text, cls] */
+  function code(o) {
+    var s = G(o.t, R(o.x, o.y, o.w, o.h, "bx-code", 10) + (o.title ? T("sm", o.x + 24, o.y + 34, o.title) : ""));
+    var y = o.y + (o.title ? 76 : 44);
+    o.lines.forEach(function (l, i) {
+      if (typeof l === "string") l = [l, "mono"];
+      s += TB(l[1], o.x + 24, y, l[0], o.t + 400 + i * (o.dt || 350), { k: "fade", st: "white-space:pre" });
+      y += o.lh || 34;
+    });
+    return s;
+  }
+  /* card: a titled card with label/value pairs */
+  function card(o) {
+    var s = G(o.t, R(o.x, o.y, o.w, o.h, o.cls || "bx", 12) + T("tile-t", o.x + 28, o.y + 50, o.title, "font-size:28px"));
+    var y = o.y + 100;
+    o.pairs.forEach(function (p, i) {
+      var ls = wrap(p[1], o.w - o.lw - 40, 25);
+      s += G(o.t + 500 + i * (o.dt || 600), T("sm acc", o.x + 28, y, p[0]) + ls.map(function (l, j) { return T(p[2] || "tx", o.x + o.lw, y + j * 31, l); }).join(""), { k: "fade" });
+      y += Math.max(1, ls.length) * 31 + (o.sp || 16);
+    });
+    return s;
+  }
+  /* risk matrix: P rows (5 at the top), I columns; marks [P, I, t, out] */
+  function matrix(o) {
+    var c = o.cell, s = "", lvl = function (v) { return v >= 15 ? "m-h" : v >= 8 ? "m-m" : "m-l"; };
+    var g = "";
+    for (var p = 5; p >= 1; p--) for (var i = 1; i <= 5; i++) {
+      var x = o.x + (i - 1) * c, y = o.y + (5 - p) * c;
+      g += R(x + 2, y + 2, c - 4, c - 4, lvl(p * i), 4) + T("mval mid", x + c / 2, y + c / 2 + c * 0.11, String(p * i), "font-size:" + Math.round(c * 0.3) + "px");
+    }
+    for (var k = 1; k <= 5; k++) {
+      g += T("sm mid", o.x - 22, o.y + (5 - k) * c + c / 2 + 7, String(k));
+      g += T("sm mid", o.x + (k - 1) * c + c / 2, o.y + 5 * c + 30, String(k));
+    }
+    g += T("sm", o.x - 34, o.y - 16, "P ↓  ·  I →");
+    s += G(o.t, g, { k: "fade" });
+    (o.marks || []).forEach(function (m) {
+      var x = o.x + (m[1] - 1) * c + c / 2, y = o.y + (5 - m[0]) * c + c / 2;
+      s += G(m[2], '<circle class="ring" cx="' + x + '" cy="' + y + '" r="' + (c * 0.44) + '"/>', { k: "pop", out: m[3] });
+    });
+    return s;
+  }
+  /* analogy band at the bottom of a scene */
+  function an(text, t) {
+    var ls = wrap(text, 1210, 24);
+    var y0 = ls.length > 1 ? 818 : 834;
+    return G(t, R(80, 780, 1440, 92, "bx-an", 14) + T("txb acc", 108, 834, "Analogie") + ls.slice(0, 2).map(function (l, i) { return T("tx", 250, y0 + i * 32, l, "font-size:24px"); }).join(""), { k: "fade" });
+  }
+  /* small pill used on title scenes */
+  function pill(x, y, s, t) {
+    var w = Math.round(s.length * 21 * 0.6 + 48);
+    return G(t, R(x, y, w, 50, "bx", 25) + T("mono", x + 24, y + 33, s));
+  }
+  /* quiz: question cards, each answer pops up a few seconds later */
+  function quiz(qs) {
+    var s = "", cols = 3, w = 460, gp = 30, h = 280;
+    qs.forEach(function (q, i) {
+      var x = 80 + (i % cols) * (w + gp), y = 190 + Math.floor(i / cols) * (h + 20), t = 400 + i * 4800;
+      s += G(t, R(x, y, w, h, "bx", 12) + T("eb", x + 26, y + 44, "Question " + (i + 1)) + ML("tx", x + 26, y + 88, q[0], w - 52, 32));
+      var al = wrap(q[1], w - 72, 22), bh = 24 + al.length * 28, by = y + h - 18 - bh;
+      s += G(t + 3800, R(x + 16, by, w - 32, bh, "bx-grn", 8) + al.map(function (l, j) { return T("ans", x + 34, by + 32 + j * 28, l); }).join(""), { k: "pop" });
+    });
+    return s;
+  }
+
+  /* ================= Validation et vérification · scene data ================= */
+  var UI = {
+    fr: { play: "Lecture", pause: "Pause", replay: "Revoir", narr: "Voix off", chapters: "Chapitres", scene: "Scène", key: "À retenir",
+          over: "Lancer l'explication · 6 min", lede: "Le cours de V&V en 17 scènes animées : tests grâce aux spécifications, JUnit, couverture, tests d'intégration et Mockito, puis un quiz.",
+          note: "Espace : lecture / pause · ← → : scène précédente / suivante. La voix off utilise la synthèse vocale de votre navigateur.", noVoice: "La synthèse vocale n'est pas disponible dans ce navigateur." },
+    en: { play: "Play", pause: "Pause", replay: "Replay", narr: "Narration", chapters: "Chapters", scene: "Scene", key: "Key point",
+          over: "Play the explainer · 6 min", lede: "The V&V course in 17 animated scenes: specification-based testing, JUnit, coverage, integration testing and Mockito, then a quiz.",
+          note: "Space: play / pause · ← →: previous / next scene. Narration uses your browser's speech synthesis.", noVoice: "Speech synthesis is not available in this browser." }
+  };
+
+  /* number line for wilaya numbers 1..48 */
+  function wilaya() {
+    var X = function (v) { return 160 + (v + 2) * 24.5; }, y = 330, s = "";
+    s += G(200, P("M" + X(-2) + " " + y + "H" + (X(52) + 10), "ln", "arr"), { k: "fade" });
+    s += G(600, R(X(1), y - 34, X(48) - X(1), 68, "bx-grn", 6) + T("sm grn mid", (X(1) + X(48)) / 2, y - 46, "classe valide : 1 à 48"), { k: "fade" });
+    s += G(1300, T("sm red mid", X(-1), y - 46, "< 1") + T("sm red mid", X(51), y - 46, "> 48"), { k: "fade" });
+    [[0, "bx-red"], [25, "bx-grn"], [60, "bx-red"]].forEach(function (a, i) {
+      var v = Math.min(a[0], 52);
+      s += G(2400 + i * 500, '<circle class="' + a[1] + '" cx="' + X(v) + '" cy="' + y + '" r="24"/>' + T("mono mid", X(v), y + 7, String(a[0])), { k: "pop", out: 7400 });
+    });
+    [0, 1, 2, 47, 48, 49].forEach(function (v, i) {
+      var ok = v >= 1 && v <= 48;
+      s += G(7600 + i * 330, '<path class="' + (ok ? "bx-grn" : "bx-amb") + '" d="M' + X(v) + " " + (y + 14) + 'l-14 26h28z"/>' + T("mono mid", X(v), y + 70, String(v)), { k: "pop" });
+    });
+    return s;
+  }
+
+  var CHAPS = [
+    [1, "Introduction : tester en boîte noire", "Introduction: black-box testing"],
+    [3, "Tests grâce aux spécifications", "Specification-based testing"],
+    [9, "JUnit, exceptions et couverture (TP)", "JUnit, exceptions and coverage (labs)"],
+    [12, "Tests d'intégration, stubs et mocks", "Integration testing, stubs and mocks"],
+    [17, "Quiz", "Quiz"]
+  ];
+
+  var SC = [
+    /* 1 */ { id: "overview", dur: 9000, hero: true,
+      body: TB("eb", 80, 190, "Master 2 Génie logiciel · Université de Tlemcen · 2026–2027", 0) +
+        TB("hero", 76, 322, "Validation", 300) + TB("hero", 76, 424, "et vérification", 600) +
+        TB("sub", 80, 500, "Tester grâce aux spécifications, puis intégrer", 1100) +
+        pill(80, 570, "Cours · Y. Seladji · TP · Khiat", 1700) +
+        pill(80, 635, "Examen · dimanche 10 janvier 2027 · 8 h 30", 2000) +
+        pill(80, 700, "JUnit · EclEmma · Mockito", 2300) +
+        code({ x: 980, y: 230, w: 540, h: 430, t: 2600, title: "LendemainTest.java", dt: 420, lines: ["@Test", "public void finFevrier() {", "  Date d = new Date(28, 2, 2023);", "  assertEquals(", "    new Date(1, 3, 2023),", "    d.lendemain());", "}", ["✓ 1 test, 0 échec", "mono grn"]] }),
+      fr: ["Présentation", "Ce module apprend à concevoir de bons tests. D'abord en partant des spécifications, sans regarder le code. Ensuite en vérifiant que les modules fonctionnent ensemble : ce sont les tests d'intégration. Les TP utilisent JUnit, EclEmma et Mockito. L'examen a lieu le dimanche 10 janvier 2027 à 8 h 30."],
+      en: ["Overview", "This module teaches you to design good tests. First from the specifications, without looking at the code. Then by checking that modules work together: integration testing. The labs use JUnit, EclEmma and Mockito. The exam is on Sunday 10 January 2027 at 8:30."],
+      k: ["Spécifications → jeux de tests · puis intégration avec stubs et mocks.", "Specifications → test sets · then integration with stubs and mocks."] },
+
+    /* 2 */ { id: "why", dur: 16000, eb: "Introduction", h: "Le rôle du testeur",
+      body: lines({ x: 80, y: 220, w: 1400, t: 400, items: [["Le testeur cherche les jeux de valeurs qui révèlent un comportement incorrect.", "txb"], "Tests fonctionnels = tests en boîte noire : on part de la spécification, pas du code."] }) +
+        TB("sm", 80, 380, "Exemple du cours : un générateur de scripts pour tester un serveur web", 2600) +
+        tiles({ x: 80, y: 400, w: 1440, h: 150, cols: 4, t: 2900, gap: 350, tf: 26, items: [["Système", "Linux, Solaris, Windows 7, Vista, Mac OS"], ["Navigateur", "Firefox, Internet Explorer, Netscape"], ["Fichier", "jpeg, avi, mp3, wave"], ["Connexion", "sécurisée, non sécurisée"]] }) +
+        TB("big", 80, 680, "5 × 3 × 4 × 2 = 120", 5600) + TB("tx", 760, 668, "combinaisons : trop pour tout tester.", 6300) +
+        TB("txb acc", 760, 708, "Il faut réduire la combinatoire.", 7200),
+      an: "Goûter chaque plat d'un buffet de 120 plats : impossible. On goûte un échantillon bien choisi.", anT: 9500,
+      fr: ["Le rôle du testeur", "Le testeur cherche les valeurs qui font apparaître un mauvais comportement. En tests fonctionnels, ou boîte noire, on part de la spécification. Problème : avec quatre paramètres de 5, 3, 4 et 2 valeurs, il y a déjà 120 combinaisons. Il faut réduire la combinatoire."],
+      en: ["The tester's role", "The tester looks for input values that reveal wrong behaviour. In functional, or black-box, testing we start from the specification. Problem: with four parameters of 5, 3, 4 and 2 values there are already 120 combinations. We must reduce the combinatorics."],
+      k: ["Boîte noire = à partir des spécifications · 5×3×4×2 = 120 combinaisons → réduire.", "Black box = from the specifications · 5×3×4×2 = 120 combinations → reduce."] },
+
+    /* 3 */ { id: "singles", dur: 17000, eb: "Réduire la combinatoire", h: "All singles : chaque valeur au moins une fois",
+      body: lines({ x: 80, y: 215, w: 1400, t: 300, items: [["Le nombre de tests = la taille du plus grand ensemble de valeurs (ici 5 systèmes).", "txb"]] }) +
+        rows({ x: 80, y: 250, t: 900, cols: [300, 330, 220, 300], head: ["Système", "Navigateur", "Fichier", "Connexion"], rh: 50, rg: 8, dt: 500,
+          rows: [["Windows 7", "Internet Explorer", "jpeg", "sécurisée"], ["Windows Vista", "Netscape", "avi", "non sécurisée"], ["Linux", "Firefox", "mp3", "sécurisée"], ["Solaris", "Netscape", "mp3", "sécurisée"], ["Mac OS", "Firefox", "avi", "non sécurisée"]] }) +
+        panel({ x: 1220, y: 250, w: 300, h: 220, t: "+", tc: "grn", cls: "bx-grn", t0: 5000, items: ["Peu de tests", "Chaque valeur testée"] }) +
+        panel({ x: 1220, y: 490, w: 300, h: 220, t: "−", tc: "red", cls: "bx-red", t0: 6500, items: ["Rate les erreurs dues à une paire précise"] }),
+      an: "Faire goûter chaque épice au moins une fois, sans essayer tous les mélanges.", anT: 9000,
+      fr: ["All singles", "La méthode all singles construit des tests où chaque valeur de chaque paramètre apparaît au moins une fois. On commence par le plus grand ensemble, les 5 systèmes, puis on complète les autres colonnes. Cinq tests suffisent. Avantage : peu de tests. Inconvénient : on rate les erreurs dues à une association particulière de paramètres."],
+      en: ["All singles", "All singles builds tests where every value of every parameter appears at least once. Start with the largest set, the 5 systems, then fill the other columns. Five tests are enough. Pro: few tests. Con: it misses errors caused by a specific combination of parameters."],
+      k: ["All singles : nb de tests = cardinal du plus grand ensemble · rate les erreurs de paires.", "All singles: number of tests = size of the largest set · misses pair errors."] },
+
+    /* 4 */ { id: "pairs", dur: 17000, eb: "Réduire la combinatoire", h: "All pairs : chaque paire au moins une fois",
+      body: chain({ x: 80, y: 200, w: 900, t: 400, dt: 1300, lw: 90, bh: 70, sp: 22, items: [["1", "Trier les paramètres par nombre de valeurs décroissant"], ["2", "Table d'au moins V1 × V2 lignes (5 × 4 = 20)"], ["3", "Colonne 1 : chaque valeur répétée V2 fois"], ["4", "Colonne 2 : alterner ses V2 valeurs"], ["5", "Autres colonnes : alterner les valeurs restantes"]] }) +
+        panel({ x: 1030, y: 200, w: 490, h: 250, t: "Avantages", tc: "grn", cls: "bx-grn", t0: 7200, items: ["Très efficace", "Simple à mettre en place", "Large couverture"] }) +
+        panel({ x: 1030, y: 470, w: 490, h: 200, t: "Inconvénient", tc: "red", cls: "bx-red", t0: 8600, items: ["Ne marche plus si les paramètres ont beaucoup de valeurs"] }),
+      an: "Un tournoi où chaque équipe rencontre chaque autre au moins une fois.", anT: 10500,
+      fr: ["All pairs", "All pairs garantit que chaque paire de valeurs, par exemple système et navigateur, est couverte par au moins un test. On trie les paramètres par nombre de valeurs, on prend une table d'au moins V1 fois V2 lignes, puis on alterne les valeurs colonne par colonne. C'est efficace et simple, mais cela ne marche plus quand un paramètre a énormément de valeurs."],
+      en: ["All pairs", "All pairs makes sure every pair of values, such as system and browser, is covered by at least one test. Sort parameters by number of values, take a table of at least V1 times V2 rows, then alternate values column by column. Efficient and simple, but it breaks down when a parameter has very many values."],
+      k: ["All pairs : toutes les paires couvertes · table ≥ V1 × V2 lignes.", "All pairs: every pair covered · table ≥ V1 × V2 rows."] },
+
+    /* 5 */ { id: "classes", dur: 17000, eb: "Classes d'équivalence", h: "Des valeurs qui se comportent pareil",
+      body: lines({ x: 80, y: 215, w: 1440, t: 200, items: [["Fonction : numéro de wilaya → nombre d'habitants.", "txb"]] }) + wilaya() +
+        TB("txb", 80, 470, "Classes d'équivalence : un représentant par classe → 0, 25, 60", 4300, { out: 7400, k: "fade" }) +
+        TB("txb", 80, 470, "Tests aux limites : juste avant, sur et juste après chaque borne → 0, 1, 2, 47, 48, 49", 7700, { k: "fade" }) +
+        lines({ x: 80, y: 560, w: 1440, t: 9500, items: ["Une classe = des valeurs pour lesquelles le logiciel se comporte de la même façon.", ["Les spécifications définissent les classes valides et invalides.", "txb acc"]] }),
+      an: "Un videur qui laisse entrer de 18 à 30 ans : tester 25 ans suffit pour la classe « dedans ».", anT: 11500,
+      fr: ["Classes d'équivalence", "Une classe d'équivalence regroupe des valeurs pour lesquelles le logiciel se comporte de la même façon. Pour un numéro de wilaya, la classe valide va de 1 à 48, et il y a deux classes invalides : moins de 1 et plus de 48. On prend un représentant par classe. Puis on teste aux limites : 0, 1, 2, 47, 48 et 49."],
+      en: ["Equivalence classes", "An equivalence class groups values the software treats the same way. For a wilaya number, the valid class is 1 to 48, with two invalid classes: below 1 and above 48. Take one representative per class. Then test the boundaries: 0, 1, 2, 47, 48 and 49."],
+      k: ["1 représentant par classe (valide + invalides) · limites : avant, sur, après chaque borne.", "One representative per class (valid + invalid) · boundaries: before, on, after each bound."] },
+
+    /* 6 */ { id: "rules", dur: 16000, eb: "Classes d'équivalence", h: "Quatre règles pour construire les classes",
+      body: rows({ x: 80, y: 200, t: 300, cols: [330, 520, 590], head: ["Si la spécification donne…", "Classe(s) valide(s)", "Classe(s) invalide(s)"], rh: 92, rg: 12, dt: 1500,
+          rows: [["un intervalle", "une valeur dans l'intervalle (1 ≤ wilaya ≤ 48)", "deux : une à chaque bout (< 1, > 48)"], ["N valeurs", "exactement N valeurs (tableau de N cases)", "deux : moins de N, plus de N"], ["un ensemble", "les valeurs de l'ensemble (une classe par valeur si traitées différemment)", "une : hors de l'ensemble"], ["une contrainte", "la contrainte est vérifiée (1er caractère = lettre)", "une : la contrainte n'est pas vérifiée"]] }),
+      an: "Ranger le linge : chaque tas a sa règle, et on pense aussi au tas « à part ».", anT: 9000,
+      fr: ["Construire les classes", "Le cours donne quatre règles. Un intervalle donne une classe valide et deux invalides, une à chaque bout. N valeurs donnent une classe valide, exactement N, et deux invalides, moins et plus. Un ensemble donne ses valeurs et une classe invalide hors de l'ensemble. Une contrainte donne une classe où elle est vérifiée et une où elle ne l'est pas."],
+      en: ["Building the classes", "The course gives four rules. A range gives one valid class and two invalid ones, one at each end. N values give one valid class, exactly N, and two invalid ones, fewer and more. A set gives its values plus one invalid class outside it. A constraint gives one class where it holds and one where it does not."],
+      k: ["Intervalle : 1 V + 2 I · N valeurs : 1 V + 2 I · ensemble : V + 1 I · contrainte : 1 V + 1 I.", "Range: 1 V + 2 I · N values: 1 V + 2 I · set: V + 1 I · constraint: 1 V + 1 I."] },
+
+    /* 7 */ { id: "lendemain", dur: 18000, eb: "Exemple du cours et TP 3", h: "Tester la fonction Lendemain(jour, mois, année)",
+      body: card({ x: 80, y: 195, w: 690, h: 330, t: 300, title: "Spécification", lw: 40, pairs: [["•", "1582 < année < 3000"], ["•", "prendre en compte les années bissextiles"], ["•", "février d'une année bissextile = 29 jours"]] }) +
+        rows({ x: 820, y: 195, t: 2200, cols: [200, 500], head: ["Paramètre", "Classes valides affinées"], rh: 58, rg: 10, dt: 700,
+          rows: [["jour", "1–27, 28, 29, 30, 31"], ["mois", "30 jours, 31 jours, février, décembre"], ["année", "bissextile / non bissextile"]] }) +
+        TB("sm", 820, 500, "Invalides : jour < 1 ou > 31, mois < 1 ou > 12, année ≤ 1582 ou ≥ 3000", 5000) +
+        lines({ x: 80, y: 590, w: 1440, t: 7000, items: [["Affiner : fin de mois et fin d'année changent la sortie (31/12 → 1/1 de l'année suivante).", "tx"], ["Piège : des valeurs valides une par une peuvent former une date invalide : 31/04, 29/02/2007.", "txb red"]] }),
+      an: "Un calendrier : le 28 février n'a pas le même lendemain selon l'année.", anT: 11500,
+      fr: ["L'exemple Lendemain", "Lendemain prend jour, mois et année. On part des contraintes élémentaires : l'année entre 1582 et 3000, le jour, le mois. On affine ensuite : fin de mois de 30 ou 31 jours, février, décembre, années bissextiles, car la sortie change. Attention : des valeurs valides séparément peuvent donner une date invalide, comme le 31 avril. On combine ensuite les classes avec all singles ou all pairs."],
+      en: ["The Lendemain example", "Lendemain takes day, month and year. Start from the elementary constraints: year between 1582 and 3000, day, month. Then refine: end of 30- or 31-day months, February, December, leap years, because the output changes. Careful: values valid on their own can form an invalid date, like 31 April. Then combine classes with all singles or all pairs."],
+      k: ["Contraintes élémentaires → affiner selon la sortie (fin de mois/année, bissextile) → combiner.", "Elementary constraints → refine by output (month/year end, leap) → combine."] },
+
+    /* 8 */ { id: "bounds", dur: 18000, eb: "Tester aux limites", h: "Contraintes liées : le ET et le OU",
+      body: code({ x: 80, y: 195, w: 640, h: 170, t: 300, title: "Domaine valide du composant (X, Y)", lines: ["(Y ≤ 0) ET (X − Y ≥ 0) ET (3X + Y − 15 ≤ 0)"] }) +
+        panel({ x: 80, y: 390, w: 640, h: 360, t: "Conjonction (ET) de M prédicats", tc: "acc", cls: "bx-acc", t0: 1800, items: ["1 cas : tous VRAI → entrée valide", "M cas : un seul FAUX à la fois → entrée invalide", ["Disjonction (OU) : 1 cas tout FAUX + M cas un seul VRAI", "sm"]] }) +
+        rows({ x: 780, y: 195, t: 4200, cols: [380, 360], head: ["Cas", "X, Y"], rh: 70, rg: 12, dt: 1200,
+          rows: [{ c: ["Les trois VRAI", "X = 0, Y = −1"], k: "bx-grn" }, ["(Y ≤ 0) FAUX", "X = 2, Y = 1"], ["(X − Y ≥ 0) FAUX", "X = −2, Y = 1"], ["(3X + Y − 15 ≤ 0) FAUX", "X = 6, Y = −1"]] }),
+      an: "Un coffre à trois serrures : on l'ouvre une fois avec les trois clés, puis on retire une clé à la fois.", anT: 11500,
+      fr: ["Contraintes liées", "Quand les paramètres sont liés, on regarde la forme de la condition. Pour un ET de M prédicats : un cas où tous sont vrais, puis M cas où un seul est faux. Pour un OU : un cas où tous sont faux, puis M cas où un seul est vrai. Exemple du cours : X égal 0 et Y égal moins 1 rend les trois vrais ; trois autres cas cassent un prédicat chacun."],
+      en: ["Linked constraints", "When parameters are linked, look at the shape of the condition. For an AND of M predicates: one case with all true, then M cases with exactly one false. For an OR: one case with all false, then M cases with exactly one true. Course example: X equals 0 and Y equals minus 1 makes all three true; three more cases each break one predicate."],
+      k: ["ET : 1 tout VRAI + M avec un seul FAUX · OU : 1 tout FAUX + M avec un seul VRAI.", "AND: 1 all TRUE + M with one FALSE · OR: 1 all FALSE + M with one TRUE."] },
+
+    /* 9 */ { id: "junit", dur: 17000, eb: "TP 1 · Introduction à JUnit", h: "Écrire un test unitaire avec JUnit",
+      body: code({ x: 80, y: 195, w: 760, h: 430, t: 300, title: "SommeArgentTest.java", dt: 380, lines: ["@Test", "public void testAdd() {", "  SommeArgent m1 = new SommeArgent(12, \"DINARS\");", "  SommeArgent m2 = new SommeArgent(14, \"DINARS\");", "  SommeArgent attendu = new SommeArgent(26, \"DINARS\");", "  assertTrue(attendu.equals(m1.add(m2)));", "}", ["// equals() doit être écrite d'abord", "mono amb"]] }) +
+        rows({ x: 890, y: 195, t: 3800, cols: [330, 300], head: ["Assertion", "Vérifie que…"], rh: 52, rg: 8, dt: 450,
+          rows: [["assertEquals(a, b)", "a égale b"], ["assertTrue / False", "expression vraie / fausse"], ["assertSame(a, b)", "même objet"], ["assertNull(a)", "a est null"], ["fail(msg)", "le test doit échouer"]] }) +
+        chips({ x: 80, y: 660, w: 1440, t: 7600, items: [":Bonnes règles :", "écrire les tests avec le code", "les lancer après chaque changement", "un test par bug signalé", "une méthode par test"] }),
+      an: "Une liste de contrôle avant décollage : chaque case doit être cochée, sinon on ne part pas.", anT: 10500,
+      fr: ["JUnit", "JUnit est le framework de tests de Java. Une méthode annotée @Test appelle le code puis vérifie le résultat avec des assertions : assertEquals, assertTrue, assertSame, assertNull, ou fail. Au TP 1, on additionne deux sommes en dinars et on vérifie le résultat, ce qui oblige à écrire equals. Bonnes règles : écrire les tests avec le code, les lancer souvent, un test par bug, et une méthode par test."],
+      en: ["JUnit", "JUnit is Java's testing framework. A method annotated @Test calls the code and checks the result with assertions: assertEquals, assertTrue, assertSame, assertNull, or fail. In lab 1 you add two sums in dinars and check the result, which forces you to write equals. Good rules: write tests with the code, run them often, one test per bug, one method per test."],
+      k: ["@Test + assertions · tests reproductibles → pas de régression.", "@Test + assertions · repeatable tests → no regression."] },
+
+    /* 10 */ { id: "exceptions", dur: 17000, eb: "TP 2 · Tests des exceptions", h: "Vérifier qu'une exception est bien levée",
+      body: code({ x: 80, y: 195, w: 470, h: 330, t: 300, title: "1 · try / fail / catch", lh: 32, dt: 250, lines: ["try {", "  calc.racineCarree(-10);", "  fail(\"exception attendue\");", "} catch (", "  IllegalArgumentException e) {", "  assert(e.getMessage()", "    .contains(\"negative\"));", "}"] }) +
+        code({ x: 565, y: 195, w: 470, h: 330, t: 2800, title: "2 · attribut expected", lh: 32, dt: 250, lines: ["@Test(expected =", "  IllegalArgumentException.class)", "public void diviserParZero() {", "  calc.diviser(100, 0);", "}"] }) +
+        code({ x: 1050, y: 195, w: 470, h: 330, t: 5200, title: "3 · @Rule ExpectedException", lh: 32, dt: 250, lines: ["@Rule public ExpectedException", "  thrown =", "    ExpectedException.none();", "…", "thrown.expect(", "  IllegalArgumentException.class);", "thrown.expectMessage(…);"] }) +
+        lines({ x: 80, y: 590, w: 1440, t: 8000, items: [["Le test passe si l'exception attendue est levée ; sinon il échoue.", "txb"], "Exemple ShoppingCart : retirer un produit absent doit lever ProductNotFoundException."] }),
+      an: "Tester une alarme : on ouvre la porte exprès et on vérifie qu'elle sonne.", anT: 10500,
+      fr: ["Tester les exceptions", "Le TP 2 montre trois façons de tester une exception. Un bloc try avec fail : si on arrive à fail, l'exception manquait. L'attribut expected de @Test. Et la règle ExpectedException, qui vérifie aussi le message. Dans ShoppingCart, retirer un produit absent doit lever ProductNotFoundException."],
+      en: ["Testing exceptions", "Lab 2 shows three ways to test an exception. A try block with fail: reaching fail means the exception was missing. The expected attribute of @Test. And the ExpectedException rule, which also checks the message. In ShoppingCart, removing an absent product must throw ProductNotFoundException."],
+      k: ["try + fail · @Test(expected=…) · @Rule ExpectedException (vérifie aussi le message).", "try + fail · @Test(expected=…) · @Rule ExpectedException (also checks the message)."] },
+
+    /* 11 */ { id: "coverage", dur: 17000, eb: "TP 4 · Couverture de code", h: "Mesurer ce que les tests exécutent",
+      body: G(300, '<circle class="bx" cx="230" cy="240" r="34"/>' + T("mono mid", 230, 248, "1") +
+          '<circle class="bx" cx="130" cy="380" r="34"/>' + T("mono mid", 130, 388, "2") + '<circle class="bx" cx="330" cy="380" r="34"/>' + T("mono mid", 330, 388, "3") +
+          '<circle class="bx" cx="230" cy="520" r="34"/>' + T("mono mid", 230, 528, "4") +
+          P("M210 268L150 350", "ln", "arr") + P("M250 268L310 350", "ln", "arr") + P("M150 410L210 494", "ln", "arr") + P("M310 410L250 494", "ln", "arr") +
+          T("sm mid", 230, 600, "graphe de flot de contrôle"), { k: "fade" }) +
+        rows({ x: 470, y: 200, t: 1500, cols: [330, 720], head: ["Critère", "Objectif"], rh: 64, rg: 12, dt: 1100,
+          rows: [["Instructions", "chaque instruction exécutée au moins une fois"], ["Branches", "chaque branche (vrai et faux) prise au moins une fois"], ["Chemins (2-chemins)", "les enchaînements de branches couverts"], ["Chemins infaisables", "aucune donnée ne peut les parcourir"]] }) +
+        bars({ x: 470, y: 560, w: 1050, t: 6400, items: [["Objectif du TP avec EclEmma", 95, "90 à 100 %"]] }),
+      an: "Un surligneur sur le code : ce qui reste blanc n'a jamais été essayé.", anT: 10000,
+      fr: ["La couverture de code", "Au TP 4, on dessine le graphe de flot de contrôle du programme. On cherche le plus petit ensemble de tests qui couvre toutes les instructions, puis toutes les branches, puis tous les 2-chemins. Certains chemins sont infaisables. Avec le plugin EclEmma d'Eclipse, on mesure le taux et on améliore les tests jusqu'à 90 à 100 %."],
+      en: ["Code coverage", "In lab 4 you draw the program's control-flow graph. You look for the smallest test set that covers all statements, then all branches, then all 2-paths. Some paths are infeasible. With Eclipse's EclEmma plugin you measure the rate and improve the tests up to 90 to 100%."],
+      k: ["Graphe de flot · instructions ⊂ branches ⊂ chemins · EclEmma : viser 90–100 %.", "Control-flow graph · statements ⊂ branches ⊂ paths · EclEmma: aim for 90–100%."] },
+
+    /* 12 */ { id: "integration", dur: 17000, eb: "Tests d'intégration", h: "Des modules justes peuvent mal s'assembler",
+      body: lines({ x: 80, y: 215, w: 760, t: 300, items: [["But : tester l'interaction de modules déjà testés unitairement.", "txb"], "Logiciel/logiciel (interfaces entre composants) et logiciel/matériel.", "Quand ? Dès qu'un sous-système est entièrement testé unitairement.", ["Étapes : identifier les dépendances, les modéliser, choisir un ordre d'intégration.", "txb acc"]] }) +
+        G(4500, '<circle class="bx-sup" cx="1180" cy="230" r="32"/>' + T("tdb mid", 1180, 238, "A") + '<circle class="bx-sup" cx="1080" cy="330" r="32"/>' + T("tdb mid", 1080, 338, "B") +
+          '<circle class="bx-sup" cx="1300" cy="330" r="32"/>' + T("tdb mid", 1300, 338, "E") + '<circle class="bx-sup" cx="1030" cy="450" r="32"/>' + T("tdb mid", 1030, 458, "C") +
+          '<circle class="bx-sup" cx="1150" cy="450" r="32"/>' + T("tdb mid", 1150, 458, "D") + '<circle class="bx-acc" cx="1090" cy="570" r="32"/>' + T("tdb mid", 1090, 578, "F") +
+          P("M1160 255L1100 305", "ln", "arr") + P("M1200 255L1280 305", "ln", "arr") + P("M1070 360L1040 418", "ln", "arr") + P("M1095 360L1140 418", "ln", "arr") +
+          P("M1040 482L1075 540", "ln", "arr") + P("M1140 482L1105 540", "ln", "arr") + P("M1290 362L1120 556", "ln", "arr"), { k: "fade" }) +
+        TB("txb mid", 1160, 660, "Ordre : F, (C, D), E, B, A", 6800) + TB("sm mid", 1160, 700, "on commence par ce qui ne dépend de rien", 7400),
+      an: "Deux pièces de puzzle parfaites séparément peuvent ne pas s'emboîter.", anT: 10000,
+      fr: ["Pourquoi intégrer", "Des modules corrects un par un peuvent mal fonctionner ensemble. Les tests d'intégration vérifient leurs interactions, entre logiciels ou avec le matériel, dès qu'un sous-système est testé unitairement. On identifie les dépendances, on les modélise, et on choisit un ordre. Dans un graphe sans cycle, on part des feuilles : F, puis C et D, puis E, B et A."],
+      en: ["Why integrate", "Modules that are correct one by one can fail together. Integration tests check their interactions, software to software or with hardware, once a subsystem is unit-tested. Identify dependencies, model them, and choose an order. In a graph without cycles, start from the leaves: F, then C and D, then E, B and A."],
+      k: ["Intégration = interfaces · ordre tiré du graphe de dépendances (feuilles d'abord).", "Integration = interfaces · order from the dependency graph (leaves first)."] },
+
+    /* 13 */ { id: "stubs", dur: 17000, eb: "Graphe cyclique", h: "Casser les cycles avec un stub",
+      body: G(300, R(140, 260, 240, 90, "bx-sup", 10) + T("tile-t mid", 260, 316, "Account") + R(540, 260, 240, 90, "bx-sup", 10) + T("tile-t mid", 660, 316, "Person") +
+          P("M380 290H536", "ln", "arr") + P("M540 325H384", "ln", "arr") + T("sm red mid", 460, 390, "cycle !"), { k: "fade" }) +
+        G(2400, R(540, 430, 240, 90, "bx-amb", 10) + T("tile-t mid", 660, 486, "Stub Person") + P("M380 330L536 460", "ln", "arr"), { k: "pop" }) +
+        chain({ x: 880, y: 220, w: 640, t: 3600, dt: 1300, lw: 70, items: [["1", "Tester Account avec le stub de Person"], ["2", "Tester Person avec Account"], ["3", "Tester Account avec la vraie Person"]] }) +
+        lines({ x: 80, y: 600, w: 1440, t: 7600, items: [["Un stub a l'interface de la classe simulée et un comportement contrôlé.", "txb"], "Stub réaliste : simule tous les comportements · stub spécifique : un seul client. Règle : écrire le minimum de stubs."] }),
+      an: "Un mannequin de crash-test : même forme qu'un passager, réactions contrôlées.", anT: 10500,
+      fr: ["Les stubs", "Si Account dépend de Person et Person d'Account, il y a un cycle. On le casse avec un stub : une fausse classe qui a la même interface et un comportement contrôlé. On teste Account avec le stub de Person, puis Person avec Account, puis Account avec la vraie Person. Un stub réaliste simule tout, un stub spécifique un seul client. On cherche à en écrire le moins possible."],
+      en: ["Stubs", "If Account depends on Person and Person on Account, there is a cycle. Break it with a stub: a fake class with the same interface and controlled behaviour. Test Account with the Person stub, then Person with Account, then Account with the real Person. A realistic stub simulates everything, a specific one serves a single client. Write as few as possible."],
+      k: ["Cycle → stub (même interface, comportement contrôlé) · minimiser le nombre de stubs.", "Cycle → stub (same interface, controlled behaviour) · minimise the number of stubs."] },
+
+    /* 14 */ { id: "strategies", dur: 18000, eb: "Stratégies d'intégration", h: "Big-bang, descendante, ascendante, sandwich",
+      body: rows({ x: 80, y: 195, t: 300, cols: [260, 560, 620], head: ["Stratégie", "Principe et avantage", "Inconvénient"], rh: 96, rg: 12, dt: 1600,
+          rows: [["Big-bang", "tout intégrer en une seule étape", "causes des erreurs difficiles à trouver ; attendre que tout soit testé"], ["Descendante (top-down)", "du haut vers le bas avec des stubs ; défauts d'architecture vus tôt", "beaucoup de stubs, donc risque d'erreurs"], ["Ascendante (bottom-up)", "du bas vers le haut ; pas de stub, démarche naturelle", "dépend de la disponibilité des composants"], ["Sandwich", "couche cible : descendante au-dessus, ascendante en dessous", "la couche cible n'est pas entièrement testée"]] }),
+      an: "Monter un meuble : tout visser d'un coup, partir du plateau ou partir des pieds.", anT: 10500,
+      fr: ["Les stratégies", "Big-bang intègre tout d'un coup : simple, mais on ne sait plus d'où vient l'erreur. La descendante part du haut avec des stubs : on voit tôt les défauts d'architecture, mais il faut beaucoup de stubs. L'ascendante part du bas sans stub, mais attend que les composants soient prêts. Le sandwich choisit une couche cible : descendante au-dessus, ascendante en dessous."],
+      en: ["Strategies", "Big-bang integrates everything at once: simple, but you no longer know where the error comes from. Top-down starts at the top with stubs: architecture flaws show early, but many stubs are needed. Bottom-up starts at the bottom with no stubs, but waits for components to be ready. Sandwich picks a target layer: top-down above, bottom-up below."],
+      k: ["Big-bang · top-down (stubs) · bottom-up (pas de stub) · sandwich (couche cible).", "Big-bang · top-down (stubs) · bottom-up (no stubs) · sandwich (target layer)."] },
+
+    /* 15 */ { id: "mock", dur: 16000, eb: "Mock et stub", h: "Le mock : un stub qui vérifie les échanges",
+      body: panel({ x: 80, y: 195, w: 690, h: 300, t: "Un mock simule un objet réel", tc: "acc", cls: "bx-acc", t0: 300, items: ["une base de données, un web service…", "tester une classe en isolation (stubbing)", "tester les interactions (comparées aux diagrammes de séquence UML)"] }) +
+        chain({ x: 830, y: 200, w: 690, t: 3000, dt: 1100, lw: 70, items: [["1", "Créer le mock"], ["2", "Définir son comportement"], ["3", "Écrire et lancer les tests"], ["4", "Vérifier les interactions attendues"]] }) +
+        chips({ x: 80, y: 560, w: 1440, t: 7600, items: [":Frameworks :", "Java : Mockito, EasyMock", "C# : Moq, NSubstitute", "C++ : FakeIt", "Python : unittest.mock"] }),
+      an: "Un acteur qui joue la banque pendant la répétition, et note chaque réplique qu'on lui adresse.", anT: 9500,
+      fr: ["Mock et stub", "Un mock est un type de stub. Il simule un objet réel, comme une base de données ou un web service. Il sert à tester une classe en isolation, et à tester les interactions : les messages échangés doivent correspondre aux diagrammes de séquence. On crée le mock, on définit son comportement, on lance les tests, puis on vérifie que les appels attendus ont eu lieu."],
+      en: ["Mock and stub", "A mock is a kind of stub. It simulates a real object, such as a database or a web service. It is used to test a class in isolation, and to test interactions: exchanged messages must match the sequence diagrams. Create the mock, define its behaviour, run the tests, then verify the expected calls happened."],
+      k: ["Mock = stub + vérification des appels · créer → comportement → tester → verify.", "Mock = stub + call verification · create → behaviour → test → verify."] },
+
+    /* 16 */ { id: "mockito", dur: 18000, eb: "Mockito pour Java · TP Mock", h: "when, thenReturn, verify",
+      body: code({ x: 80, y: 195, w: 820, h: 470, t: 300, title: "ProgrammeVoitureTest.java", dt: 420, lines: ["IPersistanceModeleVoiture repo =", "    mock(IPersistanceModeleVoiture.class);", "when(repo.rechercherParId(7))", "    .thenReturn(new ModeleVoiture(\"Clio\"));", "", "ProgrammeVoiture p = new ProgrammeVoiture(repo);", "assertEquals(\"Clio\", p.rechercherVoitureParId(7).getNom());", "verify(repo).rechercherParId(7);", ["InOrder o = inOrder(b1, b2);  // ordre des appels", "mono sup"]] }) +
+        panel({ x: 940, y: 195, w: 580, h: 290, t: "Comportements", tc: "acc", cls: "bx", t0: 4600, items: ["thenReturn(valeur)", "thenThrow(exception)", "thenCallRealMethod()", "@Spy : un vrai objet partiel"] }) +
+        panel({ x: 940, y: 505, w: 580, h: 250, t: "Limites", tc: "red", cls: "bx-red", t0: 7200, items: ["pas de classe ou méthode final", "pas de méthode static ou private", "pas equals() ni hashCode()"] }),
+      an: "Un simulateur de vol : on décide de la météo, puis on vérifie ce que le pilote a fait.", anT: 11000,
+      fr: ["Mockito", "Avec Mockito, mock crée un faux objet, when et thenReturn fixent sa réponse, thenThrow lui fait lever une exception. Après le test, verify vérifie qu'une méthode a bien été appelée, et inOrder vérifie l'ordre. Au TP, on remplace l'interface de persistance pour tester ProgrammeVoiture sans base de données. Limites : pas de final, de static, de private, ni d'equals et hashCode."],
+      en: ["Mockito", "With Mockito, mock creates a fake object, when and thenReturn set its answer, thenThrow makes it throw. After the test, verify checks a method was called, and inOrder checks the order. In the lab you replace the persistence interface to test ProgrammeVoiture without a database. Limits: no final, static or private, nor equals and hashCode."],
+      k: ["mock() · when().thenReturn() · verify() · inOrder() · limites : final, static, private.", "mock() · when().thenReturn() · verify() · inOrder() · limits: final, static, private."] },
+
+    /* 17 */ { id: "quiz", dur: 31000, eb: "Testez-vous", h: "Six questions du cours", quiz: [
+        ["Paramètres de 5, 3, 4 et 2 valeurs : combien de tests en all singles ?", "5 : la taille du plus grand ensemble."],
+        ["Wilaya entre 1 et 48 : quelles valeurs aux limites ?", "0, 1, 2, 47, 48 et 49."],
+        ["Condition ET de 3 prédicats : combien de cas ?", "4 : un tout VRAI + 3 avec un seul FAUX."],
+        ["Quelle stratégie d'intégration n'a besoin d'aucun stub ?", "L'ascendante (bottom-up)."],
+        ["Vérifier qu'une méthode du mock a été appelée ?", "verify(mock).methode(arg)."],
+        ["Trois façons de tester une exception en JUnit ?", "try + fail, @Test(expected), @Rule ExpectedException."]],
+      fr: ["Testez-vous", "Pour finir, testez-vous avec six questions tirées du cours et des TP. Trouvez la réponse avant qu'elle n'apparaisse."],
+      en: ["Test yourself", "To finish, test yourself with six questions from the course and labs. Find the answer before it appears."],
+      k: ["Six bonnes réponses : vous êtes prêt pour le dimanche 10 janvier.", "Six right answers: you are ready for Sunday 10 January."] }
+  ];
+
+  /* ---------------- build the scenes from SC ---------------- */
+  var stage = document.getElementById("stage");
+  var playover = document.getElementById("playover");
+  SC.forEach(function (s) {
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "scene");
+    svg.setAttribute("viewBox", "0 0 1600 900");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", s.fr[0]);
+    svg.setAttribute("data-dur", String(s.dur));
+    var head = s.hero ? "" : TB("eb", 80, 82, s.eb, 0) + TB("h", 80, 146, s.h, 150);
+    svg.innerHTML = head + (s.quiz ? quiz(s.quiz) : s.body) + (s.an ? an(s.an, s.anT || Math.round(s.dur * 0.55)) : "");
+    stage.insertBefore(svg, playover);
+  });
+  var DATA = SC.map(function (s) { return { fr: s.fr, en: s.en }; });
+  var KEYS = SC.map(function (s) { return s.k; });
+
+  /* ---------------- timeline engine ---------------- */
+  var scenes = Array.prototype.slice.call(stage.querySelectorAll(".scene"));
+  var durs = scenes.map(function (s) { return +s.getAttribute("data-dur"); });
+  var idx = 0, t = 0, playing = false, last = 0, lang = "fr", narr = false, speaking = false, speakId = 0, heldSince = 0, started = false, speed = 1;
+
+  function adds(e) {
+    if (e._adds) return e._adds;
+    var raw = e.getAttribute("data-add") || "";
+    e._adds = raw.split(",").map(function (s) { return s.trim(); }).filter(Boolean).map(function (s) {
+      var rm = s.charAt(0) === "-"; var parts = (rm ? s.slice(1) : s).split("@");
+      return { c: parts[0], ms: +parts[1], add: !rm };
+    }).sort(function (a, b) { return a.ms - b.ms; });
+    return e._adds;
+  }
+  function apply(scene, time) {
+    var els = scene._els || (scene._els = Array.prototype.slice.call(scene.querySelectorAll("[data-t],[data-add]")));
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (e.hasAttribute("data-t")) {
+        e.classList.toggle("on", time >= +e.getAttribute("data-t"));
+        if (e.hasAttribute("data-out")) e.classList.toggle("off", time >= +e.getAttribute("data-out"));
+      }
+      var a = adds(e);
+      if (a.length) {
+        var st = {};
+        for (var j = 0; j < a.length; j++) { if (!(a[j].c in st)) st[a[j].c] = false; if (time >= a[j].ms) st[a[j].c] = a[j].add; }
+        for (var c in st) e.classList.toggle(c, st[c]);
+      }
+    }
+  }
+
+  /* ---------------- UI ---------------- */
+  var progress = document.getElementById("progress");
+  var fills = durs.map(function (d, k) {
+    var s = document.createElement("div"); s.className = "s"; s.style.flexGrow = String(d);
+    var i = document.createElement("i"); s.appendChild(i); progress.appendChild(s);
+    s.addEventListener("click", function (ev) {
+      var r = s.getBoundingClientRect(); var f = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+      go(k, f * durs[k]);
+    });
+    return i;
+  });
+  var chapList = document.getElementById("chapList");
+  var CH = (typeof CHAPS !== "undefined" ? CHAPS : [[1, "", ""]]).map(function (c, j, a) {
+    return { from: c[0] - 1, to: (j + 1 < a.length ? a[j + 1][0] - 1 : DATA.length) - 1, fr: c[1], en: c[2] };
+  });
+  function chapOf(k) { for (var j = CH.length - 1; j >= 0; j--) if (k >= CH[j].from) return j; return 0; }
+  var chapHeads = [], chapRanges = [], chapBtns = [];
+  CH.forEach(function (c, j) {
+    var g = document.createElement("div"); g.className = "chgrp";
+    var h = document.createElement("h3"); var rg = document.createElement("p"); rg.className = "rg";
+    var ol = document.createElement("ol");
+    g.appendChild(h); g.appendChild(rg); g.appendChild(ol); chapList.appendChild(g);
+    chapHeads.push(h); chapRanges.push(rg);
+    for (var k = c.from; k <= c.to; k++) (function (k) {
+      var li = document.createElement("li"); var b = document.createElement("button"); b.type = "button";
+      b.addEventListener("click", function () { go(k, 0); setPlaying(true); stage.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+      li.appendChild(b); ol.appendChild(li); chapBtns[k] = b;
+    })(k);
+    if (j > 0 && fills[c.from]) fills[c.from].parentNode.classList.add("chs");
+  });
+
+  function renderText() {
+    var u = UI[lang];
+    var cj = chapOf(idx), fr = lang === "fr";
+    document.getElementById("capChap").textContent = (fr ? "Chapitre " : "Chapter ") + (cj + 1) + " · " + CH[cj][lang] + " · " + u.scene + " " + (idx + 1);
+    CH.forEach(function (c, j) {
+      chapHeads[j].textContent = (fr ? "Chapitre " : "Chapter ") + (j + 1) + " · " + c[lang];
+      chapRanges[j].textContent = c.from === c.to ? u.scene + " " + (c.from + 1) : (fr ? "Scènes " : "Scenes ") + (c.from + 1) + (fr ? " à " : " to ") + (c.to + 1);
+    });
+    document.getElementById("capTitle").textContent = DATA[idx][lang][0];
+    document.getElementById("capText").textContent = DATA[idx][lang][1];
+    var key = KEYS[idx];
+    document.getElementById("capKeyLabel").textContent = u.key;
+    document.getElementById("capKey").textContent = key ? key[lang === "fr" ? 0 : 1] : "";
+    document.getElementById("narrLabel").textContent = u.narr;
+    document.getElementById("chapTitle").textContent = u.chapters;
+    document.getElementById("playoverLabel").textContent = u.over;
+    document.getElementById("pageLede").textContent = u.lede;
+    document.getElementById("note").textContent = u.note;
+    document.documentElement.lang = lang;
+    chapBtns.forEach(function (b, k) {
+      b.innerHTML = "";
+      var n = document.createElement("span"); n.className = "n"; n.textContent = u.scene + " " + (k + 1);
+      var tt = document.createElement("span"); tt.className = "t"; tt.textContent = DATA[k][lang][0];
+      var c = document.createElement("span"); c.className = "c"; c.textContent = KEYS[k][lang === "fr" ? 0 : 1];
+      b.appendChild(n); b.appendChild(tt); b.appendChild(c);
+      b.classList.toggle("cur", k === idx);
+    });
+    fills.forEach(function (f, k) { f.parentNode.title = DATA[k][lang][0]; });
+    updateControls();
+  }
+  function updateControls() {
+    var u = UI[lang];
+    var atEnd = idx === scenes.length - 1 && t >= durs[idx] && !playing;
+    document.getElementById("playLabel").textContent = playing ? u.pause : (atEnd && started ? u.replay : u.play);
+    document.getElementById("playIcon").innerHTML = playing ? '<path d="M4 2h3v12H4zM9 2h3v12H9z"/>' : '<path d="M4 2.5v11l9-5.5z"/>';
+    document.getElementById("counter").textContent = (idx + 1) + " / " + scenes.length;
+    document.getElementById("langFr").setAttribute("aria-pressed", String(lang === "fr"));
+    document.getElementById("langEn").setAttribute("aria-pressed", String(lang === "en"));
+    document.getElementById("narr").setAttribute("aria-pressed", String(narr));
+    playover.hidden = started;
+  }
+  function updateProgress() {
+    fills.forEach(function (f, k) { f.style.width = (k < idx ? 100 : k > idx ? 0 : Math.min(100, t / durs[k] * 100)) + "%"; });
+    progress.setAttribute("aria-valuetext", (idx + 1) + " / " + scenes.length);
+  }
+
+  /* ---------------- narration: the browser's speech synthesis ---------------- */
+  function canSpeak() { try { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined"; } catch (e) { return false; } }
+  function stopSpeech() {
+    speakId++; speaking = false;
+    try { if (canSpeak()) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  function speak() {
+    if (!narr || !canSpeak()) return;
+    stopSpeech();
+    var my = speakId;
+    speaking = true; heldSince = 0;
+    try {
+      var utt = new SpeechSynthesisUtterance(DATA[idx][lang][1]);
+      utt.lang = lang === "fr" ? "fr-FR" : "en-US";
+      var voices = window.speechSynthesis.getVoices() || [];
+      var v = voices.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(lang) === 0; })[0];
+      if (v) utt.voice = v;
+      utt.rate = 1.02 * speed;
+      utt.onend = utt.onerror = function () { if (my === speakId) speaking = false; };
+      window.speechSynthesis.speak(utt);
+    } catch (e) { speaking = false; }
+  }
+
+  /* ---------------- navigation ---------------- */
+  function show(i, time) {
+    scenes.forEach(function (s, k) { s.classList.toggle("active", k === i); });
+    stage.classList.add("instant");
+    apply(scenes[i], time);
+    void stage.offsetWidth;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove("instant"); }); });
+  }
+  function go(i, time) {
+    idx = Math.max(0, Math.min(scenes.length - 1, i));
+    t = time || 0;
+    started = true;
+    show(idx, 0);
+    if (t > 0) apply(scenes[idx], t);
+    stopSpeech();
+    if (playing) speak();
+    renderText(); updateProgress();
+  }
+  function setPlaying(p) {
+    if (p && idx === scenes.length - 1 && t >= durs[idx]) { playing = true; go(0, 0); return; }
+    if (p && !started) { started = true; playing = true; go(0, 0); return; }
+    playing = p; started = true;
+    if (!p) stopSpeech(); else if (narr && t < durs[idx]) speak();
+    last = performance.now();
+    updateControls();
+  }
+  function loop(now) {
+    var dt = Math.min(100, now - last) * speed; last = now;
+    if (playing) {
+      t += dt;
+      if (t >= durs[idx]) {
+        if (narr && speaking) {
+          t = durs[idx];
+          heldSince += dt;
+          if (heldSince > 25000) speaking = false;
+        } else if (idx < scenes.length - 1) {
+          go(idx + 1, 0);
+        } else {
+          t = durs[idx]; playing = false; stopSpeech(); updateControls();
+        }
+      }
+      apply(scenes[idx], t);
+      updateProgress();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------------- wiring ---------------- */
+  document.getElementById("play").addEventListener("click", function () { setPlaying(!playing); });
+  playover.addEventListener("click", function () { started = true; playing = true; go(0, 0); });
+  document.getElementById("prev").addEventListener("click", function () { go(t > 1500 ? idx : idx - 1, 0); });
+  document.getElementById("next").addEventListener("click", function () { if (idx < scenes.length - 1) go(idx + 1, 0); });
+  document.getElementById("langFr").addEventListener("click", function () { lang = "fr"; renderText(); if (playing && narr) speak(); });
+  document.getElementById("langEn").addEventListener("click", function () { lang = "en"; renderText(); if (playing && narr) speak(); });
+  [["sp75", 0.75], ["sp100", 1], ["sp125", 1.25]].forEach(function (s) {
+    document.getElementById(s[0]).addEventListener("click", function () {
+      speed = s[1];
+      ["sp75", "sp100", "sp125"].forEach(function (id) { document.getElementById(id).setAttribute("aria-pressed", String(id === s[0])); });
+      if (playing && narr) speak();
+    });
+  });
+  document.getElementById("narr").addEventListener("click", function () {
+    if (!canSpeak()) { document.getElementById("note").textContent = UI[lang].noVoice; return; }
+    narr = !narr;
+    if (narr && playing) speak(); else stopSpeech();
+    updateControls();
+  });
+  progress.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); if (idx < scenes.length - 1) go(idx + 1, 0); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1, 0); }
+  });
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.key === " " && tag !== "BUTTON") { e.preventDefault(); setPlaying(!playing); }
+    else if (e.key === "ArrowRight" && e.target !== progress) { if (idx < scenes.length - 1) go(idx + 1, 0); }
+    else if (e.key === "ArrowLeft" && e.target !== progress) { go(idx - 1, 0); }
+  });
+  try { if (canSpeak()) window.speechSynthesis.getVoices(); } catch (e) {}
+
+  /* at rest: the title scene is fully drawn, waiting for Play */
+  scenes[0].classList.add("active");
+  stage.classList.add("instant");
+  t = durs[0];
+  apply(scenes[0], t);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove("instant"); }); });
+  renderText(); updateProgress();
+  last = performance.now();
+  requestAnimationFrame(loop);
+  window.explainer = { go: go, count: scenes.length };
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1097 @@
+<title>GL 311 Design Patterns</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout concept: a UML drafting sheet — a 16:9 "stage" on a squared grid where class diagrams build themselves, with transport controls and a bilingual transcript underneath. */
+:root {
+  --paper: #F2F5F9;
+  --grid: #DCE3EC;
+  --ink: #141F38;
+  --muted: #5A6579;
+  --card: #FFFFFF;
+  --accent: #2F57E0;
+  --accent-soft: #DDE5FC;
+  --amber: #C98100;
+  --amber-soft: #FBEDCF;
+  --red: #CC3B3B;
+  --red-soft: #F8DEDE;
+  --green: #17845A;
+  --green-soft: #D8F0E5;
+  --pitch: #E4F0E8;
+  --pitchline: #A3C9B1;
+  --page: #E9EEF4;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0F1729; --grid: #1B2742; --ink: #E5EBF6; --muted: #98A4BA; --card: #16223D;
+    --accent: #7D9CFF; --accent-soft: #223560; --amber: #F2B53F; --amber-soft: #3B2E12;
+    --red: #FF7070; --red-soft: #4A1E24; --green: #4FC992; --green-soft: #143A2B;
+    --pitch: #11281D; --pitchline: #2D5E45; --page: #0A1020; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0F1729; --grid: #1B2742; --ink: #E5EBF6; --muted: #98A4BA; --card: #16223D;
+  --accent: #7D9CFF; --accent-soft: #223560; --amber: #F2B53F; --amber-soft: #3B2E12;
+  --red: #FF7070; --red-soft: #4A1E24; --green: #4FC992; --green-soft: #143A2B;
+  --pitch: #11281D; --pitchline: #2D5E45; --page: #0A1020; color-scheme: dark;
+}
+
+body { background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; }
+header.top { display: grid; gap: 4px; }
+.eyebrow { font-family: var(--f-mono); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(28px, 4.4vw, 44px); line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+.lede { margin: 0; color: var(--muted); max-width: 70ch; }
+
+/* ---------- stage ---------- */
+.stage {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; max-width: 100%; overflow: hidden; border-radius: 14px;
+  border: 1px solid var(--grid);
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 2.5% 4.444%;
+}
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.scene.active { display: block; }
+
+/* SVG typography */
+.h    { font: 700 58px var(--f-display); fill: var(--ink); letter-spacing: -.5px; }
+.hero { font: 800 92px var(--f-display); fill: var(--ink); letter-spacing: -1.5px; }
+.eb   { font: 600 20px var(--f-mono); fill: var(--accent); letter-spacing: 3px; }
+.sub  { font: 500 30px var(--f-body); fill: var(--muted); }
+.tx   { font: 400 25px var(--f-body); fill: var(--ink); }
+.txb  { font: 600 25px var(--f-body); fill: var(--ink); }
+.sm   { font: 400 21px var(--f-body); fill: var(--muted); }
+.it   { font-style: italic; }
+.mono { font: 500 21px var(--f-mono); fill: var(--ink); }
+.mt   { font: 600 24px var(--f-mono); fill: var(--ink); }
+.big  { font: 800 72px var(--f-display); fill: var(--accent); }
+.tile-t { font: 700 32px var(--f-display); fill: var(--ink); }
+.acc  { fill: var(--accent); }
+.amb  { fill: var(--amber); }
+.red  { fill: var(--red); }
+.grn  { fill: var(--green); }
+.mut  { fill: var(--muted); }
+.mid  { text-anchor: middle; }
+.end  { text-anchor: end; }
+
+.bx   { fill: var(--card); stroke: var(--ink); stroke-width: 2.5; }
+.bx-acc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
+.bx-amb { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 2.5; }
+.bx-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 2.5; }
+.bx-grn { fill: var(--green-soft); stroke: var(--green); stroke-width: 2.5; }
+.bx-dash { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 10 8; }
+.sep  { stroke: var(--ink); stroke-width: 2; }
+.ln   { stroke: var(--ink); stroke-width: 2.5; fill: none; }
+.ln-acc { stroke: var(--accent); stroke-width: 3; fill: none; }
+.ln-amb { stroke: var(--amber); stroke-width: 2.5; fill: none; }
+.ln-red { stroke: var(--red); stroke-width: 4; fill: none; stroke-linecap: round; }
+.ln-dash { stroke: var(--ink); stroke-width: 2.5; fill: none; stroke-dasharray: 9 7; }
+.pitch { fill: var(--pitch); stroke: var(--pitchline); stroke-width: 3; }
+.rod { stroke: var(--pitchline); stroke-width: 5; stroke-linecap: round; }
+.mk-hollow { fill: var(--card); stroke: var(--ink); stroke-width: 2.2; }
+.mk-open { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.mk-fill { fill: var(--ink); }
+
+/* Motion: every timed element (.b) rests hidden and eases in when the timeline adds .on */
+.b { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.b.on { opacity: 1; transform: none; }
+.b.pop { transform: scale(.82); transform-box: fill-box; transform-origin: center; }
+.b.pop.on { transform: none; }
+.b.slideL { transform: translateX(-260px); }
+.b.slideL.on { transform: none; }
+.b.fade { transform: none; }
+.b.draw { opacity: 1; transform: none; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s ease; }
+.b.draw.on { stroke-dashoffset: 0; }
+.off, .b.off { opacity: 0 !important; transition: opacity .45s ease !important; }
+.dim { opacity: .22 !important; }
+.hl > rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 4; }
+.hl .tile-t { fill: var(--accent); }
+.flash { stroke: var(--accent) !important; stroke-width: 6 !important; }
+.act > rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 4; }
+.del > rect { fill: var(--red-soft); stroke: var(--red); }
+.del text { fill: var(--red); }
+.ok > rect { fill: var(--green-soft); stroke: var(--green); stroke-width: 3.5; }
+.instant *, .instant { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .b, .b.draw, .off { transition: none !important; } }
+
+/* big play overlay */
+.playover {
+  position: absolute; inset: 0; display: grid; place-items: center; background: transparent; border: 0; cursor: pointer; padding: 0;
+}
+.playover span {
+  display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 14px 18px; border-radius: 999px;
+  background: var(--accent); color: var(--card); font: 600 17px var(--f-body); box-shadow: 0 10px 30px rgba(20, 31, 56, .25);
+  margin-top: 46%;
+}
+.playover:focus-visible span { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- controls ---------- */
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 10px;
+  border: 1px solid var(--grid); background: var(--card); color: var(--ink); font: 500 14.5px var(--f-body); cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--card); min-width: 104px; }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn svg { width: 16px; height: 16px; fill: currentColor; }
+.counter { font: 500 13.5px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.spacer { flex: 1 1 auto; }
+.seg { display: inline-flex; border: 1px solid var(--grid); border-radius: 10px; overflow: hidden; }
+.seg .btn { border: 0; border-radius: 0; min-width: 46px; }
+
+.progress { display: flex; gap: 3px; height: 10px; cursor: pointer; }
+.progress .s { position: relative; flex: 1 1 0; background: var(--grid); border-radius: 3px; overflow: hidden; }
+.progress .s i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); }
+
+.caption { background: var(--card); border: 1px solid var(--grid); border-radius: 12px; padding: 16px 20px; display: grid; gap: 4px; min-height: 120px; }
+.caption .ct { font: 700 20px var(--f-display); margin: 0; }
+.caption p { margin: 0; max-width: 78ch; }
+.caption .key { margin-top: 8px; padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); color: var(--ink); font-weight: 500; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.caption .key span:first-child { font: 600 11.5px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+
+/* ---------- chapters ---------- */
+.chapters h2 { font: 700 22px var(--f-display); margin: 18px 0 10px; }
+.chapters ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; }
+.chapters li button {
+  width: 100%; height: 100%; text-align: left; display: grid; gap: 4px; padding: 12px 14px; border-radius: 10px;
+  border: 1px solid var(--grid); background: var(--card); color: var(--ink); cursor: pointer; font: inherit;
+}
+.chapters li button:hover { border-color: var(--accent); }
+.chapters li button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chapters li button.cur { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.chapters .n { font: 500 12px var(--f-mono); color: var(--accent); letter-spacing: .08em; }
+.chapters .t { font: 600 16px var(--f-body); }
+.chapters .c { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.note { font-size: 13.5px; color: var(--muted); margin: 0; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Master 2 Génie Logiciel · GL 311</span>
+    <h1 id="pageTitle">Architecture et développement logiciels</h1>
+    <p class="lede" id="pageLede">Le module en 22 scènes animées : pour chaque design pattern, le problème qu'il résout, une analogie, la solution, puis un quiz pour vérifier.</p>
+  </header>
+
+  <!-- ====================== STAGE ====================== -->
+  <div class="stage" id="stage">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <marker id="tri" viewBox="0 0 22 22" refX="20" refY="11" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2 L20 11 L2 20 Z" class="mk-hollow"/></marker>
+        <marker id="arr" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-open"/></marker>
+        <marker id="dia" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 7 L13 1 L25 7 L13 13 Z" class="mk-hollow"/></marker>
+        <radialGradient id="g3d" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#A9BEFF"/><stop offset=".55" stop-color="#4466E8"/><stop offset="1" stop-color="#1A2E8C"/></radialGradient>
+      </defs>
+    </svg>
+
+    <!-- 0 · Title -->
+    <svg class="scene" data-dur="9000" viewBox="0 0 1600 900" role="img" aria-label="GL 311 Architecture et développement logiciels">
+      <text class="eb b" data-t="0" x="80" y="190">MASTER 2 GÉNIE LOGICIEL · UNIVERSITÉ DE TLEMCEN · 2026–2027</text>
+      <text class="hero b" data-t="300" x="76" y="320">Architecture et</text>
+      <text class="hero b" data-t="600" x="76" y="420">développement logiciels</text>
+      <text class="sub b" data-t="1100" x="80" y="500">GL 311 · Techniques de construction d'architectures logicielles avancées</text>
+      <g class="b" data-t="1800"><rect class="bx" x="80" y="575" width="330" height="50" rx="25"/><text class="mono" x="104" y="608">Cours + TD · Seladji</text></g>
+      <g class="b" data-t="2100"><rect class="bx" x="80" y="640" width="470" height="50" rx="25"/><text class="mono" x="104" y="673">TP · Seladji / Salah Med Habib</text></g>
+      <g class="b" data-t="2400"><rect class="bx" x="80" y="705" width="620" height="50" rx="25"/><text class="mono" x="104" y="738">Mardi 8h30 · N109  ·  Dimanche 10h · N110</text></g>
+      <g class="b pop" data-t="2900">
+        <rect class="bx" x="1130" y="560" width="380" height="270" rx="4"/>
+        <text class="sm mid it" x="1320" y="596">«pattern»</text>
+        <text class="mt mid" x="1320" y="628">DesignPattern</text>
+        <line class="sep" x1="1130" y1="648" x2="1510" y2="648"/>
+        <text class="mono" x="1156" y="690">+ nom</text>
+        <text class="mono" x="1156" y="725">+ problème</text>
+        <text class="mono" x="1156" y="760">+ solution</text>
+        <text class="mono" x="1156" y="795">+ conséquences</text>
+      </g>
+    </svg>
+
+    <!-- 1 · Why -->
+    <svg class="scene" data-dur="14000" viewBox="0 0 1600 900" role="img" aria-label="Pourquoi l'architecture">
+      <text class="eb b" data-t="0" x="80" y="80">CONTEXTE</text>
+      <text class="h b" data-t="150" x="80" y="140">Pourquoi soigner l'architecture ?</text>
+      <text class="sm b" data-t="500" x="80" y="225">Idées reçues (cours, slide 2)</text>
+      <g class="b" data-t="700"><rect class="bx" x="80" y="250" width="660" height="62" rx="6"/><text class="tx" x="104" y="290">Une idée générale suffit ⇒ on peut coder</text></g>
+      <g class="b" data-t="950"><rect class="bx" x="80" y="330" width="660" height="62" rx="6"/><text class="tx" x="104" y="370">Le logiciel fonctionne ⇒ travail terminé</text></g>
+      <g class="b" data-t="1200"><rect class="bx" x="80" y="410" width="660" height="62" rx="6"/><text class="tx" x="104" y="450">La spécification change ⇒ facile à gérer</text></g>
+      <g class="b" data-t="1450"><rect class="bx" x="80" y="490" width="660" height="62" rx="6"/><text class="tx" x="104" y="530">Projet en retard ⇒ ajouter des programmeurs</text></g>
+      <line class="ln-red b draw" pathLength="1" data-t="2600" x1="96" y1="282" x2="700" y2="282"/>
+      <line class="ln-red b draw" pathLength="1" data-t="2850" x1="96" y1="362" x2="700" y2="362"/>
+      <line class="ln-red b draw" pathLength="1" data-t="3100" x1="96" y1="442" x2="700" y2="442"/>
+      <line class="ln-red b draw" pathLength="1" data-t="3350" x1="96" y1="522" x2="720" y2="522"/>
+      <text class="txb b" data-t="3800" x="80" y="625">La qualité se conçoit dès le départ :</text>
+      <text class="tx b" data-t="3800" x="80" y="660">elle ne s'ajoute pas à la fin.</text>
+
+      <g class="b" data-t="4300"><rect class="bx" x="820" y="200" width="700" height="540" rx="10"/>
+        <text class="mt" x="850" y="245">Ariane 5 · vol 501</text>
+        <text class="sm" x="850" y="278">4 juin 1996 · 37 s après le décollage</text>
+        <line class="ln-dash" x1="850" y1="560" x2="1490" y2="560"/></g>
+      <path class="ln b draw" pathLength="1" data-t="4800" d="M 900 560 C 960 460 1080 370 1240 336"/>
+      <g class="b pop" data-t="5600"><path d="M1240 336 l-34 -2 l-6 -10 l46 6 z" class="mk-fill"/><circle cx="1248" cy="333" r="5" class="mk-fill"/></g>
+      <path class="ln-red b draw" pathLength="1" data-t="6600" d="M 1240 336 Q 1300 330 1340 380"/>
+      <g class="b pop" data-t="7300"><circle cx="1345" cy="385" r="46" class="bx-red"/><circle cx="1345" cy="385" r="22" fill="var(--red)"/></g>
+      <text class="sm b" data-t="5000" x="850" y="610">conversion 64 bits (flottant) → entier 16 bits</text>
+      <text class="big b" data-t="5300" data-out="7000" x="850" y="700">32 767</text>
+      <text class="big red b" data-t="7000" x="850" y="700">−32 768 · overflow</text>
+      <text class="big red b" data-t="8400" x="820" y="830" style="font-size:60px">≈ 700 M€ perdus</text>
+    </svg>
+
+    <!-- 2 · Quality -->
+    <svg class="scene" data-dur="11000" viewBox="0 0 1600 900" role="img" aria-label="Critères de qualité">
+      <text class="eb b" data-t="0" x="80" y="80">QUALITÉ DU LOGICIEL</text>
+      <text class="h b" data-t="150" x="80" y="140">Sept critères de qualité</text>
+      <g class="b pop" data-t="500"  data-add="dim@4500"><rect class="bx" x="80"   y="210" width="330" height="170" rx="10"/><text class="tile-t" x="108" y="272">Validité</text><text class="sm" x="108" y="315">Conforme au cahier</text><text class="sm" x="108" y="343">des charges</text></g>
+      <g class="b pop" data-t="750"  data-add="dim@4500"><rect class="bx" x="440"  y="210" width="330" height="170" rx="10"/><text class="tile-t" x="468" y="272">Ergonomie</text><text class="sm" x="468" y="315">Facile à utiliser</text></g>
+      <g class="b pop" data-t="1000" data-add="dim@4500"><rect class="bx" x="800"  y="210" width="330" height="170" rx="10"/><text class="tile-t" x="828" y="272">Performance</text><text class="sm" x="828" y="315">Bon compromis entre</text><text class="sm" x="828" y="343">rapidité et mémoire</text></g>
+      <g class="b pop" data-t="1250" data-add="dim@4500"><rect class="bx" x="1160" y="210" width="330" height="170" rx="10"/><text class="tile-t" x="1188" y="272">Fiabilité</text><text class="sm" x="1188" y="315">Gère les pannes</text><text class="sm" x="1188" y="343">et les erreurs</text></g>
+      <g class="b pop" data-t="1500" data-add="dim@4500"><rect class="bx" x="260"  y="410" width="330" height="170" rx="10"/><text class="tile-t" x="288" y="472">Sécurité</text><text class="sm" x="288" y="515">Protège les accès</text><text class="sm" x="288" y="543">et les données</text></g>
+      <g class="b pop" data-t="1750" data-add="hl@4500"><rect class="bx" x="620"  y="410" width="330" height="170" rx="10"/><text class="tile-t" x="648" y="472">Maintenabilité</text><text class="sm" x="648" y="515">Facile à corriger</text><text class="sm" x="648" y="543">et à étendre</text></g>
+      <g class="b pop" data-t="2000" data-add="dim@4500"><rect class="bx" x="980"  y="410" width="330" height="170" rx="10"/><text class="tile-t" x="1008" y="472">Portabilité</text><text class="sm" x="1008" y="515">Change d'environnement</text><text class="sm" x="1008" y="543">sans être réécrit</text></g>
+      <text class="txb acc b" data-t="5200" x="80" y="680">Objectif de GL 311 : la maintenabilité.</text>
+      <text class="tx b" data-t="5700" x="80" y="725">Les design patterns servent à corriger et à étendre le code sans tout casser.</text>
+    </svg>
+
+    <!-- 3 · Principles -->
+    <svg class="scene" data-dur="11500" viewBox="0 0 1600 900" role="img" aria-label="Principes d'ingénierie">
+      <text class="eb b" data-t="0" x="80" y="80">DES PRINCIPES…</text>
+      <text class="h b" data-t="150" x="80" y="140">Principes d'ingénierie</text>
+      <g class="b" data-t="500"><rect class="bx" x="80"   y="190" width="460" height="120" rx="8"/><text class="tile-t" x="106" y="243">Rigueur</text><text class="sm" x="106" y="283">Faire exactement ce qui est demandé</text></g>
+      <g class="b" data-t="750"><rect class="bx" x="570"  y="190" width="460" height="120" rx="8"/><text class="tile-t" x="596" y="243">Abstraction</text><text class="sm" x="596" y="283">Penser général, coder particulier</text></g>
+      <g class="b" data-t="1000"><rect class="bx" x="1060" y="190" width="460" height="120" rx="8"/><text class="tile-t" x="1086" y="243">Décomposition</text><text class="sm" x="1086" y="283">Un problème = des sous-problèmes</text></g>
+      <g class="b" data-t="1250"><rect class="bx" x="80"   y="330" width="460" height="120" rx="8"/><text class="tile-t" x="106" y="383">Modularité</text><text class="sm" x="106" y="423">Des parties indépendantes</text></g>
+      <g class="b" data-t="1500"><rect class="bx" x="570"  y="330" width="460" height="120" rx="8"/><text class="tile-t" x="596" y="383">Généricité</text><text class="sm" x="596" y="423">Des solutions réutilisables</text></g>
+      <g class="b" data-t="1750"><rect class="bx" x="1060" y="330" width="460" height="120" rx="8"/><text class="tile-t" x="1086" y="383">Anticipation</text><text class="sm" x="1086" y="423">Prévoir les évolutions</text></g>
+      <text class="eb b" data-t="4500" x="80" y="545">… À LA PRATIQUE : CHAQUE ÉTAPE DU DÉVELOPPEMENT</text>
+      <g class="b" data-t="5000"><path class="bx" d="M80 580 H290 L310 615 L290 650 H80 L100 615 Z"/><text class="mono mid" x="195" y="623">Besoins</text></g>
+      <g class="b" data-t="5250"><path class="bx" d="M320 580 H530 L550 615 L530 650 H320 L340 615 Z"/><text class="mono mid" x="435" y="623">Spécification</text></g>
+      <g class="b" data-t="5500" data-add="act@7000"><path class="bx" d="M560 580 H770 L790 615 L770 650 H560 L580 615 Z"/><text class="mono mid" x="675" y="623">Conception</text></g>
+      <g class="b" data-t="5750"><path class="bx" d="M800 580 H1010 L1030 615 L1010 650 H800 L820 615 Z"/><text class="mono mid" x="915" y="623">Implémentation</text></g>
+      <g class="b" data-t="6000"><path class="bx" d="M1040 580 H1250 L1270 615 L1250 650 H1040 L1060 615 Z"/><text class="mono mid" x="1155" y="623">Tests</text></g>
+      <g class="b" data-t="6250"><path class="bx" d="M1280 580 H1490 L1510 615 L1490 650 H1280 L1300 615 Z"/><text class="mono mid" x="1395" y="623">Maintenance</text></g>
+      <path class="ln-acc b draw" pathLength="1" data-t="7200" d="M 675 660 V 720"/>
+      <text class="txb acc b mid" data-t="7500" x="675" y="760">Les design patterns interviennent ici</text>
+    </svg>
+
+    <!-- UML toolbox -->
+    <svg class="scene" data-dur="18000" viewBox="0 0 1600 900" role="img" aria-label="Lire un diagramme UML">
+      <text class="eb b" data-t="0" x="80" y="80">BOÎTE À OUTILS</text>
+      <text class="h b" data-t="150" x="80" y="140">Lire un diagramme UML</text>
+      <g class="b pop" data-t="600"><rect class="bx" x="80" y="200" width="400" height="290" rx="4"/>
+        <text class="sm mid it" x="280" y="230">«abstract»</text><text class="mt mid it" x="280" y="262">Vehicule</text>
+        <line class="sep" x1="80" y1="280" x2="480" y2="280"/>
+        <text class="mono" x="102" y="318">- longueur : double</text><text class="mono" x="102" y="352">- vitesseMax : int</text>
+        <line class="sep" x1="80" y1="375" x2="480" y2="375"/>
+        <text class="mono" x="102" y="415">+ getLongueur() : double</text><text class="mono it" x="102" y="450">+ getType() : String</text></g>
+      <text class="sm b" data-t="1600" x="500" y="252">← nom (italique = abstraite)</text>
+      <text class="sm b" data-t="2400" x="500" y="340">← attributs (- = privé)</text>
+      <text class="sm b" data-t="3200" x="500" y="438">← méthodes (+ = public)</text>
+
+      <text class="sm b" data-t="4200" x="860" y="215">Les relations entre classes</text>
+      <g class="b" data-t="5000"><rect class="bx" x="860" y="246" width="60" height="48" rx="4"/><text class="mt mid" x="890" y="279">A</text><rect class="bx" x="1040" y="246" width="60" height="48" rx="4"/><text class="mt mid" x="1070" y="279">B</text>
+        <path class="ln" d="M1040 270 H924" marker-end="url(#tri)"/><text class="txb" x="1130" y="264">Héritage (extends)</text><text class="sm" x="1130" y="294">B est une sorte de A</text></g>
+      <g class="b" data-t="6500"><rect class="bx" x="860" y="346" width="60" height="48" rx="4"/><text class="mt mid" x="890" y="379">A</text><rect class="bx" x="1040" y="346" width="60" height="48" rx="4"/><text class="mt mid" x="1070" y="379">B</text>
+        <path class="ln-dash" d="M1040 370 H924" marker-end="url(#tri)"/><text class="txb" x="1130" y="364">Implémentation (implements)</text><text class="sm" x="1130" y="394">B réalise l'interface A</text></g>
+      <g class="b" data-t="8000"><rect class="bx" x="860" y="446" width="60" height="48" rx="4"/><text class="mt mid" x="890" y="479">A</text><rect class="bx" x="1040" y="446" width="60" height="48" rx="4"/><text class="mt mid" x="1070" y="479">B</text>
+        <path class="ln" d="M920 470 H1040" marker-start="url(#dia)"/><text class="txb" x="1130" y="464">Agrégation</text><text class="sm" x="1130" y="494">A contient des B</text></g>
+      <g class="b" data-t="9500"><rect class="bx" x="860" y="546" width="60" height="48" rx="4"/><text class="mt mid" x="890" y="579">A</text><rect class="bx" x="1040" y="546" width="60" height="48" rx="4"/><text class="mt mid" x="1070" y="579">B</text>
+        <path class="ln" d="M920 570 H1036" marker-end="url(#arr)"/><text class="txb" x="1130" y="564">Association</text><text class="sm" x="1130" y="594">A connaît B</text></g>
+      <g class="b" data-t="11000"><rect class="bx" x="860" y="646" width="60" height="48" rx="4"/><text class="mt mid" x="890" y="679">A</text><rect class="bx" x="1040" y="646" width="60" height="48" rx="4"/><text class="mt mid" x="1070" y="679">B</text>
+        <path class="ln-dash" d="M920 670 H1036" marker-end="url(#arr)"/><text class="txb" x="1130" y="664">Dépendance «create»</text><text class="sm" x="1130" y="694">A utilise ou crée B</text></g>
+      <text class="txb acc b" data-t="13500" x="80" y="590">Exemple : Bus ─▷ Vehicule</text>
+      <text class="tx b" data-t="13500" x="80" y="630">se lit « un Bus est une sorte de Vehicule ».</text>
+      <text class="tx b" data-t="15000" x="80" y="800">Ces symboles reviennent dans toutes les scènes suivantes.</text>
+    </svg>
+
+    <!-- 4 · What is a pattern -->
+    <svg class="scene" data-dur="15000" viewBox="0 0 1600 900" role="img" aria-label="Qu'est-ce qu'un design pattern">
+      <text class="eb b" data-t="0" x="80" y="80">DÉFINITION</text>
+      <text class="h b" data-t="150" x="80" y="140">Qu'est-ce qu'un design pattern ?</text>
+      <text class="tx it b" data-t="600" x="80" y="210">« Un problème qui revient souvent, et une solution réutilisable des milliers de fois. »</text>
+      <g class="b" data-t="1400"><rect class="bx" x="80" y="260" width="640" height="460" rx="8"/></g>
+      <g class="b" data-t="1800"><text class="mt acc" x="108" y="310">Nom</text><text class="sm" x="108" y="345">Un vocabulaire commun : « ici, une Fabrique »</text></g>
+      <line class="sep b fade" data-t="1800" x1="80" y1="372" x2="720" y2="372"/>
+      <g class="b" data-t="2600"><text class="mt acc" x="108" y="420">Problème</text><text class="sm" x="108" y="455">Le contexte dans lequel il s'applique</text></g>
+      <line class="sep b fade" data-t="2600" x1="80" y1="482" x2="720" y2="482"/>
+      <g class="b" data-t="3400"><text class="mt acc" x="108" y="530">Solution</text><text class="sm" x="108" y="565">Les classes, leurs rôles et leurs relations</text></g>
+      <line class="sep b fade" data-t="3400" x1="80" y1="592" x2="720" y2="592"/>
+      <g class="b" data-t="4200"><text class="mt acc" x="108" y="640">Conséquences</text><text class="sm" x="108" y="675">Ses avantages et ses inconvénients</text></g>
+
+      <text class="sm b" data-t="5800" x="800" y="245">Trois familles</text>
+      <g class="b pop" data-t="6200"><rect class="bx-acc" x="800" y="260" width="220" height="92" rx="8"/><text class="txb mid" x="910" y="300">Création</text><text class="sm mid" x="910" y="333">créer les objets</text></g>
+      <g class="b pop" data-t="6500"><rect class="bx-acc" x="1040" y="260" width="220" height="92" rx="8"/><text class="txb mid" x="1150" y="300">Structure</text><text class="sm mid" x="1150" y="333">les assembler</text></g>
+      <g class="b pop" data-t="6800"><rect class="bx-acc" x="1280" y="260" width="220" height="92" rx="8"/><text class="txb mid" x="1390" y="300">Comportement</text><text class="sm mid" x="1390" y="333">les faire dialoguer</text></g>
+      <g class="b" data-t="7600"><rect class="bx" x="800" y="372" width="220" height="56" rx="28"/><text class="mono mid" x="910" y="407">Factory</text></g>
+      <g class="b" data-t="7850"><rect class="bx" x="800" y="442" width="220" height="56" rx="28"/><text class="mono mid" x="910" y="477" style="font-size:19px">Abstract Factory</text></g>
+      <g class="b" data-t="8100"><rect class="bx" x="800" y="512" width="220" height="56" rx="28"/><text class="mono mid" x="910" y="547">Singleton</text></g>
+      <g class="b" data-t="8350"><rect class="bx" x="1040" y="372" width="220" height="56" rx="28"/><text class="mono mid" x="1150" y="407">Composite</text></g>
+      <g class="b" data-t="8600"><rect class="bx" x="1280" y="372" width="220" height="56" rx="28"/><text class="mono mid" x="1390" y="407">Observer</text></g>
+      <g class="b" data-t="8850"><rect class="bx" x="1280" y="442" width="220" height="56" rx="28"/><text class="mono mid" x="1390" y="477">Strategy</text></g>
+      <text class="tx b" data-t="9800" x="800" y="660">Les six patterns de ce module,</text>
+      <text class="tx b" data-t="9800" x="800" y="695">détaillés dans les scènes suivantes.</text>
+    </svg>
+
+    <svg class="scene" data-problem="factory-problem" data-dur="17000" viewBox="0 0 1600 900" role="img" aria-label="Le problème sans Factory"></svg>
+    <!-- 5 · Factory -->
+    <svg class="scene" data-dur="17000" viewBox="0 0 1600 900" role="img" aria-label="Pattern Fabrique">
+      <text class="eb b" data-t="0" x="80" y="80">CRÉATION · TP1 EXERCICE 1</text>
+      <text class="h b" data-t="150" x="80" y="140">Fabrique (Factory)</text>
+
+      <g class="b" data-t="500"><rect class="bx" x="80" y="300" width="330" height="150" rx="4"/><text class="mt mid" x="245" y="345">ParcAutomobile</text><text class="sm mid it" x="245" y="378">client</text><text class="mono mid" x="245" y="420">ajouter(BUS, 3)</text></g>
+      <g class="b" data-t="900"><rect class="bx" x="600" y="280" width="430" height="200" rx="4"/><text class="mt mid" x="815" y="325">VehiculeFactory</text><line class="sep" x1="600" y1="345" x2="1030" y2="345"/><text class="mono" x="624" y="388">+ creerVehicule(type)</text></g>
+      <g class="b" data-t="9200"><rect class="bx-amb" x="616" y="410" width="398" height="50" rx="4"/><text class="mono amb" x="630" y="443">case CAMION → new Camion()</text></g>
+      <g class="b" data-t="2100"><path class="ln" d="M410 375 H596" marker-end="url(#arr)"/><text class="mono mid" x="505" y="360" style="font-size:17px">creerVehicule(BUS)</text></g>
+
+      <g class="b" data-t="1300"><rect class="bx" x="1140" y="150" width="380" height="104" rx="4"/><text class="sm mid it" x="1330" y="182">«abstract»</text><text class="mt mid" x="1330" y="212">Vehicule</text><text class="sm mid" x="1330" y="242">longueur · vitesseMax</text></g>
+      <path class="ln b fade" data-t="1300" d="M1105 545 V202 H1136" marker-end="url(#tri)"/>
+      <g class="b pop" data-t="3300"><rect class="bx" x="1140" y="280" width="380" height="80" rx="4"/><text class="mt" x="1166" y="318">Bus</text><text class="sm" x="1166" y="346">18 m · 90 km/h</text></g>
+      <g class="b pop" data-t="4100"><rect class="bx" x="1140" y="380" width="380" height="80" rx="4"/><text class="mt" x="1166" y="418">Voiture</text><text class="sm" x="1166" y="446">6 m · 120 km/h</text></g>
+      <g class="b pop" data-t="4700"><rect class="bx" x="1140" y="480" width="380" height="80" rx="4"/><text class="mt" x="1166" y="518">Bicyclette</text><text class="sm" x="1166" y="546">1,5 m · 30 km/h</text></g>
+      <path class="ln b fade" data-t="3300" d="M1105 320 H1140"/>
+      <path class="ln b fade" data-t="4100" d="M1105 420 H1140"/>
+      <path class="ln b fade" data-t="4700" d="M1105 520 H1140"/>
+      <path class="ln-dash b fade" data-t="2900" d="M1030 360 L1092 320" marker-end="url(#arr)"/>
+      <path class="ln-dash b fade" data-t="3900" d="M1030 390 L1092 420" marker-end="url(#arr)"/>
+      <path class="ln-dash b fade" data-t="4500" d="M1030 420 L1092 515" marker-end="url(#arr)"/>
+      <text class="sm it b" data-t="2900" x="1040" y="288">«create»</text>
+
+      <g class="b" data-t="5800"><rect class="bx" x="80" y="560" width="900" height="70" rx="6"/><text class="tx" x="104" y="604">Parc : 3 × Bus + 5 × Voiture + 2 × Bicyclette = 87 m</text></g>
+
+      <g class="b pop" data-t="8500"><rect class="bx-amb" x="1140" y="620" width="380" height="80" rx="4"/><text class="mt amb" x="1166" y="658">Camion</text><text class="sm" x="1166" y="686">12 m · 80 km/h</text></g>
+      <path class="ln-amb b fade" data-t="8500" d="M1105 545 V660 H1140"/>
+      <g class="b pop" data-t="10000"><rect class="bx-grn" x="80" y="465" width="250" height="50" rx="25"/><text class="mono grn" x="106" y="498">client inchangé ✓</text></g>
+      <text class="txb amb b" data-t="10800" x="80" y="740">Q1.4 · Ajouter un camion = 1 classe + 1 ligne dans la fabrique.</text>
+      <text class="tx b" data-t="11600" x="80" y="785">La création est centralisée : le client ne fait jamais new Bus().</text>
+    </svg>
+
+    <svg class="scene" data-problem="af-problem" data-dur="17000" viewBox="0 0 1600 900" role="img" aria-label="Le problème sans Abstract Factory"></svg>
+    <!-- 6 · Abstract Factory -->
+    <svg class="scene" data-dur="20000" viewBox="0 0 1600 900" role="img" aria-label="Pattern Fabrique abstraite">
+      <text class="eb b" data-t="0" x="80" y="80">CRÉATION · TP1 EXERCICE 2 · COURS SLIDES 33–35</text>
+      <text class="h b" data-t="150" x="80" y="140">Fabrique abstraite (Abstract Factory)</text>
+
+      <g class="b" data-t="500"><rect class="bx" x="80" y="190" width="220" height="56" rx="4"/><text class="mt mid" x="190" y="226">BabyFoot</text></g>
+      <g class="b" data-t="800"><rect class="bx" x="80" y="300" width="220" height="56" rx="4"/><text class="mt mid" x="190" y="336">Terrain</text></g>
+      <path class="ln b fade" data-t="800" d="M190 246 V300" marker-start="url(#dia)"/>
+      <g class="b" data-t="1100"><rect class="bx" x="380" y="300" width="300" height="56" rx="4"/><text class="mt mid it" x="530" y="336">FabriqueJoueurs</text></g>
+      <path class="ln b fade" data-t="1100" d="M300 328 H380" marker-start="url(#dia)"/>
+      <path class="ln b fade" data-t="1400" d="M530 400 V356" marker-end="url(#tri)"/>
+      <path class="ln b fade" data-t="1400" d="M385 430 V400 H645 V430"/>
+      <g class="b" data-t="1400" data-add="act@2500,-act@8000"><rect class="bx" x="300" y="430" width="170" height="56" rx="4"/><text class="mt mid" x="385" y="466">Fabrique2D</text></g>
+      <g class="b" data-t="1400" data-add="act@8000,-act@13000"><rect class="bx" x="560" y="430" width="170" height="56" rx="4"/><text class="mt mid" x="645" y="466">Fabrique3D</text></g>
+      <path class="ln-amb b fade" data-t="13000" d="M530 400 V530"/>
+      <g class="b pop" data-t="13000" data-add="act@13000"><rect class="bx-amb" x="425" y="530" width="210" height="56" rx="4"/><text class="mt mid amb" x="530" y="566">FabriqueRobot</text></g>
+
+      <g class="b" data-t="2000"><rect class="bx" x="80" y="620" width="650" height="190" rx="6"/>
+        <text class="mono mut" x="102" y="656">// Terrain.creerJoueur(...) · slide 35</text>
+        <text class="mono" x="102" y="688">switch (poste) {</text>
+        <text class="mono" x="102" y="718">  case DEMI: j = fabrique.creerDemi(…);</text>
+        <text class="mono" x="102" y="748">}</text>
+        <text class="mono" x="102" y="778">joueurs.add(j);  // le terrain ne sait pas</text>
+        <text class="mono" x="102" y="800" style="font-size:0">.</text>
+      </g>
+
+      <g class="b" data-t="1500"><rect class="pitch" x="790" y="160" width="730" height="560" rx="14"/></g>
+      <line class="rod b draw" pathLength="1" data-t="1800" x1="860"  y1="175" x2="860"  y2="705"/>
+      <line class="rod b draw" pathLength="1" data-t="1900" x1="990"  y1="175" x2="990"  y2="705"/>
+      <line class="rod b draw" pathLength="1" data-t="2000" x1="1190" y1="175" x2="1190" y2="705"/>
+      <line class="rod b draw" pathLength="1" data-t="2100" x1="1400" y1="175" x2="1400" y2="705"/>
+      <g id="players"></g>
+      <text class="mono b" data-t="2500" data-out="8000" x="790" y="760">Famille active : 2D · 1 gardien, 2 arrières, 5 demis, 3 avants</text>
+      <text class="mono acc b" data-t="8000" data-out="13000" x="790" y="760">Famille active : 3D · même terrain, mêmes postes</text>
+      <text class="mono amb b" data-t="13000" x="790" y="760">Q2.2 · Famille Robot : une fabrique + 4 produits</text>
+      <text class="txb b" data-t="15000" x="790" y="810">Une seule famille à la fois, jamais de mélange.</text>
+      <text class="sm b" data-t="16500" x="790" y="850">+ une famille : facile · + un poste : toutes les fabriques changent</text>
+    </svg>
+
+    <svg class="scene" data-problem="singleton-problem" data-dur="17000" viewBox="0 0 1600 900" role="img" aria-label="Le problème sans Singleton"></svg>
+    <!-- 7 · Singleton -->
+    <svg class="scene" data-dur="12000" viewBox="0 0 1600 900" role="img" aria-label="Pattern Singleton">
+      <text class="eb b" data-t="0" x="80" y="80">CRÉATION · SCHÉMA DU COURS</text>
+      <text class="h b" data-t="150" x="80" y="140">Singleton</text>
+      <g class="b" data-t="500"><rect class="bx" x="100" y="220" width="250" height="80" rx="4"/><text class="mt mid" x="225" y="270">Client A</text></g>
+      <g class="b" data-t="700"><rect class="bx" x="100" y="420" width="250" height="80" rx="4"/><text class="mt mid" x="225" y="470">Client B</text></g>
+      <g class="b" data-t="900"><rect class="bx" x="100" y="620" width="250" height="80" rx="4"/><text class="mt mid" x="225" y="670">Client C</text></g>
+      <g class="b" data-t="1300"><rect class="bx" x="760" y="300" width="440" height="250" rx="4"/>
+        <text class="mt mid" x="980" y="345">Singleton</text><line class="sep" x1="760" y1="365" x2="1200" y2="365"/>
+        <text class="mono" x="784" y="410">- instance : Singleton  {static}</text>
+        <text class="mono" x="784" y="452">- Singleton()  🔒 privé</text>
+        <text class="mono" x="784" y="494">+ getInstance() : Singleton</text></g>
+      <g class="b" data-t="2000"><path class="ln" d="M350 260 C 560 260 600 460 756 470" marker-end="url(#arr)"/><text class="mono" x="430" y="250" style="font-size:18px">getInstance()</text></g>
+      <g class="b" data-t="2400"><path class="ln" d="M350 460 H756" marker-end="url(#arr)"/><text class="mono" x="430" y="450" style="font-size:18px">getInstance()</text></g>
+      <g class="b" data-t="2800"><path class="ln" d="M350 660 C 560 660 600 480 756 478" marker-end="url(#arr)"/><text class="mono" x="430" y="690" style="font-size:18px">getInstance()</text></g>
+      <path class="ln-acc b fade" data-t="3600" d="M1200 425 H1300" marker-end="url(#arr)"/>
+      <g class="b pop" data-t="3900"><circle cx="1395" cy="425" r="88" class="bx-acc"/><text class="txb mid acc" x="1395" y="418">instance</text><text class="txb mid acc" x="1395" y="450">unique</text></g>
+      <text class="tx b" data-t="4800" x="1300" y="560">A, B et C reçoivent</text>
+      <text class="tx b" data-t="4800" x="1300" y="595">le même objet.</text>
+      <g class="b" data-t="6200"><text class="mono red" x="760" y="640">new Singleton()</text><line class="ln-red" x1="752" y1="633" x2="960" y2="633"/><text class="tx red" x="980" y="640">✗ constructeur privé</text></g>
+      <g class="b" data-t="7600"><rect class="bx" x="100" y="740" width="1100" height="100" rx="6"/>
+        <text class="mono" x="124" y="780">if (instance == null) instance = new Singleton();</text>
+        <text class="mono" x="124" y="815">return instance;   // créée une seule fois, puis réutilisée</text></g>
+    </svg>
+
+    <svg class="scene" data-problem="composite-problem" data-dur="17000" viewBox="0 0 1600 900" role="img" aria-label="Le problème sans Composite"></svg>
+    <!-- 8 · Composite -->
+    <svg class="scene" data-dur="17000" viewBox="0 0 1600 900" role="img" aria-label="Pattern Composite">
+      <text class="eb b" data-t="0" x="80" y="80">STRUCTURE · TP2 EXERCICE 1</text>
+      <text class="h b" data-t="150" x="80" y="140">Composite</text>
+      <g class="b" data-t="500"><rect class="bx" x="170" y="185" width="340" height="140" rx="4"/>
+        <text class="sm mid it" x="340" y="212">«abstract»</text><text class="mt mid" x="340" y="240">ElementFS</text>
+        <line class="sep" x1="170" y1="256" x2="510" y2="256"/><text class="mono" x="192" y="288">+ renommer(nom)</text><text class="mono" x="192" y="314">+ effacer()</text></g>
+      <path class="ln b fade" data-t="900" d="M340 375 V325" marker-end="url(#tri)"/>
+      <path class="ln b fade" data-t="900" d="M190 420 V375 H500 V420"/>
+      <g class="b" data-t="900"><rect class="bx" x="80" y="420" width="220" height="70" rx="4"/><text class="mt mid" x="190" y="463">Fichier</text></g>
+      <g class="b" data-t="1100"><rect class="bx-acc" x="380" y="420" width="240" height="130" rx="4"/>
+        <text class="mt mid" x="500" y="458">Repertoire</text><line class="sep" x1="380" y1="474" x2="620" y2="474"/>
+        <text class="mono" x="400" y="506">+ lister()</text><text class="mono" x="400" y="534">+ cd(nom)</text></g>
+      <g class="b" data-t="1700"><path class="ln" d="M620 485 H670 V255 H514" marker-start="url(#dia)" marker-end="url(#arr)"/><text class="mono" x="540" y="240" style="font-size:18px">0..*</text></g>
+      <text class="sm b" data-t="2100" x="80" y="600">Feuille et composite partagent la même interface.</text>
+
+      <g class="b" data-t="2600"><rect class="bx-acc" x="880" y="170" width="200" height="50" rx="6"/><text class="mono" x="900" y="203">/</text></g>
+      <path class="ln b fade" data-t="2900" d="M900 220 V275 H950"/>
+      <g class="b" data-t="2900"><rect class="bx-acc" x="950" y="250" width="200" height="50" rx="6"/><text class="mono" x="970" y="283">home/</text></g>
+      <path class="ln b fade" data-t="3200" d="M970 300 V355 H1020"/>
+      <g class="b" data-t="3200"><rect class="bx-acc" x="1020" y="330" width="200" height="50" rx="6"/><text class="mono" x="1040" y="363">etudiant/</text></g>
+      <path class="ln b fade" data-t="3500" d="M1040 380 V435 H1090"/>
+      <path class="ln b fade" data-t="3700" d="M1040 380 V515 H1090"/>
+      <path class="ln b fade" data-t="3900" data-out="10800" d="M1040 380 V595 H1090"/>
+      <g class="b" data-t="3500"><rect class="bx" x="1090" y="410" width="200" height="50" rx="6"/><text class="mono" x="1110" y="443">tp1.java</text></g>
+      <g class="b" data-t="3700"><rect class="bx" x="1090" y="490" width="200" height="50" rx="6"/><text class="mono" x="1110" y="523">notes.txt</text></g>
+      <g class="b" data-t="3900" data-out="10800" data-add="del@10200"><rect class="bx-acc" x="1090" y="570" width="200" height="50" rx="6"/><text class="mono" x="1110" y="603">projet/</text></g>
+      <path class="ln b fade" data-t="4200" data-out="9900" d="M1110 620 V675 H1160"/>
+      <g class="b" data-t="4200" data-out="9900" data-add="del@9300"><rect class="bx" x="1160" y="650" width="200" height="50" rx="6"/><text class="mono" x="1180" y="683">Main.java</text></g>
+
+      <g class="b" data-t="8400"><path class="ln-acc" d="M1420 595 H1300" marker-end="url(#arr)"/><text class="mono acc" x="1320" y="572">effacer()</text></g>
+      <text class="txb b" data-t="9300" x="80" y="680">effacer() d'un répertoire est récursif :</text>
+      <text class="tx b" data-t="9300" x="80" y="715">d'abord tout son contenu, puis le répertoire lui-même.</text>
+      <text class="tx acc b" data-t="12000" x="80" y="790">Le client traite un fichier et un répertoire de la même façon.</text>
+    </svg>
+
+    <svg class="scene" data-problem="observer-problem" data-dur="17000" viewBox="0 0 1600 900" role="img" aria-label="Le problème sans Observer"></svg>
+    <!-- 9 · Observer -->
+    <svg class="scene" data-dur="17000" viewBox="0 0 1600 900" role="img" aria-label="Pattern Observateur">
+      <text class="eb b" data-t="0" x="80" y="80">COMPORTEMENT · TP2 EXERCICE 2 · TP4</text>
+      <text class="h b" data-t="150" x="80" y="140">Observateur (Observer)</text>
+      <text class="mono b" data-t="400" x="80" y="215">Saisir un entier : 255</text>
+      <text class="mono b" data-t="7800" x="80" y="250">Saisir un entier : 42</text>
+      <g class="b" data-t="700"><rect class="bx" x="80" y="290" width="420" height="290" rx="4"/>
+        <text class="sm mid it" x="290" y="320">«sujet»</text><text class="mt mid" x="290" y="350">ValeurObservee</text>
+        <line class="sep" x1="80" y1="368" x2="500" y2="368"/>
+        <text class="mono" x="104" y="402">+ setValeur(v)</text><text class="mono" x="104" y="434">+ notifier()</text></g>
+      <text class="big mid b" data-t="900" data-out="8000" x="290" y="545">255</text>
+      <text class="big mid b" data-t="8200" x="290" y="545">42</text>
+
+      <path class="ln b draw" pathLength="1" data-t="2400" data-add="flash@2400,-flash@3300,flash@8500,-flash@9400" d="M500 435 L996 265"/>
+      <path class="ln b draw" pathLength="1" data-t="2600" data-add="flash@2600,-flash@3500,flash@8700,-flash@9600" d="M500 435 L996 455"/>
+      <path class="ln b draw" pathLength="1" data-t="2800" data-add="flash@2800,-flash@3700,flash@8900,-flash@9800" d="M500 435 L996 645"/>
+      <text class="mono acc b" data-t="2200" x="560" y="395">notifier()</text>
+
+      <g class="b" data-t="1300"><rect class="bx" x="1000" y="200" width="460" height="130" rx="4"/><text class="mt" x="1026" y="242">Hexadécimal</text></g>
+      <g class="b" data-t="1500"><rect class="bx" x="1000" y="390" width="460" height="130" rx="4"/><text class="mt" x="1026" y="432">Octal</text></g>
+      <g class="b" data-t="1700"><rect class="bx" x="1000" y="580" width="460" height="130" rx="4"/><text class="mt" x="1026" y="622">Binaire</text></g>
+      <text class="tile-t acc b" data-t="3300" data-out="8000" x="1026" y="300" style="font-size:44px">FF</text>
+      <text class="tile-t acc b" data-t="3500" data-out="8000" x="1026" y="490" style="font-size:44px">377</text>
+      <text class="tile-t acc b" data-t="3700" data-out="8000" x="1026" y="680" style="font-size:44px">11111111</text>
+      <text class="tile-t acc b" data-t="9400" x="1026" y="300" style="font-size:44px">2A</text>
+      <text class="tile-t acc b" data-t="9600" x="1026" y="490" style="font-size:44px">52</text>
+      <text class="tile-t acc b" data-t="9800" x="1026" y="680" style="font-size:44px">101010</text>
+
+      <text class="txb b" data-t="5000" x="80" y="660">Un sujet, plusieurs observateurs :</text>
+      <text class="tx b" data-t="5000" x="80" y="695">chacun est prévenu automatiquement.</text>
+      <text class="sm b" data-t="11500" x="80" y="790">TP4 : l'agence de presse (sujet) prévient ses abonnés (observateurs).</text>
+    </svg>
+
+    <svg class="scene" data-problem="strategy-problem" data-dur="17000" viewBox="0 0 1600 900" role="img" aria-label="Le problème sans Strategy"></svg>
+    <!-- 10 · Strategy -->
+    <svg class="scene" data-dur="16000" viewBox="0 0 1600 900" role="img" aria-label="Pattern Stratégie">
+      <text class="eb b" data-t="0" x="80" y="80">COMPORTEMENT · TP2 EXERCICE 3</text>
+      <text class="h b" data-t="150" x="80" y="140">Stratégie (Strategy)</text>
+      <g class="b" data-t="400"><rect class="bx" x="80" y="230" width="380" height="140" rx="4"/>
+        <text class="sm mid it" x="270" y="262">«interface»</text><text class="mt mid" x="270" y="292">StrategieValidation</text>
+        <line class="sep" x1="80" y1="310" x2="460" y2="310"/><text class="mono" x="102" y="346">+ valider(s) : boolean</text></g>
+      <g class="b" data-t="800"><rect class="bx" x="520" y="230" width="520" height="320" rx="4"/>
+        <text class="mt mid" x="780" y="275">Validateur</text><line class="sep" x1="520" y1="295" x2="1040" y2="295"/>
+        <text class="mono" x="544" y="332">+ setStrategie(s)</text><text class="mono" x="544" y="366">+ valider(saisie)</text>
+        <rect class="bx-dash" x="600" y="410" width="360" height="100" rx="8"/><text class="sm mid it" x="780" y="400">stratégie courante</text></g>
+      <g class="b slideL" data-t="1600" data-out="7500"><rect class="bx-acc" x="600" y="410" width="360" height="100" rx="8"/><text class="mt mid" x="780" y="468">ValidationEntier</text></g>
+      <g class="b slideL" data-t="8000"><rect class="bx-amb" x="600" y="410" width="360" height="100" rx="8"/><text class="mt mid" x="780" y="468">ValidationEmail</text></g>
+
+      <g class="b" data-t="2500"><rect class="bx" x="1100" y="250" width="440" height="70" rx="6"/><text class="mono" x="1122" y="293">42</text></g>
+      <g class="b" data-t="2650"><rect class="bx" x="1100" y="340" width="440" height="70" rx="6"/><text class="mono" x="1122" y="383">4x2</text></g>
+      <g class="b" data-t="2800"><rect class="bx" x="1100" y="430" width="440" height="70" rx="6"/><text class="mono" x="1122" y="473" style="font-size:18px">etudiant@univ-tlemcen.dz</text></g>
+      <text class="mono grn b end" data-t="3300" data-out="7500" x="1522" y="293">valide</text>
+      <text class="mono red b end" data-t="3600" data-out="7500" x="1522" y="383">invalide</text>
+      <text class="mono red b end" data-t="3900" data-out="7500" x="1522" y="473">invalide</text>
+      <text class="mono red b end" data-t="9000" x="1522" y="293">invalide</text>
+      <text class="mono red b end" data-t="9300" x="1522" y="383">invalide</text>
+      <text class="mono grn b end" data-t="9600" x="1522" y="473">valide</text>
+      <path class="ln-dash b fade" data-t="1600" d="M460 300 C 500 300 520 460 596 460" marker-end="url(#tri)"/>
+
+      <text class="txb b" data-t="11000" x="80" y="680">On change d'algorithme pendant l'exécution,</text>
+      <text class="tx b" data-t="11000" x="80" y="715">sans modifier la classe Validateur.</text>
+      <text class="sm b" data-t="12500" x="80" y="780">Nouveau format à valider ? Une nouvelle classe qui implémente StrategieValidation.</text>
+    </svg>
+
+    <!-- 11 · JavaBeans -->
+    <svg class="scene" data-dur="16000" viewBox="0 0 1600 900" role="img" aria-label="JavaBeans et événements">
+      <text class="eb b" data-t="0" x="80" y="80">TP4 · AGENCE DE PRESSE</text>
+      <text class="h b" data-t="150" x="80" y="140">JavaBeans et événements</text>
+      <g class="b" data-t="400"><rect class="bx" x="80" y="190" width="480" height="330" rx="4"/>
+        <text class="mt" x="104" y="232">Abonne</text><text class="sm it" x="220" y="232">«JavaBean»</text><line class="sep" x1="80" y1="250" x2="560" y2="250"/></g>
+      <text class="mono b" data-t="900"  x="104" y="292">✓ public + Serializable</text>
+      <text class="mono b" data-t="1300" x="104" y="337">✓ constructeur sans argument</text>
+      <text class="mono b" data-t="1700" x="104" y="382">✓ getX() / setX()</text>
+      <text class="mono acc b" data-t="2100" x="104" y="427">✓ email : propriété liée</text>
+      <text class="mono acc b" data-t="2500" x="104" y="472">✓ centreInteret : propriété liée</text>
+
+      <g class="b" data-t="4000"><rect class="bx" x="620" y="190" width="440" height="70" rx="6"/><text class="mono" x="642" y="233">setCentreInteret(SPORT)</text></g>
+      <path class="ln b fade" data-t="4600" d="M840 260 V318" marker-end="url(#arr)"/>
+      <g class="b" data-t="4800"><rect class="bx-acc" x="620" y="322" width="440" height="70" rx="6"/><text class="mono" x="642" y="365" style="font-size:19px">firePropertyChange(…)</text></g>
+      <path class="ln b fade" data-t="5400" d="M840 392 V450" marker-end="url(#arr)"/>
+      <g class="b" data-t="5600"><rect class="bx" x="620" y="454" width="440" height="90" rx="6"/><text class="mono" x="642" y="492">PropertyChangeListener</text><text class="mono" x="642" y="524">.propertyChange(evt)</text></g>
+
+      <g class="b" data-t="8000"><rect class="bx-acc" x="1120" y="190" width="420" height="90" rx="6"/><text class="mono" x="1142" y="228">agence.publier(article)</text><text class="sm" x="1142" y="262">[SPORT] Finale de la coupe</text></g>
+      <path class="ln b fade" data-t="8600" d="M1140 280 V600"/>
+      <path class="ln b fade" data-t="8800" d="M1140 375 H1170" marker-end="url(#arr)"/>
+      <path class="ln b fade" data-t="8800" d="M1140 475 H1170" marker-end="url(#arr)"/>
+      <path class="ln b fade" data-t="8800" d="M1140 575 H1170" marker-end="url(#arr)"/>
+      <g class="b" data-t="8900" data-add="ok@10200"><rect class="bx" x="1174" y="340" width="366" height="70" rx="6"/><text class="mono" x="1194" y="382">Amina · SPORT</text></g>
+      <g class="b" data-t="9100"><rect class="bx" x="1174" y="440" width="366" height="70" rx="6"/><text class="mono" x="1194" y="482">Karim · ECONOMIE</text></g>
+      <g class="b" data-t="9300"><rect class="bx" x="1174" y="540" width="366" height="70" rx="6"/><text class="mono" x="1194" y="582">Lina · POLITIQUE</text></g>
+      <text class="mono grn b end" data-t="10200" x="1522" y="382">reçoit ✓</text>
+      <text class="mono mut b end" data-t="10500" x="1522" y="482">ignoré</text>
+      <text class="mono mut b end" data-t="10500" x="1522" y="582">ignoré</text>
+
+      <text class="txb b" data-t="12000" x="80" y="690">Les événements JavaBeans sont un Observer prêt à l'emploi :</text>
+      <text class="tx b" data-t="12000" x="80" y="725">chaque abonné ne garde que les articles de son centre d'intérêt.</text>
+    </svg>
+
+    <!-- 12 · Open / closed -->
+    <svg class="scene" data-dur="16000" viewBox="0 0 1600 900" role="img" aria-label="Principe ouvert fermé">
+      <text class="eb b" data-t="0" x="80" y="80">LE FIL ROUGE</text>
+      <text class="h b" data-t="300" x="80" y="160">Ouvert à l'extension, fermé à la modification</text>
+      <text class="tx b" data-t="900" x="80" y="215">Pour faire évoluer le logiciel, on ajoute des classes ; on ne réécrit pas celles qui marchent.</text>
+      <text class="sm b" data-t="1600" x="104" y="300">Pattern</text><text class="sm b" data-t="1600" x="440" y="300">Pour évoluer, on ajoute…</text>
+      <g class="b" data-t="2000"><rect class="bx" x="80" y="318" width="900" height="60" rx="6"/><text class="mt" x="104" y="357">Factory</text><text class="tx" x="440" y="357">une classe produit (+ 1 ligne)</text></g>
+      <g class="b" data-t="2500"><rect class="bx" x="80" y="390" width="900" height="60" rx="6"/><text class="mt" x="104" y="429">Abstract Factory</text><text class="tx" x="440" y="429">une fabrique et ses produits</text></g>
+      <g class="b" data-t="3000"><rect class="bx" x="80" y="462" width="900" height="60" rx="6"/><text class="mt" x="104" y="501">Composite</text><text class="tx" x="440" y="501">un nouveau type d'élément</text></g>
+      <g class="b" data-t="3500"><rect class="bx" x="80" y="534" width="900" height="60" rx="6"/><text class="mt" x="104" y="573">Observer</text><text class="tx" x="440" y="573">un observateur</text></g>
+      <g class="b" data-t="4000"><rect class="bx" x="80" y="606" width="900" height="60" rx="6"/><text class="mt" x="104" y="645">Strategy</text><text class="tx" x="440" y="645">une stratégie</text></g>
+      <g class="b pop" data-t="6000"><rect class="bx-acc" x="1040" y="290" width="480" height="376" rx="10"/>
+        <text class="tile-t" x="1068" y="345" style="font-size:28px">À l'examen, pour chaque</text>
+        <text class="tile-t" x="1068" y="380" style="font-size:28px">pattern, sachez donner :</text></g>
+      <text class="tx b" data-t="6800" x="1068" y="440">• son intention en une phrase</text>
+      <text class="tx b" data-t="7400" x="1068" y="490">• son diagramme UML et ses rôles</text>
+      <text class="tx b" data-t="8000" x="1068" y="540">• un avantage, un inconvénient</text>
+      <text class="tx b" data-t="8600" x="1068" y="590">• ce qu'on ajoute quand</text>
+      <text class="tx b" data-t="8600" x="1088" y="625">le besoin change</text>
+    </svg>
+
+    <!-- Quiz -->
+    <svg class="scene" data-dur="27000" viewBox="0 0 1600 900" role="img" aria-label="Testez-vous">
+      <text class="eb b" data-t="0" x="80" y="80">TESTEZ-VOUS</text>
+      <text class="h b" data-t="150" x="80" y="140">Quel pattern utiliser ?</text>
+      <g class="b" data-t="400"><rect class="bx" x="80" y="190" width="710" height="300" rx="10"/>
+        <text class="eb" x="108" y="240">QUESTION 1</text>
+        <text class="tx" x="108" y="290">On veut ajouter un type de véhicule</text><text class="tx" x="108" y="328">sans modifier le code du client.</text><text class="txb" x="108" y="366">Quel pattern ?</text></g>
+      <g class="b pop" data-t="5000"><rect class="bx-grn" x="100" y="395" width="670" height="70" rx="8"/><text class="txb grn" x="124" y="440">Factory · 1 classe + 1 ligne dans la fabrique</text></g>
+      <g class="b" data-t="6500"><rect class="bx" x="810" y="190" width="710" height="300" rx="10"/>
+        <text class="eb" x="838" y="240">QUESTION 2</text>
+        <text class="tx" x="838" y="290">Un terrain ne doit jamais mélanger</text><text class="tx" x="838" y="328">des joueurs 2D et 3D.</text><text class="txb" x="838" y="366">Quel pattern ?</text></g>
+      <g class="b pop" data-t="11000"><rect class="bx-grn" x="830" y="395" width="670" height="70" rx="8"/><text class="txb grn" x="854" y="440">Abstract Factory · une fabrique par famille</text></g>
+      <g class="b" data-t="12500"><rect class="bx" x="80" y="520" width="710" height="300" rx="10"/>
+        <text class="eb" x="108" y="570">QUESTION 3</text>
+        <text class="tx" x="108" y="620">Effacer un dossier doit effacer</text><text class="tx" x="108" y="658">tout ce qu'il contient.</text><text class="txb" x="108" y="696">Quel pattern ?</text></g>
+      <g class="b pop" data-t="17000"><rect class="bx-grn" x="100" y="725" width="670" height="70" rx="8"/><text class="txb grn" x="124" y="770">Composite · effacer() récursif</text></g>
+      <g class="b" data-t="18500"><rect class="bx" x="810" y="520" width="710" height="300" rx="10"/>
+        <text class="eb" x="838" y="570">QUESTION 4</text>
+        <text class="tx" x="838" y="620">Trois afficheurs doivent se mettre</text><text class="tx" x="838" y="658">à jour quand la valeur change.</text><text class="txb" x="838" y="696">Quel pattern ?</text></g>
+      <g class="b pop" data-t="23000"><rect class="bx-grn" x="830" y="725" width="670" height="70" rx="8"/><text class="txb grn" x="854" y="770">Observer · le sujet notifie ses abonnés</text></g>
+    </svg>
+
+    <!-- 13 · Labs -->
+    <svg class="scene" data-dur="11000" viewBox="0 0 1600 900" role="img" aria-label="Les TP du module">
+      <text class="eb b" data-t="0" x="80" y="80">EN PRATIQUE</text>
+      <text class="h b" data-t="150" x="80" y="140">Les TP du module</text>
+      <g class="b pop" data-t="600"><rect class="bx" x="80" y="200" width="460" height="330" rx="10"/>
+        <text class="eb" x="108" y="250">TP1</text><text class="tile-t" x="108" y="300">Factory</text><text class="tile-t" x="108" y="340">Abstract Factory</text>
+        <text class="sm" x="108" y="410">Parc de véhicules,</text><text class="sm" x="108" y="440">baby-foot 2D / 3D / robots</text></g>
+      <g class="b pop" data-t="1000"><rect class="bx" x="570" y="200" width="460" height="330" rx="10"/>
+        <text class="eb" x="598" y="250">TP2</text><text class="tile-t" x="598" y="300">Composite</text><text class="tile-t" x="598" y="340">Observer · Strategy</text>
+        <text class="sm" x="598" y="410">Système de fichiers,</text><text class="sm" x="598" y="440">conversions, validateur</text></g>
+      <g class="b pop" data-t="1400"><rect class="bx" x="1060" y="200" width="460" height="330" rx="10"/>
+        <text class="eb" x="1088" y="250">TP4</text><text class="tile-t" x="1088" y="300">JavaBeans</text><text class="tile-t" x="1088" y="340">Observer</text>
+        <text class="sm" x="1088" y="410">Agence de presse</text><text class="sm" x="1088" y="440">et abonnés</text></g>
+      <text class="tx b" data-t="3500" x="80" y="620">Solutions : dossier « Solutions TP » de ce module (code Java + README avec UML).</text>
+      <text class="hero acc b" data-t="5000" x="76" y="760" style="font-size:80px">Bonne révision !</text>
+    </svg>
+
+    <button class="playover" id="playover" type="button" aria-label="Lancer l'explication"><span><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><b id="playoverLabel">Lancer l'explication · 7 min</b></span></button>
+  </div>
+
+  <!-- ====================== CONTROLS ====================== -->
+  <div class="progress" id="progress" role="slider" aria-label="Progression" tabindex="0"></div>
+  <div class="controls">
+    <button class="btn" id="prev" type="button" aria-label="Scène précédente"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2.5v11L6 8z"/></svg></button>
+    <button class="btn primary" id="play" type="button"><svg viewBox="0 0 16 16" id="playIcon"><path d="M4 2.5v11l9-5.5z"/></svg><span id="playLabel">Lecture</span></button>
+    <button class="btn" id="next" type="button" aria-label="Scène suivante"><svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2.5v11L10 8z"/></svg></button>
+    <span class="counter" id="counter">1 / 22</span>
+    <span class="spacer"></span>
+    <button class="btn" id="narr" type="button" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2zM11 5.5a3.5 3.5 0 0 1 0 5l-.8-.8a2.4 2.4 0 0 0 0-3.4zM12.6 3.9a5.8 5.8 0 0 1 0 8.2l-.8-.8a4.7 4.7 0 0 0 0-6.6z"/></svg><span id="narrLabel">Voix off</span></button>
+    <div class="seg" role="group" aria-label="Vitesse">
+      <button class="btn" id="sp75" type="button" aria-pressed="false">0.75×</button>
+      <button class="btn" id="sp100" type="button" aria-pressed="true">1×</button>
+      <button class="btn" id="sp125" type="button" aria-pressed="false">1.25×</button>
+    </div>
+    <div class="seg" role="group" aria-label="Langue des sous-titres">
+      <button class="btn" id="langFr" type="button" aria-pressed="true">FR</button>
+      <button class="btn" id="langEn" type="button" aria-pressed="false">EN</button>
+    </div>
+  </div>
+
+  <section class="caption" aria-live="polite">
+    <p class="ct" id="capTitle"></p>
+    <p id="capText"></p>
+    <p class="key"><span id="capKeyLabel">À retenir</span><span id="capKey"></span></p>
+  </section>
+
+  <section class="chapters">
+    <h2 id="chapTitle">Chapitres</h2>
+    <ol id="chapList"></ol>
+    <p class="note" id="note">Espace : lecture / pause · ← → : scène précédente / suivante. La voix off utilise la synthèse vocale de votre navigateur.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- captions (FR / EN) ---------------- */
+  var DATA = [
+    { fr: ["Présentation", "GL 311 apprend à construire des logiciels faciles à faire évoluer. Cours et TD : Seladji. TP : Seladji et Salah Med Habib. Le cours a lieu le mardi à 8 h 30 en N109, et les TP le dimanche à 10 h en N110, une semaine sur deux."],
+      en: ["Overview", "GL 311 teaches you to build software that is easy to change. Lectures and tutorials: Seladji. Labs: Seladji and Salah Med Habib. Lectures are on Tuesday at 8:30 in N109; labs are on Sunday at 10:00 in N110, every other week."] },
+    { fr: ["Pourquoi l'architecture ?", "Le cours commence par des idées reçues : un logiciel qui fonctionne n'est pas terminé, et ajouter des programmeurs à un projet en retard ne le rattrape pas. En 1996, Ariane 5 a été détruite 37 secondes après le décollage : une valeur convertie d'un flottant 64 bits en entier 16 bits a débordé. Environ 700 millions d'euros ont été perdus."],
+      en: ["Why architecture matters", "The course opens with common misconceptions: software that runs is not finished, and adding programmers to a late project does not catch it up. In 1996, Ariane 5 was destroyed 37 seconds after launch because a 64-bit floating-point value converted to a 16-bit integer overflowed. About 700 million euros were lost."] },
+    { fr: ["Critères de qualité", "Un bon logiciel se juge sur sept critères : validité, ergonomie, performance, fiabilité, sécurité, maintenabilité et portabilité. Ce module vise surtout la maintenabilité : pouvoir corriger le code et ajouter des fonctionnalités sans tout casser."],
+      en: ["Quality criteria", "Good software is judged on seven criteria: validity, usability, performance, reliability, security, maintainability and portability. This module is mostly about maintainability: being able to fix code and add features without breaking everything."] },
+    { fr: ["Principes d'ingénierie", "Pour y arriver, le cours pose six principes : rigueur, abstraction, décomposition, modularité, généricité et anticipation des évolutions. Ils s'appliquent à chaque étape du développement, et les design patterns interviennent surtout à la conception."],
+      en: ["Engineering principles", "To get there, the course sets six principles: rigour, abstraction, decomposition, modularity, genericity and anticipating change. They apply at every stage of development, and design patterns come in mainly at the design stage."] },
+    { fr: ["Lire un diagramme UML", "Avant les patterns, un rappel pour lire les diagrammes. Une classe est une boîte : son nom, ses attributs, puis ses méthodes ; en italique, elle est abstraite. Un triangle creux signifie l'héritage, un losange creux qu'un objet en contient d'autres, et une flèche en pointillés qu'une classe en utilise ou en crée une autre."],
+      en: ["Reading a UML diagram", "Before the patterns, a quick guide to reading the diagrams. A class is a box: its name, its attributes, then its methods; in italics, it is abstract. A hollow triangle means inheritance, a hollow diamond means one object contains others, and a dashed arrow means a class uses or creates another."] },
+    { fr: ["Qu'est-ce qu'un design pattern ?", "Un design pattern décrit un problème qui revient souvent et une solution réutilisable. Il a toujours un nom, un problème, une solution et des conséquences. Il en existe trois familles : création, structure et comportement."],
+      en: ["What is a design pattern?", "A design pattern describes a problem that keeps coming back and a reusable solution to it. It always has a name, a problem, a solution and consequences. There are three families: creational, structural and behavioural."] },
+    { fr: ["Le problème sans Fabrique", "Sans fabrique, chaque partie du programme qui crée un véhicule répète le même if/else avec des new Bus() et new Voiture(). Pour ajouter un camion, il faut retrouver et modifier toutes ces copies. C'est comme si chaque client entrait en cuisine pour préparer lui-même son plat."],
+      en: ["The problem without a Factory", "Without a factory, every part of the program that creates a vehicle repeats the same if/else with new Bus() and new Voiture(). To add a truck, you have to find and change every copy. It is like every customer walking into the kitchen to cook their own meal."] },
+    { fr: ["Fabrique (Factory)", "La Fabrique centralise la création des objets. Le parc automobile demande un véhicule à la fabrique au lieu d'écrire new Bus(). Pour ajouter un camion, on crée une classe et on ajoute une ligne dans la fabrique : le client ne change pas."],
+      en: ["Factory", "A Factory puts object creation in one place. The car fleet asks the factory for a vehicle instead of writing new Bus(). To add a truck, you create one class and add one line to the factory, and the client code does not change."] },
+    { fr: ["Le problème sans Fabrique abstraite", "Pour le baby-foot, si le terrain crée lui-même ses joueurs avec new G2D() ou new AR3D(), rien n'empêche de mélanger des joueurs 2D et 3D sur le même terrain. Il faut garantir que toutes les pièces viennent de la même collection, comme les meubles d'une même gamme."],
+      en: ["The problem without an Abstract Factory", "In the baby-foot game, if the Terrain creates its players itself with new G2D() or new AR3D(), nothing stops it from mixing 2D and 3D players on the same pitch. We need a guarantee that every piece comes from the same collection, like furniture from one product line."] },
+    { fr: ["Fabrique abstraite", "La Fabrique abstraite crée des familles d'objets cohérentes. Le terrain demande un gardien, des arrières, des demis et des avants à sa fabrique, sans savoir s'ils sont en 2D ou en 3D. Ajouter des joueurs robotisés, c'est ajouter une fabrique et ses produits. Ajouter un nouveau poste, en revanche, oblige à modifier toutes les fabriques."],
+      en: ["Abstract Factory", "An Abstract Factory creates consistent families of objects. The Terrain asks its factory for a goalkeeper, backs, midfielders and forwards without knowing whether they are 2D or 3D. Adding robot players means adding one factory and its products. Adding a new position, however, forces you to change every factory."] },
+    { fr: ["Le problème sans Singleton", "Certains objets ne doivent exister qu'une seule fois : une configuration, une connexion, un journal. Si chacun écrit new Configuration(), on obtient plusieurs objets avec des réglages différents, et le programme devient incohérent. C'est comme un pays : il n'a qu'un seul président, et tout le monde s'adresse au même."],
+      en: ["The problem without a Singleton", "Some objects must exist only once: a configuration, a connection, a log. If everyone writes new Configuration(), you get several objects with different settings, and the program becomes inconsistent. Think of a country: it has a single president, and everyone deals with the same one."] },
+    { fr: ["Singleton", "Le Singleton garantit qu'il n'existe qu'une seule instance d'une classe. Son constructeur est privé : tout le monde passe par getInstance(), qui crée l'instance la première fois puis renvoie toujours la même."],
+      en: ["Singleton", "A Singleton guarantees that a class has exactly one instance. Its constructor is private, so everyone goes through getInstance(), which creates the instance the first time and then always returns the same one."] },
+    { fr: ["Le problème sans Composite", "Sans Composite, le code client doit sans cesse tester si un élément est un fichier ou un répertoire, puis parcourir lui-même le contenu des répertoires, niveau par niveau. Pensez plutôt à des boîtes rangées dans des boîtes : vider une boîte doit marcher de la même façon, quel que soit son contenu."],
+      en: ["The problem without a Composite", "Without a Composite, the client code keeps testing whether an element is a file or a folder, then walks through each folder's contents itself, level by level. Think instead of boxes stored inside boxes: emptying a box should work the same way, whatever it holds."] },
+    { fr: ["Composite", "Le Composite représente une arborescence. Un répertoire contient des fichiers et d'autres répertoires, et tous partagent la même interface. Effacer un répertoire efface d'abord son contenu, récursivement, puis le répertoire lui-même."],
+      en: ["Composite", "A Composite represents a tree. A folder contains files and other folders, and they all share the same interface. Deleting a folder first deletes its contents, recursively, and then the folder itself."] },
+    { fr: ["Le problème sans Observateur", "Sans Observateur, la valeur doit appeler elle-même chaque afficheur : hexadécimal, octal et binaire. Ajouter un quatrième afficheur oblige à modifier la classe de la valeur. Avec un abonnement, comme sur YouTube, c'est l'inverse : on s'inscrit une fois, et on est prévenu à chaque nouveauté."],
+      en: ["The problem without an Observer", "Without an Observer, the value has to call each display itself: hexadecimal, octal and binary. Adding a fourth display means changing the value's class. With a subscription, like on YouTube, it works the other way round: you sign up once and get notified of every update."] },
+    { fr: ["Observateur (Observer)", "L'Observateur prévient automatiquement tous ceux qui dépendent d'un objet. À chaque entier saisi, la valeur observée notifie trois observateurs, qui affichent sa conversion en hexadécimal, en octal et en binaire. C'est aussi le principe de l'agence de presse du TP4."],
+      en: ["Observer", "An Observer setup notifies everyone who depends on an object, automatically. Each time an integer is typed, the observed value notifies three observers, which show it in hexadecimal, octal and binary. The press agency in TP4 works the same way."] },
+    { fr: ["Le problème sans Stratégie", "Sans Stratégie, une seule méthode valider teste le type de saisie avec des if : entier, e-mail, téléphone… Elle grossit à chaque nouveau format, et on ne peut pas changer de règle pendant l'exécution. Un GPS fait mieux : même trajet, mais un calcul différent en voiture, à pied ou en bus."],
+      en: ["The problem without a Strategy", "Without a Strategy, a single valider method checks the input type with if statements: integer, email, phone… It grows with every new format, and you cannot switch rules while the program runs. A GPS does better: same trip, but a different calculation by car, on foot or by bus."] },
+    { fr: ["Stratégie (Strategy)", "La Stratégie rend un algorithme interchangeable. Le Validateur délègue la vérification à une stratégie : entier ou adresse e-mail. On change de stratégie pendant l'exécution, sans modifier le Validateur."],
+      en: ["Strategy", "A Strategy makes an algorithm swappable. The Validateur hands the check to a strategy, for integers or for email addresses. You switch strategies while the program runs, without changing the Validateur."] },
+    { fr: ["JavaBeans et événements", "Un JavaBean est une classe publique et sérialisable, avec un constructeur sans argument, des getters et des setters. Une propriété liée déclenche un PropertyChangeEvent à chaque modification. Dans le TP4, l'agence publie un article et seuls les abonnés intéressés le reçoivent."],
+      en: ["JavaBeans and events", "A JavaBean is a public, serializable class with a no-argument constructor, getters and setters. A bound property fires a PropertyChangeEvent every time it changes. In TP4, the agency publishes an article and only the interested subscribers receive it."] },
+    { fr: ["Ouvert / fermé", "Le fil rouge du module : ouvert à l'extension, fermé à la modification. Chaque pattern dit ce qu'on ajoute quand le besoin change. À l'examen, sachez donner pour chaque pattern son intention, son diagramme UML et ses rôles, un avantage et un inconvénient."],
+      en: ["Open/closed principle", "The thread running through the module: open for extension, closed for modification. Each pattern tells you what to add when requirements change. In the exam, be ready to give each pattern's intent, its UML diagram and roles, one advantage and one drawback."] },
+    { fr: ["Testez-vous", "Pour finir, testez-vous. Pour chaque situation, trouvez le pattern avant que la réponse n'apparaisse : ajouter un véhicule sans toucher au client, ne jamais mélanger 2D et 3D, effacer un dossier et tout son contenu, et mettre à jour trois afficheurs quand une valeur change."],
+      en: ["Test yourself", "To finish, test yourself. For each situation, find the pattern before the answer appears: adding a vehicle without touching the client, never mixing 2D and 3D, deleting a folder and everything in it, and updating three displays when a value changes."] },
+    { fr: ["Les TP", "Trois TP mettent ces patterns en pratique : le TP1 avec les fabriques, le TP2 avec Composite, Observateur et Stratégie, et le TP4 avec les JavaBeans. Les solutions se trouvent dans le dossier Solutions TP. Bonne révision !"],
+      en: ["The labs", "Three labs put these patterns into practice: TP1 with the factories, TP2 with Composite, Observer and Strategy, and TP4 with JavaBeans. The solutions are in the Solutions TP folder. Good luck with your revision!"] }
+  ];
+  /* Scene ids, in display order: they name the voice-over files (voiceover/<lang>/<id>.mp3). */
+  var IDS = ["overview", "why", "quality", "principles", "uml", "pattern",
+             "factory-problem", "factory", "af-problem", "abstract-factory",
+             "singleton-problem", "singleton", "composite-problem", "composite",
+             "observer-problem", "observer", "strategy-problem", "strategy",
+             "javabeans", "openclosed", "quiz", "labs"];
+
+  /* "À retenir" line under each scene */
+  var KEYS = {
+    "overview":          ["GL 311 : concevoir du code facile à faire évoluer, grâce aux design patterns.", "GL 311: designing code that is easy to change, using design patterns."],
+    "why":               ["La qualité se conçoit dès le départ ; une erreur de conception peut coûter très cher.", "Quality is designed in from the start; a design mistake can be very expensive."],
+    "quality":           ["Le critère central de ce module : la maintenabilité.", "This module's central criterion: maintainability."],
+    "principles":        ["Abstraction, modularité, généricité et anticipation mènent aux design patterns.", "Abstraction, modularity, genericity and anticipation lead to design patterns."],
+    "uml":               ["Triangle creux = héritage · losange = contient · pointillés = utilise ou crée.", "Hollow triangle = inheritance · diamond = contains · dashed = uses or creates."],
+    "pattern":           ["Un pattern = nom + problème + solution + conséquences ; 3 familles.", "A pattern = name + problem + solution + consequences; 3 families."],
+    "factory-problem":   ["Le problème : des new et des if/else dispersés dans tout le code.", "The problem: new calls and if/else blocks scattered across the code."],
+    "factory":           ["Factory : création centralisée. + client inchangé · − une classe de plus.", "Factory: creation in one place. + client unchanged · − one more class."],
+    "af-problem":        ["Le problème : rien n'empêche de mélanger des familles d'objets.", "The problem: nothing prevents mixing families of objects."],
+    "abstract-factory":  ["Abstract Factory : familles cohérentes. + nouvelle famille facile · − nouveau poste difficile.", "Abstract Factory: consistent families. + new family is easy · − new product type is hard."],
+    "singleton-problem": ["Le problème : plusieurs exemplaires d'un objet qui doit être unique.", "The problem: several copies of an object that must be unique."],
+    "singleton":         ["Singleton : constructeur privé + getInstance(). + une seule instance · − état global, plus dur à tester.", "Singleton: private constructor + getInstance(). + exactly one instance · − global state, harder to test."],
+    "composite-problem": ["Le problème : le client teste les types et parcourt l'arbre lui-même.", "The problem: the client checks types and walks the tree itself."],
+    "composite":         ["Composite : même interface pour feuille et composite. + client simple · − interface parfois trop générale.", "Composite: one interface for leaf and composite. + simple client · − interface can be too general."],
+    "observer-problem":  ["Le problème : le sujet est lié en dur à chaque afficheur.", "The problem: the subject is hard-wired to every display."],
+    "observer":          ["Observer : le sujet notifie ses abonnés. + couplage faible · − ordre des notifications non maîtrisé.", "Observer: the subject notifies its subscribers. + loose coupling · − notification order is not controlled."],
+    "strategy-problem":  ["Le problème : une méthode pleine de if qui grossit à chaque nouveau format.", "The problem: a method full of if statements that grows with every format."],
+    "strategy":          ["Strategy : algorithme interchangeable. + ajout sans modification · − davantage de petites classes.", "Strategy: swappable algorithm. + add without modifying · − more small classes."],
+    "javabeans":         ["JavaBean : public, Serializable, constructeur vide, get/set ; propriété liée = événement.", "JavaBean: public, Serializable, no-arg constructor, get/set; bound property = event."],
+    "openclosed":        ["Ouvert à l'extension, fermé à la modification : on ajoute des classes.", "Open for extension, closed for modification: you add classes."],
+    "quiz":              ["Quatre bonnes réponses : vous maîtrisez l'essentiel du module.", "Four right answers: you have the core of the module."],
+    "labs":              ["TP1 : fabriques · TP2 : Composite, Observer, Strategy · TP4 : JavaBeans.", "TP1: factories · TP2: Composite, Observer, Strategy · TP4: JavaBeans."]
+  };
+
+  /* "Problem" scenes: the clumsy code without the pattern, what goes wrong, and an everyday analogy */
+  var PROBLEMS = {
+    "factory-problem": { name: "FACTORY", title: "Sans fabrique…",
+      code: ["// Dans ParcAutomobile, Garage, Location…", "Vehicule v;", "if (type.equals(\"bus\"))          v = new Bus();", "else if (type.equals(\"voiture\")) v = new Voiture();", "else if (type.equals(\"velo\"))    v = new Bicyclette();", "// … le même bloc, recopié partout"],
+      bad: ["✗ Le même if/else est recopié partout où l'on crée un véhicule.", "✗ Ajouter un camion = retrouver et modifier chaque copie."],
+      analogy: ["Au restaurant, vous commandez", "un plat : vous n'entrez pas", "en cuisine pour le préparer.", "La fabrique, c'est la cuisine :", "elle seule sait fabriquer."],
+      sol: "→ Solution : la Fabrique centralise tous les new en un seul endroit." },
+    "af-problem": { name: "ABSTRACT FACTORY", title: "Sans fabrique abstraite…",
+      code: ["// Dans Terrain", "joueurs.add(new G2D(\"Rouges\", 1));", "joueurs.add(new AR3D(\"Rouges\", 2));   // 3D !", "joueurs.add(new D2D(\"Rouges\", 4));", "// rien n'interdit le mélange 2D / 3D"],
+      bad: ["✗ Le terrain dépend de 8 classes concrètes (G2D, AR3D…).", "✗ Rien n'empêche de mélanger des joueurs 2D et 3D."],
+      analogy: ["Une gamme de meubles :", "la table, les chaises et", "l'armoire d'une même gamme", "vont ensemble. On choisit", "la gamme, pas chaque pièce."],
+      sol: "→ Solution : une Fabrique abstraite, avec une fabrique concrète par famille." },
+    "singleton-problem": { name: "SINGLETON", title: "Sans Singleton…",
+      code: ["Configuration c1 = new Configuration();", "c1.setLangue(\"fr\");", "", "Configuration c2 = new Configuration();", "c2.getLangue();   // null : pas le même objet !"],
+      bad: ["✗ Plusieurs objets « uniques » avec des réglages différents.", "✗ Le programme devient incohérent et gaspille des ressources."],
+      analogy: ["Un pays n'a qu'un seul", "président. Tout le monde", "s'adresse au même, et", "personne ne peut en", "« créer » un deuxième."],
+      sol: "→ Solution : un Singleton, avec un constructeur privé et getInstance()." },
+    "composite-problem": { name: "COMPOSITE", title: "Sans Composite…",
+      code: ["void effacer(Object e) {", "  if (e instanceof Fichier) { … }", "  else if (e instanceof Repertoire) {", "    for (Object x : ((Repertoire) e).contenu)", "      effacer(x);   // le client parcourt lui-même", "  }", "}"],
+      bad: ["✗ Le client doit tester le type (instanceof) partout.", "✗ Chaque nouvelle opération recopie ce parcours de l'arbre."],
+      analogy: ["Des boîtes rangées dans", "des boîtes : « vider la", "boîte » marche pareil,", "qu'elle contienne des objets", "ou d'autres boîtes."],
+      sol: "→ Solution : le Composite, une interface commune aux fichiers et aux répertoires." },
+    "observer-problem": { name: "OBSERVER", title: "Sans Observateur…",
+      code: ["class Valeur {", "  void setValeur(int v) {", "    this.v = v;", "    afficheurHexa.afficher(v);", "    afficheurOctal.afficher(v);", "    afficheurBinaire.afficher(v);   // codé en dur", "  }", "}"],
+      bad: ["✗ La valeur connaît chaque afficheur : ils sont liés en dur.", "✗ Ajouter un 4e afficheur = modifier la classe Valeur."],
+      analogy: ["Une chaîne YouTube : on", "s'abonne une fois, puis on", "est prévenu à chaque vidéo.", "La chaîne n'a pas besoin de", "connaître chaque abonné."],
+      sol: "→ Solution : l'Observateur ; la valeur notifie une liste d'abonnés." },
+    "strategy-problem": { name: "STRATEGY", title: "Sans Stratégie…",
+      code: ["boolean valider(String s, String type) {", "  if (type.equals(\"entier\"))     { … }", "  else if (type.equals(\"email\")) { … }", "  else if (type.equals(\"tel\"))   { … }", "  // + un if à chaque nouveau format", "}"],
+      bad: ["✗ La méthode grossit à chaque nouveau format.", "✗ Impossible de changer de règle sans modifier la classe."],
+      analogy: ["Un GPS : même destination,", "mais un calcul différent", "en voiture, à pied ou en bus.", "On choisit le mode ; le reste", "ne change pas."],
+      sol: "→ Solution : la Stratégie, un algorithme interchangeable derrière une interface." }
+  };
+
+  var UI = {
+    fr: { play: "Lecture", pause: "Pause", replay: "Revoir", narr: "Voix off", chapters: "Chapitres", scene: "Scène", key: "À retenir",
+          over: "Lancer l'explication · 7 min", lede: "Le module en 22 scènes animées : pour chaque design pattern, le problème qu'il résout, une analogie, la solution, puis un quiz pour vérifier.",
+          note: "Espace : lecture / pause · ← → : scène précédente / suivante. La voix off utilise la synthèse vocale de votre navigateur.", noVoice: "La synthèse vocale n'est pas disponible dans ce navigateur." },
+    en: { play: "Play", pause: "Pause", replay: "Replay", narr: "Narration", chapters: "Chapters", scene: "Scene", key: "Key point",
+          over: "Play the explainer · 7 min", lede: "The module in 22 animated scenes: for each design pattern, the problem it solves, an analogy, the solution, then a quiz to check yourself.",
+          note: "Space: play / pause · ← →: previous / next scene. Narration uses your browser's speech synthesis.", noVoice: "Speech synthesis is not available in this browser." }
+  };
+
+  /* ---------------- baby-foot players (scene 6) ---------------- */
+  var players = document.getElementById("players");
+  var NS = "http://www.w3.org/2000/svg";
+  var spots = [["G", 860, 440], ["AR", 990, 340], ["AR", 990, 540], ["D", 1190, 240], ["D", 1190, 340], ["D", 1190, 440], ["D", 1190, 540], ["D", 1190, 640], ["AV", 1400, 300], ["AV", 1400, 440], ["AV", 1400, 580]];
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  [["2D", 2600, 8000], ["3D", 8400, 13000], ["R", 13400, null]].forEach(function (fam) {
+    spots.forEach(function (p, i) {
+      var g = el("g", { "class": "b pop", "data-t": String(fam[1] + i * 110) }, players);
+      if (fam[2]) g.setAttribute("data-out", String(fam[2]));
+      var x = p[1], y = p[2];
+      if (fam[0] === "2D") el("rect", { x: x - 27, y: y - 27, width: 54, height: 54, rx: 4, "class": "bx" }, g);
+      else if (fam[0] === "3D") el("circle", { cx: x, cy: y, r: 31, fill: "url(#g3d)" }, g);
+      else el("path", { d: "M" + (x - 30) + " " + y + " L" + (x - 15) + " " + (y - 27) + " L" + (x + 15) + " " + (y - 27) + " L" + (x + 30) + " " + y + " L" + (x + 15) + " " + (y + 27) + " L" + (x - 15) + " " + (y + 27) + " Z", "class": "bx-amb" }, g);
+      var label = p[0] + (fam[0] === "R" ? "R" : fam[0]);
+      var t = el("text", { x: x, y: y + 7, "class": "mono mid" }, g);
+      t.setAttribute("style", "font-size:" + (label.length > 3 ? 15 : 17) + "px;font-weight:600;" + (fam[0] === "3D" ? "fill:#FFFFFF" : ""));
+      t.textContent = label;
+    });
+  });
+
+  /* ---------------- problem scenes (built from PROBLEMS) ---------------- */
+  function txt(parent, cls, x, y, s, attrs) {
+    var e = el("text", { "class": cls, x: x, y: y }, parent);
+    if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+    e.textContent = s; return e;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("svg[data-problem]"), function (svg) {
+    var p = PROBLEMS[svg.getAttribute("data-problem")];
+    if (!p) return;
+    txt(svg, "eb b", 80, 80, "LE PROBLÈME · " + p.name, { "data-t": "0" });
+    txt(svg, "h b", 80, 140, p.title, { "data-t": "150" });
+    var panel = el("g", { "class": "b", "data-t": "500" }, svg);
+    el("rect", { "class": "bx", x: 80, y: 190, width: 820, height: 330, rx: 8 }, panel);
+    txt(panel, "eb red", 108, 232, "SANS LE PATTERN");
+    p.code.forEach(function (line, i) {
+      var c = txt(svg, "mono b fade", 108, 272 + i * 33, line, { "data-t": String(900 + i * 400) });
+      if (line.indexOf("//") === 0 || line.indexOf("  //") === 0) c.classList.add("mut");
+      if (line.length > 52) c.setAttribute("style", "font-size:19px");
+    });
+    p.bad.forEach(function (line, i) { txt(svg, "tx red b", 80, 580 + i * 42, line, { "data-t": String(4200 + i * 1200) }); });
+    var card = el("g", { "class": "b pop", "data-t": "7000" }, svg);
+    el("rect", { "class": "bx-acc", x: 960, y: 190, width: 560, height: 330, rx: 10 }, card);
+    txt(card, "eb", 988, 238, "ANALOGIE");
+    p.analogy.forEach(function (line, i) { txt(svg, "tx b", 988, 290 + i * 40, line, { "data-t": String(7500 + i * 300) }); });
+    txt(svg, "txb acc b", 80, 760, p.sol, { "data-t": "11000" });
+  });
+
+  /* ---------------- timeline engine ---------------- */
+  var stage = document.getElementById("stage");
+  var scenes = Array.prototype.slice.call(stage.querySelectorAll(".scene"));
+  var durs = scenes.map(function (s) { return +s.getAttribute("data-dur"); });
+  var idx = 0, t = 0, playing = false, last = 0, lang = "fr", narr = false, speaking = false, speakId = 0, heldSince = 0, started = false, speed = 1;
+
+  function adds(e) {
+    if (e._adds) return e._adds;
+    var raw = e.getAttribute("data-add") || "";
+    e._adds = raw.split(",").map(function (s) { return s.trim(); }).filter(Boolean).map(function (s) {
+      var rm = s.charAt(0) === "-"; var parts = (rm ? s.slice(1) : s).split("@");
+      return { c: parts[0], ms: +parts[1], add: !rm };
+    }).sort(function (a, b) { return a.ms - b.ms; });
+    return e._adds;
+  }
+  function apply(scene, time) {
+    var els = scene._els || (scene._els = Array.prototype.slice.call(scene.querySelectorAll("[data-t],[data-add]")));
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (e.hasAttribute("data-t")) {
+        e.classList.toggle("on", time >= +e.getAttribute("data-t"));
+        if (e.hasAttribute("data-out")) e.classList.toggle("off", time >= +e.getAttribute("data-out"));
+      }
+      var a = adds(e);
+      if (a.length) {
+        var st = {};
+        for (var j = 0; j < a.length; j++) { if (!(a[j].c in st)) st[a[j].c] = false; if (time >= a[j].ms) st[a[j].c] = a[j].add; }
+        for (var c in st) e.classList.toggle(c, st[c]);
+      }
+    }
+  }
+
+  /* ---------------- UI ---------------- */
+  var progress = document.getElementById("progress");
+  var fills = durs.map(function (d, k) {
+    var s = document.createElement("div"); s.className = "s"; s.style.flexGrow = String(d);
+    s.title = DATA[k][lang][0];
+    var i = document.createElement("i"); s.appendChild(i); progress.appendChild(s);
+    s.addEventListener("click", function (ev) {
+      var r = s.getBoundingClientRect(); var f = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+      go(k, f * durs[k]);
+    });
+    return i;
+  });
+  var chapList = document.getElementById("chapList");
+  var chapBtns = DATA.map(function (d, k) {
+    var li = document.createElement("li"); var b = document.createElement("button"); b.type = "button";
+    b.addEventListener("click", function () { go(k, 0); setPlaying(true); stage.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+    li.appendChild(b); chapList.appendChild(li); return b;
+  });
+
+  function renderText() {
+    var u = UI[lang];
+    document.getElementById("capTitle").textContent = DATA[idx][lang][0];
+    document.getElementById("capText").textContent = DATA[idx][lang][1];
+    var key = KEYS[IDS[idx]];
+    document.getElementById("capKeyLabel").textContent = u.key;
+    document.getElementById("capKey").textContent = key ? key[lang === "fr" ? 0 : 1] : "";
+    document.getElementById("narrLabel").textContent = u.narr;
+    document.getElementById("chapTitle").textContent = u.chapters;
+    document.getElementById("playoverLabel").textContent = u.over;
+    document.getElementById("pageLede").textContent = u.lede;
+    document.getElementById("note").textContent = u.note;
+    document.documentElement.lang = lang;
+    chapBtns.forEach(function (b, k) {
+      b.innerHTML = "";
+      var n = document.createElement("span"); n.className = "n"; n.textContent = u.scene.toUpperCase() + " " + (k + 1);
+      var tt = document.createElement("span"); tt.className = "t"; tt.textContent = DATA[k][lang][0];
+      var c = document.createElement("span"); c.className = "c"; c.textContent = DATA[k][lang][1];
+      b.appendChild(n); b.appendChild(tt); b.appendChild(c);
+      b.classList.toggle("cur", k === idx);
+    });
+    fills.forEach(function (f, k) { f.parentNode.title = DATA[k][lang][0]; });
+    updateControls();
+  }
+  function updateControls() {
+    var u = UI[lang];
+    var atEnd = idx === scenes.length - 1 && t >= durs[idx] && !playing;
+    document.getElementById("playLabel").textContent = playing ? u.pause : (atEnd && started ? u.replay : u.play);
+    document.getElementById("playIcon").innerHTML = playing ? '<path d="M4 2h3v12H4zM9 2h3v12H9z"/>' : '<path d="M4 2.5v11l9-5.5z"/>';
+    document.getElementById("counter").textContent = (idx + 1) + " / " + scenes.length;
+    document.getElementById("langFr").setAttribute("aria-pressed", String(lang === "fr"));
+    document.getElementById("langEn").setAttribute("aria-pressed", String(lang === "en"));
+    document.getElementById("narr").setAttribute("aria-pressed", String(narr));
+    document.getElementById("playover").hidden = started;
+  }
+  function updateProgress() {
+    fills.forEach(function (f, k) { f.style.width = (k < idx ? 100 : k > idx ? 0 : Math.min(100, t / durs[k] * 100)) + "%"; });
+    progress.setAttribute("aria-valuetext", (idx + 1) + " / " + scenes.length);
+  }
+
+  /* ---------------- narration ----------------
+     1) ElevenLabs clips: voiceover/<fr|en>/NN.mp3 (made by voiceover/generer_voix.py)
+     2) fallback: the browser's speech synthesis */
+  var clip = new Audio();
+  clip.preload = "auto";
+  var clipMode = false;          // true while the current narration is an MP3 clip
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function clipUrl(i, l) { return "voiceover/" + l + "/" + IDS[i] + ".mp3"; }
+  function canSpeak() { try { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined"; } catch (e) { return false; } }
+  function stopSpeech() {
+    speakId++; speaking = false; clipMode = false;
+    try { clip.pause(); } catch (e) {}
+    try { if (canSpeak()) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  function speak() {
+    if (!narr) return;
+    stopSpeech();
+    var my = ++speakId, fellBack = false;
+    speaking = true; heldSince = 0; clipMode = true;
+    clip._scene = idx; clip._lang = lang;
+    function fallback() {
+      if (fellBack || my !== speakId) return;
+      fellBack = true; clipMode = false;
+      speakBrowser(my);
+    }
+    clip.onended = function () { if (my === speakId) speaking = false; };
+    clip.onerror = fallback;
+    clip.src = clipUrl(idx, lang);
+    clip.defaultPlaybackRate = speed; clip.playbackRate = speed;
+    try { var p = clip.play(); if (p && p.catch) p.catch(fallback); } catch (e) { fallback(); }
+  }
+  function pauseNarration() {
+    if (clipMode) { try { clip.pause(); } catch (e) {} }
+    else stopSpeech();
+  }
+  function resumeNarration() {
+    if (!narr) return;
+    if (clipMode && clip._scene === idx && clip._lang === lang && !clip.ended && clip.currentTime > 0) {
+      try { var p = clip.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    } else if (t < durs[idx]) speak();
+  }
+  function speakBrowser(my) {
+    if (!canSpeak()) { if (my === speakId) speaking = false; return; }
+    try {
+      window.speechSynthesis.cancel();
+      var utt = new SpeechSynthesisUtterance(DATA[idx][lang][1]);
+      utt.lang = lang === "fr" ? "fr-FR" : "en-US";
+      var voices = window.speechSynthesis.getVoices() || [];
+      var v = voices.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(lang) === 0; })[0];
+      if (v) utt.voice = v;
+      utt.rate = 1.02 * speed;
+      utt.onend = utt.onerror = function () { if (my === speakId) speaking = false; };
+      window.speechSynthesis.speak(utt);
+    } catch (e) { if (my === speakId) speaking = false; }
+  }
+
+  /* ---------------- navigation ---------------- */
+  function show(i, time) {
+    scenes.forEach(function (s, k) { s.classList.toggle("active", k === i); });
+    stage.classList.add("instant");
+    apply(scenes[i], time);
+    void stage.offsetWidth;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove("instant"); }); });
+  }
+  function go(i, time) {
+    idx = Math.max(0, Math.min(scenes.length - 1, i));
+    t = time || 0;
+    started = true;
+    show(idx, 0);
+    if (t > 0) apply(scenes[idx], t);
+    stopSpeech();
+    if (playing) speak();
+    renderText(); updateProgress();
+  }
+  function setPlaying(p) {
+    if (p && idx === scenes.length - 1 && t >= durs[idx]) { playing = true; go(0, 0); return; }
+    if (p && !started) { started = true; playing = true; go(0, 0); return; }
+    playing = p; started = true;
+    if (!p) pauseNarration(); else resumeNarration();
+    last = performance.now();
+    updateControls();
+  }
+
+  function loop(now) {
+    var dt = Math.min(100, now - last) * speed; last = now;
+    if (playing) {
+      t += dt;
+      if (t >= durs[idx]) {
+        if (narr && speaking) {
+          t = durs[idx];
+          heldSince += dt;
+          if (heldSince > 25000) speaking = false;
+        } else if (idx < scenes.length - 1) {
+          go(idx + 1, 0);
+        } else {
+          t = durs[idx]; playing = false; stopSpeech(); updateControls();
+        }
+      }
+      apply(scenes[idx], t);
+      updateProgress();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------------- wiring ---------------- */
+  document.getElementById("play").addEventListener("click", function () { setPlaying(!playing); });
+  document.getElementById("playover").addEventListener("click", function () { started = true; playing = true; go(0, 0); });
+  document.getElementById("prev").addEventListener("click", function () { go(t > 1500 ? idx : idx - 1, 0); });
+  document.getElementById("next").addEventListener("click", function () { if (idx < scenes.length - 1) go(idx + 1, 0); });
+  document.getElementById("langFr").addEventListener("click", function () { lang = "fr"; renderText(); if (playing && narr) speak(); });
+  document.getElementById("langEn").addEventListener("click", function () { lang = "en"; renderText(); if (playing && narr) speak(); });
+  [["sp75", 0.75], ["sp100", 1], ["sp125", 1.25]].forEach(function (s) {
+    document.getElementById(s[0]).addEventListener("click", function () {
+      speed = s[1];
+      try { clip.defaultPlaybackRate = speed; clip.playbackRate = speed; } catch (e) {}
+      ["sp75", "sp100", "sp125"].forEach(function (id) { document.getElementById(id).setAttribute("aria-pressed", String(id === s[0])); });
+    });
+  });
+  document.getElementById("narr").addEventListener("click", function () {
+    if (!hasClips && !canSpeak()) { document.getElementById("note").textContent = UI[lang].noVoice; return; }
+    narr = !narr;
+    if (narr && playing) speak(); else stopSpeech();
+    updateControls();
+  });
+  progress.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); if (idx < scenes.length - 1) go(idx + 1, 0); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1, 0); }
+  });
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.key === " " && tag !== "BUTTON") { e.preventDefault(); setPlaying(!playing); }
+    else if (e.key === "ArrowRight" && e.target !== progress) { if (idx < scenes.length - 1) go(idx + 1, 0); }
+    else if (e.key === "ArrowLeft" && e.target !== progress) { go(idx - 1, 0); }
+  });
+  try { if (canSpeak()) window.speechSynthesis.getVoices(); } catch (e) {}
+
+  /* ElevenLabs clips present? Then narration is on by default (sound starts with the first click on Play). */
+  var hasClips = false;
+  (function probe() {
+    var a = new Audio();
+    a.preload = "metadata";
+    a.addEventListener("loadedmetadata", function () {
+      hasClips = true;
+      if (!started) narr = true;
+      UI.fr.note = "Espace : lecture / pause · ← → : scène précédente / suivante. Voix off ElevenLabs.";
+      UI.en.note = "Space: play / pause · ← →: previous / next scene. ElevenLabs voice-over.";
+      renderText();
+    });
+    a.src = clipUrl(0, "fr");
+  })();
+
+  /* at rest: the title scene is fully drawn, waiting for Play */
+  scenes[0].classList.add("active");
+  stage.classList.add("instant");
+  t = durs[0];
+  apply(scenes[0], t);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove("instant"); }); });
+  renderText(); updateProgress();
+  last = performance.now();
+  requestAnimationFrame(loop);
+})();
+</script>
