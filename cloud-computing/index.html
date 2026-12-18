@@ -102,6 +102,7 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6
 /* big play overlay */
 .playover { position: absolute; inset: 0; display: grid; place-items: center; background: transparent; border: 0; cursor: pointer; padding: 0; }
 .playover span { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 14px 18px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font: 600 17px var(--f-body); box-shadow: 0 10px 30px rgba(0, 0, 0, .22); margin-top: 46%; }
+.playover[hidden] { display: none; }
 .playover:focus-visible span { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 /* ---------- controls ---------- */
@@ -143,6 +144,31 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6
 .chapters .t { font: 600 16px var(--f-body); }
 .chapters .c { font-size: 14px; color: var(--muted); line-height: 1.5; }
 .note { font-size: 14px; color: var(--muted); margin: 0; }
+
+/* ---------- full screen (landscape on phones) ---------- */
+.player { display: grid; gap: 18px; }
+.fsbtn { position: absolute; top: 10px; right: 10px; z-index: 3; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--grid); background: var(--card); color: var(--ink); opacity: .85; cursor: pointer; padding: 0; }
+.fsbtn:hover { opacity: 1; border-color: var(--accent); }
+.fsbtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fsbtn svg { width: 18px; height: 18px; fill: currentColor; }
+.rotate { display: none; }
+.player.fs { position: fixed; inset: 0; z-index: 100; background: var(--page); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
+.player.fs > .stage, .player.fs > .progress, .player.fs > .controls { width: min(calc(100vw - 16px), calc((100vh - 72px) * 16 / 9)); width: min(calc(100vw - 16px), calc((100dvh - 72px) * 16 / 9)); flex: none; }
+.player.fs > .stage { border-radius: 8px; }
+.player.fs > .progress { height: 8px; }
+.player.fs > .controls { flex-wrap: nowrap; gap: 8px; }
+.player.fs .btn { min-height: 40px; padding: 0 12px; }
+.player.fs .btn.primary { min-width: 0; }
+.player.fs #fsLabel, .player.fs #narrLabel, .player.fs .seg.speed { display: none; }
+.player.fs .fsbtn { opacity: .55; }
+.player.fs .counter { white-space: nowrap; }
+@media (max-width: 560px) { .player.fs .seg, .player.fs #playLabel { display: none; } }
+@media (orientation: portrait) {
+  .player.fs .rotate { display: flex; align-items: center; gap: 10px; font: 600 15px var(--f-body); color: var(--accent); }
+  .player.fs .rotate svg { width: 22px; height: 22px; fill: currentColor; }
+}
+body.fs-on { overflow: hidden; }
 </style>
 </head>
 <body>
@@ -153,6 +179,8 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6
     <p class="lede" id="pageLede"></p>
   </header>
 
+  <div class="player" id="player">
+  <p class="rotate" id="rotateHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v9h-2V4H7v16h6v2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm9.5 12.5A5.5 5.5 0 0 1 22 20h-2a3.5 3.5 0 0 0-3.5-3.5V19l-3.5-3.5 3.5-3.5z"/></svg><span id="rotateLabel"></span></p>
   <div class="stage" id="stage">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
@@ -161,6 +189,7 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6
         <marker id="arrS" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 3 L18 10 L3 17" class="mk-sup"/></marker>
       </defs>
     </svg>
+    <button class="fsbtn" id="fsCorner" type="button" aria-label="Plein écran"><svg viewBox="0 0 16 16" class="fsIcon"><path d="M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z"/></svg></button>
     <button class="playover" id="playover" type="button" aria-label="Lancer l'explication"><span><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><b id="playoverLabel">Lancer l'explication · 6 min</b></span></button>
   </div>
 
@@ -172,7 +201,7 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6
     <span class="counter" id="counter"></span>
     <span class="spacer"></span>
     <button class="btn" id="narr" type="button" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2zM11 5.5a3.5 3.5 0 0 1 0 5l-.8-.8a2.4 2.4 0 0 0 0-3.4zM12.6 3.9a5.8 5.8 0 0 1 0 8.2l-.8-.8a4.7 4.7 0 0 0 0-6.6z"/></svg><span id="narrLabel">Voix off</span></button>
-    <div class="seg" role="group" aria-label="Vitesse">
+    <div class="seg speed" role="group" aria-label="Vitesse">
       <button class="btn" id="sp75" type="button" aria-pressed="false">0.75×</button>
       <button class="btn" id="sp100" type="button" aria-pressed="true">1×</button>
       <button class="btn" id="sp125" type="button" aria-pressed="false">1.25×</button>
@@ -181,6 +210,8 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6
       <button class="btn" id="langFr" type="button" aria-pressed="true">FR</button>
       <button class="btn" id="langEn" type="button" aria-pressed="false">EN</button>
     </div>
+    <button class="btn" id="fs" type="button"><svg viewBox="0 0 16 16" class="fsIcon"><path d="M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z"/></svg><span id="fsLabel">Plein écran</span></button>
+  </div>
   </div>
 
   <section class="caption" aria-live="polite">
@@ -780,7 +811,7 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6
     if (t > 0) apply(scenes[idx], t);
     stopSpeech();
     if (playing) speak();
-    renderText(); updateProgress();
+    renderText(); updateProgress(); updateControls();
   }
   function setPlaying(p) {
     if (p && idx === scenes.length - 1 && t >= durs[idx]) { playing = true; go(0, 0); return; }
@@ -842,6 +873,58 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6
     else if (e.key === "ArrowRight" && e.target !== progress) { if (idx < scenes.length - 1) go(idx + 1, 0); }
     else if (e.key === "ArrowLeft" && e.target !== progress) { go(idx - 1, 0); }
   });
+  /* full screen: real fullscreen + landscape lock where the browser allows it (Android),
+     otherwise a fixed full-window player (iPhone) with a "turn your phone" hint in portrait */
+  var player = document.getElementById("player"), fsOn = false;
+  var FS = { fr: ["Plein écran", "Quitter le plein écran", "Tournez le téléphone en mode paysage"], en: ["Full screen", "Exit full screen", "Turn your phone to landscape"] };
+  var ICON_IN = '<path d="M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z"/>';
+  var ICON_OUT = '<path d="M4 1h2v5H1V4h3zM10 1h2v3h3v2h-5zM1 10h5v5H4v-3H1zM10 10h5v2h-3v3h-2z"/>';
+  function fsText() {
+    var l = FS[lang] || FS.fr;
+    document.getElementById("fsLabel").textContent = fsOn ? l[1] : l[0];
+    document.getElementById("fs").setAttribute("aria-label", fsOn ? l[1] : l[0]);
+    document.getElementById("fsCorner").setAttribute("aria-label", fsOn ? l[1] : l[0]);
+    document.getElementById("rotateLabel").textContent = l[2];
+    [].forEach.call(document.querySelectorAll(".fsIcon"), function (svg) { svg.innerHTML = fsOn ? ICON_OUT : ICON_IN; });
+  }
+  function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function enterFs() {
+    fsOn = true; player.classList.add("fs"); document.body.classList.add("fs-on"); fsText();
+    var req = player.requestFullscreen || player.webkitRequestFullscreen;
+    if (req) {
+      try {
+        var r = req.call(player, { navigationUI: "hide" });
+        var lock = function () { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {}); } catch (e) {} };
+        if (r && r.then) r.then(lock).catch(function () {}); else lock();
+      } catch (e) {}
+    }
+  }
+  function exitFs() {
+    fsOn = false; player.classList.remove("fs"); document.body.classList.remove("fs-on"); fsText();
+    try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+    if (fsEl()) { var ex = document.exitFullscreen || document.webkitExitFullscreen; try { var r = ex.call(document); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+  }
+  function toggleFs() { if (fsOn) exitFs(); else enterFs(); }
+  document.getElementById("fs").addEventListener("click", toggleFs);
+  document.getElementById("fsCorner").addEventListener("click", function (e) { e.stopPropagation(); toggleFs(); });
+  ["fullscreenchange", "webkitfullscreenchange"].forEach(function (ev) {
+    document.addEventListener(ev, function () { if (!fsEl() && fsOn) exitFs(); });
+  });
+  /* in full screen, a tap on the picture plays or pauses */
+  stage.addEventListener("click", function (e) {
+    if (!fsOn || e.target.closest("button")) return;
+    setPlaying(!playing);
+  });
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.key === "f" || e.key === "F") toggleFs();
+    else if (e.key === "Escape" && fsOn && !fsEl()) exitFs();
+  });
+  var _renderText = renderText;
+  renderText = function () { _renderText(); fsText(); };
+  fsText();
+
   try { if (canSpeak()) window.speechSynthesis.getVoices(); } catch (e) {}
 
   /* at rest: the title scene is fully drawn, waiting for Play */
