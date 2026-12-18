@@ -2,8 +2,16 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ERP avec Odoo</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0f1116">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Révisions GL">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<!--app-tags-->
 <meta name="claude:search" content="Explication animée en français du module ERP (Odoo) : entreprise et système d'information, ERP et PGI, Odoo, structure d'un module, modèles, vues, menus, relations, compute et onchange, ORM, wizard, sécurité, rapports QWeb et héritage, en 17 scènes avec sous-titres FR/EN, voix off et quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +24,7 @@
 
 *{box-sizing:border-box;min-width:0}
 body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; overflow-x: clip; }
-.wrap { max-width: 1240px; margin: 0 auto; padding: 28px 16px 56px; display: grid; gap: 18px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 56px max(16px, env(safe-area-inset-left)); display: grid; gap: 18px; }
 header.top { display: grid; gap: 6px; }
 .eyebrow { font: 600 15px var(--f-body); color: var(--accent); }
 h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6vw, 50px); line-height: 1.05; margin: 0; text-wrap: balance; color: var(--ink); }
@@ -152,20 +160,26 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6
 .fsbtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .fsbtn svg { width: 18px; height: 18px; fill: currentColor; }
 .rotate { display: none; }
-.player.fs { position: fixed; inset: 0; z-index: 100; background: var(--page); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-  padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
-.player.fs > .stage, .player.fs > .progress, .player.fs > .controls { width: min(calc(100vw - 16px), calc((100vh - 72px) * 16 / 9)); width: min(calc(100vw - 16px), calc((100dvh - 72px) * 16 / 9)); flex: none; }
-.player.fs > .stage { border-radius: 8px; }
-.player.fs > .progress { height: 8px; }
-.player.fs > .controls { flex-wrap: nowrap; gap: 8px; }
+/* full screen: the picture takes the whole height; progress and controls float over it and fade out while playing */
+.player.fs { position: fixed; inset: 0; z-index: 100; background: #000; display: flex; align-items: center; justify-content: center; padding: 0; gap: 0; }
+.player.fs > .stage { flex: none; border: 0; border-radius: 0;
+  width: min(calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right)), calc(100vh * 16 / 9));
+  width: min(calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right)), calc(100dvh * 16 / 9)); }
+.player.fs > .progress, .player.fs > .controls { position: absolute; left: 50%; transform: translateX(-50%); z-index: 4; transition: opacity .3s ease;
+  width: min(calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)), 820px); }
+.player.fs > .controls { bottom: max(8px, env(safe-area-inset-bottom)); flex-wrap: nowrap; gap: 8px; padding: 6px; border-radius: 14px; background: color-mix(in srgb, var(--page) 82%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+.player.fs > .progress { bottom: calc(max(8px, env(safe-area-inset-bottom)) + 62px); height: 8px; }
+.player.fs.idle > .progress, .player.fs.idle > .controls, .player.fs.idle .fsbtn { opacity: 0; pointer-events: none; }
+.player.fs.idle { cursor: none; }
+.player.fs .playover span { margin-top: 0; }
 .player.fs .btn { min-height: 40px; padding: 0 12px; }
 .player.fs .btn.primary { min-width: 0; }
 .player.fs #fsLabel, .player.fs #narrLabel, .player.fs .seg.speed { display: none; }
-.player.fs .fsbtn { opacity: .55; }
+.player.fs .fsbtn { top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); transition: opacity .3s ease; }
 .player.fs .counter { white-space: nowrap; }
 @media (max-width: 560px) { .player.fs .seg, .player.fs #playLabel { display: none; } }
 @media (orientation: portrait) {
-  .player.fs .rotate { display: flex; align-items: center; gap: 10px; font: 600 15px var(--f-body); color: var(--accent); }
+  .player.fs .rotate { display: flex; position: absolute; top: max(20px, env(safe-area-inset-top)); left: 0; right: 0; justify-content: center; align-items: center; gap: 10px; margin: 0; font: 600 15px var(--f-body); color: var(--accent); }
   .player.fs .rotate svg { width: 22px; height: 22px; fill: currentColor; }
 }
 body.fs-on { overflow: hidden; }
@@ -824,6 +838,7 @@ body.fs-on { overflow: hidden; }
     if (!p) stopSpeech(); else if (narr && t < durs[idx]) speak();
     last = performance.now();
     updateControls();
+    if (typeof wake === "function" && fsOn) wake();
   }
   function loop(now) {
     var dt = Math.min(100, now - last) * speed; last = now;
@@ -837,7 +852,7 @@ body.fs-on { overflow: hidden; }
         } else if (idx < scenes.length - 1) {
           go(idx + 1, 0);
         } else {
-          t = durs[idx]; playing = false; stopSpeech(); updateControls();
+          t = durs[idx]; playing = false; stopSpeech(); updateControls(); if (fsOn) wake();
         }
       }
       apply(scenes[idx], t);
@@ -848,7 +863,7 @@ body.fs-on { overflow: hidden; }
 
   /* ---------------- wiring ---------------- */
   document.getElementById("play").addEventListener("click", function () { setPlaying(!playing); });
-  playover.addEventListener("click", function () { started = true; playing = true; go(0, 0); });
+  playover.addEventListener("click", function () { started = true; playing = true; go(0, 0); if (fsOn) wake(); });
   document.getElementById("prev").addEventListener("click", function () { go(t > 1500 ? idx : idx - 1, 0); });
   document.getElementById("next").addEventListener("click", function () { if (idx < scenes.length - 1) go(idx + 1, 0); });
   document.getElementById("langFr").addEventListener("click", function () { lang = "fr"; renderText(); if (playing && narr) speak(); });
@@ -892,8 +907,15 @@ body.fs-on { overflow: hidden; }
     [].forEach.call(document.querySelectorAll(".fsIcon"), function (svg) { svg.innerHTML = fsOn ? ICON_OUT : ICON_IN; });
   }
   function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  /* controls fade out after 3 s of playback; any touch brings them back */
+  var idleTimer = 0;
+  function wake() {
+    player.classList.remove("idle"); clearTimeout(idleTimer);
+    if (fsOn && playing) idleTimer = setTimeout(function () { if (fsOn && playing) player.classList.add("idle"); }, 3000);
+  }
+  ["pointerdown", "pointermove", "keydown"].forEach(function (ev) { player.addEventListener(ev, function () { if (fsOn && ev !== "pointerdown") wake(); }); });
   function enterFs() {
-    fsOn = true; player.classList.add("fs"); document.body.classList.add("fs-on"); fsText();
+    fsOn = true; player.classList.add("fs"); wake(); document.body.classList.add("fs-on"); fsText();
     var req = player.requestFullscreen || player.webkitRequestFullscreen;
     if (req) {
       try {
@@ -904,7 +926,7 @@ body.fs-on { overflow: hidden; }
     }
   }
   function exitFs() {
-    fsOn = false; player.classList.remove("fs"); document.body.classList.remove("fs-on"); fsText();
+    fsOn = false; player.classList.remove("fs", "idle"); clearTimeout(idleTimer); document.body.classList.remove("fs-on"); fsText();
     try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
     if (fsEl()) { var ex = document.exitFullscreen || document.webkitExitFullscreen; try { var r = ex.call(document); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
   }
@@ -915,9 +937,10 @@ body.fs-on { overflow: hidden; }
     document.addEventListener(ev, function () { if (!fsEl() && fsOn) exitFs(); });
   });
   /* in full screen, a tap on the picture plays or pauses */
-  stage.addEventListener("click", function (e) {
-    if (!fsOn || e.target.closest("button")) return;
-    setPlaying(!playing);
+  player.addEventListener("click", function (e) {
+    if (!fsOn || e.target.closest("button, .progress")) return;
+    if (player.classList.contains("idle") || !stage.contains(e.target)) { wake(); return; }   /* first tap only shows the controls */
+    setPlaying(!playing); wake();
   });
   document.addEventListener("keydown", function (e) {
     var tag = (e.target && e.target.tagName) || "";
