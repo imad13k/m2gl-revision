@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Génère la voix off ElevenLabs des explications animées du site (une piste MP3 par scène).
+Option payante : la méthode recommandée est Piper, gratuite et sans limite (generer_voix_piper.py, voir README.md).
 
 Utilisation (PowerShell, depuis ce dossier outils\\voix) :
     $env:ELEVENLABS_API_KEY = "votre_clé"            # la clé reste dans cette fenêtre PowerShell

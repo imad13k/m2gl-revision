@@ -827,7 +827,8 @@ var MODKEY = "ejb";
   }
 
   /* ---------------- narration ----------------
-     1) recorded clips voix/<fr|en>/<scene-id>.mp3 (ElevenLabs, made by outils/voix/generer_voix.py), when present
+     1) recorded clips voix/<fr|en>/<scene-id>.mp3 (or .wav), made by outils/voix/generer_voix_piper.py (Piper)
+        or generer_voix.py (ElevenLabs), when present
      2) otherwise the browser's speech synthesis, with the most natural voice it offers, one sentence at a time.
      The sentence being read is highlighted in the caption; the scene waits for the voice to finish. */
   var store = {
@@ -899,7 +900,8 @@ var MODKEY = "ejb";
 
   var clip = new Audio(); clip.preload = "auto";
   var mode = "", hasClips = false, clipLang = "", clipScene = -1;
-  function clipUrl(i, l) { return "voix/" + l + "/" + IDS[i] + ".mp3"; }
+  var clipExt = "mp3";
+  function clipUrl(i, l, ext) { return "voix/" + l + "/" + IDS[i] + "." + (ext || clipExt); }
   function stopSpeech() {
     speakId++; speaking = false; mode = "";
     try { clip.pause(); } catch (e) {}
@@ -914,9 +916,18 @@ var MODKEY = "ejb";
     if (prefFor(lang) === "clip" && hasClips && !from) playClip(my);
     else sayFrom(my, from || 0);
   }
-  function bindClip(my) {
-    var fell = false;
-    function fallback() { if (fell || my !== speakId) return; fell = true; sayFrom(my, 0); }
+  function bindClip(my, retry) {
+    var fell = false, other = false;
+    function fallback() {
+      if (fell || my !== speakId) return;
+      if (retry && !other) {
+        /* the clip may exist in the other format (.mp3 or .wav) */
+        other = true; clip.src = clipUrl(idx, lang, clipExt === "mp3" ? "wav" : "mp3"); clip.playbackRate = speed;
+        try { var q = clip.play(); if (q && q.catch) q.catch(fallback); } catch (e) { fallback(); }
+        return;
+      }
+      fell = true; sayFrom(my, 0);
+    }
     clip.onended = function () { if (my === speakId) { speaking = false; mark(-1); } };
     clip.onerror = fallback;
     clip.ontimeupdate = function () {
@@ -931,7 +942,7 @@ var MODKEY = "ejb";
   }
   function playClip(my) {
     mode = "clip"; clipScene = idx; clipLang = lang;
-    var fallback = bindClip(my);
+    var fallback = bindClip(my, true);
     clip.src = clipUrl(idx, lang);
     clip.defaultPlaybackRate = speed; clip.playbackRate = speed;
     try { var p = clip.play(); if (p && p.catch) p.catch(fallback); } catch (e) { fallback(); }
@@ -976,7 +987,7 @@ var MODKEY = "ejb";
     var list = canSpeak() ? voicesFor(lang) : [], p = prefFor(lang), fr = lang === "fr";
     voiceSel.innerHTML = "";
     function opt(val, label) { var o = document.createElement("option"); o.value = val; o.textContent = label; voiceSel.appendChild(o); return o; }
-    if (hasClips) opt("clip", fr ? "Voix enregistrée (ElevenLabs)" : "Recorded voice (ElevenLabs)");
+    if (hasClips) opt("clip", fr ? "Voix enregistrée" : "Recorded voice");
     opt("auto", (fr ? "Automatique" : "Automatic") + (list[0] ? " · " + shortName(list[0]) : ""));
     list.forEach(function (v) { opt(voiceKey(v), shortName(v) + " · " + v.lang); });
     voiceSel.value = p;
@@ -988,7 +999,7 @@ var MODKEY = "ejb";
   function voiceStatus() {
     var fr = lang === "fr", el = document.getElementById("voiceInfo"), p = prefFor(lang), v = chosenVoice(lang);
     if (!el) return;
-    if (p === "clip" && hasClips) el.textContent = fr ? "Voix off enregistrée (ElevenLabs) ; la voix du navigateur prend le relais si un extrait manque." : "Recorded voice-over (ElevenLabs); the browser voice fills in where a clip is missing.";
+    if (p === "clip" && hasClips) el.textContent = fr ? "Voix off enregistrée (synthèse Piper) ; la voix du navigateur prend le relais si un extrait manque." : "Recorded voice-over (Piper speech synthesis); the browser voice fills in where a clip is missing.";
     else if (v) el.textContent = (fr ? "Voix du navigateur : " : "Browser voice: ") + v.name + (/natural|neural|online|google|premium|enhanced/i.test(v.name) ? "" : (apple
       ? (fr ? ". Pour une voix plus naturelle : Réglages › Accessibilité › Contenu énoncé › Voix, puis téléchargez une voix « améliorée »." : ". For a more natural voice: Settings › Accessibility › Spoken Content › Voices, then download an “Enhanced” voice.")
       : (fr ? ". Pour une voix plus naturelle, ouvrez la page dans Edge (voix « Natural ») ou Chrome (voix Google)." : ". For a more natural voice, open the page in Edge (“Natural” voices) or Chrome (Google voices).")));
@@ -1002,9 +1013,15 @@ var MODKEY = "ejb";
 
   /* are recorded clips published next to this page? */
   (function probe() {
-    var a = new Audio(); a.preload = "metadata";
-    a.addEventListener("loadedmetadata", function () { hasClips = true; fillVoices(); });
-    a.src = clipUrl(0, "fr");
+    var tries = [["fr", "mp3"], ["fr", "wav"], ["en", "mp3"], ["en", "wav"]], k = 0;
+    function next() {
+      if (k >= tries.length) return;
+      var t = tries[k++], a = new Audio(); a.preload = "metadata";
+      a.addEventListener("loadedmetadata", function () { hasClips = true; clipExt = t[1]; fillVoices(); });
+      a.addEventListener("error", next);
+      a.src = clipUrl(0, t[0], t[1]);
+    }
+    next();
   })();
 
   /* ---------------- navigation ---------------- */

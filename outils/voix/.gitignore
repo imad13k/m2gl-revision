@@ -1,0 +1,5 @@
+# modèles de voix Piper (≈ 60 Mo chacun) : restent sur l'ordinateur, jamais publiés
+piper-voix/
+*.onnx
+*.onnx.json
+__pycache__/
