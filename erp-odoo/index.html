@@ -848,8 +848,8 @@ var MODKEY = "erp";
   }
 
   /* ---------------- narration ----------------
-     1) recorded clips voix/<fr|en>/<scene-id>.mp3 (or .wav), made by outils/voix/generer_voix_piper.py (Piper)
-        or generer_voix.py (ElevenLabs), when present
+     1) recorded clips voix/<fr|en>/<scene-id>.mp3 (or .wav), made by outils/voix/generer_voix_melo.py (MeloTTS,
+        the default), generer_voix_piper.py (Piper) or generer_voix.py (ElevenLabs), when present
      2) otherwise the browser's speech synthesis, with the most natural voice it offers, one sentence at a time.
      The sentence being read is highlighted in the caption; the scene waits for the voice to finish. */
   var store = {
@@ -921,7 +921,16 @@ var MODKEY = "erp";
 
   var clip = new Audio(); clip.preload = "auto";
   var mode = "", hasClips = false, clipLang = "", clipScene = -1;
-  var clipExt = "mp3";
+  var clipExt = "mp3", engine = "MeloTTS";
+  /* which engine made the clips: read from voix/<lang>/CREDITS.txt (MeloTTS by default) */
+  function readEngine(l) {
+    try {
+      fetch("voix/" + l + "/CREDITS.txt").then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+        var e = /Piper/.test(t) ? "Piper" : /ElevenLabs/.test(t) ? "ElevenLabs" : "MeloTTS";
+        if (e !== engine) { engine = e; voiceStatus(); }
+      }).catch(function () {});
+    } catch (e) {}
+  }
   function clipUrl(i, l, ext) { return "voix/" + l + "/" + IDS[i] + "." + (ext || clipExt); }
   function stopSpeech() {
     speakId++; speaking = false; mode = "";
@@ -1020,7 +1029,7 @@ var MODKEY = "erp";
   function voiceStatus() {
     var fr = lang === "fr", el = document.getElementById("voiceInfo"), p = prefFor(lang), v = chosenVoice(lang);
     if (!el) return;
-    if (p === "clip" && hasClips) el.textContent = fr ? "Voix off enregistrée (synthèse Piper) ; la voix du navigateur prend le relais si un extrait manque." : "Recorded voice-over (Piper speech synthesis); the browser voice fills in where a clip is missing.";
+    if (p === "clip" && hasClips) el.textContent = fr ? "Voix off enregistrée (synthèse " + engine + ") ; la voix du navigateur prend le relais si un extrait manque." : "Recorded voice-over (" + engine + " speech synthesis); the browser voice fills in where a clip is missing.";
     else if (v) el.textContent = (fr ? "Voix du navigateur : " : "Browser voice: ") + v.name + (/natural|neural|online|google|premium|enhanced/i.test(v.name) ? "" : (apple
       ? (fr ? ". Pour une voix plus naturelle : Réglages › Accessibilité › Contenu énoncé › Voix, puis téléchargez une voix « améliorée »." : ". For a more natural voice: Settings › Accessibility › Spoken Content › Voices, then download an “Enhanced” voice.")
       : (fr ? ". Pour une voix plus naturelle, ouvrez la page dans Edge (voix « Natural ») ou Chrome (voix Google)." : ". For a more natural voice, open the page in Edge (“Natural” voices) or Chrome (Google voices).")));
@@ -1038,7 +1047,7 @@ var MODKEY = "erp";
     function next() {
       if (k >= tries.length) return;
       var t = tries[k++], a = new Audio(); a.preload = "metadata";
-      a.addEventListener("loadedmetadata", function () { hasClips = true; clipExt = t[1]; fillVoices(); });
+      a.addEventListener("loadedmetadata", function () { hasClips = true; clipExt = t[1]; readEngine(t[0]); fillVoices(); });
       a.addEventListener("error", next);
       a.src = clipUrl(0, t[0], t[1]);
     }
