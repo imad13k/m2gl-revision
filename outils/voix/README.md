@@ -1,5 +1,7 @@
 # Voix off enregistrée des explications
 
+Deux moteurs gratuits : **Piper** (par défaut, léger) et **MeloTTS** (à comparer : page `comparaison-voix.html`). ElevenLabs reste une option payante.
+
 Chaque explication lit d'elle-même les pistes `voix/<fr|en>/<scène>.mp3` (ou `.wav`) placées à côté de sa page.
 Pour une scène sans piste, c'est la voix du navigateur qui lit le texte. Le texte de chaque scène est dans `textes.json`.
 
@@ -65,6 +67,58 @@ Les pistes sont publiées sur un site public : choisissez une voix dont la licen
 
 Le script écrit un `CREDITS.txt` dans chaque dossier `voix/<langue>/`, et le pied de page du site crédite Piper et les voix.
 Piper lui-même est sous GPL-3.0. Cette licence porte sur le logiciel, pas sur l'audio qu'il produit.
+
+## MeloTTS (deuxième voix gratuite, à comparer avec Piper)
+
+MeloTTS (MyShell.ai) tourne aussi hors ligne et sur le processeur. Il est plus lourd que Piper : environ 3 Go installés, plus environ 650 Mo de modèles téléchargés au premier lancement. Il est aussi plus lent.
+
+**Il ne s'installe pas avec Python 3.13.** Ses dépendances figées (`tokenizers 0.13.3`, `fugashi 1.3.0`) n'existent pour Windows que jusqu'à Python 3.11. Il faut donc installer Python 3.11 à côté de 3.13 et créer un environnement séparé, sans toucher au reste.
+
+1. Python 3.11, à côté de 3.13 (une fois) :
+
+   ```powershell
+   winget install -e --id Python.Python.3.11
+   ```
+
+2. Environnement séparé, dans votre dossier personnel :
+
+   ```powershell
+   py -3.11 -m venv "$env:USERPROFILE\melotts-env"
+   ```
+
+3. PyTorch pour processeur, version 2.5.1. MeloTTS charge ses modèles d'une façon que les versions 2.6 et suivantes refusent par défaut.
+
+   ```powershell
+   & "$env:USERPROFILE\melotts-env\Scripts\python.exe" -m pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+   ```
+
+4. MeloTTS (depuis GitHub ; `numpy<2` pour sa vieille version de librosa) :
+
+   ```powershell
+   & "$env:USERPROFILE\melotts-env\Scripts\python.exe" -m pip install "numpy<2" git+https://github.com/myshell-ai/MeloTTS.git
+   ```
+
+5. Dictionnaire japonais exigé au démarrage, même pour le français (environ 500 Mo) :
+
+   ```powershell
+   & "$env:USERPROFILE\melotts-env\Scripts\python.exe" -m unidic download
+   ```
+
+6. Comparaison : 3 scènes par module, sans rien écraser. Les pistes vont dans `<module>/voix-comparaison/`, et la page `comparaison-voix.html` est mise à jour.
+
+   ```powershell
+   & "$env:USERPROFILE\melotts-env\Scripts\python.exe" generer_voix_melo.py --comparer fr is ir
+   ```
+
+7. Publier, puis écouter https://imad13k.github.io/m2gl-revision/comparaison-voix.html :
+
+   ```powershell
+   cd ..\.. ; git add -A ; git commit -m "Comparaison des voix" ; git push
+   ```
+
+Si MeloTTS l'emporte, `generer_voix_melo.py fr is ir --forcer` remplace la voix du site. Sans `--forcer`, le script n'écrit jamais dans un dossier `voix/` fait par Piper, et inversement.
+
+Licences : le code de MeloTTS, le modèle `myshell-ai/MeloTTS-French` et le BERT `dbmdz/bert-base-french-europeana-cased` sont sous licence MIT. Les données d'entraînement de la voix française ne sont pas décrites. Le script écrit un `CREDITS.txt` à côté des pistes.
 
 ## ElevenLabs (option payante)
 

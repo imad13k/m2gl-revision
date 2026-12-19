@@ -3,3 +3,4 @@ piper-voix/
 *.onnx
 *.onnx.json
 __pycache__/
+melotts-env/

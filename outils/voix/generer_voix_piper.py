@@ -21,7 +21,8 @@ Arguments, dans n'importe quel ordre :
     --voix NOM             voix française : siwis (femme, par défaut), pierre (homme), jessica (femme), tom (homme)
                            ou anglaise : cori (femme, par défaut), lessac (femme) ; plusieurs : --voix pierre --voix cori
     --vitesse X            1.0 = normal, 1.1 = 10 % plus lent, 0.9 = 10 % plus rapide (défaut 1.0)
-    --forcer               régénère aussi les pistes déjà à jour (par exemple après un changement de voix)
+    --forcer               régénère aussi les pistes déjà à jour (par exemple après un changement de voix),
+                           et remplace des pistes faites par un autre moteur (MeloTTS, ElevenLabs)
     --wav                  garde des fichiers .wav (la page les lit aussi) au lieu de convertir en .mp3
     --oui                  ne pose pas la question de confirmation
     --limite N             accepté et ignoré (sert au script ElevenLabs ; Piper n'a pas de limite)
@@ -169,6 +170,11 @@ def main():
     for lang in langues:
         for m in mods:
             if m["key"] not in choix:
+                continue
+            credits = os.path.join(SITE, m["slug"], "voix", lang, "CREDITS.txt")
+            if not forcer and os.path.exists(credits) and "Piper" not in open(credits, encoding="utf-8").read():
+                print("  ignoré : %s/voix/%s a été fait avec un autre moteur ; ajoutez --forcer pour le remplacer par Piper"
+                      % (m["slug"], lang))
                 continue
             for s in m["scenes"]:
                 base = os.path.join(SITE, m["slug"], "voix", lang, s["id"])

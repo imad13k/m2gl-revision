@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Comparaison des voix · Piper ou MeloTTS</title>
+<meta name="theme-color" content="#0f1116">
+<style>
+  :root { --bg: #0f1116; --card: #1a1e27; --ink: #eef0f4; --muted: #9ca3b0; --line: #2a2f3a; --a1: #ff6a1f; --a1s: rgba(255,106,31,.16); --a2: #7f98ff; --a2s: rgba(127,152,255,.16); --ok: #34d399; }
+  @media (prefers-color-scheme: light) { :root { --bg: #f3f4f7; --card: #fff; --ink: #15171c; --muted: #5a606c; --line: #d9dce3; --a1: #c94000; --a1s: rgba(201,64,0,.10); --a2: #1d3fc4; --a2s: rgba(29,63,196,.10); --ok: #0b7a52; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 28px 18px 60px; }
+  a { color: var(--a2); }
+  .back { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; }
+  h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.1; margin: 18px 0 8px; letter-spacing: -.01em; }
+  .lede { color: var(--muted); margin: 0 0 18px; max-width: 62ch; }
+  .bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+  .bar label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; cursor: pointer; }
+  .bar input { width: 20px; height: 20px; accent-color: var(--a1); }
+  .score { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .score span { color: var(--muted); font-weight: 500; }
+  .btn { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 600 14px inherit; font-family: inherit; cursor: pointer; }
+  .btn:focus-visible, .bar input:focus-visible { outline: 3px solid var(--a1); outline-offset: 2px; }
+  .mod { margin: 26px 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .scene { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin-bottom: 14px; }
+  .scene h2 { font-size: 19px; margin: 0 0 4px; }
+  .scene details { color: var(--muted); font-size: 15px; margin: 4px 0 12px; }
+  .scene summary { cursor: pointer; min-height: 32px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 620px) { .pair { grid-template-columns: 1fr; } }
+  .side { border: 2px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 10px; }
+  .side.A { border-color: color-mix(in srgb, var(--a1) 55%, var(--line)); }
+  .side.B { border-color: color-mix(in srgb, var(--a2) 55%, var(--line)); }
+  .side.chosen { box-shadow: 0 0 0 3px var(--ok); border-color: var(--ok); }
+  .side .nm { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; }
+  .side .nm small { color: var(--muted); font-weight: 500; }
+  .side audio { width: 100%; }
+  .side .miss { color: var(--muted); font-size: 14px; margin: 0; }
+  .side .pick { width: 100%; }
+  .empty { background: var(--card); border: 1px dashed var(--line); border-radius: 16px; padding: 18px; }
+  code { font: 14px ui-monospace, "Cascadia Mono", Consolas, monospace; background: var(--a2s); padding: 1px 5px; border-radius: 5px; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 30px; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← Toutes les matières</a>
+  <h1>Piper ou MeloTTS ?</h1>
+  <p class="lede">Les mêmes scènes, lues par les deux voix gratuites. Écoutez-les, puis gardez celle qui vous paraît la plus naturelle et la plus claire. Avec l'écoute à l'aveugle, les noms sont cachés et l'ordre est tiré au hasard jusqu'à votre choix.</p>
+  <div class="bar">
+    <label><input type="checkbox" id="blind"> Écoute à l'aveugle</label>
+    <button class="btn" id="reset" type="button">Effacer mes choix</button>
+    <div class="score" id="score"></div>
+  </div>
+  <div id="list"><p class="lede">Chargement…</p></div>
+  <footer>
+    Page de travail, non listée sur l'accueil. Les choix restent sur cet appareil.
+    Piper : <a href="https://github.com/OHF-voice/piper1-gpl">piper1-gpl</a> (GPL-3.0), voix « siwis » (corpus SIWIS, CC BY 4.0).
+    MeloTTS : <a href="https://github.com/myshell-ai/MeloTTS">MyShell.ai</a> (MIT), modèle MeloTTS-French (MIT), BERT dbmdz/bert-base-french-europeana-cased (MIT).
+  </footer>
+</main>
+<script>
+(function () {
+  var NAMES = { piper: "Piper", melo: "MeloTTS" }, entries = [], blind = false;
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem("m2gl.cmp." + k); if (v === null) localStorage.removeItem("m2gl.cmp." + k); else localStorage.setItem("m2gl.cmp." + k, v); } catch (e) { return null; } }
+  function key(e) { return e.slug + "/" + e.lang + "/" + e.id; }
+  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+
+  function render() {
+    var list = document.getElementById("list"), lastMod = "";
+    list.innerHTML = "";
+    entries.forEach(function (e) {
+      if (e.module + e.lang !== lastMod) { lastMod = e.module + e.lang; list.appendChild(el("div", "mod", e.module + (e.lang === "en" ? " · anglais" : ""))); }
+      var box = el("section", "scene"), chosen = store(key(e));
+      box.appendChild(el("h2", null, e.titre));
+      var d = el("details"); d.appendChild(el("summary", null, "Texte lu")); d.appendChild(el("p", null, e.texte)); box.appendChild(d);
+      var order = ["piper", "melo"];
+      if (blind && !chosen) { if (!e.flip) e.flip = Math.random() < .5 ? 1 : 2; if (e.flip === 2) order.reverse(); }
+      var pair = el("div", "pair");
+      order.forEach(function (eng, i) {
+        var side = el("div", "side " + (i ? "B" : "A")), nm = el("div", "nm");
+        var hide = blind && !chosen;
+        nm.appendChild(document.createTextNode(hide ? "Voix " + (i ? "B" : "A") : NAMES[eng]));
+        if (!hide) nm.appendChild(el("small", null, eng === "piper" ? "siwis" : "MeloTTS FR"));
+        side.appendChild(nm);
+        if (e[eng]) {
+          var a = el("audio"); a.controls = true; a.preload = "none"; a.src = e[eng];
+          a.addEventListener("play", function () { document.querySelectorAll("audio").forEach(function (o) { if (o !== a) o.pause(); }); });
+          side.appendChild(a);
+          var b = el("button", "btn pick", chosen === eng ? "Préférée ✓" : "Je préfère celle-ci"); b.type = "button";
+          b.addEventListener("click", function () { store(key(e), eng); render(); });
+          side.appendChild(b);
+        } else side.appendChild(el("p", "miss", eng === "piper" ? "Pas de piste Piper pour cette scène." : "Pas encore générée."));
+        if (chosen === eng) side.classList.add("chosen");
+        pair.appendChild(side);
+      });
+      box.appendChild(pair);
+      list.appendChild(box);
+    });
+    var p = 0, m = 0;
+    entries.forEach(function (e) { var c = store(key(e)); if (c === "piper") p++; if (c === "melo") m++; });
+    document.getElementById("score").innerHTML = "Piper " + p + " · MeloTTS " + m + " <span>sur " + entries.length + "</span>";
+  }
+
+  document.getElementById("blind").addEventListener("change", function () { blind = this.checked; entries.forEach(function (e) { e.flip = 0; }); render(); });
+  document.getElementById("reset").addEventListener("click", function () { entries.forEach(function (e) { store(key(e), null); }); render(); });
+
+  fetch("comparaison-voix.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { entries = d.entrees || []; if (!entries.length) throw new Error("vide"); render(); })
+    .catch(function () {
+      var list = document.getElementById("list"); list.innerHTML = "";
+      var box = el("div", "empty");
+      box.innerHTML = "Aucune scène à comparer pour l'instant. Dans <code>outils\\voix</code>, lancez <code>generer_voix_melo.py --comparer fr is ir</code> avec le Python de l'environnement MeloTTS, puis publiez (voir <code>outils/voix/README.md</code>).";
+      list.appendChild(box);
+    });
+})();
+</script>
+</body>
+</html>
