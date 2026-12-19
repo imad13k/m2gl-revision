@@ -1,0 +1,1 @@
+Ce module, GL 342, apprend à mener une recherche scientifique de bout en bout. Il compte quatre cours : la recherche scientifique, la bibliographie, le mémoire et sa soutenance, puis la méthodologie et la rédaction. L'examen a lieu le lundi 4 janvier 2027 à 10 h 45, juste après celui d'ingénierie des systèmes.

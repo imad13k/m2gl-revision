@@ -1,0 +1,2 @@
+Voix off générée avec Piper (https://github.com/OHF-voice/piper1-gpl), modèle fr_FR-siwis-medium.
+Jeu de données de la voix : CC BY 4.0 (corpus SIWIS). Fiche : https://huggingface.co/rhasspy/piper-voices

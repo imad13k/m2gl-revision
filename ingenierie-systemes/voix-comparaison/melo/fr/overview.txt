@@ -1,0 +1,1 @@
+Ce module, GL 321, apprend à prouver qu'un logiciel est bon. Le cours de Mme Yamouni Khelifi suit l'approche INCOSE : vérifier qu'on respecte les exigences, valider qu'on répond aux besoins, et maîtriser les risques. L'examen a lieu le lundi 4 janvier 2027 à 8 h 30.

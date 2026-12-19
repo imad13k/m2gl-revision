@@ -1,0 +1,1 @@
+Voix off générée avec MeloTTS (https://github.com/myshell-ai/MeloTTS, licence MIT, MyShell.ai), modèle myshell-ai/MeloTTS-French (licence MIT) et BERT dbmdz/bert-base-french-europeana-cased (licence MIT).

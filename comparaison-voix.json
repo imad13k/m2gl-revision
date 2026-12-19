@@ -1,0 +1,77 @@
+{
+ "entrees": [
+  {
+   "ordre": 0,
+   "n": 0,
+   "lang": "fr",
+   "slug": "ingenierie-systemes",
+   "module": "Ingénierie des systèmes",
+   "id": "overview",
+   "titre": "Présentation",
+   "texte": "Ce module, GL 321, apprend à prouver qu'un logiciel est bon. Le cours de Mme Yamouni Khelifi suit l'approche INCOSE : vérifier qu'on respecte les exigences, valider qu'on répond aux besoins, et maîtriser les risques. L'examen a lieu le lundi 4 janvier 2027 à 8 h 30.",
+   "piper": "ingenierie-systemes/voix-comparaison/piper/fr/overview.mp3",
+   "melo": "ingenierie-systemes/voix-comparaison/melo/fr/overview.mp3"
+  },
+  {
+   "ordre": 0,
+   "n": 1,
+   "lang": "fr",
+   "slug": "ingenierie-systemes",
+   "module": "Ingénierie des systèmes",
+   "id": "matrix",
+   "titre": "La matrice des risques",
+   "texte": "On évalue un risque par sa probabilité P et son impact I, de 1 à 5. La criticité vaut P fois I. Une fuite de mots de passe avec P égal 4 et I égal 5 donne 20 : risque élevé. De 1 à 7 le risque est faible, de 8 à 14 modéré, de 15 à 25 élevé. On peut ensuite l'éviter, le réduire, le transférer ou l'accepter.",
+   "piper": "ingenierie-systemes/voix-comparaison/piper/fr/matrix.mp3",
+   "melo": "ingenierie-systemes/voix-comparaison/melo/fr/matrix.mp3"
+  },
+  {
+   "ordre": 0,
+   "n": 2,
+   "lang": "fr",
+   "slug": "ingenierie-systemes",
+   "module": "Ingénierie des systèmes",
+   "id": "decision",
+   "titre": "Risque résiduel et décision finale",
+   "texte": "Après correction, on réévalue le risque : avec un hachage adapté, P passe de 4 à 2, mais l'impact reste 5, donc la criticité tombe de 20 à 10. Le bilan calcule les taux de réussite, d'échec et de couverture des exigences. La décision finale se fonde sur les preuves : conforme, sous réserve de corrections, non acceptable, ou impossible de conclure.",
+   "piper": "ingenierie-systemes/voix-comparaison/piper/fr/decision.mp3",
+   "melo": "ingenierie-systemes/voix-comparaison/melo/fr/decision.mp3"
+  },
+  {
+   "ordre": 1,
+   "n": 0,
+   "lang": "fr",
+   "slug": "initiation-recherche",
+   "module": "Initiation à la recherche",
+   "id": "overview",
+   "titre": "Présentation",
+   "texte": "Ce module, GL 342, apprend à mener une recherche scientifique de bout en bout. Il compte quatre cours : la recherche scientifique, la bibliographie, le mémoire et sa soutenance, puis la méthodologie et la rédaction. L'examen a lieu le lundi 4 janvier 2027 à 10 h 45, juste après celui d'ingénierie des systèmes.",
+   "piper": "initiation-recherche/voix-comparaison/piper/fr/overview.mp3",
+   "melo": "initiation-recherche/voix-comparaison/melo/fr/overview.mp3"
+  },
+  {
+   "ordre": 1,
+   "n": 1,
+   "lang": "fr",
+   "slug": "initiation-recherche",
+   "module": "Initiation à la recherche",
+   "id": "plagiarism",
+   "titre": "Plagiat et intégrité",
+   "texte": "Le plagiat, c'est présenter comme siennes les idées, phrases, données ou productions d'autrui sans les attribuer ; il touche aussi les images, tableaux et programmes. L'intégrité interdit de fabriquer ou falsifier des résultats. Zotero, Mendeley et BibTeX gèrent les références, mais il faut toujours vérifier ce qu'ils importent.",
+   "piper": "initiation-recherche/voix-comparaison/piper/fr/plagiarism.mp3",
+   "melo": "initiation-recherche/voix-comparaison/melo/fr/plagiarism.mp3"
+  },
+  {
+   "ordre": 1,
+   "n": 2,
+   "lang": "fr",
+   "slug": "initiation-recherche",
+   "module": "Initiation à la recherche",
+   "id": "mistakes",
+   "titre": "Les erreurs fréquentes",
+   "texte": "Côté méthode : une problématique trop large, des objectifs sans lien avec la méthode, une collecte sans protocole, des conclusions plus fortes que les données. Côté soutenance : lire ses diapositives, dépasser le temps, mal connaître ses résultats ou ignorer les limites de son propre travail.",
+   "piper": "initiation-recherche/voix-comparaison/piper/fr/mistakes.mp3",
+   "melo": "initiation-recherche/voix-comparaison/melo/fr/mistakes.mp3"
+  }
+ ],
+ "maj": "2026-12-19 19:34"
+}
