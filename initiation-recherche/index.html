@@ -26,15 +26,21 @@
 *{box-sizing:border-box;min-width:0}
 body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; overflow-x: clip; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 56px max(16px, env(safe-area-inset-left)); display: grid; gap: 18px; }
-header.top { display: grid; gap: 6px; }
-.eyebrow { font: 600 15px var(--f-body); color: var(--accent); }
+header.top { display: grid; gap: 8px; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.crumbs:empty { display: none; }
+.crumbs a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--grid); background: var(--card); color: var(--ink); font: 600 14px var(--f-body); text-decoration: none; }
+.crumbs a:hover { border-color: var(--accent); color: var(--accent); }
+.crumbs a.go { border-color: var(--accent); color: var(--accent); }
+.crumbs a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font: 600 14px var(--f-body); color: var(--accent); letter-spacing: .01em; }
 h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6vw, 50px); line-height: 1.05; margin: 0; text-wrap: balance; color: var(--ink); }
 .lede { margin: 0; color: var(--muted); max-width: 70ch; font-size: 17px; }
 
 /* ---------- stage ---------- */
-.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; border: 1px solid var(--grid); background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px); background-size: 100% 4.444%; }
-.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
-.scene.active { display: block; }
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; border: 1px solid var(--grid); box-shadow: 0 18px 50px -28px rgba(0,0,0,.45); background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px); background-size: 100% 4.444%; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
+.scene.active { opacity: 1; visibility: visible; transition: opacity .45s ease; }
 
 /* SVG typography */
 .h    { font: 700 54px var(--f-display); fill: var(--ink); }
@@ -105,12 +111,13 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6
 .hl > rect, .hl > path { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 4; }
 .ok > rect, .ok > path { fill: var(--green-soft); stroke: var(--green); stroke-width: 4; }
 .bad > rect, .bad > path { fill: var(--red-soft); stroke: var(--red); stroke-width: 4; }
-.instant *, .instant { transition: none !important; }
-@media (prefers-reduced-motion: reduce) { .b, .b.draw, .b.grow, .off { transition: none !important; } }
+.instant .scene * { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .b, .b.draw, .b.grow, .off, .scene, .scene.active { transition: none !important; } }
 
 /* big play overlay */
-.playover { position: absolute; inset: 0; display: grid; place-items: center; background: transparent; border: 0; cursor: pointer; padding: 0; }
-.playover span { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 14px 18px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font: 600 17px var(--f-body); box-shadow: 0 10px 30px rgba(0, 0, 0, .22); margin-top: 46%; }
+.playover { position: absolute; inset: 0; display: grid; place-items: end center; padding-bottom: 5%; background: transparent; border: 0; cursor: pointer; padding: 0; }
+.playover span { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 14px 18px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font: 600 17px var(--f-body); box-shadow: 0 10px 30px rgba(0, 0, 0, .22); }
+@media (max-width: 560px) { .playover span { padding: 10px 18px 10px 14px; font-size: 15px; } }
 .playover[hidden] { display: none; }
 .playover:focus-visible span { outline: 3px solid var(--ink); outline-offset: 3px; }
 
@@ -122,23 +129,42 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6
 .btn.primary { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); min-width: 110px; }
 .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
 .btn svg { width: 16px; height: 16px; fill: currentColor; }
-.counter { font: 500 14px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.counter { font: 500 15px var(--f-body); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; padding: 0 4px; }
+.counter b { color: var(--ink); font-weight: 700; }
+.sel { min-height: 44px; max-width: 240px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--grid); background: var(--card); color: var(--ink); font: 500 14px var(--f-body); cursor: pointer; }
+.sel:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sel[hidden] { display: none; }
+.kbd { margin: 0; font-size: 13px; color: var(--muted); }
+kbd { font: 600 12px var(--f-mono); padding: 1px 6px; border-radius: 5px; border: 1px solid var(--grid); border-bottom-width: 2px; background: var(--card); color: var(--ink); }
+@media (max-width: 560px) {
+  .controls { gap: 10px; }
+  .controls .spacer { display: none; }
+  #fs { order: 1; margin-left: auto; } #fsLabel { display: none; }
+  #narr, .sel, .controls .seg { order: 2; }
+  .sel { flex: 1 1 150px; max-width: none; }
+  .controls .seg { flex: 1 1 auto; } .controls .seg .btn { flex: 1; }
+}
+@media (pointer: coarse) { .btn, .sel { min-height: 48px; } .seg .btn { min-width: 52px; } .kbd kbd, .kbd .k { display: none; } }
 .spacer { flex: 1 1 auto; }
 .seg { display: inline-flex; border: 1px solid var(--grid); border-radius: 10px; overflow: hidden; }
 .seg .btn { border: 0; border-radius: 0; min-width: 48px; }
-.progress { display: flex; gap: 3px; height: 10px; cursor: pointer; }
+.progress { display: flex; gap: 3px; height: 10px; cursor: pointer; padding: 6px 0; box-sizing: content-box; margin: -6px 0; }
 .progress .s { position: relative; flex: 1 1 0; background: var(--grid); border-radius: 3px; overflow: hidden; }
 .progress .s i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); }
 .progress:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-.caption { background: var(--card); border: 1px solid var(--grid); border-radius: 12px; padding: 16px 20px; display: grid; gap: 6px; min-height: 120px; }
+.caption { background: var(--card); border: 1px solid var(--grid); border-left: 4px solid var(--accent); border-radius: 14px; padding: 18px 22px; display: grid; gap: 8px; min-height: 120px; }
 .caption .cc { margin: 0; font: 600 13px var(--f-body); color: var(--accent); }
 .chgrp { margin: 0 0 22px; }
 .chgrp h3 { font: 700 19px var(--f-display); margin: 0 0 4px; }
 .chgrp .rg { font: 500 14px var(--f-body); color: var(--muted); margin: 0 0 10px; }
 .progress .s.chs { margin-left: 8px; }
-.caption .ct { font: 700 21px var(--f-display); margin: 0; }
-.caption p { margin: 0; max-width: 76ch; }
+.caption .ct { font: 700 clamp(20px, 2.4vw, 24px)/1.25 var(--f-display); margin: 0; }
+.caption p { margin: 0; max-width: 72ch; }
+#capText { font-size: clamp(17px, 1.9vw, 19px); line-height: 1.7; }
+.snt { border-radius: 4px; padding: 1px 0; transition: background-color .25s ease, color .25s ease; cursor: pointer; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.snt:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.snt.reading { background: var(--accent-soft); color: var(--ink); box-shadow: 0 0 0 3px var(--accent-soft); }
 .caption .key { margin-top: 8px; padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); color: var(--ink); font-weight: 500; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
 .caption .key span:first-child { font: 700 13px var(--f-body); color: var(--accent); }
 
@@ -149,6 +175,8 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6
 .chapters li button:hover { border-color: var(--accent); }
 .chapters li button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .chapters li button.cur { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.chapters li button.seen .n::after { content: " · vu ✓"; color: var(--green); }
+html[lang=en] .chapters li button.seen .n::after { content: " · seen ✓"; }
 .chapters .n { font: 600 13px var(--f-body); color: var(--accent); }
 .chapters .t { font: 600 16px var(--f-body); }
 .chapters .c { font-size: 14px; color: var(--muted); line-height: 1.5; }
@@ -172,10 +200,10 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 4.6
 .player.fs > .progress { bottom: calc(max(8px, env(safe-area-inset-bottom)) + 62px); height: 8px; }
 .player.fs.idle > .progress, .player.fs.idle > .controls, .player.fs.idle .fsbtn { opacity: 0; pointer-events: none; }
 .player.fs.idle { cursor: none; }
-.player.fs .playover span { margin-top: 0; }
+.player.fs .playover { place-items: center; padding: 0; }
 .player.fs .btn { min-height: 40px; padding: 0 12px; }
 .player.fs .btn.primary { min-width: 0; }
-.player.fs #fsLabel, .player.fs #narrLabel, .player.fs .seg.speed { display: none; }
+.player.fs .kbd, .player.fs #fsLabel, .player.fs #narrLabel, .player.fs .seg.speed, .player.fs .sel, .player.fs .cl { display: none; }
 .player.fs .fsbtn { top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); transition: opacity .3s ease; }
 .player.fs .counter { white-space: nowrap; }
 @media (max-width: 560px) { .player.fs .seg, .player.fs #playLabel { display: none; } }
@@ -189,6 +217,7 @@ body.fs-on { overflow: hidden; }
 <body>
 <div class="wrap">
   <header class="top">
+    <nav class="crumbs" aria-label="Navigation"><a href="../">← Toutes les matières</a><a class="go" href="examens.html">Examens et sujet type corrigé</a></nav>
     <span class="eyebrow">Master 2 Génie logiciel · GL 342 · examen lundi 4 janvier 2027, 10 h 45</span>
     <h1>Initiation à la recherche : de la question au mémoire</h1>
     <p class="lede" id="pageLede"></p>
@@ -216,6 +245,7 @@ body.fs-on { overflow: hidden; }
     <span class="counter" id="counter"></span>
     <span class="spacer"></span>
     <button class="btn" id="narr" type="button" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2zM11 5.5a3.5 3.5 0 0 1 0 5l-.8-.8a2.4 2.4 0 0 0 0-3.4zM12.6 3.9a5.8 5.8 0 0 1 0 8.2l-.8-.8a4.7 4.7 0 0 0 0-6.6z"/></svg><span id="narrLabel">Voix off</span></button>
+    <select class="sel" id="voiceSel" aria-label="Choix de la voix"></select>
     <div class="seg speed" role="group" aria-label="Vitesse">
       <button class="btn" id="sp75" type="button" aria-pressed="false">0.75×</button>
       <button class="btn" id="sp100" type="button" aria-pressed="true">1×</button>
@@ -227,6 +257,7 @@ body.fs-on { overflow: hidden; }
     </div>
     <button class="btn" id="fs" type="button"><svg viewBox="0 0 16 16" class="fsIcon"><path d="M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z"/></svg><span id="fsLabel">Plein écran</span></button>
   </div>
+  <p class="kbd" id="kbdHint"></p>
   </div>
 
   <section class="caption" aria-live="polite">
@@ -239,12 +270,13 @@ body.fs-on { overflow: hidden; }
   <section class="chapters">
     <h2 id="chapTitle">Chapitres</h2>
     <div id="chapList"></div>
-    <p class="note" id="note"></p>
+    <p class="note" id="voiceInfo"></p>
   </section>
 </div>
 
 <script>
 {
+var MODKEY = "ir";
   /* ---------- SVG builders: every scene is assembled from these small blocks ---------- */
   var NS = "http://www.w3.org/2000/svg";
   var FS = { tx: 25, txb: 25, sm: 21, mono: 21, mt: 24, "tile-t": 30, td: 22, tdb: 22, ans: 22, fl: 21 };
@@ -764,6 +796,30 @@ body.fs-on { overflow: hidden; }
     }
   }
 
+  /* ---------------- progress kept on this device (read by the home page) ---------------- */
+  var MK = typeof MODKEY !== "undefined" ? MODKEY : "x";
+  function sget(k) { try { return window.localStorage.getItem("m2gl." + k); } catch (e) { return null; } }
+  function sset(k, v) { try { window.localStorage.setItem("m2gl." + k, v); } catch (e) {} }
+  var seen = (sget("seen." + MK) || "").split(",").filter(function (x) { return x !== ""; }).map(Number);
+  var resumeIdx = +(sget("last." + MK) || 0);
+  if (!(resumeIdx > 0 && resumeIdx < SC.length - 1)) resumeIdx = 0;
+  function saveProgress() {
+    if (seen.indexOf(idx) < 0) { seen.push(idx); sset("seen." + MK, seen.join(",")); }
+    sset("last." + MK, String(idx)); sset("n." + MK, String(scenes.length));
+    markSeen();
+  }
+  function markSeen() { chapBtns.forEach(function (b, k) { b.classList.toggle("seen", seen.indexOf(k) >= 0); }); }
+  var HINT = {
+    fr: "<kbd>Espace</kbd> lecture / pause · <kbd>←</kbd> <kbd>→</kbd> scène précédente / suivante · <kbd>F</kbd> plein écran · touchez une phrase du sous-titre pour la réécouter",
+    en: "<kbd>Space</kbd> play / pause · <kbd>←</kbd> <kbd>→</kbd> previous / next scene · <kbd>F</kbd> full screen · tap a caption sentence to hear it again"
+  };
+
+  var touch = false; try { touch = window.matchMedia("(pointer: coarse)").matches; } catch (e) {}
+  var HINT_TOUCH = {
+    fr: "Touchez une phrase du sous-titre pour la réécouter · ⛶ pour le plein écran, téléphone en paysage",
+    en: "Tap a caption sentence to hear it again · ⛶ for full screen, phone in landscape"
+  };
+
   /* ---------------- UI ---------------- */
   var progress = document.getElementById("progress");
   var fills = durs.map(function (d, k) {
@@ -804,15 +860,15 @@ body.fs-on { overflow: hidden; }
       chapRanges[j].textContent = c.from === c.to ? u.scene + " " + (c.from + 1) : (fr ? "Scènes " : "Scenes ") + (c.from + 1) + (fr ? " à " : " to ") + (c.to + 1);
     });
     document.getElementById("capTitle").textContent = DATA[idx][lang][0];
-    document.getElementById("capText").textContent = DATA[idx][lang][1];
+    renderCaption();
     var key = KEYS[idx];
     document.getElementById("capKeyLabel").textContent = u.key;
     document.getElementById("capKey").textContent = key ? key[lang === "fr" ? 0 : 1] : "";
     document.getElementById("narrLabel").textContent = u.narr;
     document.getElementById("chapTitle").textContent = u.chapters;
-    document.getElementById("playoverLabel").textContent = u.over;
+    document.getElementById("playoverLabel").textContent = (!started && resumeIdx) ? (fr ? "Reprendre à la scène " : "Resume at scene ") + (resumeIdx + 1) : u.over;
+    document.getElementById("kbdHint").innerHTML = (touch ? HINT_TOUCH : HINT)[lang];
     document.getElementById("pageLede").textContent = u.lede;
-    document.getElementById("note").textContent = u.note;
     document.documentElement.lang = lang;
     chapBtns.forEach(function (b, k) {
       b.innerHTML = "";
@@ -822,7 +878,8 @@ body.fs-on { overflow: hidden; }
       b.appendChild(n); b.appendChild(tt); b.appendChild(c);
       b.classList.toggle("cur", k === idx);
     });
-    fills.forEach(function (f, k) { f.parentNode.title = DATA[k][lang][0]; });
+    fills.forEach(function (f, k) { f.parentNode.title = u.scene + " " + (k + 1) + " · " + DATA[k][lang][0]; });
+    markSeen();
     updateControls();
   }
   function updateControls() {
@@ -830,7 +887,7 @@ body.fs-on { overflow: hidden; }
     var atEnd = idx === scenes.length - 1 && t >= durs[idx] && !playing;
     document.getElementById("playLabel").textContent = playing ? u.pause : (atEnd && started ? u.replay : u.play);
     document.getElementById("playIcon").innerHTML = playing ? '<path d="M4 2h3v12H4zM9 2h3v12H9z"/>' : '<path d="M4 2.5v11l9-5.5z"/>';
-    document.getElementById("counter").textContent = (idx + 1) + " / " + scenes.length;
+    document.getElementById("counter").innerHTML = '<span class="cl">' + u.scene + "</span> <b>" + (idx + 1) + "</b> / " + scenes.length;
     document.getElementById("langFr").setAttribute("aria-pressed", String(lang === "fr"));
     document.getElementById("langEn").setAttribute("aria-pressed", String(lang === "en"));
     document.getElementById("narr").setAttribute("aria-pressed", String(narr));
@@ -841,28 +898,186 @@ body.fs-on { overflow: hidden; }
     progress.setAttribute("aria-valuetext", (idx + 1) + " / " + scenes.length);
   }
 
-  /* ---------------- narration: the browser's speech synthesis ---------------- */
+  /* ---------------- narration ----------------
+     1) recorded clips voix/<fr|en>/<scene-id>.mp3 (ElevenLabs, made by outils/voix/generer_voix.py), when present
+     2) otherwise the browser's speech synthesis, with the most natural voice it offers, one sentence at a time.
+     The sentence being read is highlighted in the caption; the scene waits for the voice to finish. */
+  var store = {
+    get: function (k) { try { return window.localStorage.getItem("m2gl." + k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem("m2gl." + k, v); } catch (e) {} }
+  };
+  var IDS = SC.map(function (s) { return s.id; });
   function canSpeak() { try { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined"; } catch (e) { return false; } }
-  function stopSpeech() {
-    speakId++; speaking = false;
-    try { if (canSpeak()) window.speechSynthesis.cancel(); } catch (e) {}
+
+  /* sentences: split after . ! ? … when the next word starts a new sentence; keep "M. Settouti", "etc." together */
+  var NOSPLIT = /^(m|mme|mlle|dr|pr|cf|ex|etc|p|vs|st|n°|no|fig|éd|vol)$/i;
+  function sentences(s) {
+    var out = [], start = 0, re = /[.!?…]+["»)]?\s+(?=[A-ZÀ-ÖØ-Þ«"(0-9])/g, m;
+    while ((m = re.exec(s))) {
+      var before = s.slice(start, m.index), w = before.slice(before.lastIndexOf(" ") + 1);
+      if (NOSPLIT.test(w) || /^[A-Z]$/.test(w)) continue;
+      var end = m.index + m[0].length;
+      out.push(s.slice(start, end).trim()); start = end;
+    }
+    if (start < s.length) out.push(s.slice(start).trim());
+    return out.filter(Boolean);
   }
-  function speak() {
-    if (!narr || !canSpeak()) return;
+  var sents = [], curSent = -1, sentEls = [];
+  function renderCaption() {
+    var box = document.getElementById("capText");
+    sents = sentences(DATA[idx][lang][1]);
+    box.innerHTML = ""; sentEls = [];
+    sents.forEach(function (s, i) {
+      var sp = document.createElement("span"); sp.className = "snt"; sp.textContent = s;
+      sp.addEventListener("click", function () { if (narr) { stopSpeech(); if (!playing) setPlaying(true); speak(i); } });
+      box.appendChild(sp); box.appendChild(document.createTextNode(" ")); sentEls.push(sp);
+    });
+    mark(narr && speaking ? curSent : -1);
+  }
+  function mark(i) {
+    curSent = i;
+    sentEls.forEach(function (e, k) { e.classList.toggle("reading", k === i); });
+  }
+
+  /* browser voices: score what is installed and keep the most natural one for the caption language */
+  function voicesFor(l) {
+    var all = [];
+    try { all = window.speechSynthesis.getVoices() || []; } catch (e) {}
+    return all.filter(function (v) { return (v.lang || "").toLowerCase().replace("_", "-").indexOf(l) === 0; })
+      .map(function (v) { return { v: v, s: voiceScore(v, l) }; })
+      .sort(function (a, b) { return b.s - a.s; }).map(function (x) { return x.v; });
+  }
+  function voiceScore(v, l) {
+    var n = ((v.name || "") + " " + (v.voiceURI || "")).toLowerCase(), lg = (v.lang || "").toLowerCase().replace("_", "-"), s = 0;
+    if (/natural|neural|online/.test(n)) s += 60;
+    if (/premium|enhanced|amélior/.test(n)) s += 45;
+    if (/google/.test(n)) s += 35;
+    if (l === "fr" && /denise|henri|eloise|vivienne|remy|rémy|amélie|amelie|thomas|audrey|aurélie|aurelie|marie|jacqueline/.test(n)) s += 15;
+    if (l === "en" && /aria|jenny|guy|ava|andrew|emma|brian|sonia|ryan|libby|samantha|daniel|serena|karen|moira/.test(n)) s += 15;
+    if (lg === (l === "fr" ? "fr-fr" : "en-us") || lg === "en-gb") s += 8;
+    if (/compact|eloquence|espeak|novelty|bad news|bells|bubbles|cellos|whisper|zarvox|trinoids|organ|jester|superstar/.test(n)) s -= 80;
+    if (v.localService === false) s += 3;
+    return s;
+  }
+  function voiceKey(v) { return v.voiceURI || v.name; }
+  function shortName(v) { return (v.name || "").replace(/^Microsoft\s+/, "").replace(/\s+-\s+.*$/, "").replace(/\s*\((Natural|Neural)\)/i, " ✦"); }
+  function prefFor(l) { return store.get("voice." + l) || (hasClips ? "clip" : "auto"); }
+  function chosenVoice(l) {
+    var list = voicesFor(l), p = prefFor(l);
+    if (p !== "auto" && p !== "clip") for (var i = 0; i < list.length; i++) if (voiceKey(list[i]) === p) return list[i];
+    return list[0] || null;
+  }
+  var RATE = { fr: 1.0, en: 1.0 };
+
+  var clip = new Audio(); clip.preload = "auto";
+  var mode = "", hasClips = false, clipLang = "", clipScene = -1;
+  function clipUrl(i, l) { return "voix/" + l + "/" + IDS[i] + ".mp3"; }
+  function stopSpeech() {
+    speakId++; speaking = false; mode = "";
+    try { clip.pause(); } catch (e) {}
+    try { if (canSpeak()) window.speechSynthesis.cancel(); } catch (e) {}
+    mark(-1);
+  }
+  function speak(from) {
+    if (!narr) return;
     stopSpeech();
     var my = speakId;
     speaking = true; heldSince = 0;
-    try {
-      var utt = new SpeechSynthesisUtterance(DATA[idx][lang][1]);
-      utt.lang = lang === "fr" ? "fr-FR" : "en-US";
-      var voices = window.speechSynthesis.getVoices() || [];
-      var v = voices.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(lang) === 0; })[0];
-      if (v) utt.voice = v;
-      utt.rate = 1.02 * speed;
-      utt.onend = utt.onerror = function () { if (my === speakId) speaking = false; };
-      window.speechSynthesis.speak(utt);
-    } catch (e) { speaking = false; }
+    if (prefFor(lang) === "clip" && hasClips && !from) playClip(my);
+    else sayFrom(my, from || 0);
   }
+  function bindClip(my) {
+    var fell = false;
+    function fallback() { if (fell || my !== speakId) return; fell = true; sayFrom(my, 0); }
+    clip.onended = function () { if (my === speakId) { speaking = false; mark(-1); } };
+    clip.onerror = fallback;
+    clip.ontimeupdate = function () {
+      if (my !== speakId || !clip.duration) return;
+      heldSince = 0;
+      var f = clip.currentTime / clip.duration, tot = 0, acc = 0, i;
+      sents.forEach(function (s) { tot += s.length; });
+      for (i = 0; i < sents.length; i++) { acc += sents[i].length; if (acc / tot >= f) break; }
+      if (i !== curSent) mark(Math.min(i, sents.length - 1));
+    };
+    return fallback;
+  }
+  function playClip(my) {
+    mode = "clip"; clipScene = idx; clipLang = lang;
+    var fallback = bindClip(my);
+    clip.src = clipUrl(idx, lang);
+    clip.defaultPlaybackRate = speed; clip.playbackRate = speed;
+    try { var p = clip.play(); if (p && p.catch) p.catch(fallback); } catch (e) { fallback(); }
+  }
+  function sayFrom(my, i) {
+    mode = "tts";
+    if (!canSpeak() || i >= sents.length) { if (my === speakId) { speaking = false; mark(-1); } return; }
+    mark(i); heldSince = 0;
+    try {
+      var u = new SpeechSynthesisUtterance(sents[i]), v = chosenVoice(lang);
+      u.lang = v ? v.lang : (lang === "fr" ? "fr-FR" : "en-US");
+      if (v) u.voice = v;
+      u.rate = Math.max(.5, Math.min(2, RATE[lang] * speed)); u.pitch = 1;
+      u.onend = function () { if (my === speakId) setTimeout(function () { if (my === speakId) sayFrom(my, i + 1); }, 160); };
+      u.onerror = function (ev) {
+        if (my !== speakId) return;
+        if (ev && (ev.error === "interrupted" || ev.error === "canceled")) return;
+        sayFrom(my, i + 1);
+      };
+      window.speechSynthesis.speak(u);
+    } catch (e) { if (my === speakId) { speaking = false; mark(-1); } }
+  }
+  /* pause keeps the place: a clip pauses, the browser voice restarts the sentence it was reading */
+  var resumeAt = -1;
+  function pauseNarration() {
+    if (mode === "clip") { try { clip.pause(); } catch (e) {} speakId++; }
+    else { resumeAt = curSent; var keep = curSent; stopSpeech(); curSent = keep; }
+  }
+  function resumeNarration() {
+    if (!narr || t >= durs[idx]) return;
+    if (mode === "clip" && clipScene === idx && clipLang === lang && clip.currentTime > 0 && !clip.ended) {
+      var my = ++speakId; speaking = true; heldSince = 0;
+      bindClip(my); clip.playbackRate = speed;
+      try { var p = clip.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    } else speak(resumeAt > 0 ? resumeAt : 0);
+    resumeAt = -1;
+  }
+
+  /* the voice picker: recorded voice (if clips exist), automatic, or any installed voice for the caption language */
+  var voiceSel = document.getElementById("voiceSel");
+  function fillVoices() {
+    var list = canSpeak() ? voicesFor(lang) : [], p = prefFor(lang), fr = lang === "fr";
+    voiceSel.innerHTML = "";
+    function opt(val, label) { var o = document.createElement("option"); o.value = val; o.textContent = label; voiceSel.appendChild(o); return o; }
+    if (hasClips) opt("clip", fr ? "Voix enregistrée (ElevenLabs)" : "Recorded voice (ElevenLabs)");
+    opt("auto", (fr ? "Automatique" : "Automatic") + (list[0] ? " · " + shortName(list[0]) : ""));
+    list.forEach(function (v) { opt(voiceKey(v), shortName(v) + " · " + v.lang); });
+    voiceSel.value = p;
+    if (voiceSel.value !== p) voiceSel.value = "auto";
+    voiceSel.hidden = !hasClips && !list.length;
+    voiceStatus();
+  }
+  var apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent || "");
+  function voiceStatus() {
+    var fr = lang === "fr", el = document.getElementById("voiceInfo"), p = prefFor(lang), v = chosenVoice(lang);
+    if (!el) return;
+    if (p === "clip" && hasClips) el.textContent = fr ? "Voix off enregistrée (ElevenLabs) ; la voix du navigateur prend le relais si un extrait manque." : "Recorded voice-over (ElevenLabs); the browser voice fills in where a clip is missing.";
+    else if (v) el.textContent = (fr ? "Voix du navigateur : " : "Browser voice: ") + v.name + (/natural|neural|online|google|premium|enhanced/i.test(v.name) ? "" : (apple
+      ? (fr ? ". Pour une voix plus naturelle : Réglages › Accessibilité › Contenu énoncé › Voix, puis téléchargez une voix « améliorée »." : ". For a more natural voice: Settings › Accessibility › Spoken Content › Voices, then download an “Enhanced” voice.")
+      : (fr ? ". Pour une voix plus naturelle, ouvrez la page dans Edge (voix « Natural ») ou Chrome (voix Google)." : ". For a more natural voice, open the page in Edge (“Natural” voices) or Chrome (Google voices).")));
+    else el.textContent = canSpeak() ? "" : UI[lang].noVoice;
+  }
+  voiceSel.addEventListener("change", function () {
+    store.set("voice." + lang, voiceSel.value); voiceStatus();
+    if (playing && narr) speak(curSent > 0 && voiceSel.value !== "clip" ? curSent : 0);
+  });
+  try { if (canSpeak()) window.speechSynthesis.addEventListener("voiceschanged", fillVoices); } catch (e) {}
+
+  /* are recorded clips published next to this page? */
+  (function probe() {
+    var a = new Audio(); a.preload = "metadata";
+    a.addEventListener("loadedmetadata", function () { hasClips = true; fillVoices(); });
+    a.src = clipUrl(0, "fr");
+  })();
 
   /* ---------------- navigation ---------------- */
   function show(i, time) {
@@ -879,14 +1094,15 @@ body.fs-on { overflow: hidden; }
     show(idx, 0);
     if (t > 0) apply(scenes[idx], t);
     stopSpeech();
+    renderText();
     if (playing) speak();
-    renderText(); updateProgress(); updateControls();
+    updateProgress(); updateControls(); saveProgress();
   }
   function setPlaying(p) {
     if (p && idx === scenes.length - 1 && t >= durs[idx]) { playing = true; go(0, 0); return; }
-    if (p && !started) { started = true; playing = true; go(0, 0); return; }
+    if (p && !started) { var r = resumeIdx; resumeIdx = 0; started = true; playing = true; go(r, 0); return; }
     playing = p; started = true;
-    if (!p) stopSpeech(); else if (narr && t < durs[idx]) speak();
+    if (!p) pauseNarration(); else if (narr && t < durs[idx]) resumeNarration();
     last = performance.now();
     updateControls();
     if (typeof wake === "function" && fsOn) wake();
@@ -914,23 +1130,25 @@ body.fs-on { overflow: hidden; }
 
   /* ---------------- wiring ---------------- */
   document.getElementById("play").addEventListener("click", function () { setPlaying(!playing); });
-  playover.addEventListener("click", function () { started = true; playing = true; go(0, 0); if (fsOn) wake(); });
+  playover.addEventListener("click", function () { var r = resumeIdx; resumeIdx = 0; started = true; playing = true; go(r, 0); if (fsOn) wake(); });
   document.getElementById("prev").addEventListener("click", function () { go(t > 1500 ? idx : idx - 1, 0); });
   document.getElementById("next").addEventListener("click", function () { if (idx < scenes.length - 1) go(idx + 1, 0); });
-  document.getElementById("langFr").addEventListener("click", function () { lang = "fr"; renderText(); if (playing && narr) speak(); });
-  document.getElementById("langEn").addEventListener("click", function () { lang = "en"; renderText(); if (playing && narr) speak(); });
+  document.getElementById("langFr").addEventListener("click", function () { setLang("fr"); });
+  document.getElementById("langEn").addEventListener("click", function () { setLang("en"); });
+  function setLang(l) { if (l === lang) return; stopSpeech(); lang = l; store.set("lang", l); renderText(); fillVoices(); if (playing && narr) speak(); }
   [["sp75", 0.75], ["sp100", 1], ["sp125", 1.25]].forEach(function (s) {
     document.getElementById(s[0]).addEventListener("click", function () {
       speed = s[1];
       ["sp75", "sp100", "sp125"].forEach(function (id) { document.getElementById(id).setAttribute("aria-pressed", String(id === s[0])); });
-      if (playing && narr) speak();
+      if (mode === "clip") { clip.playbackRate = speed; }
+      else if (playing && narr) speak(curSent > 0 ? curSent : 0);
     });
   });
   document.getElementById("narr").addEventListener("click", function () {
-    if (!canSpeak()) { document.getElementById("note").textContent = UI[lang].noVoice; return; }
-    narr = !narr;
+    if (!canSpeak()) { document.getElementById("voiceInfo").textContent = UI[lang].noVoice; return; }
+    narr = !narr; store.set("narr", narr ? "1" : "0");
     if (narr && playing) speak(); else stopSpeech();
-    updateControls();
+    updateControls(); voiceStatus();
   });
   progress.addEventListener("keydown", function (e) {
     if (e.key === "ArrowRight") { e.preventDefault(); if (idx < scenes.length - 1) go(idx + 1, 0); }
@@ -1004,6 +1222,9 @@ body.fs-on { overflow: hidden; }
   fsText();
 
   try { if (canSpeak()) window.speechSynthesis.getVoices(); } catch (e) {}
+  narr = store.get("narr") !== "0" && canSpeak();
+  if (store.get("lang") === "en") lang = "en";
+  fillVoices();
 
   /* at rest: the title scene is fully drawn, waiting for Play */
   scenes[0].classList.add("active");

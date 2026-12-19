@@ -1,0 +1,968 @@
+[
+ {
+  "key": "is",
+  "slug": "ingenierie-systemes",
+  "title": "Ingénierie des systèmes",
+  "scenes": [
+   {
+    "id": "overview",
+    "title_fr": "Présentation",
+    "title_en": "Overview",
+    "fr": "Ce module, GL 321, apprend à prouver qu'un logiciel est bon. Le cours de Mme Yamouni Khelifi suit l'approche INCOSE : vérifier qu'on respecte les exigences, valider qu'on répond aux besoins, et maîtriser les risques. L'examen a lieu le lundi 4 janvier 2027 à 8 h 30.",
+    "en": "This module, GL 321, teaches you to prove that software is good. Mrs Yamouni Khelifi's course follows the INCOSE approach: verify that requirements are met, validate that needs are met, and manage the risks. The exam is on Monday 4 January 2027 at 8:30."
+   },
+   {
+    "id": "vv",
+    "title_fr": "Vérification ou validation ?",
+    "title_en": "Verification or validation?",
+    "fr": "Deux questions différentes. La vérification demande : construisons-nous le produit correctement, selon les exigences spécifiées ? La validation demande : construisons-nous le bon produit, celui dont les utilisateurs ont besoin ? Les deux sont complémentaires.",
+    "en": "Two different questions. Verification asks: are we building the product right, according to the specified requirements? Validation asks: are we building the right product, the one users actually need? The two complement each other."
+   },
+   {
+    "id": "steps",
+    "title_fr": "La démarche en 14 étapes",
+    "title_en": "The 14-step method",
+    "fr": "Le cours suit une démarche en quatorze étapes, du clonage du projet jusqu'à la décision finale. La V&V ne se fait pas seulement à la fin : elle accompagne tout le cycle de vie, des besoins à la mise en production. Elle s'appuie sur des normes comme ISO 15288, 29148, 12207 et 25010.",
+    "en": "The course follows a fourteen-step method, from cloning the project to the final decision. V&V is not only done at the end: it runs through the whole life cycle, from needs to production. It relies on standards such as ISO 15288, 29148, 12207 and 25010."
+   },
+   {
+    "id": "uml",
+    "title_fr": "Rétro-ingénierie et UML",
+    "title_en": "Reverse engineering and UML",
+    "fr": "Avant de vérifier, il faut comprendre le projet. On clone le dépôt GitHub et on note le commit étudié avec git rev-parse HEAD, pour que les résultats soient reproductibles. La rétro-ingénierie extrait ensuite des diagrammes du code. Mais un modèle extrait montre l'implémentation, pas les besoins : le cas d'utilisation se construit avec la documentation.",
+    "en": "Before verifying, you must understand the project. Clone the GitHub repository and record the commit under study with git rev-parse HEAD, so results are reproducible. Reverse engineering then extracts diagrams from the code. But an extracted model shows the implementation, not the needs: use cases are built from the documentation."
+   },
+   {
+    "id": "needs",
+    "title_fr": "Identifier les besoins",
+    "title_en": "Identifying needs",
+    "fr": "Un besoin exprime ce qu'une partie prenante veut obtenir. La fonctionnalité est ce que le système fait pour y répondre, et l'implémentation est le code. On identifie les besoins par entretiens, questionnaires, observation, documents, analyse du logiciel et retours des utilisateurs. Un besoin seulement déduit doit être justifié.",
+    "en": "A need expresses what a stakeholder wants to obtain. A feature is what the system does to meet it, and the implementation is the code. Needs are found through interviews, questionnaires, observation, documents, analysis of the software and user feedback. A need that is only inferred must be justified."
+   },
+   {
+    "id": "req",
+    "title_fr": "Les exigences",
+    "title_en": "Requirements",
+    "fr": "Une exigence décrit une capacité, une propriété ou une contrainte que le système doit satisfaire. Les exigences fonctionnelles décrivent les services, comme se connecter. Les non fonctionnelles décrivent la qualité : sécurité, performance, disponibilité. Une bonne exigence est claire, non ambiguë, nécessaire, faisable, vérifiable, traçable et cohérente.",
+    "en": "A requirement describes a capability, property or constraint the system must satisfy. Functional requirements describe services, such as logging in. Non-functional ones describe quality: security, performance, availability. A good requirement is clear, unambiguous, necessary, feasible, verifiable, traceable and consistent."
+   },
+   {
+    "id": "formalize",
+    "title_fr": "Formaliser, prioriser, valider",
+    "title_en": "Write, prioritise, validate",
+    "fr": "« Le système doit être rapide » ne se vérifie pas. On la réécrit avec un critère mesurable, moins de deux secondes dans des conditions de charge définies, et on lui donne un identifiant, EX-01. On priorise avec MoSCoW : must, should, could, won't. Puis on valide chaque exigence : validée, à clarifier, non validée ou non vérifiable.",
+    "en": "\"The system must be fast\" cannot be verified. Rewrite it with a measurable criterion, under two seconds under defined load, and give it an identifier, EX-01. Prioritise with MoSCoW: must, should, could, won't. Then validate each requirement: validated, to clarify, not validated or not verifiable."
+   },
+   {
+    "id": "trace",
+    "title_fr": "Traçabilité",
+    "title_en": "Traceability",
+    "fr": "La traçabilité relie chaque besoin à son exigence, son modèle UML, son code et son test. La traçabilité descendante part du besoin pour vérifier qu'il est implémenté et testé ; l'ascendante part du code pour retrouver pourquoi il existe. La matrice révèle les écarts, comme une exigence sans code ou sans test.",
+    "en": "Traceability links each need to its requirement, UML model, code and test. Downward traceability starts from the need to check it is implemented and tested; upward traceability starts from the code to find out why it exists. The matrix reveals gaps, such as a requirement with no code or no test."
+   },
+   {
+    "id": "risk",
+    "title_fr": "Risque, défaut, anomalie",
+    "title_en": "Risk, defect, anomaly",
+    "fr": "Trois mots à ne pas confondre. Un risque est un événement qui pourrait arriver. Un défaut est une imperfection présente dans le logiciel. Une anomalie est un comportement observé différent de l'attendu. Un risque se décrit par sa cause, l'événement redouté et sa conséquence.",
+    "en": "Three words not to mix up. A risk is an event that could happen. A defect is a flaw present in the software. An anomaly is observed behaviour that differs from what was expected. A risk is described by its cause, the feared event and its consequence."
+   },
+   {
+    "id": "matrix",
+    "title_fr": "La matrice des risques",
+    "title_en": "The risk matrix",
+    "fr": "On évalue un risque par sa probabilité P et son impact I, de 1 à 5. La criticité vaut P fois I. Une fuite de mots de passe avec P égal 4 et I égal 5 donne 20 : risque élevé. De 1 à 7 le risque est faible, de 8 à 14 modéré, de 15 à 25 élevé. On peut ensuite l'éviter, le réduire, le transférer ou l'accepter.",
+    "en": "A risk is rated by its probability P and impact I, from 1 to 5. Criticality is P times I. A password leak with P equal to 4 and I equal to 5 gives 20: high risk. From 1 to 7 the risk is low, 8 to 14 moderate, 15 to 25 high. You can then avoid, reduce, transfer or accept it."
+   },
+   {
+    "id": "methods",
+    "title_fr": "Les méthodes de vérification",
+    "title_en": "Verification methods",
+    "fr": "Le plan de vérification associe à chaque exigence une méthode, un critère d'acceptation et une preuve attendue. Quatre méthodes : l'inspection examine sans exécuter, l'analyse étudie des propriétés, la démonstration montre une fonction, et le test compare le résultat obtenu au résultat attendu.",
+    "en": "The verification plan gives each requirement a method, an acceptance criterion and the expected evidence. Four methods: inspection examines without running, analysis studies properties, demonstration shows a feature working, and testing compares the actual result with the expected one."
+   },
+   {
+    "id": "code",
+    "title_fr": "Vérifier le code",
+    "title_en": "Verifying the code",
+    "fr": "Vérifier le code ne se limite pas aux tests. La revue de code fait relire chaque modification par un autre développeur. Le SAST examine le code sans l'exécuter, le DAST teste l'application en marche, et la SCA cherche les bibliothèques vulnérables. Ces outils signalent des problèmes possibles ; ils ne prouvent pas l'absence de défauts.",
+    "en": "Verifying code is more than testing. Code review has another developer read every change. SAST examines code without running it, DAST tests the running application, and SCA looks for vulnerable libraries. These tools flag possible problems; they do not prove there are no defects."
+   },
+   {
+    "id": "levels",
+    "title_fr": "Niveaux de test",
+    "title_en": "Test levels",
+    "fr": "Quatre niveaux de test : unitaire pour une fonction, intégration pour des composants ensemble, système pour l'application complète, acceptation pour les attentes des utilisateurs. Chaque cas de test a un identifiant, une exigence, des préconditions, des entrées, un résultat attendu, un résultat obtenu, un statut et une preuve.",
+    "en": "Four test levels: unit for one function, integration for components together, system for the whole application, acceptance for users' expectations. Each test case has an ID, a requirement, preconditions, inputs, an expected result, an actual result, a status and evidence."
+   },
+   {
+    "id": "design",
+    "title_fr": "Concevoir les cas de test",
+    "title_en": "Designing test cases",
+    "fr": "On ne choisit pas les valeurs au hasard. Pour un âge autorisé de 18 à 30 ans, les classes d'équivalence donnent une valeur par classe : 16, 22 et 35. Les valeurs limites testent 17, 18, 19, 29, 30 et 31. La table de décision croise les conditions : l'accès n'est accordé que si l'identifiant et le mot de passe sont corrects.",
+    "en": "Test values are not picked at random. For an allowed age of 18 to 30, equivalence classes give one value per class: 16, 22 and 35. Boundary values test 17, 18, 19, 29, 30 and 31. A decision table combines conditions: access is granted only if both the username and the password are correct."
+   },
+   {
+    "id": "coverage",
+    "title_fr": "Couverture et intégration continue",
+    "title_en": "Coverage and continuous integration",
+    "fr": "La couverture mesure quelle partie du code les tests ont exécutée. Avec seulement age égal 20, la branche Mineur n'est jamais parcourue : il faut ajouter un test sous 18 ans. Mais cent pour cent de couverture ne prouve pas que le logiciel est correct. L'intégration continue relance automatiquement build, analyses, tests et couverture à chaque modification.",
+    "en": "Coverage measures which part of the code the tests ran. With only age equal to 20, the Mineur branch is never executed: add a test under 18. But one hundred percent coverage does not prove the software is correct. Continuous integration automatically re-runs build, analysis, tests and coverage on every change."
+   },
+   {
+    "id": "validation",
+    "title_fr": "La validation",
+    "title_en": "Validation",
+    "fr": "La validation vérifie que le logiciel répond vraiment au besoin. Un scénario décrit un acteur, un objectif et des étapes : l'étudiant s'authentifie, choisit le semestre et consulte ses notes. Les critères de réussite sont observables. Sans utilisateurs réels, la validation est limitée, et le rapport doit le dire.",
+    "en": "Validation checks that the software really meets the need. A scenario describes an actor, a goal and steps: the student logs in, picks the semester and views their grades. Success criteria are observable. Without real users, validation is limited, and the report must say so."
+   },
+   {
+    "id": "anomalies",
+    "title_fr": "Les anomalies",
+    "title_en": "Anomalies",
+    "fr": "Une anomalie est un écart entre le comportement observé et le comportement attendu. On la détecte, l'enregistre, la reproduit, cherche sa cause, évalue sa gravité et sa priorité, la corrige, puis on relance le test et les tests de non-régression. La gravité mesure les conséquences ; la priorité, l'urgence.",
+    "en": "An anomaly is a gap between observed and expected behaviour. You detect it, log it, reproduce it, find its cause, rate its severity and priority, fix it, then re-run the test and the regression tests. Severity measures consequences; priority measures urgency."
+   },
+   {
+    "id": "decision",
+    "title_fr": "Risque résiduel et décision finale",
+    "title_en": "Residual risk and final decision",
+    "fr": "Après correction, on réévalue le risque : avec un hachage adapté, P passe de 4 à 2, mais l'impact reste 5, donc la criticité tombe de 20 à 10. Le bilan calcule les taux de réussite, d'échec et de couverture des exigences. La décision finale se fonde sur les preuves : conforme, sous réserve de corrections, non acceptable, ou impossible de conclure.",
+    "en": "After a fix, the risk is re-assessed: with proper hashing, P drops from 4 to 2 but the impact stays 5, so criticality falls from 20 to 10. The report computes pass, failure and requirement-coverage rates. The final decision rests on evidence: compliant, subject to fixes, not acceptable, or unable to conclude."
+   },
+   {
+    "id": "quiz",
+    "title_fr": "Testez-vous",
+    "title_en": "Test yourself",
+    "fr": "Pour finir, testez-vous avec six questions tirées du cours. Trouvez la réponse avant qu'elle n'apparaisse.",
+    "en": "To finish, test yourself with six questions from the course. Find the answer before it appears."
+   }
+  ]
+ },
+ {
+  "key": "ir",
+  "slug": "initiation-recherche",
+  "title": "Initiation à la recherche",
+  "scenes": [
+   {
+    "id": "overview",
+    "title_fr": "Présentation",
+    "title_en": "Overview",
+    "fr": "Ce module, GL 342, apprend à mener une recherche scientifique de bout en bout. Il compte quatre cours : la recherche scientifique, la bibliographie, le mémoire et sa soutenance, puis la méthodologie et la rédaction. L'examen a lieu le lundi 4 janvier 2027 à 10 h 45, juste après celui d'ingénierie des systèmes.",
+    "en": "This module, GL 342, teaches you to carry out scientific research from start to finish. It has four lectures: scientific research, bibliography, the thesis and its defence, then methodology and writing. The exam is on Monday 4 January 2027 at 10:45, right after the systems engineering exam."
+   },
+   {
+    "id": "science",
+    "title_fr": "La recherche scientifique",
+    "title_en": "Scientific research",
+    "fr": "La recherche scientifique est une démarche organisée pour produire, vérifier ou approfondir des connaissances. Elle repose sur une question claire, des méthodes explicites et des résultats vérifiables. Elle doit être rigoureuse, transparente, reproductible autant que possible et fondée sur des sources fiables.",
+    "en": "Scientific research is an organised process to produce, check or deepen knowledge. It rests on a clear question, explicit methods and verifiable results. It must be rigorous, transparent, reproducible where possible and based on reliable sources."
+   },
+   {
+    "id": "steps",
+    "title_fr": "Les étapes de la démarche",
+    "title_en": "The steps of the method",
+    "fr": "La démarche suit huit étapes : choisir un domaine et un problème, faire la bibliographie et l'état de l'art, formuler la problématique, définir hypothèses ou objectifs, choisir la méthodologie, collecter et analyser les données, interpréter, puis communiquer les résultats. Exemple : comparer deux algorithmes de recherche dans une base.",
+    "en": "The method has eight steps: choose a field and a problem, do the bibliography and state of the art, formulate the research problem, set hypotheses or objectives, choose a methodology, collect and analyse data, interpret, then communicate the results. Example: comparing two search algorithms in a database."
+   },
+   {
+    "id": "problem",
+    "title_fr": "La problématique",
+    "title_en": "The research problem",
+    "fr": "Le thème est un domaine général, le sujet précise l'objet étudié, et la question de recherche dit exactement ce qu'on veut savoir. « Quel est l'impact de l'IA ? » est trop large. Une bonne problématique est claire, délimitée, pertinente et étudiable : elle fixe le contexte, les données, la période et les méthodes. C'est le fil conducteur du travail.",
+    "en": "The theme is a broad field, the subject narrows down what is studied, and the research question says exactly what you want to find out. \"What is the impact of AI?\" is too broad. A good research problem is clear, bounded, relevant and researchable: it sets the context, data, period and methods. It guides the whole work."
+   },
+   {
+    "id": "objectives",
+    "title_fr": "Questions, objectifs, hypothèses",
+    "title_en": "Questions, objectives, hypotheses",
+    "fr": "La question de recherche dit ce qu'on cherche à comprendre ou mesurer ; elle se décompose en questions secondaires. L'objectif général est le résultat principal, les objectifs spécifiques les actions, avec des verbes précis comme comparer ou mesurer. Une hypothèse est une proposition provisoire et testable. Une recherche exploratoire peut se limiter à des questions.",
+    "en": "The research question says what you want to understand or measure; it breaks down into sub-questions. The general objective is the main result, the specific objectives are the actions, with precise verbs such as compare or measure. A hypothesis is a provisional, testable statement. Exploratory research may use questions only."
+   },
+   {
+    "id": "search",
+    "title_fr": "Rechercher des références",
+    "title_en": "Finding references",
+    "fr": "On commence par les mots-clés, avec des synonymes en français et en anglais. On cherche dans Google Scholar, IEEE Xplore, ACM, ScienceDirect, SpringerLink ou HAL, puis on suit les références des articles trouvés et ceux qui les citent. Une source primaire présente des résultats originaux ; une source secondaire synthétise des travaux existants.",
+    "en": "Start with keywords, with synonyms in French and English. Search Google Scholar, IEEE Xplore, ACM, ScienceDirect, SpringerLink or HAL, then follow the references of the papers you find and the papers that cite them. A primary source presents original results; a secondary source summarises existing work."
+   },
+   {
+    "id": "sota",
+    "title_fr": "Sources et état de l'art",
+    "title_en": "Sources and state of the art",
+    "fr": "Avant de citer une source, on vérifie l'auteur, le lieu de publication, l'évaluation par les pairs, la date, la méthode et les données. L'état de l'art ne consiste pas à aligner des résumés : on compare méthodes, données, résultats et limites des travaux, pour trouver une lacune. Cette lacune justifie la recherche.",
+    "en": "Before citing a source, check the author, where it was published, peer review, the date, the method and the data. A state of the art is not a list of summaries: you compare the methods, data, results and limits of existing work to find a gap. That gap justifies the research."
+   },
+   {
+    "id": "cite",
+    "title_fr": "Citer ses sources",
+    "title_en": "Citing sources",
+    "fr": "Une citation est la mention d'une source dans le texte ; la référence est sa description normalisée ; la bibliographie est la liste à la fin. En IEEE, très utilisé en informatique, on écrit un numéro entre crochets. En APA, on écrit l'auteur et l'année. La paraphrase reformule avec vos mots, mais cite toujours la source.",
+    "en": "A citation is the mention of a source in the text; the reference is its standard description; the bibliography is the list at the end. In IEEE, common in computing, you write a number in square brackets. In APA, you write the author and year. A paraphrase uses your own words but always cites the source."
+   },
+   {
+    "id": "plagiarism",
+    "title_fr": "Plagiat et intégrité",
+    "title_en": "Plagiarism and integrity",
+    "fr": "Le plagiat, c'est présenter comme siennes les idées, phrases, données ou productions d'autrui sans les attribuer ; il touche aussi les images, tableaux et programmes. L'intégrité interdit de fabriquer ou falsifier des résultats. Zotero, Mendeley et BibTeX gèrent les références, mais il faut toujours vérifier ce qu'ils importent.",
+    "en": "Plagiarism means presenting other people's ideas, sentences, data or work as your own without credit; it also covers images, tables and code. Integrity forbids fabricating or falsifying results. Zotero, Mendeley and BibTeX manage references, but always check what they import."
+   },
+   {
+    "id": "methods",
+    "title_fr": "Les approches méthodologiques",
+    "title_en": "Methodological approaches",
+    "fr": "L'approche quantitative mesure avec des données numériques et des statistiques. L'approche qualitative cherche à comprendre des perceptions ou des pratiques, par entretiens ou observation. L'approche mixte combine les deux de façon justifiée, par exemple un questionnaire à 200 utilisateurs puis des entretiens. Le choix dépend toujours de la question.",
+    "en": "The quantitative approach measures with numerical data and statistics. The qualitative approach seeks to understand perceptions or practices through interviews or observation. The mixed approach combines both with a clear reason, for example a survey of 200 users followed by interviews. The choice always depends on the question."
+   },
+   {
+    "id": "protocol",
+    "title_fr": "Le protocole de recherche",
+    "title_en": "The research protocol",
+    "fr": "Le protocole décrit exactement comment l'étude est menée. La variable indépendante est le facteur qu'on fait varier, par exemple l'algorithme ; la variable dépendante est le résultat mesuré, avec des indicateurs comme la précision, le rappel, le F1-score ou le temps. On fixe les données, les versions et les paramètres, on répète, et on sépare données d'entraînement, de validation et de test.",
+    "en": "The protocol describes exactly how the study is run. The independent variable is the factor you vary, such as the algorithm; the dependent variable is the measured result, with indicators such as precision, recall, F1-score or time. Fix the data, versions and parameters, repeat the runs, and split training, validation and test data."
+   },
+   {
+    "id": "analysis",
+    "title_fr": "Analyser et interpréter",
+    "title_en": "Analysis and interpretation",
+    "fr": "Deux courbes qui montent ensemble ne prouvent pas que l'une cause l'autre : corrélation n'est pas causalité. La validité dit si l'étude répond vraiment à la question ; la fiabilité, si les mesures restent stables. On présente aussi les biais possibles, les résultats inattendus et les limites.",
+    "en": "Two curves rising together do not prove that one causes the other: correlation is not causation. Validity says whether the study really answers the question; reliability, whether the measurements stay stable. You also report possible biases, unexpected results and limits."
+   },
+   {
+    "id": "writing",
+    "title_fr": "Rédiger scientifiquement",
+    "title_en": "Scientific writing",
+    "fr": "Un travail scientifique suit en général : introduction, état de l'art, méthodologie, résultats, discussion, conclusion et références. L'introduction va du contexte vers la problématique et annonce le plan. La discussion ne répète pas les résultats : elle les explique et les compare à la littérature. Chaque affirmation importante est justifiée.",
+    "en": "A scientific paper usually goes: introduction, state of the art, methodology, results, discussion, conclusion and references. The introduction moves from context to the research problem and outlines the plan. The discussion does not repeat the results: it explains them and compares them with the literature. Every important claim is justified."
+   },
+   {
+    "id": "thesis",
+    "title_fr": "Le plan du mémoire",
+    "title_en": "The thesis outline",
+    "fr": "Le mémoire commence par la couverture, les remerciements, le résumé et le sommaire, puis l'introduction générale, les chapitres, les résultats et la discussion, la conclusion générale, la bibliographie et les annexes. La conclusion rappelle la problématique, répond à la question, présente les apports, les limites et les perspectives. En informatique, un projet doit être analysé, pas seulement décrit.",
+    "en": "The thesis starts with the cover, acknowledgements, abstract and contents, then the general introduction, the chapters, results and discussion, the general conclusion, the bibliography and appendices. The conclusion recalls the problem, answers the question, and presents contributions, limits and future work. In computing, a project must be analysed, not just described."
+   },
+   {
+    "id": "defence",
+    "title_fr": "La soutenance",
+    "title_en": "The defence",
+    "fr": "La soutenance ne résume pas toutes les pages : elle suit contexte, problème, méthode, résultats, puis conclusion. Les diapositives portent une idée chacune et soutiennent la parole. On répète en respectant le temps. Face au jury, on écoute la question jusqu'au bout, on répond directement et on reconnaît honnêtement une limite.",
+    "en": "The defence does not summarise every page: it follows context, problem, method, results, then conclusion. Each slide carries one idea and supports your speech. Rehearse within the time limit. With the jury, listen to the whole question, answer directly and honestly acknowledge a limit."
+   },
+   {
+    "id": "mistakes",
+    "title_fr": "Les erreurs fréquentes",
+    "title_en": "Common mistakes",
+    "fr": "Côté méthode : une problématique trop large, des objectifs sans lien avec la méthode, une collecte sans protocole, des conclusions plus fortes que les données. Côté soutenance : lire ses diapositives, dépasser le temps, mal connaître ses résultats ou ignorer les limites de son propre travail.",
+    "en": "On method: a research problem that is too broad, objectives unrelated to the method, data collection without a protocol, conclusions stronger than the data allow. In the defence: reading your slides, running over time, not knowing your results or ignoring the limits of your own work."
+   },
+   {
+    "id": "quiz",
+    "title_fr": "Testez-vous",
+    "title_en": "Test yourself",
+    "fr": "Pour finir, testez-vous avec six questions tirées des quatre cours. Trouvez la réponse avant qu'elle n'apparaisse.",
+    "en": "To finish, test yourself with six questions from the four lectures. Find the answer before it appears."
+   }
+  ]
+ },
+ {
+  "key": "eth",
+  "slug": "ethique-deontologie",
+  "title": "Éthique et déontologie",
+  "scenes": [
+   {
+    "id": "overview",
+    "title_fr": "Présentation",
+    "title_en": "Overview",
+    "fr": "Ce module d'un crédit apprend à conduire son action en tenant compte des valeurs en jeu, et à connaître ses devoirs et responsabilités au travail. Le cours a deux parties : un guide des valeurs, puis la loi algérienne 90-11 sur les relations de travail. L'évaluation est un examen final, le lundi 4 janvier 2027 à 13 h.",
+    "en": "This one-credit module teaches you to act with the values at stake in mind, and to know your duties and responsibilities at work. The course has two parts: a guide to values, then Algerian Law 90-11 on labour relations. Assessment is a final exam, on Monday 4 January 2027 at 13:00."
+   },
+   {
+    "id": "ethics",
+    "title_fr": "L'éthique",
+    "title_en": "Ethics",
+    "fr": "Le mot éthique vient du grec ethos : caractère, coutume, mœurs. C'est une discipline philosophique qui porte sur les jugements de valeur : la réflexion de fond sur laquelle la morale établit ses normes et ses devoirs. Il existe des éthiques appliquées : professionnelle, des affaires, médicale, universitaire, ou informatique.",
+    "en": "The word ethics comes from the Greek ethos: character, custom, mores. It is a philosophical discipline about value judgements: the underlying reflection on which morals set their norms and duties. There are applied ethics: professional, business, medical, academic, or computing ethics."
+   },
+   {
+    "id": "three",
+    "title_fr": "Trois notions",
+    "title_en": "Three notions",
+    "fr": "L'éthique est l'art de diriger sa conduite ; elle pousse à l'exemplarité et laisse chacun face à sa conscience. La morale est l'ensemble des règles d'une société donnée, avec des interdits. La déontologie regroupe les règles de conduite d'une profession ; elle est contraignante : qui ne la respecte pas s'expose à des sanctions.",
+    "en": "Ethics is the art of guiding one's conduct; it encourages exemplary behaviour and leaves each person to their conscience. Morals are the rules of a given society, with prohibitions. Professional codes, déontologie, are the conduct rules of a profession; they are binding: breaking them exposes you to sanctions."
+   },
+   {
+    "id": "families",
+    "title_fr": "Les familles de valeurs",
+    "title_en": "Families of values",
+    "fr": "Le guide classe les valeurs en quatre familles : sociales, pour la société ; communautaires, pour le groupe auquel on appartient ; professionnelles, pour l'exercice du métier ; et individuelles, pour le rapport à chaque personne. Les scènes suivantes les passent en revue.",
+    "en": "The guide sorts values into four families: social, for society; community, for the group one belongs to; professional, for practising one's job; and individual, for how we treat each person. The next scenes go through them."
+   },
+   {
+    "id": "social",
+    "title_fr": "Valeurs sociales",
+    "title_en": "Social values",
+    "fr": "Les valeurs sociales concernent la société entière : l'éducation, qui forme l'être humain ; la culture, qui développe le sens critique ; le pluralisme et le multiculturalisme, qui respectent la diversité ; le travail, rémunéré ou bénévole ; la solidarité ; la vie et la santé ; le bien-être ; le développement technologique et l'environnement, dont nous sommes les gardiens.",
+    "en": "Social values concern society as a whole: education, which shapes people; culture, which builds critical sense; pluralism and multiculturalism, which respect diversity; work, paid or voluntary; solidarity; life and health; well-being; technological development and the environment, of which we are the guardians."
+   },
+   {
+    "id": "community",
+    "title_fr": "Valeurs communautaires",
+    "title_en": "Community values",
+    "fr": "Dans une communauté, comme une équipe ou une université : la loyauté envers ses engagements, la solidarité, la collaboration, le dialogue quand les positions s'opposent, l'engagement, qui fait passer de spectateur à acteur, et l'entraide pour atteindre les objectifs communs.",
+    "en": "Within a community, such as a team or a university: loyalty to one's commitments, solidarity, collaboration, dialogue when positions clash, commitment, which turns a spectator into an actor, and mutual help to reach shared goals."
+   },
+   {
+    "id": "pro1",
+    "title_fr": "Valeurs professionnelles, 1",
+    "title_en": "Professional values, 1",
+    "fr": "Au travail : la compétence, l'assiduité, l'intégrité scientifique, le respect de la propriété intellectuelle, la probité, c'est-à-dire une honnêteté totale, la transparence sur ses actes, la continuité quand on passe la main, et l'efficience, qui donne le meilleur rendement avec le moins de ressources.",
+    "en": "At work: competence, diligence in attendance, scientific integrity, respect for intellectual property, probity, meaning complete honesty, transparency about one's acts, continuity when handing over, and efficiency, the best output with the fewest resources."
+   },
+   {
+    "id": "pro2",
+    "title_fr": "Valeurs professionnelles, 2",
+    "title_en": "Professional values, 2",
+    "fr": "Suite de la liste : la diligence, qui allie rapidité et soin ; la conformité aux lois ; l'équilibre dans l'usage des moyens ; le désintéressement ; la confidentialité, ne divulguer que l'indispensable ; l'imputabilité, être responsable de ses actes ; et le service exclusif à l'employeur, sauf accord écrit. En informatique, cela touche les données des clients, le code et les licences.",
+    "en": "The list continues: diligence, combining speed and care; compliance with laws; balance in using resources; disinterestedness; confidentiality, disclosing only what is essential; accountability for one's actions; and exclusive service to the employer, unless agreed in writing. In computing this covers client data, code and licences."
+   },
+   {
+    "id": "individual",
+    "title_fr": "Valeurs individuelles",
+    "title_en": "Individual values",
+    "fr": "Envers chaque personne : l'égalité, même rang et mêmes droits ; la dignité et le respect ; la discrétion ; la fraternité ; la liberté d'opinion et d'expression ; la justice et l'équité, un traitement juste sans distinction de sexe, d'âge, de religion ou d'origine ; et l'impartialité, sans parti pris.",
+    "en": "Towards each person: equality, same rank and same rights; dignity and respect; discretion; fraternity; freedom of opinion and expression; justice and equity, fair treatment without distinction of sex, age, religion or origin; and impartiality, without bias."
+   },
+   {
+    "id": "law",
+    "title_fr": "La loi 90-11",
+    "title_en": "Law 90-11",
+    "fr": "La loi 90-11 du 21 avril 1990, modifiée en 1997, régit les relations de travail entre salariés et employeurs. L'article 5 donne aux travailleurs des droits : syndicat, négociation collective, participation, sécurité sociale et retraite, hygiène et sécurité, repos, grève. L'article 7 fixe leurs obligations, comme travailler avec soin, respecter le règlement et se former.",
+    "en": "Law 90-11 of 21 April 1990, amended in 1997, governs labour relations between employees and employers. Article 5 grants workers rights: union, collective bargaining, participation, social security and pension, health and safety, rest, strike. Article 7 sets their duties, such as working carefully, following the rules and training."
+   },
+   {
+    "id": "contract",
+    "title_fr": "Le contrat",
+    "title_en": "The contract",
+    "fr": "La relation de travail naît d'un contrat écrit ou non, du simple fait de travailler pour un employeur. Le contrat à durée déterminée n'est permis que dans des cas prévus. La période d'essai dure au plus six mois, douze pour les postes de haute qualification, et pendant ce temps chacun peut rompre sans indemnité ni préavis.",
+    "en": "The working relationship arises from a contract, written or not, simply by working for an employer. Fixed-term contracts are only allowed in listed cases. The trial period lasts at most six months, twelve for highly qualified posts, and during it either side can end the contract without compensation or notice."
+   },
+   {
+    "id": "time",
+    "title_fr": "Temps de travail et congés",
+    "title_en": "Working time and leave",
+    "fr": "La durée légale est de quarante heures par semaine, réparties sur au moins cinq jours. Le travail de nuit va de 21 h à 5 h. Les heures supplémentaires doivent répondre à une nécessité absolue et rester exceptionnelles. Le congé payé est de deux jours et demi par mois de travail, sans dépasser trente jours par an.",
+    "en": "Legal working time is forty hours a week, spread over at least five days. Night work runs from 9 pm to 5 am. Overtime must meet an absolute need and stay exceptional. Paid leave is two and a half days per month worked, up to thirty days a year."
+   },
+   {
+    "id": "end",
+    "title_fr": "La cessation",
+    "title_en": "Ending the relationship",
+    "fr": "La relation de travail cesse notamment par la fin d'un contrat à durée déterminée, la démission, le licenciement, l'incapacité, la retraite ou le décès. La démission est un droit : elle se fait par écrit et on part après un préavis. Le licenciement disciplinaire n'est possible que pour faute grave, comme divulguer des informations internes, avec notification écrite et audition du travailleur.",
+    "en": "Employment ends notably through the end of a fixed-term contract, resignation, dismissal, incapacity, retirement or death. Resignation is a right: it is made in writing and you leave after notice. Disciplinary dismissal is only possible for serious misconduct, such as disclosing internal information, with written notice and a hearing."
+   },
+   {
+    "id": "rules",
+    "title_fr": "Règlement et participation",
+    "title_en": "Rules and participation",
+    "fr": "À partir de vingt travailleurs, l'employeur doit établir un règlement intérieur, et toute clause qui réduit les droits des travailleurs est nulle. Pour un travail de valeur égale, la rémunération doit être égale, et le salaire minimum, le SNMG, est fixé par décret. Dès vingt travailleurs, des délégués du personnel représentent les salariés.",
+    "en": "From twenty workers, the employer must draw up internal rules, and any clause that reduces workers' rights is void. Equal work requires equal pay, and the minimum wage, the SNMG, is set by decree. From twenty workers, staff delegates represent employees."
+   },
+   {
+    "id": "quiz",
+    "title_fr": "Testez-vous",
+    "title_en": "Test yourself",
+    "fr": "Pour finir, six questions tirées des deux parties du cours. Trouvez la réponse avant qu'elle n'apparaisse.",
+    "en": "To finish, six questions from both parts of the course. Find the answer before it appears."
+   }
+  ]
+ },
+ {
+  "key": "cc",
+  "slug": "cloud-computing",
+  "title": "Cloud Computing",
+  "scenes": [
+   {
+    "id": "overview",
+    "title_fr": "Présentation",
+    "title_en": "Overview",
+    "fr": "Cette explication suit le polycopié 04 du cours de M. Settouti : le cloud vu par le fournisseur, avec la virtualisation, les hyperviseurs et les conteneurs. Elle reprend aussi le TP 03 sur la conteneurisation et les questions de projet, car l'examen du mercredi 6 janvier 2027 à 8 h 30 inclut toutes les questions de projet liées au cours.",
+    "en": "This explainer follows handout 04 of Mr Settouti's course: the cloud from the provider's side, with virtualisation, hypervisors and containers. It also covers lab 03 on containers and the project questions, because the exam on Wednesday 6 January 2027 at 8:30 includes every course-related project question."
+   },
+   {
+    "id": "prereq",
+    "title_fr": "La virtualisation",
+    "title_en": "Virtualisation",
+    "fr": "Comme tout service web, le cloud a un client et un fournisseur. Le polycopié 04 se place du côté du fournisseur. Son prérequis est la virtualisation : elle ne fait pas partie du cloud, mais sans elle il est pratiquement impossible de déployer un service cloud. Virtualiser, c'est rendre virtuel un objet physique pour le manipuler plus facilement.",
+    "en": "Like any web service, the cloud has a client and a provider. Handout 04 takes the provider's side. Its prerequisite is virtualisation: it is not part of the cloud, but without it deploying a cloud service is practically impossible. Virtualising means making a physical object virtual so it is easier to handle."
+   },
+   {
+    "id": "types",
+    "title_fr": "Les types",
+    "title_en": "The types",
+    "fr": "La virtualisation est le concept général. La virtualisation matérielle crée la copie virtuelle d'un matériel, et la virtualisation complète, qui en fait partie, copie un ordinateur entier. De l'autre côté, la conteneurisation crée une capsule pour des applications ; elle est d'application ou d'environnement.",
+    "en": "Virtualisation is the general concept. Hardware virtualisation creates a virtual copy of hardware, and full virtualisation, a part of it, copies a whole computer. On the other side, containerisation creates a capsule for applications; it is either application or environment containerisation."
+   },
+   {
+    "id": "hypervisor",
+    "title_fr": "Hyperviseurs",
+    "title_en": "Hypervisors",
+    "fr": "La virtualisation complète copie un ordinateur entier. L'ordinateur physique est la machine hôte et son système, le système hôte ; l'OS de la machine virtuelle est le système invité. L'outil s'appelle un hyperviseur. Il en existe deux classes : l'hyperviseur hébergé tourne au-dessus d'un système hôte, comme VirtualBox ; l'hyperviseur natif, ou bare-metal, s'installe directement sur le matériel.",
+    "en": "Full virtualisation copies a whole computer. The physical computer is the host machine and its OS the host system; the virtual machine's OS is the guest system. The tool is called a hypervisor. There are two classes: a hosted hypervisor runs on top of a host OS, like VirtualBox; a native, or bare-metal, hypervisor installs directly on the hardware."
+   },
+   {
+    "id": "containers",
+    "title_fr": "La conteneurisation",
+    "title_en": "Containerisation",
+    "fr": "La conteneurisation crée une capsule virtuelle qui contient une ou plusieurs applications. Contrairement à la virtualisation complète, elle ne virtualise pas une machine entière pour donner accès à une simple application. Un conteneur qui contient une seule application relève de la conteneurisation d'application ; sinon, c'est de la conteneurisation d'environnement. Outils : Docker, LXC, Podman.",
+    "en": "Containerisation creates a virtual capsule holding one or more applications. Unlike full virtualisation, it does not virtualise a whole machine just to give access to an application. A container with a single application is application containerisation; otherwise it is environment containerisation. Tools: Docker, LXC, Podman."
+   },
+   {
+    "id": "stack",
+    "title_fr": "L'architecture en pile",
+    "title_en": "The stack architecture",
+    "fr": "Le chapitre précédent décrivait un service cloud comme une pile. On y ajoute une couche : la virtualisation, placée au-dessus de l'infrastructure, c'est-à-dire les serveurs, le stockage et le réseau, et en dessous des ressources. Elle a donc besoin du matériel pour fonctionner, et elle produit des ressources virtuelles.",
+    "en": "The previous chapter described a cloud service as a stack. A layer is added: virtualisation, placed above the infrastructure, meaning servers, storage and network, and below the resources. So it needs hardware to run, and it produces virtual resources."
+   },
+   {
+    "id": "levels",
+    "title_fr": "Répartition du contrôle",
+    "title_en": "Sharing control",
+    "fr": "Le tableau 1 montre ce que le fournisseur gère à chaque niveau. L'infrastructure est la même partout. En IaaS, il utilise la virtualisation complète et produit des machines virtuelles. En PaaS, la conteneurisation d'environnement donne des environnements isolés. En SaaS, la conteneurisation d'application donne des applications isolées. Le reste est le choix du client.",
+    "en": "Table 1 shows what the provider manages at each level. The infrastructure is the same everywhere. In IaaS it uses full virtualisation and produces virtual machines. In PaaS, environment containerisation gives isolated environments. In SaaS, application containerisation gives isolated applications. The rest is the client's choice."
+   },
+   {
+    "id": "para",
+    "title_fr": "Question 08",
+    "title_en": "Question 08",
+    "fr": "En virtualisation complète, l'OS invité est complet et non modifié : c'est le plus lent. En paravirtualisation, l'OS invité est modifié et appelle directement l'hyperviseur par des hypercalls, comme avec Xen : c'est proche du natif. Le conteneur n'a pas d'OS invité et partage le noyau de l'hôte : il démarre en quelques secondes, mais l'isolation est plus faible.",
+    "en": "In full virtualisation the guest OS is complete and unmodified: the slowest. In paravirtualisation the guest OS is modified and calls the hypervisor directly through hypercalls, as with Xen: close to native. A container has no guest OS and shares the host kernel: it starts in seconds, but isolation is weaker."
+   },
+   {
+    "id": "tp3",
+    "title_fr": "Le TP 03",
+    "title_en": "Lab 03",
+    "fr": "Le TP 03 construit une architecture trois tiers avec des conteneurs : la machine physique joue le client, Apache et PHP le back-end, MySQL la base. On le fait avec un conteneur, puis deux, en important des images puis en les créant. Trois conteneurs, un par service, sont possibles si PHP tourne à part, par exemple en PHP-FPM, et qu'Apache lui transmet les requêtes ; il faut le justifier.",
+    "en": "Lab 03 builds a three-tier architecture with containers: the physical machine is the client, Apache and PHP the back end, MySQL the database. You do it with one container, then two, first importing images then creating them. Three containers, one per service, are possible if PHP runs separately, for example as PHP-FPM, and Apache forwards requests to it; you must justify it."
+   },
+   {
+    "id": "q01",
+    "title_fr": "On-Demand Computing",
+    "title_en": "On-Demand Computing",
+    "fr": "Autrefois, il fallait acheter le matériel, dimensionner pour le pic, attendre des semaines et payer au forfait. L'informatique à la demande fournit la ressource dès qu'on la demande, dans la quantité voulue, en location, et on paie ce qu'on consomme. C'est un modèle commercial ; dans le cloud, l'accès à la demande n'est qu'une caractéristique sur sept.",
+    "en": "In the past you had to buy hardware, size for the peak, wait weeks and pay a flat fee. On-demand computing provides the resource as soon as it is requested, in the amount wanted, rented, and you pay for what you use. It is a business model; in the cloud, on-demand access is only one characteristic out of seven."
+   },
+   {
+    "id": "q02",
+    "title_fr": "Question 02",
+    "title_en": "Question 02",
+    "fr": "Dans l'architecture client-serveur, le client envoie une requête et le serveur répond. Un client lourd fait les traitements sur le poste : il s'installe, marche hors ligne et demande un poste puissant. Un client léger laisse le serveur travailler : un simple navigateur suffit et les mises à jour se font sur le serveur. Le cloud accepte les deux.",
+    "en": "In a client-server architecture the client sends a request and the server answers. A thick client does the processing on the workstation: it is installed, works offline and needs a strong machine. A thin client lets the server work: a browser is enough and updates happen on the server. The cloud accepts both."
+   },
+   {
+    "id": "q03",
+    "title_fr": "Question 03",
+    "title_en": "Question 03",
+    "fr": "Premises veut dire les locaux. Un nuage privé est réservé à une entreprise. On-premises, il est dans ses locaux et elle le gère : contrôle et sécurité maximum, mais coût élevé. Off-premises, il est chez un tiers qui le gère, tout en restant réservé au client : moins cher et maintenu par le tiers, mais il faut lui faire confiance.",
+    "en": "Premises means the company's buildings. A private cloud is reserved to one company. On-premises, it sits in its buildings and it manages it: maximum control and security, but high cost. Off-premises, it sits at a third party that manages it, still reserved to the client: cheaper and maintained by the third party, but you must trust it."
+   },
+   {
+    "id": "q04",
+    "title_fr": "Question 04",
+    "title_en": "Question 04",
+    "fr": "Tenant veut dire locataire. La multi-tenancy, c'est une même instance partagée par plusieurs clients isolés, chacun ne voyant que ses données. Elle réalise des caractéristiques du cloud : ressources partagées, élasticité, service mesuré, coût réduit. Dans OpenStack, un tenant s'appelle un projet. Sans elle, on revient à l'hébergement dédié.",
+    "en": "Tenant means renter. Multi-tenancy is one instance shared by several isolated clients, each seeing only its own data. It delivers cloud characteristics: shared resources, elasticity, measured service, lower cost. In OpenStack a tenant is called a project. Without it, you are back to dedicated hosting."
+   },
+   {
+    "id": "q06",
+    "title_fr": "Questions 06 et 09",
+    "title_en": "Questions 06 and 09",
+    "fr": "Oracle Cloud ajoute trois niveaux : DBaaS, une base gérée ; CaaS, des conteneurs ou un Kubernetes géré ; FaaS, où l'on n'envoie qu'une fonction. Ce qui distingue les niveaux reste le contrôle laissé au client, du plus grand en IaaS au plus petit en SaaS. La question 09 compare les plateformes de gestion : OpenStack, vSphere, CloudStack, Proxmox, OpenShift et Virtuozzo.",
+    "en": "Oracle Cloud adds three levels: DBaaS, a managed database; CaaS, containers or managed Kubernetes; FaaS, where you only send a function. What separates the levels is still the control left to the client, from the most in IaaS to the least in SaaS. Question 09 compares management platforms: OpenStack, vSphere, CloudStack, Proxmox, OpenShift and Virtuozzo."
+   },
+   {
+    "id": "micro",
+    "title_fr": "Microservices",
+    "title_en": "Microservices",
+    "fr": "Les microservices découpent l'application en petits services, chacun avec sa base : on déploie et on met à l'échelle chaque service séparément. Mais la complexité passe dans le réseau : latence, pas de transaction globale, donc des Sagas avec compensation, et une observabilité multipliée. Le monolithe modulaire garde une seule unité de déploiement avec des frontières strictes. Règle d'or : commencer par lui.",
+    "en": "Microservices split the application into small services, each with its own database: each one deploys and scales on its own. But complexity moves into the network: latency, no global transaction, hence Sagas with compensation, and multiplied observability. The modular monolith keeps one deployment unit with strict boundaries. Golden rule: start with it."
+   },
+   {
+    "id": "quiz",
+    "title_fr": "Testez-vous",
+    "title_en": "Test yourself",
+    "fr": "Pour finir, six questions tirées du polycopié et des questions de projet. Trouvez la réponse avant qu'elle n'apparaisse.",
+    "en": "To finish, six questions from the handout and the project questions. Find the answer before it appears."
+   }
+  ]
+ },
+ {
+  "key": "erp",
+  "slug": "erp-odoo",
+  "title": "ERP avec Odoo",
+  "scenes": [
+   {
+    "id": "overview",
+    "title_fr": "Présentation",
+    "title_en": "Overview",
+    "fr": "Ce module présente les ERP, puis apprend à développer un module Odoo en Python et en XML. Tous les TP construisent le même module, gestion de bibliothèque. L'examen a lieu le mercredi 6 janvier 2027 à 10 h 45. Il mélange des questions de cours et un exercice où l'on code un modèle, une vue, un champ calculé et un bouton.",
+    "en": "This module introduces ERP systems, then teaches you to build an Odoo module in Python and XML. All the labs build the same module, a library manager. The exam is on Wednesday 6 January 2027 at 10:45. It mixes course questions and an exercise where you code a model, a view, a computed field and a button."
+   },
+   {
+    "id": "company",
+    "title_fr": "L'entreprise comme système",
+    "title_en": "The company as a system",
+    "fr": "Le cours voit l'entreprise comme un système fait de trois sous-systèmes. Le système de pilotage décide. Le système opérant exécute les tâches de tous les jours. Le système d'information relie les deux. Chez Amazon : décider d'une nouvelle gamme, préparer les colis, et le site qui enregistre la commande.",
+    "en": "The course sees a company as a system made of three subsystems. The steering system decides. The operating system does the daily work. The information system links the two. At Amazon: deciding on a new product line, packing parcels, and the website that records the order."
+   },
+   {
+    "id": "erp",
+    "title_fr": "Qu'est-ce qu'un ERP",
+    "title_en": "What an ERP is",
+    "fr": "Les logiciels classiques posent cinq problèmes : pas d'intégration, données en double, complexité, pas de vue d'ensemble et évolution difficile. L'ERP, ou PGI en français, regroupe les grandes fonctions de l'entreprise. Son architecture est modulaire : un module par fonction, tous compatibles et partageant la même base de données.",
+    "en": "Classic software has five problems: no integration, duplicated data, complexity, no overall view and hard evolution. An ERP, called PGI in French, gathers the company's main functions. Its architecture is modular: one module per function, all compatible and sharing the same database."
+   },
+   {
+    "id": "proscons",
+    "title_fr": "Forces et faiblesses",
+    "title_en": "Strengths and weaknesses",
+    "fr": "Points forts : intégration complète, automatisation, meilleures décisions et meilleure collaboration. Points faibles : un coût élevé, une mise en œuvre complexe, une adaptation difficile aux besoins spécifiques, la résistance au changement, la dépendance au fournisseur et la sécurité des données. L'examen demande souvent d'en citer deux.",
+    "en": "Strengths: full integration, automation, better decisions and better collaboration. Weaknesses: high cost, complex rollout, hard to fit specific needs, resistance to change, vendor lock-in and data security. The exam often asks you to name two."
+   },
+   {
+    "id": "odoo",
+    "title_fr": "Odoo",
+    "title_en": "Odoo",
+    "fr": "Odoo, autrefois Tiny ERP puis OpenERP, est un ERP open source. Il existe en version Community, gratuite, et Enterprise, payante avec des fonctions en plus. Il repose sur Python pour les objets et XML pour les vues. Le navigateur dialogue avec le serveur Python, qui stocke les données dans PostgreSQL. Le fichier odoo.conf configure l'installation, odoo.log garde la trace des événements et des erreurs.",
+    "en": "Odoo, formerly Tiny ERP then OpenERP, is an open-source ERP. It comes as Community, free, and Enterprise, paid with extra features. It relies on Python for objects and XML for views. The browser talks to the Python server, which stores data in PostgreSQL. odoo.conf configures the installation, odoo.log records events and errors."
+   },
+   {
+    "id": "module",
+    "title_fr": "Un module Odoo",
+    "title_en": "An Odoo module",
+    "fr": "Un module est un dossier. models contient les objets Python, views les interfaces XML, security les droits d'accès, wizard les assistants, report les rapports QWeb, i18n les traductions. Le fichier __init__ importe les fichiers Python ; le fichier __manifest__ décrit le module : nom, version, dépendances et fichiers XML à charger.",
+    "en": "A module is a folder. models holds Python objects, views the XML interfaces, security the access rights, wizard the assistants, report the QWeb reports, i18n the translations. __init__ imports the Python files; __manifest__ describes the module: name, version, dependencies and XML files to load."
+   },
+   {
+    "id": "model",
+    "title_fr": "Le modèle",
+    "title_en": "The model",
+    "fr": "Un objet Odoo est une classe Python qui hérite de models.Model. L'attribut _name donne son nom technique, qui devient une table. _rec_name choisit le champ affiché. Chaque champ a un type, Char, Integer, Date, Selection, et des options comme required ou default. Au TP 1, la nationalité vaut algérienne par défaut.",
+    "en": "An Odoo object is a Python class inheriting models.Model. The _name attribute gives its technical name, which becomes a table. _rec_name picks the displayed field. Each field has a type, Char, Integer, Date, Selection, and options such as required or default. In lab 1, nationality defaults to Algerian."
+   },
+   {
+    "id": "views",
+    "title_fr": "Vue, action et menu",
+    "title_en": "View, action and menu",
+    "fr": "Les vues sont des enregistrements du modèle ir.ui.view : form, tree, kanban, search, et d'autres. Une action, enregistrement de ir.actions.act_window, dit quel modèle ouvrir et dans quelles vues. Les menus forment une hiérarchie : le menu sans parent est le top menu, souvent le nom du module, et un sous-menu pointe vers une action.",
+    "en": "Views are records of the ir.ui.view model: form, tree, kanban, search and more. An action, a record of ir.actions.act_window, says which model to open and with which views. Menus form a hierarchy: the menu without a parent is the top menu, usually the module name, and a sub-menu points to an action."
+   },
+   {
+    "id": "search",
+    "title_fr": "Rechercher, filtrer, regrouper",
+    "title_en": "Search, filter, group",
+    "fr": "La vue search filtre le contenu des autres vues. Un field permet de chercher par valeur, comme l'ISBN ou l'emprunteur. Un filter avec un domain garde les lignes qui vérifient une condition, par exemple les auteurs tunisiens du TP 2. Un filter avec un contexte group_by regroupe, par exemple les emprunts rendus et non rendus.",
+    "en": "The search view filters other views. A field searches by value, such as ISBN or borrower. A filter with a domain keeps rows matching a condition, such as the Tunisian authors in lab 2. A filter with a group_by context groups rows, such as returned and unreturned loans."
+   },
+   {
+    "id": "relations",
+    "title_fr": "Les relations",
+    "title_en": "Relations",
+    "fr": "L'ORM d'Odoo propose trois champs relationnels. Many2one pointe vers un parent par une clé étrangère. One2many pointe vers plusieurs enfants et repose toujours sur un Many2one inverse. Many2many relie plusieurs à plusieurs dans les deux sens. Dans la vue, l'attribut editable top permet de saisir les lignes One2many directement.",
+    "en": "Odoo's ORM offers three relational fields. Many2one points to a parent through a foreign key. One2many points to several children and always relies on an inverse Many2one. Many2many links many to many in both directions. In the view, editable top lets you type One2many lines directly."
+   },
+   {
+    "id": "compute",
+    "title_fr": "compute et onchange",
+    "title_en": "compute and onchange",
+    "fr": "Deux façons de calculer un champ. Avec compute, on donne le nom d'une fonction ; le champ devient en lecture seule et se met à jour quand changent les champs listés dans @api.depends. Avec @api.onchange, la valeur change quand l'utilisateur modifie un autre champ, mais il peut encore la corriger. Au TP 3 : remplir l'ISBN quand on choisit un livre, compter les emprunts.",
+    "en": "Two ways to compute a field. With compute you give a function name; the field becomes read-only and updates when the fields listed in @api.depends change. With @api.onchange the value changes when the user edits another field, but the user can still correct it. Lab 3: fill the ISBN when a book is picked, count loans."
+   },
+   {
+    "id": "orm",
+    "title_fr": "L'ORM et les contraintes",
+    "title_en": "The ORM and constraints",
+    "fr": "L'ORM fait le lien entre objets Python et tables. self.env donne accès à un modèle ; create crée, write modifie, search cherche, browse lit par identifiant et unlink supprime. Une méthode décorée par @api.constrains vérifie une règle et lève une ValidationError, par exemple si la date de début dépasse la date de fin, un classique des examens.",
+    "en": "The ORM links Python objects and tables. self.env gives access to a model; create creates, write updates, search searches, browse reads by id and unlink deletes. A method decorated with @api.constrains checks a rule and raises a ValidationError, for example if the start date is after the end date, a classic exam question."
+   },
+   {
+    "id": "wizard",
+    "title_fr": "Le wizard",
+    "title_en": "The wizard",
+    "fr": "Un wizard est un assistant. Il hérite de models.TransientModel : ses enregistrements sont temporaires et supprimés après un délai, contrairement à un objet simple. Sa vue form a deux boutons, confirmer et annuler, et son action s'ouvre dans une nouvelle fenêtre. Au TP 4, on ajoute des emprunts avec la commande six, zéro, liste, et on les supprime avec unlink.",
+    "en": "A wizard is an assistant. It inherits models.TransientModel: its records are temporary and deleted after a while, unlike a simple object. Its form view has two buttons, confirm and cancel, and its action opens in a new window. In lab 4 you add loans with the six, zero, list command and delete them with unlink."
+   },
+   {
+    "id": "security",
+    "title_fr": "Sécurité",
+    "title_en": "Security",
+    "fr": "Odoo gère les droits par groupes. Un groupe est un enregistrement de res.groups, créé en XML et rangé dans une catégorie. Le fichier ir.model.access.csv donne à chaque groupe les droits lire, écrire, créer et supprimer sur chaque modèle. L'attribut groups sur un bouton le réserve à un groupe : au TP 4, seul le directeur voit Réinitialiser.",
+    "en": "Odoo manages rights through groups. A group is a res.groups record, created in XML and filed under a category. The ir.model.access.csv file gives each group read, write, create and delete rights on each model. The groups attribute on a button reserves it to a group: in lab 4 only the director sees Reset."
+   },
+   {
+    "id": "reports",
+    "title_fr": "Les rapports",
+    "title_en": "Reports",
+    "fr": "Un rapport s'écrit en HTML avec le langage de modèles QWeb. On déclare le rapport sur un modèle, puis son template, dont le contenu boucle sur les documents avec t-foreach et affiche les champs avec t-field. Le format papier est A4 par défaut, mais on peut en créer un sur mesure, comme au TP 5.",
+    "en": "A report is written in HTML with the QWeb template language. You declare the report on a model, then its template, which loops over documents with t-foreach and prints fields with t-field. Paper is A4 by default, but you can define a custom format, as in lab 5."
+   },
+   {
+    "id": "inherit",
+    "title_fr": "L'héritage",
+    "title_en": "Inheritance",
+    "fr": "L'héritage classique combine _inherit et un nouveau _name : on obtient une nouvelle table qui reprend les champs, comme article à partir de livre. L'extension n'utilise que _inherit : on ajoute des champs à la même table, comme sur les employés. Une vue hérite par inherit_id et des xpath, avec les positions inside, before, after, replace et attributes. Un rapport hérite aussi par inherit_id.",
+    "en": "Classic inheritance combines _inherit and a new _name: you get a new table that reuses the fields, like article from book. Extension uses only _inherit: you add fields to the same table, as with employees. A view inherits through inherit_id and xpath, with the positions inside, before, after, replace and attributes. A report also inherits through inherit_id."
+   },
+   {
+    "id": "quiz",
+    "title_fr": "Testez-vous",
+    "title_en": "Test yourself",
+    "fr": "Pour finir, six questions qui reviennent dans les examens d'ERP. Trouvez la réponse avant qu'elle n'apparaisse.",
+    "en": "To finish, six questions that keep coming back in ERP exams. Find the answer before it appears."
+   }
+  ]
+ },
+ {
+  "key": "vv",
+  "slug": "validation-verification",
+  "title": "Validation et vérification",
+  "scenes": [
+   {
+    "id": "overview",
+    "title_fr": "Présentation",
+    "title_en": "Overview",
+    "fr": "Ce module apprend à concevoir de bons tests. D'abord en partant des spécifications, sans regarder le code. Ensuite en vérifiant que les modules fonctionnent ensemble : ce sont les tests d'intégration. Les TP utilisent JUnit, EclEmma et Mockito. L'examen a lieu le dimanche 10 janvier 2027 à 8 h 30.",
+    "en": "This module teaches you to design good tests. First from the specifications, without looking at the code. Then by checking that modules work together: integration testing. The labs use JUnit, EclEmma and Mockito. The exam is on Sunday 10 January 2027 at 8:30."
+   },
+   {
+    "id": "why",
+    "title_fr": "Le rôle du testeur",
+    "title_en": "The tester's role",
+    "fr": "Le testeur cherche les valeurs qui font apparaître un mauvais comportement. En tests fonctionnels, ou boîte noire, on part de la spécification. Problème : avec quatre paramètres de 5, 3, 4 et 2 valeurs, il y a déjà 120 combinaisons. Il faut réduire la combinatoire.",
+    "en": "The tester looks for input values that reveal wrong behaviour. In functional, or black-box, testing we start from the specification. Problem: with four parameters of 5, 3, 4 and 2 values there are already 120 combinations. We must reduce the combinatorics."
+   },
+   {
+    "id": "singles",
+    "title_fr": "All singles",
+    "title_en": "All singles",
+    "fr": "La méthode all singles construit des tests où chaque valeur de chaque paramètre apparaît au moins une fois. On commence par le plus grand ensemble, les 5 systèmes, puis on complète les autres colonnes. Cinq tests suffisent. Avantage : peu de tests. Inconvénient : on rate les erreurs dues à une association particulière de paramètres.",
+    "en": "All singles builds tests where every value of every parameter appears at least once. Start with the largest set, the 5 systems, then fill the other columns. Five tests are enough. Pro: few tests. Con: it misses errors caused by a specific combination of parameters."
+   },
+   {
+    "id": "pairs",
+    "title_fr": "All pairs",
+    "title_en": "All pairs",
+    "fr": "All pairs garantit que chaque paire de valeurs, par exemple système et navigateur, est couverte par au moins un test. On trie les paramètres par nombre de valeurs, on prend une table d'au moins V1 fois V2 lignes, puis on alterne les valeurs colonne par colonne. C'est efficace et simple, mais cela ne marche plus quand un paramètre a énormément de valeurs.",
+    "en": "All pairs makes sure every pair of values, such as system and browser, is covered by at least one test. Sort parameters by number of values, take a table of at least V1 times V2 rows, then alternate values column by column. Efficient and simple, but it breaks down when a parameter has very many values."
+   },
+   {
+    "id": "classes",
+    "title_fr": "Classes d'équivalence",
+    "title_en": "Equivalence classes",
+    "fr": "Une classe d'équivalence regroupe des valeurs pour lesquelles le logiciel se comporte de la même façon. Pour un numéro de wilaya, la classe valide va de 1 à 48, et il y a deux classes invalides : moins de 1 et plus de 48. On prend un représentant par classe. Puis on teste aux limites : 0, 1, 2, 47, 48 et 49.",
+    "en": "An equivalence class groups values the software treats the same way. For a wilaya number, the valid class is 1 to 48, with two invalid classes: below 1 and above 48. Take one representative per class. Then test the boundaries: 0, 1, 2, 47, 48 and 49."
+   },
+   {
+    "id": "rules",
+    "title_fr": "Construire les classes",
+    "title_en": "Building the classes",
+    "fr": "Le cours donne quatre règles. Un intervalle donne une classe valide et deux invalides, une à chaque bout. N valeurs donnent une classe valide, exactement N, et deux invalides, moins et plus. Un ensemble donne ses valeurs et une classe invalide hors de l'ensemble. Une contrainte donne une classe où elle est vérifiée et une où elle ne l'est pas.",
+    "en": "The course gives four rules. A range gives one valid class and two invalid ones, one at each end. N values give one valid class, exactly N, and two invalid ones, fewer and more. A set gives its values plus one invalid class outside it. A constraint gives one class where it holds and one where it does not."
+   },
+   {
+    "id": "lendemain",
+    "title_fr": "L'exemple Lendemain",
+    "title_en": "The Lendemain example",
+    "fr": "Lendemain prend jour, mois et année. On part des contraintes élémentaires : l'année entre 1582 et 3000, le jour, le mois. On affine ensuite : fin de mois de 30 ou 31 jours, février, décembre, années bissextiles, car la sortie change. Attention : des valeurs valides séparément peuvent donner une date invalide, comme le 31 avril. On combine ensuite les classes avec all singles ou all pairs.",
+    "en": "Lendemain takes day, month and year. Start from the elementary constraints: year between 1582 and 3000, day, month. Then refine: end of 30- or 31-day months, February, December, leap years, because the output changes. Careful: values valid on their own can form an invalid date, like 31 April. Then combine classes with all singles or all pairs."
+   },
+   {
+    "id": "bounds",
+    "title_fr": "Contraintes liées",
+    "title_en": "Linked constraints",
+    "fr": "Quand les paramètres sont liés, on regarde la forme de la condition. Pour un ET de M prédicats : un cas où tous sont vrais, puis M cas où un seul est faux. Pour un OU : un cas où tous sont faux, puis M cas où un seul est vrai. Exemple du cours : X égal 0 et Y égal moins 1 rend les trois vrais ; trois autres cas cassent un prédicat chacun.",
+    "en": "When parameters are linked, look at the shape of the condition. For an AND of M predicates: one case with all true, then M cases with exactly one false. For an OR: one case with all false, then M cases with exactly one true. Course example: X equals 0 and Y equals minus 1 makes all three true; three more cases each break one predicate."
+   },
+   {
+    "id": "junit",
+    "title_fr": "JUnit",
+    "title_en": "JUnit",
+    "fr": "JUnit est le framework de tests de Java. Une méthode annotée @Test appelle le code puis vérifie le résultat avec des assertions : assertEquals, assertTrue, assertSame, assertNull, ou fail. Au TP 1, on additionne deux sommes en dinars et on vérifie le résultat, ce qui oblige à écrire equals. Bonnes règles : écrire les tests avec le code, les lancer souvent, un test par bug, et une méthode par test.",
+    "en": "JUnit is Java's testing framework. A method annotated @Test calls the code and checks the result with assertions: assertEquals, assertTrue, assertSame, assertNull, or fail. In lab 1 you add two sums in dinars and check the result, which forces you to write equals. Good rules: write tests with the code, run them often, one test per bug, one method per test."
+   },
+   {
+    "id": "exceptions",
+    "title_fr": "Tester les exceptions",
+    "title_en": "Testing exceptions",
+    "fr": "Le TP 2 montre trois façons de tester une exception. Un bloc try avec fail : si on arrive à fail, l'exception manquait. L'attribut expected de @Test. Et la règle ExpectedException, qui vérifie aussi le message. Dans ShoppingCart, retirer un produit absent doit lever ProductNotFoundException.",
+    "en": "Lab 2 shows three ways to test an exception. A try block with fail: reaching fail means the exception was missing. The expected attribute of @Test. And the ExpectedException rule, which also checks the message. In ShoppingCart, removing an absent product must throw ProductNotFoundException."
+   },
+   {
+    "id": "coverage",
+    "title_fr": "La couverture de code",
+    "title_en": "Code coverage",
+    "fr": "Au TP 4, on dessine le graphe de flot de contrôle du programme. On cherche le plus petit ensemble de tests qui couvre toutes les instructions, puis toutes les branches, puis tous les 2-chemins. Certains chemins sont infaisables. Avec le plugin EclEmma d'Eclipse, on mesure le taux et on améliore les tests jusqu'à 90 à 100 %.",
+    "en": "In lab 4 you draw the program's control-flow graph. You look for the smallest test set that covers all statements, then all branches, then all 2-paths. Some paths are infeasible. With Eclipse's EclEmma plugin you measure the rate and improve the tests up to 90 to 100%."
+   },
+   {
+    "id": "integration",
+    "title_fr": "Pourquoi intégrer",
+    "title_en": "Why integrate",
+    "fr": "Des modules corrects un par un peuvent mal fonctionner ensemble. Les tests d'intégration vérifient leurs interactions, entre logiciels ou avec le matériel, dès qu'un sous-système est testé unitairement. On identifie les dépendances, on les modélise, et on choisit un ordre. Dans un graphe sans cycle, on part des feuilles : F, puis C et D, puis E, B et A.",
+    "en": "Modules that are correct one by one can fail together. Integration tests check their interactions, software to software or with hardware, once a subsystem is unit-tested. Identify dependencies, model them, and choose an order. In a graph without cycles, start from the leaves: F, then C and D, then E, B and A."
+   },
+   {
+    "id": "stubs",
+    "title_fr": "Les stubs",
+    "title_en": "Stubs",
+    "fr": "Si Account dépend de Person et Person d'Account, il y a un cycle. On le casse avec un stub : une fausse classe qui a la même interface et un comportement contrôlé. On teste Account avec le stub de Person, puis Person avec Account, puis Account avec la vraie Person. Un stub réaliste simule tout, un stub spécifique un seul client. On cherche à en écrire le moins possible.",
+    "en": "If Account depends on Person and Person on Account, there is a cycle. Break it with a stub: a fake class with the same interface and controlled behaviour. Test Account with the Person stub, then Person with Account, then Account with the real Person. A realistic stub simulates everything, a specific one serves a single client. Write as few as possible."
+   },
+   {
+    "id": "strategies",
+    "title_fr": "Les stratégies",
+    "title_en": "Strategies",
+    "fr": "Big-bang intègre tout d'un coup : simple, mais on ne sait plus d'où vient l'erreur. La descendante part du haut avec des stubs : on voit tôt les défauts d'architecture, mais il faut beaucoup de stubs. L'ascendante part du bas sans stub, mais attend que les composants soient prêts. Le sandwich choisit une couche cible : descendante au-dessus, ascendante en dessous.",
+    "en": "Big-bang integrates everything at once: simple, but you no longer know where the error comes from. Top-down starts at the top with stubs: architecture flaws show early, but many stubs are needed. Bottom-up starts at the bottom with no stubs, but waits for components to be ready. Sandwich picks a target layer: top-down above, bottom-up below."
+   },
+   {
+    "id": "mock",
+    "title_fr": "Mock et stub",
+    "title_en": "Mock and stub",
+    "fr": "Un mock est un type de stub. Il simule un objet réel, comme une base de données ou un web service. Il sert à tester une classe en isolation, et à tester les interactions : les messages échangés doivent correspondre aux diagrammes de séquence. On crée le mock, on définit son comportement, on lance les tests, puis on vérifie que les appels attendus ont eu lieu.",
+    "en": "A mock is a kind of stub. It simulates a real object, such as a database or a web service. It is used to test a class in isolation, and to test interactions: exchanged messages must match the sequence diagrams. Create the mock, define its behaviour, run the tests, then verify the expected calls happened."
+   },
+   {
+    "id": "mockito",
+    "title_fr": "Mockito",
+    "title_en": "Mockito",
+    "fr": "Avec Mockito, mock crée un faux objet, when et thenReturn fixent sa réponse, thenThrow lui fait lever une exception. Après le test, verify vérifie qu'une méthode a bien été appelée, et inOrder vérifie l'ordre. Au TP, on remplace l'interface de persistance pour tester ProgrammeVoiture sans base de données. Limites : pas de final, de static, de private, ni d'equals et hashCode.",
+    "en": "With Mockito, mock creates a fake object, when and thenReturn set its answer, thenThrow makes it throw. After the test, verify checks a method was called, and inOrder checks the order. In the lab you replace the persistence interface to test ProgrammeVoiture without a database. Limits: no final, static or private, nor equals and hashCode."
+   },
+   {
+    "id": "quiz",
+    "title_fr": "Testez-vous",
+    "title_en": "Test yourself",
+    "fr": "Pour finir, testez-vous avec six questions tirées du cours et des TP. Trouvez la réponse avant qu'elle n'apparaisse.",
+    "en": "To finish, test yourself with six questions from the course and labs. Find the answer before it appears."
+   }
+  ]
+ },
+ {
+  "key": "al",
+  "slug": "architecture-logicielle",
+  "title": "Architectures logicielles (EJB)",
+  "scenes": [
+   {
+    "id": "overview",
+    "title_fr": "Présentation",
+    "title_en": "Overview",
+    "fr": "Cette explication couvre les cours 5 et 6 de Mme Seladji sur les Enterprise JavaBeans, puis le TP EJB et le projet FSTBank. Elle complète l'explication GL 311, qui traitait des design patterns et des JavaBeans. L'examen d'architectures logicielles avancées a lieu le dimanche 10 janvier 2027 à 10 h 45.",
+    "en": "This explainer covers Ms Seladji's lectures 5 and 6 on Enterprise JavaBeans, then the EJB lab and the FSTBank project. It extends the GL 311 explainer, which covered design patterns and JavaBeans. The advanced software architecture exam is on Sunday 10 January 2027 at 10:45."
+   },
+   {
+    "id": "component",
+    "title_fr": "Les composants",
+    "title_en": "Components",
+    "fr": "Un composant est à l'objet ce que l'atome est à la molécule : on emboîte des composants pour former un programme. Il en existe deux catégories : les composants généraux, côté client, comme les JavaBeans, et les composants serveur, les EJB. Dans une architecture en couches, les EJB vivent dans la couche logique métier, côté serveur.",
+    "en": "A component is to an object what an atom is to a molecule: you fit components together to build a program. There are two categories: general components on the client side, like JavaBeans, and server components, the EJBs. In a layered architecture, EJBs live in the business logic layer, on the server."
+   },
+   {
+    "id": "container",
+    "title_fr": "Serveur et conteneur",
+    "title_en": "Server and container",
+    "fr": "Le serveur d'application dirige les services, aiguille les requêtes et gère les conteneurs. Le conteneur EJB fournit l'environnement d'exécution des beans : cycle de vie, accès, sécurité, accès concurrents et transactions. Le développeur sépare ainsi le code métier du code technique. Serveurs libres : JBoss, GlassFish, JOnAS.",
+    "en": "The application server runs the services, routes requests and manages the containers. The EJB container provides the beans' runtime: lifecycle, access, security, concurrency and transactions. Developers thus separate business code from technical code. Open-source servers: JBoss, GlassFish, JOnAS."
+   },
+   {
+    "id": "kinds",
+    "title_fr": "Les sortes de beans",
+    "title_en": "Kinds of beans",
+    "fr": "Il y a trois sortes d'EJB. Le session bean rend un service : c'est un prolongement du client sur le serveur. L'entity bean représente une donnée de la base. Le bean orienté message traite des événements de façon asynchrone. Exemple bancaire : un virement est un service, donc un session bean ; le solde est une donnée, donc un entity bean.",
+    "en": "There are three kinds of EJB. A session bean provides a service: an extension of the client on the server. An entity bean represents data from the database. A message-driven bean handles events asynchronously. Banking example: a transfer is a service, so a session bean; the balance is data, so an entity bean."
+   },
+   {
+    "id": "session",
+    "title_fr": "Stateless ou stateful",
+    "title_en": "Stateless or stateful",
+    "fr": "Un session bean fournit des services métier aux clients. Sans état, stateless, il ne garde rien entre deux appels : il est général et partagé par plusieurs clients, par exemple pour convertir des dinars en euros. Avec état, stateful, il garde l'état de la conversation avec un seul client, comme un panier, et sert de médiateur vers les entity beans.",
+    "en": "A session bean provides business services to clients. Stateless, it keeps nothing between two calls: it is generic and shared by many clients, for example to convert dinars into euros. Stateful, it keeps the conversation state with a single client, like a cart, and mediates towards entity beans."
+   },
+   {
+    "id": "interfaces",
+    "title_fr": "Les interfaces",
+    "title_en": "Interfaces",
+    "fr": "Un session bean se compose d'une interface Remote, qui déclare les méthodes accessibles à distance, d'une interface Local, pour les méthodes accessibles en local, et de la classe du bean qui implémente les deux. Si le bean n'implémente qu'une interface, elle doit être locale ; s'il n'en implémente aucune, la classe joue le rôle d'interface locale.",
+    "en": "A session bean is made of a Remote interface, declaring methods callable remotely, a Local interface for local calls, and the bean class implementing both. If the bean implements only one interface, it must be local; if it implements none, the class itself acts as the local interface."
+   },
+   {
+    "id": "lifecycle",
+    "title_fr": "Le cycle de vie",
+    "title_en": "Lifecycle",
+    "fr": "Le conteneur gère le cycle de vie avec des méthodes callbacks de la forme void nomMethode, annotées. PostConstruct est appelée juste après l'initialisation du composant, PreDestroy juste avant sa suppression. Un stateless n'est associé à un client que le temps d'une méthode. Un stateful est associé au client après le premier appel, et une méthode annotée Remove indique qu'il n'est plus nécessaire.",
+    "en": "The container manages the lifecycle through annotated callback methods of the form void methodName. PostConstruct runs right after the component is initialised, PreDestroy right before it is removed. A stateless bean is tied to a client only for one method. A stateful bean is tied to its client after the first call, and a method annotated Remove says it is no longer needed."
+   },
+   {
+    "id": "ex5",
+    "title_fr": "Les exercices",
+    "title_en": "Exercises",
+    "fr": "Le cours se termine par deux exercices. Pour convertir un montant en dinars vers d'autres monnaies, un stateless suffit : chaque conversion est indépendante. Pour récupérer un formulaire et créer le compte d'un client, on garde les données de ce client : un stateful convient mieux. On définit les callbacks si nécessaire, et on justifie toujours son choix.",
+    "en": "The lecture ends with two exercises. To convert an amount in dinars to other currencies, a stateless bean is enough: each conversion is independent. To collect a form and create a client's account, that client's data must be kept: a stateful bean fits better. Define callbacks if needed, and always justify the choice."
+   },
+   {
+    "id": "entity",
+    "title_fr": "L'entity bean",
+    "title_en": "The entity bean",
+    "fr": "Les session beans font le pont entre le client et la logique métier ; les entity beans font la passerelle entre la logique et les données. Un entity bean est un JavaBean sérialisable, avec un constructeur sans argument, des attributs privés, des getters et setters. Grâce au mapping objet-relationnel, chaque entity bean correspond à une table.",
+    "en": "Session beans bridge the client and the business logic; entity beans bridge the logic and the data. An entity bean is a serialisable JavaBean, with a no-argument constructor, private fields, getters and setters. Through object-relational mapping, each entity bean matches a table."
+   },
+   {
+    "id": "annot",
+    "title_fr": "Les annotations",
+    "title_en": "Annotations",
+    "fr": "Une entité est précédée de Entity ; sa classe, ses méthodes et attributs ne doivent pas être finals. Table donne un autre nom de table. Id marque la clé primaire, GeneratedValue sa stratégie de génération. Column règle le nom, nullable ou updatable. Lob signale un grand objet, Temporal une date ou une heure, Enumerated une énumération stockée en texte ou en entier.",
+    "en": "An entity is marked with Entity; its class, methods and fields must not be final. Table sets another table name. Id marks the primary key, GeneratedValue its generation strategy. Column sets name, nullable or updatable. Lob flags a large object, Temporal a date or time, Enumerated an enum stored as text or integer."
+   },
+   {
+    "id": "relations",
+    "title_fr": "Les relations",
+    "title_en": "Relationships",
+    "fr": "Un champ relationnel est un attribut dont le type est une autre entité ; en base, c'est une clé étrangère. OneToOne relie deux entités uniques, ManyToOne relie plusieurs instances à une seule, OneToMany l'inverse, et ManyToMany relie des groupes entre eux, comme les comptes partagés entre plusieurs clients de FSTBank.",
+    "en": "A relationship field is an attribute whose type is another entity; in the database it is a foreign key. OneToOne links two unique entities, ManyToOne links many instances to one, OneToMany the reverse, and ManyToMany links groups together, like FSTBank accounts shared by several clients."
+   },
+   {
+    "id": "pu",
+    "title_fr": "L'unité de persistance",
+    "title_en": "The persistence unit",
+    "fr": "Les entity beans sont gérés par une unité de persistance : un ensemble d'entités, un fournisseur comme Hibernate et une source de données. Elle est configurée dans META-INF slash persistence.xml. La valeur update de hibernate.hbm2ddl.auto demande à Hibernate de créer les tables et de les mettre à jour ; le nom de l'unité sert dans le session bean pour déclarer l'EntityManager.",
+    "en": "Entity beans are managed by a persistence unit: a set of entities, a provider such as Hibernate and a data source. It is configured in META-INF slash persistence.xml. The update value of hibernate.hbm2ddl.auto tells Hibernate to create and update the tables; the unit's name is used in the session bean to declare the EntityManager."
+   },
+   {
+    "id": "em",
+    "title_fr": "L'EntityManager",
+    "title_en": "The EntityManager",
+    "fr": "Le gestionnaire d'entités gère le cycle de vie de la persistance : persist enregistre une entité en base, find la récupère, merge la modifie et remove la supprime. On l'injecte dans un session bean avec PersistenceContext. Des callbacks d'entité s'exécutent autour de ces opérations : PrePersist, PostPersist, PreRemove, PostRemove, PreUpdate et PostUpdate.",
+    "en": "The entity manager runs the persistence lifecycle: persist saves an entity, find retrieves it, merge updates it and remove deletes it. It is injected into a session bean with PersistenceContext. Entity callbacks run around these operations: PrePersist, PostPersist, PreRemove, PostRemove, PreUpdate and PostUpdate."
+   },
+   {
+    "id": "tp",
+    "title_fr": "Le TP",
+    "title_en": "The lab",
+    "fr": "Le TP construit une agence de presse. On écrit les entités Abonne et Article, avec une énumération Categorie : économie, politique, sport. GestionAbonnesBean, un stateless, gère les abonnés avec l'EntityManager. AgencePresseBean l'injecte avec l'annotation EJB et, à chaque publication, notifie uniquement les abonnés de la catégorie de l'article.",
+    "en": "The lab builds a press agency. You write the Abonne and Article entities, with a Categorie enum: economy, politics, sport. GestionAbonnesBean, a stateless bean, manages subscribers with the EntityManager. AgencePresseBean injects it with the EJB annotation and, on each publication, notifies only subscribers of the article's category."
+   },
+   {
+    "id": "fstbank",
+    "title_fr": "Le projet FSTBank",
+    "title_en": "The FSTBank project",
+    "fr": "Le projet FSTBank gère des comptes bancaires particuliers, privés ou partagés jusqu'à dix personnes, et professionnels. Le banquier crée les clients et consulte leurs comptes, sans faire de virement ni de retrait ; le client consulte, vire, retire et imprime ses relevés. On conçoit d'abord avec au moins trois design patterns, puis on implémente en EJB 3, en trois tiers, avec JBoss et une base.",
+    "en": "FSTBank manages bank accounts: personal ones, private or shared by up to ten people, and business ones. The banker creates clients and views their accounts, without transfers or withdrawals; the client views, transfers, withdraws and prints statements. You first design with at least three design patterns, then implement in EJB 3, three-tier, with JBoss and a database."
+   },
+   {
+    "id": "quiz",
+    "title_fr": "Testez-vous",
+    "title_en": "Test yourself",
+    "fr": "Pour finir, six questions tirées des cours 5 et 6. Trouvez la réponse avant qu'elle n'apparaisse.",
+    "en": "To finish, six questions from lectures 5 and 6. Find the answer before it appears."
+   }
+  ]
+ },
+ {
+  "key": "bd",
+  "slug": "big-data",
+  "title": "Big Data et HDFS",
+  "scenes": [
+   {
+    "id": "overview",
+    "title_fr": "Présentation",
+    "title_en": "Overview",
+    "fr": "Cette explication couvre la séance 1 du cours de Big Data : ce qu'est le Big Data, l'écosystème Hadoop, le système de fichiers distribué HDFS, les formats de fichiers et la lecture avec PySpark. L'examen a lieu le jeudi 14 janvier 2027 à 13 h, dans les salles N002 à N004.",
+    "en": "This explainer covers session 1 of the Big Data course: what Big Data is, the Hadoop ecosystem, the HDFS distributed file system, file formats and reading data with PySpark. The exam is on Thursday 14 January 2027 at 13:00, in rooms N002 to N004."
+   },
+   {
+    "id": "what",
+    "title_fr": "Le Big Data",
+    "title_en": "Big Data",
+    "fr": "Le Big Data désigne des ensembles de données si gros qu'on ne peut plus les traiter avec les outils classiques de gestion de bases de données. Ils viennent des réseaux sociaux, des objets connectés, des journaux de serveurs et des transactions. Cette explosion demande de nouvelles architectures.",
+    "en": "Big Data means data sets so large that classic database tools can no longer handle them. They come from social networks, connected objects, server logs and transactions. This explosion calls for new architectures."
+   },
+   {
+    "id": "vs",
+    "title_fr": "Les 5V",
+    "title_en": "The 5 Vs",
+    "fr": "On décrit le Big Data par trois V : le volume, en téra, péta ou exaoctets ; la vélocité, du traitement par lots au temps réel ; la variété, des données structurées, semi-structurées ou non structurées. On ajoute deux V : la véracité, c'est-à-dire la qualité des données, et la valeur, l'information utile qu'on en tire.",
+    "en": "Big Data is described by three Vs: volume, in tera, peta or exabytes; velocity, from batch to real time; variety, structured, semi-structured or unstructured data. Two more Vs are added: veracity, meaning data quality, and value, the useful information you extract."
+   },
+   {
+    "id": "why",
+    "title_fr": "Pourquoi Hadoop",
+    "title_en": "Why Hadoop",
+    "fr": "Comment stocker et traiter des pétaoctets ? Les bases relationnelles sont limitées, les gros serveurs coûtent trop cher et les traitements sont trop lents. Hadoop choisit le scale-out : au lieu d'agrandir une machine, on ajoute des machines ordinaires, et on répartit les données et les calculs entre elles.",
+    "en": "How do you store and process petabytes? Relational databases are limited, big servers cost too much and processing is too slow. Hadoop chooses scale-out: instead of growing one machine, it adds ordinary machines and spreads data and computation across them."
+   },
+   {
+    "id": "stack",
+    "title_fr": "L'écosystème",
+    "title_en": "The ecosystem",
+    "fr": "Hadoop s'empile en couches. En bas, HDFS stocke les données. Au-dessus, YARN gère les ressources des machines. En haut, les applications : MapReduce, Spark pour le traitement en mémoire, Hive pour faire du SQL. Autour, HBase est une base NoSQL et Kafka transporte des flux de messages.",
+    "en": "Hadoop is built in layers. At the bottom, HDFS stores data. Above it, YARN manages machine resources. On top, the applications: MapReduce, Spark for in-memory processing, Hive for SQL. Around them, HBase is a NoSQL database and Kafka carries message streams."
+   },
+   {
+    "id": "hdfs",
+    "title_fr": "Les principes de HDFS",
+    "title_en": "HDFS principles",
+    "fr": "HDFS, Hadoop Distributed File System, vise quatre objectifs : stocker de très gros fichiers, tolérer les pannes, lire les données en continu et fonctionner sur du matériel standard. Il a aussi des limites : il est mauvais avec beaucoup de petits fichiers, on écrit un fichier une fois sans le modifier en place, et la latence est plus élevée qu'en local.",
+    "en": "HDFS, the Hadoop Distributed File System, has four goals: store very large files, tolerate failures, stream data, and run on commodity hardware. It also has limits: it handles many small files badly, a file is written once and not edited in place, and latency is higher than a local disk."
+   },
+   {
+    "id": "nodes",
+    "title_fr": "NameNode et DataNodes",
+    "title_en": "NameNode and DataNodes",
+    "fr": "HDFS suit une architecture maître et travailleurs. Le NameNode, le maître, garde les métadonnées : l'arborescence des fichiers et l'emplacement de chaque bloc. C'est un point unique de défaillance. Les DataNodes stockent les blocs, de 128 Mo par défaut, les répliquent, et envoient régulièrement un rapport au NameNode.",
+    "en": "HDFS follows a master and workers architecture. The NameNode, the master, keeps the metadata: the file tree and the location of each block. It is a single point of failure. DataNodes store the blocks, 128 MB by default, replicate them, and regularly report to the NameNode."
+   },
+   {
+    "id": "blocks",
+    "title_fr": "Les blocs",
+    "title_en": "Blocks",
+    "fr": "HDFS découpe chaque fichier en blocs de 128 Mo par défaut. Un fichier de 400 Mo donne trois blocs de 128 Mo et un dernier bloc de 16 Mo, car le dernier peut être plus petit. Comme les blocs sont sur des machines différentes, on peut les traiter en parallèle.",
+    "en": "HDFS cuts every file into blocks of 128 MB by default. A 400 MB file gives three 128 MB blocks and a last block of 16 MB, since the last one can be smaller. Because blocks sit on different machines, they can be processed in parallel."
+   },
+   {
+    "id": "replication",
+    "title_fr": "La réplication",
+    "title_en": "Replication",
+    "fr": "Chaque bloc est copié trois fois, sur des DataNodes différents, et HDFS tient compte des racks pour bien les répartir. Si une machine tombe en panne, chaque bloc existe encore ailleurs : rien n'est perdu, et HDFS recrée les copies manquantes.",
+    "en": "Each block is copied three times, on different DataNodes, and HDFS takes racks into account to spread them well. If a machine fails, every block still exists elsewhere: nothing is lost, and HDFS recreates the missing copies."
+   },
+   {
+    "id": "cmd",
+    "title_fr": "Les commandes",
+    "title_en": "Commands",
+    "fr": "On manipule HDFS avec hdfs dfs suivi d'une commande proche de Linux : ls pour lister, mkdir pour créer un dossier, put pour envoyer un fichier local vers HDFS, get pour le récupérer, cat pour l'afficher et rm pour le supprimer. Retenez bien put et get, qui vont dans des sens opposés.",
+    "en": "You use HDFS with hdfs dfs followed by a Linux-like command: ls to list, mkdir to create a folder, put to send a local file to HDFS, get to fetch it back, cat to print it and rm to delete it. Remember put and get, which go in opposite directions."
+   },
+   {
+    "id": "formats",
+    "title_fr": "Les formats",
+    "title_en": "Formats",
+    "fr": "CSV et JSON sont des formats texte sans compression : simples pour importer, ou pour des données semi-structurées. Parquet et ORC rangent les données par colonnes et les compressent : parfaits pour l'analyse, ORC étant optimisé pour Hive. Avro range par lignes, adapté au streaming et aux schémas qui évoluent. Le cours recommande Parquet.",
+    "en": "CSV and JSON are uncompressed text formats: simple for imports or semi-structured data. Parquet and ORC store data by column and compress it: ideal for analytics, ORC being tuned for Hive. Avro stores by row, suited to streaming and evolving schemas. The course recommends Parquet."
+   },
+   {
+    "id": "pyspark",
+    "title_fr": "PySpark",
+    "title_en": "PySpark",
+    "fr": "Avec PySpark, on crée d'abord une SparkSession. On lit ensuite un CSV depuis HDFS avec spark.read, en précisant qu'il a une ligne d'en-tête, ou un fichier JSON ou Parquet. Enfin on écrit le résultat en Parquet, avec le mode overwrite pour remplacer une sortie existante.",
+    "en": "With PySpark you first create a SparkSession. Then you read a CSV from HDFS with spark.read, saying it has a header row, or a JSON or Parquet file. Finally you write the result as Parquet, with overwrite mode to replace an existing output."
+   },
+   {
+    "id": "quiz",
+    "title_fr": "Testez-vous",
+    "title_en": "Test yourself",
+    "fr": "Pour finir, six questions sur la séance 1. Trouvez la réponse avant qu'elle n'apparaisse.",
+    "en": "To finish, six questions on session 1. Find the answer before it appears."
+   }
+  ]
+ }
+]

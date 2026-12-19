@@ -99,6 +99,41 @@
   li a span { color: var(--muted); font-size: 12px; white-space: nowrap; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
   footer { color: var(--muted); font-size: 13px; margin-top: 36px; }
 
+
+  /* ---------- v3: actions, progress, documents ---------- */
+  .go { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; margin: 4px 0 12px; }
+  .go .play, .go .exam { margin: 0; min-height: 56px; }
+  .go .play { justify-content: flex-start; padding: 10px 16px; text-align: left; }
+  .go .play span, .go .exam span { display: grid; line-height: 1.2; }
+  .go small { font-weight: 500; font-size: 12.5px; opacity: .85; }
+  .go .exam { padding: 10px 14px; }
+  .go .exam b { color: var(--acc); font-size: 18px; }
+  @media (max-width: 420px) { .go { grid-template-columns: 1fr; } }
+  .play2 { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 12px; padding: 10px 14px; font-size: 14px; }
+  .prog { display: flex; align-items: center; gap: 10px; margin: 2px 0 14px; font-size: 13px; color: var(--muted); }
+  .prog .bar { flex: 1; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .prog .bar i { display: block; height: 100%; width: 0; background: var(--acc); border-radius: 99px; transition: width .8s ease; }
+  .prog .pt { white-space: nowrap; }
+  .prog a { color: var(--acc); font-weight: 600; }
+  details.docs { border-top: 1px solid var(--line); padding-top: 4px; }
+  details.docs summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; font-weight: 600; list-style: none; }
+  details.docs summary::-webkit-details-marker { display: none; }
+  details.docs summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--acc); transition: transform .25s ease; }
+  details.docs[open] summary::after { transform: rotate(45deg); }
+  details.docs summary span { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--muted); }
+  details.docs summary:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; border-radius: 8px; }
+  details.docs[open] li { opacity: 1; transform: none; animation: none; }
+  .meta { margin-bottom: 12px; }
+  .art { height: 112px; }
+  @media (max-width: 640px) {
+    main { padding-top: 28px; }
+    .count { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px 30px; padding: 0 20px 6px; scrollbar-width: none; }
+    .count::-webkit-scrollbar { display: none; }
+    .cd { flex: 0 0 82%; min-width: 0; scroll-snap-align: start; }
+    section.card { padding: 18px; }
+    .art { height: 92px; }
+  }
+
   /* svg art motion */
   .orbit { transform-origin: center; transform-box: fill-box; animation: spin 14s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -161,8 +196,13 @@
       <div class="tag">GL 321 · Lundi 4 janvier · 8 h 30</div>
       <h2>Ingénierie des systèmes</h2>
       <p class="meta">Mme Yamouni Khelifi Nassima · V&amp;V et gestion des risques</p>
-      <a class="play" href="ingenierie-systemes/"><span class="tri"></span>Ouvrir l'explication animée · 19 scènes</a>
-      <a class="exam" href="ingenierie-systemes/examens.html">Examens · sujet type corrigé, sujets réels <small>→</small></a>
+            <div class="go">
+        <a class="play" href="ingenierie-systemes/"><span class="tri"></span><span>Explication <small>19 scènes · voix off</small></span></a>
+        <a class="exam" href="ingenierie-systemes/examens.html"><span>Examens <small>sujet type corrigé</small></span><b aria-hidden="true">→</b></a>
+      </div>
+      <div class="prog" data-k="is" data-n="19" data-href="ingenierie-systemes/"><div class="bar"><i></i></div><span class="pt">Pas encore commencé</span></div>
+      <details class="docs">
+        <summary>Cours, TP et documents <span>8 fichiers</span></summary>
       <h3>Cours</h3>
       <ul>
         <li><a href="ingenierie-systemes/docs/cours-vv-exigences.pdf">V&amp;V des exigences <span>PDF</span></a></li>
@@ -180,7 +220,8 @@
         <li><a href="ingenierie-systemes/docs/canevas-master-gl.pdf">Canevas du Master GL <span>PDF</span></a></li>
         <li><a href="ingenierie-systemes/docs/nasa-systems-engineering-handbook.pdf">NASA Systems Engineering Handbook <span>PDF · 3,8 Mo</span></a></li>
       </ul>
-    </section>
+          </details>
+</section>
 
     <section class="card ir">
       <div class="art" aria-hidden="true">
@@ -206,8 +247,13 @@
       <div class="tag">GL 342 · Lundi 4 janvier · 10 h 45</div>
       <h2>Initiation à la recherche</h2>
       <p class="meta">Boudefla Amine · démarche, bibliographie, mémoire</p>
-      <a class="play" href="initiation-recherche/"><span class="tri"></span>Ouvrir l'explication animée · 17 scènes</a>
-      <a class="exam" href="initiation-recherche/examens.html">Examens · sujet type corrigé, sujets réels <small>→</small></a>
+            <div class="go">
+        <a class="play" href="initiation-recherche/"><span class="tri"></span><span>Explication <small>17 scènes · voix off</small></span></a>
+        <a class="exam" href="initiation-recherche/examens.html"><span>Examens <small>sujet type corrigé</small></span><b aria-hidden="true">→</b></a>
+      </div>
+      <div class="prog" data-k="ir" data-n="17" data-href="initiation-recherche/"><div class="bar"><i></i></div><span class="pt">Pas encore commencé</span></div>
+      <details class="docs">
+        <summary>Cours, TP et documents <span>5 fichiers</span></summary>
       <h3>Cours</h3>
       <ul>
         <li><a href="initiation-recherche/docs/cours-0.pdf">Cours 0 · Présentation du module <span>PDF</span></a></li>
@@ -216,7 +262,8 @@
         <li><a href="initiation-recherche/docs/cours-3.pdf">Cours 3 · Mémoire et soutenance <span>PDF</span></a></li>
         <li><a href="initiation-recherche/docs/cours-4.pdf">Cours 4 · Méthodologie et rédaction <span>PDF</span></a></li>
       </ul>
-    </section>
+          </details>
+</section>
     <section class="card eth">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 440 130" preserveAspectRatio="xMidYMid meet"><g transform="translate(220 66)"><path d="M0 -46V40M-70 -30H70" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><g class="page"><path d="M-70 -30L-96 16H-44Z" fill="none" stroke="var(--acc)" stroke-width="3"/><circle cx="-70" cy="16" r="6" fill="var(--acc)"/></g><g class="page" style="animation-delay:1s"><path d="M70 -30L44 16H96Z" fill="none" stroke="var(--acc)" stroke-width="3"/><circle cx="70" cy="16" r="6" fill="var(--acc)"/></g><rect x="-30" y="40" width="60" height="8" rx="3" fill="var(--acc)"/><circle cy="-50" r="8" fill="var(--acc)" class="pulse"/></g><g font-size="11" font-weight="700" fill="var(--muted)"><text x="30" y="40">valeurs</text><text x="350" y="40">loi 90-11</text></g></svg>
@@ -224,13 +271,19 @@
       <div class="tag">Lundi 4 janvier · 13 h · commun aux 4 promotions</div>
       <h2>Éthique et déontologie</h2>
       <p class="meta">Matallah · valeurs et loi 90-11 sur le travail</p>
-      <a class="play" href="ethique-deontologie/"><span class="tri"></span>Ouvrir l'explication animée · 15 scènes</a>
-      <a class="exam" href="ethique-deontologie/examens.html">Examens · sujet type corrigé, sujets réels <small>→</small></a>
+            <div class="go">
+        <a class="play" href="ethique-deontologie/"><span class="tri"></span><span>Explication <small>15 scènes · voix off</small></span></a>
+        <a class="exam" href="ethique-deontologie/examens.html"><span>Examens <small>sujet type corrigé</small></span><b aria-hidden="true">→</b></a>
+      </div>
+      <div class="prog" data-k="eth" data-n="15" data-href="ethique-deontologie/"><div class="bar"><i></i></div><span class="pt">Pas encore commencé</span></div>
+      <details class="docs">
+        <summary>Cours, TP et documents <span>1 fichiers</span></summary>
       <h3>Cours</h3>
       <ul>
         <li><a href="ethique-deontologie/docs/cours-ethique-deontologie.pdf">Cours complet · valeurs et loi 90-11 <span>PDF</span></a></li>
       </ul>
-    </section>
+          </details>
+</section>
     <div class="day">Mercredi 6 janvier</div>
     <section class="card cc">
       <div class="art" aria-hidden="true">
@@ -239,8 +292,13 @@
       <div class="tag">Mercredi 6 janvier · 8 h 30</div>
       <h2>Cloud Computing</h2>
       <p class="meta">A.K.Y. Settouti · le cloud vu par le fournisseur</p>
-      <a class="play" href="cloud-computing/"><span class="tri"></span>Ouvrir l'explication animée · 16 scènes</a>
-      <a class="exam" href="cloud-computing/examens.html">Examens · sujet type corrigé, sujets réels <small>→</small></a>
+            <div class="go">
+        <a class="play" href="cloud-computing/"><span class="tri"></span><span>Explication <small>16 scènes · voix off</small></span></a>
+        <a class="exam" href="cloud-computing/examens.html"><span>Examens <small>sujet type corrigé</small></span><b aria-hidden="true">→</b></a>
+      </div>
+      <div class="prog" data-k="cc" data-n="16" data-href="cloud-computing/"><div class="bar"><i></i></div><span class="pt">Pas encore commencé</span></div>
+      <details class="docs">
+        <summary>Cours, TP et documents <span>3 fichiers</span></summary>
       <h3>Cours</h3>
       <ul>
         <li><a href="cloud-computing/docs/polycopie-04-cote-fournisseur.pdf">Polycopié 04 · côté fournisseur <span>PDF</span></a></li>
@@ -250,7 +308,8 @@
         <li><a href="cloud-computing/docs/tp3-conteneurisation.pdf">TP 03 · Conteneurisation <span>PDF</span></a></li>
         <li><a href="cloud-computing/docs/microservices-vs-monolithe-modulaire.pdf">Microservices ou monolithe modulaire <span>PDF</span></a></li>
       </ul>
-    </section>
+          </details>
+</section>
     <section class="card erp">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 440 130" preserveAspectRatio="xMidYMid meet"><g transform="translate(220 65)"><g class="orbit"><circle cx="52" cy="0" r="12" fill="var(--card)" stroke="var(--acc)" stroke-width="2"/><circle cx="26" cy="45" r="12" fill="var(--card)" stroke="var(--acc)" stroke-width="2"/><circle cx="-26" cy="45" r="12" fill="var(--card)" stroke="var(--acc)" stroke-width="2"/><circle cx="-52" cy="0" r="12" fill="var(--card)" stroke="var(--acc)" stroke-width="2"/><circle cx="-26" cy="-45" r="12" fill="var(--card)" stroke="var(--acc)" stroke-width="2"/><circle cx="26" cy="-45" r="12" fill="var(--card)" stroke="var(--acc)" stroke-width="2"/></g><circle r="26" fill="var(--acc)" class="pulse"/><text y="5" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">ERP</text></g><g font-family="ui-monospace, monospace" font-size="11" fill="var(--muted)"><text x="320" y="44">_name</text><text x="320" y="64">_inherit</text><text x="320" y="84" fill="var(--acc)">@api</text></g></svg>
@@ -258,8 +317,13 @@
       <div class="tag">Mercredi 6 janvier · 10 h 45</div>
       <h2>ERP avec Odoo</h2>
       <p class="meta">Ferroui · Bouzouina · de l'entreprise au module</p>
-      <a class="play" href="erp-odoo/"><span class="tri"></span>Ouvrir l'explication animée · 17 scènes</a>
-      <a class="exam" href="erp-odoo/examens.html">Examens · sujet type corrigé, sujets réels <small>→</small></a>
+            <div class="go">
+        <a class="play" href="erp-odoo/"><span class="tri"></span><span>Explication <small>17 scènes · voix off</small></span></a>
+        <a class="exam" href="erp-odoo/examens.html"><span>Examens <small>sujet type corrigé</small></span><b aria-hidden="true">→</b></a>
+      </div>
+      <div class="prog" data-k="erp" data-n="17" data-href="erp-odoo/"><div class="bar"><i></i></div><span class="pt">Pas encore commencé</span></div>
+      <details class="docs">
+        <summary>Cours, TP et documents <span>10 fichiers</span></summary>
       <h3>Cours</h3>
       <ul>
         <li><a href="erp-odoo/docs/cours-1-3-erp.pdf">Cours 1 à 3 · ERP <span>PDF</span></a></li>
@@ -276,7 +340,8 @@
         <li><a href="erp-odoo/docs/tp5.pdf">TP 5 <span>PDF</span></a></li>
         <li><a href="erp-odoo/docs/tp6.pdf">TP 6 <span>PDF</span></a></li>
       </ul>
-    </section>
+          </details>
+</section>
     <div class="day">Dimanche 10 janvier</div>
     <section class="card vv">
       <div class="art" aria-hidden="true">
@@ -285,8 +350,13 @@
       <div class="tag">Dimanche 10 janvier · 8 h 30</div>
       <h2>Validation et vérification</h2>
       <p class="meta">Seladji · Khiat · tests, JUnit, couverture, mocks</p>
-      <a class="play" href="validation-verification/"><span class="tri"></span>Ouvrir l'explication animée · 17 scènes</a>
-      <a class="exam" href="validation-verification/examens.html">Examens · sujet type corrigé, sujets réels <small>→</small></a>
+            <div class="go">
+        <a class="play" href="validation-verification/"><span class="tri"></span><span>Explication <small>17 scènes · voix off</small></span></a>
+        <a class="exam" href="validation-verification/examens.html"><span>Examens <small>sujet type corrigé</small></span><b aria-hidden="true">→</b></a>
+      </div>
+      <div class="prog" data-k="vv" data-n="17" data-href="validation-verification/"><div class="bar"><i></i></div><span class="pt">Pas encore commencé</span></div>
+      <details class="docs">
+        <summary>Cours, TP et documents <span>8 fichiers</span></summary>
       <h3>Cours</h3>
       <ul>
         <li><a href="validation-verification/docs/cours-tests-specifications.pdf">Tests grâce aux spécifications <span>PDF</span></a></li>
@@ -301,7 +371,8 @@
         <li><a href="validation-verification/docs/tp-couverture.pdf">TP Couverture <span>PDF</span></a></li>
         <li><a href="validation-verification/docs/tp-mock.pdf">TP Mock <span>PDF</span></a></li>
       </ul>
-    </section>
+          </details>
+</section>
     <section class="card al">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 440 130" preserveAspectRatio="xMidYMid meet"><g transform="translate(110 20)" fill="var(--card)" stroke="var(--acc)" stroke-width="2"><rect width="220" height="90" rx="10" stroke-dasharray="6 6" class="dash"/><rect x="18" y="34" width="56" height="40" rx="6" class="page"/><rect x="82" y="34" width="56" height="40" rx="6" class="page" style="animation-delay:.7s"/><rect x="146" y="34" width="56" height="40" rx="6" class="page" style="animation-delay:1.4s"/></g><g font-size="11" font-weight="700" fill="var(--muted)" text-anchor="middle"><text x="220" y="44">conteneur EJB</text><text x="156" y="98">Session</text><text x="220" y="98">Entity</text><text x="284" y="98">Message</text></g></svg>
@@ -309,9 +380,14 @@
       <div class="tag">Dimanche 10 janvier · 10 h 45</div>
       <h2>Architectures logicielles avancées</h2>
       <p class="meta">Seladji · design patterns, JavaBeans, EJB</p>
-      <a class="play" href="architecture-logicielle/"><span class="tri"></span>Ouvrir l'explication animée · 16 scènes</a>
-      <a class="play2" href="architecture-logicielle/design-patterns.html">2ᵉ explication · design patterns et JavaBeans (GL 311)</a>
-      <a class="exam" href="architecture-logicielle/examens.html">Examens · sujet type corrigé, sujets réels <small>→</small></a>
+            <div class="go">
+        <a class="play" href="architecture-logicielle/"><span class="tri"></span><span>Explication <small>16 scènes · voix off</small></span></a>
+        <a class="exam" href="architecture-logicielle/examens.html"><span>Examens <small>sujet type corrigé</small></span><b aria-hidden="true">→</b></a>
+      </div>
+      <div class="prog" data-k="ejb" data-n="16" data-href="architecture-logicielle/"><div class="bar"><i></i></div><span class="pt">Pas encore commencé</span></div>
+      <a class="play2" href="architecture-logicielle/design-patterns.html">2ᵉ explication · design patterns et JavaBeans (GL 311) <b aria-hidden="true">→</b></a>
+      <details class="docs">
+        <summary>Cours, TP et documents <span>10 fichiers</span></summary>
       <h3>Cours</h3>
       <ul>
         <li><a href="architecture-logicielle/docs/cours-1.pdf">Cours 1 <span>PDF</span></a></li>
@@ -328,7 +404,8 @@
         <li><a href="architecture-logicielle/docs/tp-ejb.pdf">TP EJB · agence de presse <span>PDF</span></a></li>
         <li><a href="architecture-logicielle/docs/projet-fstbank.pdf">Projet FSTBank <span>PDF</span></a></li>
       </ul>
-    </section>
+          </details>
+</section>
     <div class="day">Jeudi 14 janvier</div>
     <section class="card bd">
       <div class="art" aria-hidden="true">
@@ -337,15 +414,21 @@
       <div class="tag">Jeudi 14 janvier · 13 h · salles N002–N004</div>
       <h2>Big Data et HDFS</h2>
       <p class="meta">Matallah · Mesmoudi · Berrahou · stockage distribué</p>
-      <a class="play" href="big-data/"><span class="tri"></span>Ouvrir l'explication animée · 13 scènes</a>
-      <a class="exam" href="big-data/examens.html">Examens · sujet type corrigé, sujets réels <small>→</small></a>
+            <div class="go">
+        <a class="play" href="big-data/"><span class="tri"></span><span>Explication <small>13 scènes · voix off</small></span></a>
+        <a class="exam" href="big-data/examens.html"><span>Examens <small>sujet type corrigé</small></span><b aria-hidden="true">→</b></a>
+      </div>
+      <div class="prog" data-k="bd" data-n="13" data-href="big-data/"><div class="bar"><i></i></div><span class="pt">Pas encore commencé</span></div>
+      <details class="docs">
+        <summary>Cours, TP et documents <span>1 fichiers</span></summary>
       <h3>Cours</h3>
       <ul>
         <li><a href="big-data/docs/cm1-hdfs.pdf">CM 1 · HDFS <span>PDF</span></a></li>
       </ul>
-    </section>
+          </details>
+</section>
   </div>
-  <footer class="fade" style="animation-delay:1.2s">Sur téléphone, touchez ⛶ pour passer en plein écran paysage ; touchez l'image pour afficher les commandes ou mettre en pause. <b>Vrai plein écran sur iPhone :</b> dans Safari, Partager → « Sur l'écran d'accueil », puis ouvrez le site depuis cette icône (plus de barre d'adresse). Sur Android : menu ⋮ → « Ajouter à l'écran d'accueil ». La voix off utilise la synthèse vocale du navigateur. Clavier : espace = lecture / pause · ← → = scène · F = plein écran.</footer>
+  <footer class="fade" style="animation-delay:1.2s">Sur téléphone, touchez ⛶ pour passer en plein écran paysage ; touchez l'image pour afficher les commandes ou mettre en pause. <b>Vrai plein écran sur iPhone :</b> dans Safari, Partager → « Sur l'écran d'accueil », puis ouvrez le site depuis cette icône (plus de barre d'adresse). Sur Android : menu ⋮ → « Ajouter à l'écran d'accueil ». La voix off prend la voix la plus naturelle de votre navigateur (Edge : voix « Natural », Chrome : voix Google, iPhone : voix « améliorée ») ; vous pouvez la changer sous la vidéo. Votre progression reste sur cet appareil. Clavier : espace = lecture / pause · ← → = scène · F = plein écran.</footer>
 </main>
 
 <script>
@@ -359,6 +442,16 @@
     c.classList.add("in");
   });
 
+
+  /* progress saved by the explainers on this device */
+  document.querySelectorAll(".prog").forEach(function (el) {
+    var k = el.getAttribute("data-k"), n = +el.getAttribute("data-n"), seen = [], last = 0;
+    try { seen = (localStorage.getItem("m2gl.seen." + k) || "").split(",").filter(function (x) { return x !== ""; }); last = +(localStorage.getItem("m2gl.last." + k) || 0); } catch (e) {}
+    var v = Math.min(n, seen.length);
+    if (!v) return;
+    el.querySelector(".bar i").style.width = Math.round(100 * v / n) + "%";
+    el.querySelector(".pt").innerHTML = v >= n ? "Tout vu ✓" : v + " / " + n + " scènes vues" + (last > 0 && last < n - 1 ? " · reprise à la scène " + (last + 1) : "");
+  });
   /* countdowns */
   var units = [["j", 86400], ["h", 3600], ["min", 60], ["s", 1]];
   var cds = [].slice.call(document.querySelectorAll(".cd")).map(function (el) {
