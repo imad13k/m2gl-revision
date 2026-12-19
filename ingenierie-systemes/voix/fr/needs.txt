@@ -1,0 +1,1 @@
+Un besoin exprime ce qu'une partie prenante veut obtenir. La fonctionnalité est ce que le système fait pour y répondre, et l'implémentation est le code. On identifie les besoins par entretiens, questionnaires, observation, documents, analyse du logiciel et retours des utilisateurs. Un besoin seulement déduit doit être justifié.

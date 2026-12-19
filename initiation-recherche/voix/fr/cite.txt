@@ -1,0 +1,1 @@
+Une citation est la mention d'une source dans le texte ; la référence est sa description normalisée ; la bibliographie est la liste à la fin. En IEEE, très utilisé en informatique, on écrit un numéro entre crochets. En APA, on écrit l'auteur et l'année. La paraphrase reformule avec vos mots, mais cite toujours la source.

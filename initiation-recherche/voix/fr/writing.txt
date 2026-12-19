@@ -1,0 +1,1 @@
+Un travail scientifique suit en général : introduction, état de l'art, méthodologie, résultats, discussion, conclusion et références. L'introduction va du contexte vers la problématique et annonce le plan. La discussion ne répète pas les résultats : elle les explique et les compare à la littérature. Chaque affirmation importante est justifiée.

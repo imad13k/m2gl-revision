@@ -1,0 +1,1 @@
+Avant de citer une source, on vérifie l'auteur, le lieu de publication, l'évaluation par les pairs, la date, la méthode et les données. L'état de l'art ne consiste pas à aligner des résumés : on compare méthodes, données, résultats et limites des travaux, pour trouver une lacune. Cette lacune justifie la recherche.

@@ -1,0 +1,1 @@
+Deux questions différentes. La vérification demande : construisons-nous le produit correctement, selon les exigences spécifiées ? La validation demande : construisons-nous le bon produit, celui dont les utilisateurs ont besoin ? Les deux sont complémentaires.

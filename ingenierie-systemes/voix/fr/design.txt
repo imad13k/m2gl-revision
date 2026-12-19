@@ -1,0 +1,1 @@
+On ne choisit pas les valeurs au hasard. Pour un âge autorisé de 18 à 30 ans, les classes d'équivalence donnent une valeur par classe : 16, 22 et 35. Les valeurs limites testent 17, 18, 19, 29, 30 et 31. La table de décision croise les conditions : l'accès n'est accordé que si l'identifiant et le mot de passe sont corrects.

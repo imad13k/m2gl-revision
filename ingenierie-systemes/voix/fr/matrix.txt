@@ -1,0 +1,1 @@
+On évalue un risque par sa probabilité P et son impact I, de 1 à 5. La criticité vaut P fois I. Une fuite de mots de passe avec P égal 4 et I égal 5 donne 20 : risque élevé. De 1 à 7 le risque est faible, de 8 à 14 modéré, de 15 à 25 élevé. On peut ensuite l'éviter, le réduire, le transférer ou l'accepter.

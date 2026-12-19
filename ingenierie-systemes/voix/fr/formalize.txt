@@ -1,0 +1,1 @@
+« Le système doit être rapide » ne se vérifie pas. On la réécrit avec un critère mesurable, moins de deux secondes dans des conditions de charge définies, et on lui donne un identifiant, EX-01. On priorise avec MoSCoW : must, should, could, won't. Puis on valide chaque exigence : validée, à clarifier, non validée ou non vérifiable.

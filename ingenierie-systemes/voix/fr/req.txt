@@ -1,0 +1,1 @@
+Une exigence décrit une capacité, une propriété ou une contrainte que le système doit satisfaire. Les exigences fonctionnelles décrivent les services, comme se connecter. Les non fonctionnelles décrivent la qualité : sécurité, performance, disponibilité. Une bonne exigence est claire, non ambiguë, nécessaire, faisable, vérifiable, traçable et cohérente.

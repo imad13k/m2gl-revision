@@ -1,0 +1,1 @@
+Après correction, on réévalue le risque : avec un hachage adapté, P passe de 4 à 2, mais l'impact reste 5, donc la criticité tombe de 20 à 10. Le bilan calcule les taux de réussite, d'échec et de couverture des exigences. La décision finale se fonde sur les preuves : conforme, sous réserve de corrections, non acceptable, ou impossible de conclure.

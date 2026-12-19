@@ -1,0 +1,1 @@
+On commence par les mots-clés, avec des synonymes en français et en anglais. On cherche dans Google Scholar, IEEE Xplore, ACM, ScienceDirect, SpringerLink ou HAL, puis on suit les références des articles trouvés et ceux qui les citent. Une source primaire présente des résultats originaux ; une source secondaire synthétise des travaux existants.

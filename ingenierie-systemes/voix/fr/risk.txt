@@ -1,0 +1,1 @@
+Trois mots à ne pas confondre. Un risque est un événement qui pourrait arriver. Un défaut est une imperfection présente dans le logiciel. Une anomalie est un comportement observé différent de l'attendu. Un risque se décrit par sa cause, l'événement redouté et sa conséquence.

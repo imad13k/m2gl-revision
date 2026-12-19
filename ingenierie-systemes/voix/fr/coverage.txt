@@ -1,0 +1,1 @@
+La couverture mesure quelle partie du code les tests ont exécutée. Avec seulement age égal 20, la branche Mineur n'est jamais parcourue : il faut ajouter un test sous 18 ans. Mais cent pour cent de couverture ne prouve pas que le logiciel est correct. L'intégration continue relance automatiquement build, analyses, tests et couverture à chaque modification.

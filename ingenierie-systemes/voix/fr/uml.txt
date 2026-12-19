@@ -1,0 +1,1 @@
+Avant de vérifier, il faut comprendre le projet. On clone le dépôt GitHub et on note le commit étudié avec git rev-parse HEAD, pour que les résultats soient reproductibles. La rétro-ingénierie extrait ensuite des diagrammes du code. Mais un modèle extrait montre l'implémentation, pas les besoins : le cas d'utilisation se construit avec la documentation.

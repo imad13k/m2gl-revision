@@ -1,0 +1,1 @@
+Le plan de vérification associe à chaque exigence une méthode, un critère d'acceptation et une preuve attendue. Quatre méthodes : l'inspection examine sans exécuter, l'analyse étudie des propriétés, la démonstration montre une fonction, et le test compare le résultat obtenu au résultat attendu.

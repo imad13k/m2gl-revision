@@ -1,0 +1,1 @@
+Deux courbes qui montent ensemble ne prouvent pas que l'une cause l'autre : corrélation n'est pas causalité. La validité dit si l'étude répond vraiment à la question ; la fiabilité, si les mesures restent stables. On présente aussi les biais possibles, les résultats inattendus et les limites.

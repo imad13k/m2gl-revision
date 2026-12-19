@@ -1,0 +1,1 @@
+Quatre niveaux de test : unitaire pour une fonction, intégration pour des composants ensemble, système pour l'application complète, acceptation pour les attentes des utilisateurs. Chaque cas de test a un identifiant, une exigence, des préconditions, des entrées, un résultat attendu, un résultat obtenu, un statut et une preuve.

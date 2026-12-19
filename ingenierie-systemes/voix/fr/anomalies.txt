@@ -1,0 +1,1 @@
+Une anomalie est un écart entre le comportement observé et le comportement attendu. On la détecte, l'enregistre, la reproduit, cherche sa cause, évalue sa gravité et sa priorité, la corrige, puis on relance le test et les tests de non-régression. La gravité mesure les conséquences ; la priorité, l'urgence.

@@ -1,0 +1,1 @@
+Vérifier le code ne se limite pas aux tests. La revue de code fait relire chaque modification par un autre développeur. Le SAST examine le code sans l'exécuter, le DAST teste l'application en marche, et la SCA cherche les bibliothèques vulnérables. Ces outils signalent des problèmes possibles ; ils ne prouvent pas l'absence de défauts.

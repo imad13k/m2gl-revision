@@ -1,0 +1,1 @@
+La validation vérifie que le logiciel répond vraiment au besoin. Un scénario décrit un acteur, un objectif et des étapes : l'étudiant s'authentifie, choisit le semestre et consulte ses notes. Les critères de réussite sont observables. Sans utilisateurs réels, la validation est limitée, et le rapport doit le dire.

@@ -1,0 +1,1 @@
+Le cours suit une démarche en quatorze étapes, du clonage du projet jusqu'à la décision finale. La V&V ne se fait pas seulement à la fin : elle accompagne tout le cycle de vie, des besoins à la mise en production. Elle s'appuie sur des normes comme ISO 15288, 29148, 12207 et 25010.

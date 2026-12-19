@@ -1,0 +1,1 @@
+La traçabilité relie chaque besoin à son exigence, son modèle UML, son code et son test. La traçabilité descendante part du besoin pour vérifier qu'il est implémenté et testé ; l'ascendante part du code pour retrouver pourquoi il existe. La matrice révèle les écarts, comme une exigence sans code ou sans test.
