@@ -511,10 +511,10 @@ var MODKEY = "is";
   /* ================= GL 321 · Ingénierie des systèmes · scene data ================= */
   var UI = {
     fr: { play: "Lecture", pause: "Pause", replay: "Revoir", narr: "Voix off", chapters: "Chapitres", scene: "Scène", key: "À retenir",
-          over: "Lancer l'explication · 6 min", lede: "Le cours de V&V en 19 scènes animées : une idée par scène, une analogie de la vie courante, ce qu'il faut retenir, puis un quiz.",
+          over: "Lancer l'explication · 10 min", lede: "Ingénierie des systèmes en 29 scènes animées : les trois nouveaux cours (systèmes, plateformes, système à faire et pour faire), puis la démarche de V&V et un quiz d'auto-évaluation. Consigne de Mme Yamouni (Teams, 24/12/2026) : la matrice des risques n'est pas à réviser, et ne comptez pas sur un QCM.",
           note: "Espace : lecture / pause · ← → : scène précédente / suivante. La voix off utilise la synthèse vocale de votre navigateur.", noVoice: "La synthèse vocale n'est pas disponible dans ce navigateur." },
     en: { play: "Play", pause: "Pause", replay: "Replay", narr: "Narration", chapters: "Chapters", scene: "Scene", key: "Key point",
-          over: "Play the explainer · 6 min", lede: "The V&V course in 19 animated scenes: one idea per scene, an everyday analogy, the key point, then a quiz.",
+          over: "Play the explainer · 10 min", lede: "Systems engineering in 29 animated scenes: the three new lectures (systems, platforms, system of interest and enabling system), then the V&V method and a self-check quiz. Mrs Yamouni's guidance (Teams, 24/12/2026): the risk matrix is not required, and do not count on a multiple-choice test.",
           note: "Space: play / pause · ← →: previous / next scene. Narration uses your browser's speech synthesis.", noVoice: "Speech synthesis is not available in this browser." }
   };
 
@@ -539,21 +539,25 @@ var MODKEY = "is";
   }
 
   var CHAPS = [
-    [1, "Introduction : V&V et démarche du cours", "Introduction: V&V and the course method"],
-    [4, "Comprendre et spécifier (étapes 1 à 6)", "Understand and specify (steps 1 to 6)"],
-    [9, "Analyser les risques (étape 7)", "Analyse the risks (step 7)"],
-    [11, "Vérifier et tester (étapes 8 et 9)", "Verify and test (steps 8 and 9)"],
-    [16, "Valider, corriger, décider (étapes 10 à 14)", "Validate, fix, decide (steps 10 to 14)"],
-    [19, "Quiz", "Quiz"]
+    [1, "Présentation et consignes d'examen", "Overview and exam guidance"],
+    [3, "Cours 1 · système et typologie", "Lecture 1 · systems and their types"],
+    [6, "Cours 3 · système à faire, système pour faire", "Lecture 3 · system of interest, enabling system"],
+    [9, "Plateformes du cycle de vie · système et logiciel", "Life-cycle platforms · systems and software"],
+    [12, "V&V : introduction et démarche", "V&V: introduction and method"],
+    [14, "Comprendre et spécifier (étapes 1 à 6)", "Understand and specify (steps 1 to 6)"],
+    [19, "Analyser les risques (étape 7)", "Analyse the risks (step 7)"],
+    [21, "Vérifier et tester (étapes 8 et 9)", "Verify and test (steps 8 and 9)"],
+    [26, "Valider, corriger, décider (étapes 10 à 14)", "Validate, fix, decide (steps 10 to 14)"],
+    [29, "Quiz d'auto-évaluation", "Self-check quiz"]
   ];
   var SC = [
     /* 1 */ { id: "overview", dur: 9000, hero: true,
       body: TB("eb", 80, 190, "Master 2 Génie logiciel · GL 321 · Université de Tlemcen · 2026–2027", 0) +
         TB("hero", 76, 322, "Ingénierie", 300) + TB("hero", 76, 424, "des systèmes", 600) +
-        TB("sub", 80, 500, "Vérification, validation et gestion des risques", 1100) +
+        TB("sub", 80, 500, "Systèmes, plateformes, vérification et validation", 1100) +
         pill(80, 570, "Cours + TP · Mme Yamouni Khelifi Nassima", 1700) +
         pill(80, 635, "Examen · lundi 4 janvier 2027 · 8 h 30", 2000) +
-        pill(80, 700, "Approche INCOSE · 14 étapes", 2300) +
+        pill(80, 700, "Approche INCOSE · 3 nouveaux cours + 14 étapes de V&V", 2300) +
         G(2800, '<circle class="venA" cx="1170" cy="470" r="185"/>', { k: "pop" }) +
         G(3300, '<circle class="venB" cx="1350" cy="470" r="185"/>', { k: "pop" }) +
         TB("txb mid", 1085, 455, "Vérification", 3000) + TB("sm mid", 1085, 490, "les exigences ?", 3000) +
@@ -562,6 +566,147 @@ var MODKEY = "is";
       fr: ["Présentation", "Ce module, GL 321, apprend à prouver qu'un logiciel est bon. Le cours de Mme Yamouni Khelifi suit l'approche INCOSE : vérifier qu'on respecte les exigences, valider qu'on répond aux besoins, et maîtriser les risques. L'examen a lieu le lundi 4 janvier 2027 à 8 h 30."],
       en: ["Overview", "This module, GL 321, teaches you to prove that software is good. Mrs Yamouni Khelifi's course follows the INCOSE approach: verify that requirements are met, validate that needs are met, and manage the risks. The exam is on Monday 4 January 2027 at 8:30."],
       k: ["GL 321 = vérification + validation + gestion des risques, sur un logiciel existant.", "GL 321 = verification + validation + risk management, on existing software."] },
+
+    /* new · consignes */ { id: "consignes", dur: 15000, eb: "Consignes de Mme Yamouni · Teams, 24/12/2026", h: "Ce qu'il faut savoir pour l'examen",
+      body: tiles({ x: 80, y: 190, w: 1440, h: 270, cols: 3, top: true, t: 500, gap: 1400, items: [
+          ["Matrice des risques", "Pas besoin de la réviser : criticité C = P × I, niveaux, traitements.", "bx-grn"],
+          ["Pas de QCM garanti", "Ne comptez pas sur un QCM : préparez des réponses rédigées.", "bx-amb"],
+          ["Cours de V&V fusionné", "Elle pourrait encore publier un cours de V&V regroupé : surveillez Teams.", "bx-sup"]] }) +
+        TB("sm", 80, 515, "Source : message de Mme Yamouni Khelifi sur Teams, 24 décembre 2026", 5000) +
+        TB("sm", 80, 590, "Trois nouveaux cours, datés du 22 décembre 2026", 6200) +
+        chips({ x: 80, y: 608, w: 1440, t: 6400, gap: 400, items: [["Cours 1 · typologie", "bx-acc"], ["Plateformes du cycle de vie", "bx-acc"], ["Cours 3 · à faire, pour faire", "bx-acc"]] }) +
+        TB("txb", 80, 730, "Examen : lundi 4 janvier 2027 à 8 h 30", 8200),
+      fr: ["Consignes d'examen", "Avant de commencer, les consignes de Madame Yamouni Khelifi, publiées sur Teams le 24 décembre. Inutile de réviser la matrice des risques. Ne comptez pas sur un QCM : préparez des réponses rédigées. Elle pourrait encore publier un cours de V&V fusionné, surveillez donc Teams. Trois nouveaux cours sont ajoutés : la typologie des systèmes, les plateformes logicielles, et le système à faire face au système pour faire."],
+      en: ["Exam guidance", "Before we start, Mrs Yamouni Khelifi's guidance, posted on Teams on 24 December. There is no need to revise the risk matrix. Do not count on a multiple-choice test: prepare written answers. She may still publish a merged V&V lecture, so keep an eye on Teams. Three new lectures are added: the typology of systems, software platforms, and the system of interest versus the system that builds it."],
+      k: ["Matrice des risques : non exigée · pas de QCM garanti · un cours de V&V fusionné peut encore arriver.", "Risk matrix: not required · no guaranteed multiple choice · a merged V&V lecture may still come."] },
+
+    /* new · systeme */ { id: "systeme", dur: 18000, eb: "Cours 1 · Introduction", h: "Qu'est-ce qu'un système ?",
+      body: TB("tx it", 80, 205, "Un ensemble organisé de composants qui interagissent pour atteindre un objectif commun.", 300) +
+        hchain({ x: 80, y: 240, w: 1440, h: 190, t: 1200, items: [["Entrées", "informations des étudiants, notes, inscriptions", "bx-acc"], ["Traitement", "calcul des moyennes, absences, emplois du temps"], ["Sorties", "relevés de notes, statistiques, listes", "bx-sup"]] }) +
+        G(4300, P("M1300 436V490H300V442", "ln-acc", "arrA"), { k: "fade" }) +
+        TB("sm acc mid", 800, 528, "Rétroaction (feedback) : des informations pour améliorer le système", 4500) +
+        TB("sm", 80, 590, "Avant l'ingénierie des systèmes, chaque discipline travaillait seule :", 6000) +
+        chips({ x: 80, y: 608, w: 1440, t: 6200, cls: "bx-red", items: ["composants incompatibles", "dépassements de budget", "retards", "échecs techniques"] }) +
+        TB("txb", 80, 730, "L'IS (INCOSE, NASA) assure la cohérence globale et coordonne toutes les disciplines.", 8000),
+      an: "Une cuisine de restaurant : les ingrédients entrent, on les prépare, les plats sortent, et l'avis des clients fait progresser.", anT: 10000,
+      fr: ["Qu'est-ce qu'un système ?", "Un système est un ensemble organisé de composants qui interagissent pour atteindre un objectif commun. Il reçoit des entrées, les transforme par un traitement et produit des sorties ; la rétroaction l'aide à s'améliorer. Dans un système de gestion universitaire, les notes entrent, les moyennes sont calculées, les relevés sortent. Sans ingénierie des systèmes, chaque discipline travaille seule : composants incompatibles, retards et dépassements de budget."],
+      en: ["What is a system?", "A system is an organised set of components that interact to reach a common goal. It receives inputs, transforms them through processing and produces outputs; feedback helps it improve. In a university management system, grades go in, averages are computed, transcripts come out. Without systems engineering, each discipline works alone: incompatible components, delays and budget overruns."],
+      k: ["Système = composants en interaction + objectif commun · entrées → traitement → sorties + rétroaction.", "System = interacting components + common goal · inputs → processing → outputs + feedback."] },
+
+    /* new · principes */ { id: "principes", dur: 17000, eb: "Cours 1 · Introduction", h: "Quatre principes, cinq contraintes",
+      body: tiles({ x: 80, y: 190, w: 1440, h: 230, cols: 4, top: true, tf: 26, t: 400, gap: 700, items: [
+          ["Orientation besoin", "Tout part d'un besoin réel : automatiser la gestion des stages.", "bx-acc"],
+          ["Vision globale", "Utilisateurs, équipements, logiciels, procédures, environnement."],
+          ["Multidisciplinaire", "Informaticiens, électroniciens, mécaniciens, gestionnaires, experts métier."],
+          ["Cycle de vie", "Le système est étudié de sa naissance à sa disparition.", "bx-sup"]] }) +
+        flow({ x: 80, y: 460, w: 1440, h: 76, t: 3800, gap: 260, items: ["Besoin", "Conception", "Réalisation", "Exploitation", "Maintenance", ["Retrait", "bx-sup"]] }) +
+        TB("sm", 80, 575, "Ce principe est au cœur de la norme ISO/IEC/IEEE 15288.", 5600) +
+        TB("sm", 80, 640, "L'ingénieur système répond en même temps à cinq contraintes", 6800) +
+        chips({ x: 80, y: 658, w: 1440, t: 7000, cls: "bx-amb", items: ["Performance", "Coût", "Délais", "Qualité", "Risques"] }),
+      an: "Construire une maison : on part des besoins de la famille, on pense à tout, avec plusieurs métiers, jusqu'à sa démolition un jour.", anT: 9800,
+      fr: ["Quatre principes", "L'ingénierie des systèmes repose sur quatre principes. L'orientation besoin : tout projet part d'un besoin réel. La vision globale : utilisateurs, équipements, logiciels, procédures et environnement. Le travail multidisciplinaire. Et l'approche cycle de vie, du besoin jusqu'au retrait, au cœur de la norme ISO 15288. L'ingénieur système concilie en même temps performance, coût, délais, qualité et risques."],
+      en: ["Four principles", "Systems engineering rests on four principles. Need orientation: every project starts from a real need. A global view: users, equipment, software, procedures and environment. Multidisciplinary work. And the life-cycle approach, from the need to retirement, at the heart of ISO 15288. The systems engineer balances performance, cost, schedule, quality and risk at the same time."],
+      k: ["Besoin · vision globale · multidisciplinaire · cycle de vie (ISO 15288) · 5 contraintes.", "Need · global view · multidisciplinary · life cycle (ISO 15288) · 5 constraints."] },
+
+    /* new · typologie */ { id: "typologie", dur: 18000, eb: "Cours 1 · Typologie des systèmes", h: "Simple, complexe, sous-système, système de systèmes",
+      body: tiles({ x: 80, y: 190, w: 620, h: 300, cols: 1, top: true, tf: 26, t: 400, gap: 1200, items: [
+          ["Système simple", "peu de composants et d'interactions · calculatrice, lampe · faible coût, faible risque", "bx-grn"],
+          ["Système complexe", "nombreux composants interdépendants · avion, satellite, hôpital numérique, ERP", "bx-red"]] }) +
+        G(3200, R(780, 400, 740, 84, "bx", 10) + T("txb", 804, 436, "Sous-système") + T("sm", 804, 466, "une fonction spécifique : gestion des étudiants"), { k: "pop" }) +
+        G(3900, R(860, 300, 580, 84, "bx-acc", 10) + T("txb", 884, 336, "Système") + T("sm", 884, 366, "le système d'information universitaire"), { k: "pop" }) +
+        G(4600, R(940, 200, 420, 84, "bx-sup", 10) + T("txb", 964, 236, "Système de systèmes") + T("sm", 964, 266, "l'enseignement supérieur national"), { k: "pop" }) +
+        TB("sm", 80, 545, "Selon l'INCOSE, un système est fait de…", 6000) +
+        chips({ x: 80, y: 563, w: 1440, t: 6200, items: ["Matériel", "Logiciel", "Ressources humaines", "Procédures", "Données"] }) +
+        lines({ x: 80, y: 670, w: 1440, t: 8000, items: [["Complexité : plus de composants, d'interactions et d'exigences, des technologies qui évoluent vite.", "txb"], ["Bibliothèque (livres seuls) : faible · hôpital universitaire (patients, pharmacie, laboratoires, facturation) : forte.", "sm"]] }),
+      an: "Un pays : un quartier (sous-système), une ville (système), le réseau des villes indépendantes (système de systèmes).", anT: 10500,
+      fr: ["Typologie des systèmes", "Un système simple a peu de composants et peu d'interactions, comme une calculatrice. Un système complexe en a beaucoup, fortement interdépendants : un avion, un hôpital numérique, un ERP. On distingue aussi trois niveaux : le sous-système, le système, et le système de systèmes, fait de systèmes indépendants qui collaborent. Selon l'INCOSE, un système comprend du matériel, du logiciel, des humains, des procédures et des données."],
+      en: ["Types of systems", "A simple system has few components and few interactions, like a calculator. A complex system has many, strongly interdependent: an aircraft, a digital hospital, an ERP. There are also three levels: the subsystem, the system, and the system of systems, made of independent systems that cooperate. According to INCOSE, a system includes hardware, software, people, procedures and data."],
+      k: ["Simple / complexe · sous-système → système → système de systèmes · matériel, logiciel, humains, procédures, données.", "Simple / complex · subsystem → system → system of systems · hardware, software, people, procedures, data."] },
+
+    /* new · afaire */ { id: "afaire", dur: 18000, eb: "Cours 3", h: "Système à faire et système pour faire",
+      body: rows({ x: 80, y: 190, t: 300, cols: [250, 595, 595], rh: 58, head: ["Critère", "Système à faire (System of Interest)", "Système pour faire"], rows: [
+          ["Nature", "Produit, service ou système étudié", "Organisation mobilisée pour le réaliser"],
+          ["Question", "Que doit-on réaliser ?", "Comment organiser sa réalisation ?"],
+          ["Contenu", "Fonctions, interfaces, exigences, performances", "Équipe, budget, moyens, méthodes, planning"],
+          ["Durée", "Peut durer des années en exploitation", "Temporaire, parfois renouvelée par phases"],
+          { c: ["Drone", "Le drone, ses capteurs, sa station sol", "Chef de projet, Systems Engineer, bancs d'essai, contrats"], k: "bx-acc" }] }) +
+        lines({ x: 80, y: 625, w: 1440, t: 6200, items: [["Un produit excellent peut échouer si son projet est mal organisé ;", "txb"], ["une bonne organisation ne sauve pas des exigences mal définies.", "txb"]] }),
+      an: "Un mariage : la fête est le système à faire ; le traiteur, le budget, le planning et l'organisatrice sont le système pour faire.", anT: 10000,
+      fr: ["À faire et pour faire", "Le cours 3 distingue deux réalités. Le système à faire, ou System of Interest, est le produit ou le service étudié : ses fonctions, ses exigences, ses performances. Le système pour faire est l'organisation qui le réalise : équipe, budget, moyens d'essai, méthodes et planning. Pour un drone, le drone est le système à faire ; l'équipe, les bancs d'essai et les contrats forment le système pour faire. Un bon produit peut échouer si son projet est mal organisé."],
+      en: ["System of interest and enabling system", "Lecture 3 separates two realities. The system to be made, or system of interest, is the product or service under study: its functions, requirements and performance. The system that makes it is the organisation that builds it: team, budget, test facilities, methods and schedule. For a drone, the drone is the system of interest; the team, test benches and contracts form the system that makes it. A good product can fail if its project is badly organised."],
+      k: ["À faire = le produit (que réaliser ?) · pour faire = l'organisation (comment le réaliser ?).", "System of interest = the product (what?) · enabling system = the organisation (how?)."] },
+
+    /* new · roles */ { id: "roles", dur: 18000, eb: "Cours 3 · parties prenantes et responsabilités", h: "Qui fait quoi dans un projet système ?",
+      body: TB("tx it", 80, 205, "Partie prenante : personne, groupe ou organisation qui influence le système, subit ses effets ou en attend quelque chose.", 300) +
+        rows({ x: 80, y: 228, t: 600, cols: [380, 1060], rh: 48, rg: 8, dt: 550, head: ["Rôle", "Responsabilité"], rows: [
+          ["Client · commanditaire", "Exprime les objectifs, finance ou autorise le projet"],
+          ["Utilisateurs", "Exploitent le système"],
+          ["MOA · maîtrise d'ouvrage", "Porte les besoins métier et participe à leur validation"],
+          ["MOE · maîtrise d'œuvre", "Assure la réalisation technique selon son mandat"],
+          { c: ["Systems Engineer", "Cohérence technique : exigences, architecture, interfaces, intégration, V&V"], k: "bx-acc" },
+          { c: ["Chef de projet", "Coordonne délais, coûts, ressources et risques"], k: "bx-sup" },
+          ["Autorités de certification", "Imposent ou évaluent les conditions de conformité"]] }) +
+        TB("txb red", 80, 730, "Le Systems Engineer ne remplace pas le chef de projet : les deux rôles se complètent.", 6800),
+      an: "Un film : le producteur finance, le réalisateur garde la cohérence de l'œuvre, le directeur de production tient budget et planning.", anT: 10500,
+      fr: ["Parties prenantes et rôles", "Une partie prenante est une personne, un groupe ou une organisation qui influence le système, subit ses effets ou en attend quelque chose. Le commanditaire finance, les utilisateurs exploitent, la maîtrise d'ouvrage porte les besoins métier, la maîtrise d'œuvre réalise. Le Systems Engineer garde la cohérence technique : exigences, architecture, interfaces, vérification et validation. Le chef de projet coordonne délais, coûts et risques. L'un ne remplace pas l'autre."],
+      en: ["Stakeholders and roles", "A stakeholder is a person, group or organisation that influences the system, is affected by it or expects something from it. The sponsor funds, users operate, the project owner carries the business needs, the prime contractor builds. The systems engineer keeps technical consistency: requirements, architecture, interfaces, verification and validation. The project manager coordinates schedule, cost and risk. Neither replaces the other."],
+      k: ["MOA = besoins métier · MOE = réalisation · Systems Engineer = cohérence technique · chef de projet = délais, coûts, risques.", "Owner = business needs · contractor = delivery · systems engineer = technical consistency · project manager = schedule, cost, risk."] },
+
+    /* new · cycles */ { id: "cycles", dur: 18000, eb: "Cours 3 · cycles de vie", h: "Cycle de vie du projet ou du système ?",
+      body: panel({ x: 80, y: 190, w: 690, h: 350, t: "Cycle de vie du projet", tc: "acc", cls: "bx-acc", t0: 400, gap: 500,
+          items: ["Initialisation : justification et objectifs", "Planification : activités, ressources, délais", "Exécution : réalisation des travaux", "Clôture : acceptation, retour d'expérience", ["Suivi et contrôle pendant tout le projet", "txb"]] }) +
+        panel({ x: 830, y: 190, w: 690, h: 350, t: "Cycle de vie du système", tc: "sup", cls: "bx-sup", t0: 3600, gap: 500,
+          items: ["Concept · définition des besoins", "Développement · intégration", "Vérification et validation", "Exploitation et maintenance", ["Retrait", "txb"]] }) +
+        tiles({ x: 80, y: 570, w: 1440, h: 180, cols: 3, top: true, tf: 26, t: 7000, gap: 600, items: [
+          ["Vérification", "« A-t-on construit le système correctement ? » · conformité aux exigences", "bx-acc"],
+          ["Validation", "« A-t-on construit le bon système ? » · besoins et usage prévu", "bx-sup"],
+          ["Certification", "démarche réglementaire (FAA, EASA), distincte de la validation interne", "bx-amb"]] }),
+      an: "Un voyage : l'organisation du séjour (projet) se termine au retour ; la voiture achetée pour partir (système) roule encore des années.", anT: 10800,
+      fr: ["Deux cycles de vie", "Deux cycles de vie à ne pas confondre. Celui du projet : initialisation, planification, exécution et clôture, avec un suivi et un contrôle pendant tout le projet. Celui du système : concept, besoins, développement, intégration, vérification et validation, exploitation, puis retrait. La vérification demande si l'on a construit le système correctement, la validation si c'est le bon système. Et la certification est une démarche réglementaire, distincte de la validation."],
+      en: ["Two life cycles", "Two life cycles not to confuse. The project's: initiation, planning, execution and closure, with monitoring and control throughout. The system's: concept, needs, development, integration, verification and validation, operation, then retirement. Verification asks whether the system was built right, validation whether it is the right system. And certification is a regulatory process, separate from validation."],
+      k: ["Projet : initialisation → clôture · système : concept → retrait · vérification ≠ validation ≠ certification.", "Project: initiation → closure · system: concept → retirement · verification ≠ validation ≠ certification."] },
+
+    /* new · plateformes */ { id: "plateformes", dur: 19000, eb: "Plateformes logicielles du cycle de vie", h: "Sept plateformes, trois familles",
+      body: rows({ x: 80, y: 190, t: 300, cols: [390, 340, 710], rh: 46, rg: 6, dt: 500, head: ["Plateforme", "Éditeur", "Rôle principal"], rows: [
+          ["Cameo Systems Modeler", "Dassault Systèmes", "MBSE et SysML"],
+          ["IBM ELM", "IBM", "DOORS Next, Rhapsody, tests, changements"],
+          ["Teamcenter · Polarion", "Siemens", "PLM du produit + ALM exigences et tests"],
+          { c: ["Capella", "Eclipse · libre", "MBSE avec la méthode ARCADIA"], k: "bx-acc" },
+          ["Enterprise Architect", "Sparx Systems", "UML, SysML, BPMN, ArchiMate"],
+          ["PTC Modeler · Codebeamer", "PTC", "SysML + exigences, traçabilité, risques"],
+          ["Jama Connect", "Jama Software", "Exigences, traçabilité, analyse d'impact"]] }) +
+        chips({ x: 80, y: 618, w: 1440, t: 5400, gap: 500, items: [["MBSE · modéliser l'architecture", "bx-acc"], ["ALM · exigences, changements, tests", "bx-sup"], ["PLM · données et configurations produit", "bx-amb"]] }) +
+        TB("txb", 80, 730, "Elles ne sont pas équivalentes : une solution complète combine souvent plusieurs outils.", 7200),
+      an: "Une trousse : le crayon (MBSE) dessine le plan, le classeur (ALM) range exigences et tests, l'entrepôt (PLM) gère les pièces.", anT: 11000,
+      fr: ["Les plateformes", "Le cours compare sept plateformes. Cameo et Capella modélisent l'architecture : c'est le MBSE, l'ingénierie système basée sur les modèles. IBM ELM, avec DOORS Next, Rhapsody et la gestion des tests, couvre exigences, conception, tests et changements. Siemens associe Teamcenter, pour le produit, et Polarion. Enterprise Architect, PTC et Jama Connect complètent le paysage. Elles ne sont pas équivalentes : une solution complète combine souvent plusieurs outils."],
+      en: ["The platforms", "The lecture compares seven platforms. Cameo and Capella model the architecture: this is MBSE, model-based systems engineering. IBM ELM, with DOORS Next, Rhapsody and test management, covers requirements, design, tests and changes. Siemens pairs Teamcenter, for the product, with Polarion. Enterprise Architect, PTC and Jama Connect complete the picture. They are not equivalent: a complete solution often combines several tools."],
+      k: ["MBSE (Cameo, Capella) · ALM (IBM ELM, Polarion, Jama) · PLM (Teamcenter) : souvent combinés.", "MBSE (Cameo, Capella) · ALM (IBM ELM, Polarion, Jama) · PLM (Teamcenter): often combined."] },
+
+    /* new · choix */ { id: "choix", dur: 19000, eb: "Plateformes · choisir et tracer", h: "Choisir une plateforme, tracer une exigence",
+      body: TB("sm", 80, 192, "Sept critères de choix", 200) +
+        tiles({ x: 80, y: 210, w: 660, h: 330, cols: 2, gp: 12, tf: 22, t: 400, gap: 300, items: [["Objectif"], ["Méthode : SysML…"], ["Traçabilité"], ["Interopérabilité"], ["Coût et formation"], ["Compétences disponibles"], ["Sécurité, droits"]] }) +
+        lines({ x: 80, y: 600, w: 660, t: 3200, items: [["Étudiants : Capella (libre, ARCADIA : OA → SA → LA → PA)", "txb"], ["Entreprise : Cameo (SysML) ou IBM ELM (des exigences aux tests)", "tx"]] }) +
+        chain({ x: 800, y: 190, w: 720, lw: 230, bh: 56, sp: 18, t: 5200, dt: 600, items: [["Exigence", "REQ-03 · alarme si seuil dépassé", "bx-acc"], ["Fonction", "surveiller le seuil de température"], ["Composant", "module de supervision"], ["Interface", "signal d'alarme"], ["Test", "TEST-03", "bx-grn"], ["Résultat", "conforme ou non conforme"]] }) +
+        TB("sm", 800, 690, "Modifier le seuil → analyser composants, interfaces et tests touchés.", 9200),
+      an: "Acheter une voiture : on choisit selon l'usage, le budget et le garage du quartier, pas la plus chère.", anT: 11500,
+      fr: ["Choisir et tracer", "Le choix d'une plateforme dépend de sept critères : l'objectif, la méthode, la traçabilité, l'interopérabilité, le coût, les compétences disponibles et la sécurité. Pour apprendre le MBSE, Capella est gratuit et suit la méthode ARCADIA, en quatre niveaux. En entreprise, Cameo pour SysML, ou IBM ELM pour relier exigences et tests. Exemple de traçabilité : l'exigence REQ-03, déclencher une alarme quand la température dépasse le seuil, mène à une fonction, un composant, une interface, puis au test TEST-03."],
+      en: ["Choose and trace", "Choosing a platform depends on seven criteria: the goal, the method, traceability, interoperability, cost, available skills and security. To learn MBSE, Capella is free and follows the ARCADIA method, with four levels. In industry, Cameo for SysML, or IBM ELM to link requirements and tests. A traceability example: requirement REQ-03, raise an alarm when the temperature exceeds the threshold, leads to a function, a component, an interface, then to test TEST-03."],
+      k: ["7 critères · Capella pour apprendre · Cameo ou IBM ELM en entreprise · exigence → fonction → composant → interface → test.", "7 criteria · Capella to learn · Cameo or IBM ELM in industry · requirement → function → component → interface → test."] },
+
+    /* new · sevssw */ { id: "sevssw", dur: 19000, eb: "Plateformes · exemple du Boeing 787", h: "Systems Engineering ou Software Engineering ?",
+      body: rows({ x: 80, y: 190, t: 300, cols: [290, 575, 575], rh: 56, rg: 6, dt: 550, head: ["Critère", "Systems Engineering", "Software Engineering"], rows: [
+          ["Objet", "Le système complet", "Le logiciel"],
+          ["Norme", "ISO/IEC/IEEE 15288", "ISO/IEC/IEEE 12207"],
+          ["Point de départ", "Besoins des parties prenantes", "Exigences logicielles"],
+          ["Livrables", "ConOps, exigences, architecture, plans de V&V, risques", "Code, tests, modèles UML, documentation"],
+          ["Outils", "Capella, Cameo, DOORS Next, Polarion, Jama", "Visual Studio, IntelliJ, Git, Jenkins, SonarQube"],
+          { c: ["Boeing 787", "Avion complet : moteurs, avionique, commandes, maintenance", "Logiciel de navigation ou du cockpit"], k: "bx-acc" },
+          ["Question", "« Construisons-nous le bon système ? »", "« Construisons-nous correctement le logiciel ? »"]] }) +
+        TB("txb", 80, 735, "Le logiciel est une partie du système : exigences, interfaces et validation doivent s'accorder.", 6800),
+      an: "Un orchestre : le chef fait jouer tout le monde ensemble ; le violoniste maîtrise sa partition.", anT: 11000,
+      fr: ["Système ou logiciel", "L'ingénierie des systèmes s'occupe du système complet : matériel, logiciel, humains, procédures. Elle suit la norme ISO 15288 et part des besoins des parties prenantes. L'ingénierie logicielle s'occupe du logiciel, suit la norme ISO 12207 et part des exigences logicielles. Dans le Boeing 787, l'ingénieur système fait fonctionner ensemble moteurs, avionique et commandes de vol ; l'ingénieur logiciel développe et teste le logiciel embarqué. Les deux collaborent sur les interfaces."],
+      en: ["System or software", "Systems engineering deals with the whole system: hardware, software, people, procedures. It follows ISO 15288 and starts from stakeholder needs. Software engineering deals with the software, follows ISO 12207 and starts from software requirements. In the Boeing 787, the systems engineer makes engines, avionics and flight controls work together; the software engineer develops and tests the embedded software. The two work together on interfaces."],
+      k: ["Systems Engineering : système complet, ISO 15288 · Software Engineering : logiciel, ISO 12207.", "Systems engineering: whole system, ISO 15288 · software engineering: software, ISO 12207."] },
 
     /* 2 */ { id: "vv", dur: 17000, eb: "Introduction · V&V", h: "Vérification ou validation ?",
       body: panel({ x: 80, y: 190, w: 690, h: 560, t: "Vérification", tc: "acc", cls: "bx-acc", t0: 500, q: ["« Are we building the product right? »", "Construit-on le produit correctement ?"],
@@ -651,8 +796,8 @@ var MODKEY = "is";
       en: ["Risk, defect, anomaly", "Three words not to mix up. A risk is an event that could happen. A defect is a flaw present in the software. An anomaly is observed behaviour that differs from what was expected. A risk is described by its cause, the feared event and its consequence."],
       k: ["Risque = potentiel · défaut = dans le code · anomalie = observée. Cause → événement → conséquence.", "Risk = potential · defect = in the code · anomaly = observed. Cause → event → consequence."] },
 
-    /* 10 */ { id: "matrix", dur: 18000, eb: "Étape 7", h: "Évaluer un risque : C = P × I",
-      body: TB("big", 80, 270, "C = P × I", 400) +
+    /* 10 */ { id: "matrix", dur: 18000, eb: "Étape 7 · non exigé à l'examen", h: "Évaluer un risque : C = P × I",
+      body: G(0, R(860, 48, 440, 56, "bx-grn", 28) + T("txb mid", 1080, 85, "Hors examen · consigne du 24/12")) + TB("big", 80, 270, "C = P × I", 400) +
         TB("sm", 80, 318, "P = probabilité, I = impact, notés de 1 (très faible) à 5 (très élevé)", 900) +
         G(2200, R(80, 350, 680, 210, "bx", 12) + T("txb", 108, 395, "Exemple : fuite des mots de passe") + T("tx", 108, 440, "P = 4   ·   I = 5")) +
         TB("big red", 108, 530, "C = 20", 4200, { st: "font-size:60px" }) + TB("txb red", 340, 520, "→ risque élevé", 4800) +
@@ -662,7 +807,7 @@ var MODKEY = "is";
       an: "La météo : risque de pluie × dégâts possibles = l'urgence de prendre un parapluie.", anT: 11000,
       fr: ["La matrice des risques", "On évalue un risque par sa probabilité P et son impact I, de 1 à 5. La criticité vaut P fois I. Une fuite de mots de passe avec P égal 4 et I égal 5 donne 20 : risque élevé. De 1 à 7 le risque est faible, de 8 à 14 modéré, de 15 à 25 élevé. On peut ensuite l'éviter, le réduire, le transférer ou l'accepter."],
       en: ["The risk matrix", "A risk is rated by its probability P and impact I, from 1 to 5. Criticality is P times I. A password leak with P equal to 4 and I equal to 5 gives 20: high risk. From 1 to 7 the risk is low, 8 to 14 moderate, 15 to 25 high. You can then avoid, reduce, transfer or accept it."],
-      k: ["C = P × I · 1–7 faible, 8–14 modéré, 15–25 élevé · éviter, réduire, transférer, accepter.", "C = P × I · 1–7 low, 8–14 moderate, 15–25 high · avoid, reduce, transfer, accept."] },
+      k: ["Non exigé à l'examen (consigne du 24/12). C = P × I · 1–7 faible, 8–14 modéré, 15–25 élevé.", "Not required for the exam (guidance of 24/12). C = P × I · 1–7 low, 8–14 moderate, 15–25 high."] },
 
     /* 11 */ { id: "methods", dur: 17000, eb: "Étape 8 · plan de vérification", h: "Quatre méthodes de vérification",
       body: rows({ x: 80, y: 190, t: 300, cols: [270, 500, 670], rh: 62, head: ["Méthode", "Principe", "Exemple"], rows: [
@@ -770,7 +915,7 @@ var MODKEY = "is";
       en: ["Residual risk and final decision", "After a fix, the risk is re-assessed: with proper hashing, P drops from 4 to 2 but the impact stays 5, so criticality falls from 20 to 10. The report computes pass, failure and requirement-coverage rates. The final decision rests on evidence: compliant, subject to fixes, not acceptable, or unable to conclude."],
       k: ["Risque résiduel : P baisse, I reste · Tr, Te, Tc · 4 décisions fondées sur les preuves.", "Residual risk: P drops, I stays · Tr, Te, Tc · 4 evidence-based decisions."] },
 
-    /* 19 */ { id: "quiz", dur: 31000, eb: "Testez-vous", h: "Six questions du cours", quiz: [
+    /* 19 */ { id: "quiz", dur: 31000, eb: "Auto-évaluation · ce n'est pas le format de l'examen", h: "Six questions du cours", quiz: [
         ["« Are we building the right product? » : vérification ou validation ?", "Validation : les besoins des utilisateurs."],
         ["P = 3 et I = 5 : quelle criticité, quel niveau ?", "C = 15 : risque élevé."],
         ["Âge autorisé 18–30 : quelles valeurs limites tester ?", "17, 18, 19, 29, 30 et 31."],
@@ -779,7 +924,7 @@ var MODKEY = "is";
         ["Lire le code sans l'exécuter : quelle méthode ?", "L'inspection (ou l'analyse statique)."]],
       fr: ["Testez-vous", "Pour finir, testez-vous avec six questions tirées du cours. Trouvez la réponse avant qu'elle n'apparaisse."],
       en: ["Test yourself", "To finish, test yourself with six questions from the course. Find the answer before it appears."],
-      k: ["Six bonnes réponses : vous êtes prêt pour le lundi 4 janvier.", "Six right answers: you are ready for Monday 4 January."] }
+      k: ["Auto-évaluation seulement : ne comptez pas sur un QCM, entraînez-vous aux réponses rédigées (page Examens).", "Self-check only: do not count on multiple choice; practise written answers (Exams page)."] }
   ];
 
   /* ---------------- build the scenes from SC ---------------- */

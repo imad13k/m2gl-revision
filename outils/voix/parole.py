@@ -30,6 +30,7 @@ LETTRES = {"A": "a", "B": "bé", "C": "cé", "D": "dé", "E": "eu", "F": "èf", 
 SIGLES = {
     "INCOSE": "Incosé", "ISO": "Iso", "IEEE": "i triple eu", "HAL": "Hal", "YARN": "Yarne", "JSON": "Jason",
     "SAST": "Saste", "DAST": "Daste", "HEAD": "hède", "ET": "et logique", "OU": "ou logique", "IA": "i a",
+    "DOORS": "Dorz", "ARCADIA": "Arcadia", "SAT": "Sate", "UNSAT": "Eunsate", "UNKNOWN": "Eunnone",
 }
 
 # termes anglais ou techniques : forme écrite pour une prononciation française (appliqués mot entier, casse exacte)
@@ -66,6 +67,9 @@ TERMES = [
     ("hypercalls", "hyper colles"), ("Hadoop Distributed File System", "Hadoop distribiouted faïle système"),
     ("thenReturn", "then return"), ("thenThrow", "then throw"), ("inOrder", "in order"), ("hashCode", "hash code"),
     ("beans", "binnes"), ("bean", "bine"), ("Bean", "bine"), ("mock", "moque"), ("Mock", "Moque"),
+    ("Teams", "Timz"), ("SysML", "Siss èm èl"), ("Teamcenter", "Tim centeur"), ("Codebeamer", "Code bimeur"),
+    ("Jama Connect", "Jama connecte"), ("Systems Engineering", "Sistemz ènginiring"), ("Systems Engineer", "Sistemz ènginir"),
+    ("Software Engineering", "Softouère ènginiring"), ("aiT", "a i té"), ("model checking", "modèle tchèkigne"),
 ]
 
 # corrections propres à une scène : (module, scène) -> [(texte écrit, texte parlé)]
@@ -79,6 +83,9 @@ SCENES = {
                     ("put", "poute"), ("get", "guète"), ("cat pour", "katte pour"), ("rm pour", "èr èm pour")],
     ("cc", "q03"): [("On-premises", "Onne prémisses"), ("Off-premises", "Off prémisses"), ("Premises", "Prémisses")],
     ("cc", "q04"): [("Tenant veut", "Ténante veut"), ("multi-tenancy", "multi ténannecy"), ("un tenant", "un ténante")],
+    ("is", "choix"): [("REQ-03", "rèque zéro trois"), ("TEST-03", "test zéro trois")],
+    ("vv", "fm-ctl"): [("L'état s4", "L'état èss quatre"), ("L'état initial s1", "L'état initial èss un")],
+    ("vv", "fm-industrie"): [("DO-178C", "dé o cent soixante-dix-huit cé"), ("MC/DC", "èm cé dé cé"), ("EN 50128", "eu èn cinquante mille cent vingt-huit")],
 }
 
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]

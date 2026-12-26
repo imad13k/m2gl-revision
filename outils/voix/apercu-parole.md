@@ -14,6 +14,121 @@ Pour corriger une prononciation, modifiez parole.py (TERMES, SIGLES ou SCENES).
 - [380] vérifier qu'on respecte les exigences, valider qu'on répond aux besoins, et maîtriser les risques.
 - [0] L'examen a lieu le lundi 4 janvier 2027 à 8 heures 30.
 
+### Consignes d'examen · `consignes`
+
+> Avant de commencer, les consignes de Madame Yamouni Khelifi, publiées sur Teams le 24 décembre. Inutile de réviser la matrice des risques. Ne comptez pas sur un QCM : préparez des réponses rédigées. Elle pourrait encore publier un cours de V&V fusionné, surveillez donc Teams. Trois nouveaux cours sont ajoutés : la typologie des systèmes, les plateformes logicielles, et le système à faire face au système pour faire.
+
+- [380] Avant de commencer, les consignes de Madame Yamouni Khelifi, publiées sur Timz le 24 décembre.
+- [380] Inutile de réviser la matrice des risques.
+- [220] Ne comptez pas sur un ku cé èm,
+- [380] préparez des réponses rédigées.
+- [380] Elle pourrait encore publier un cours de vé et vé fusionné, surveillez donc Timz.
+- [220] Trois nouveaux cours sont ajoutés,
+- [0] la typologie des systèmes, les plateformes logicielles, et le système à faire face au système pour faire.
+
+### Qu'est-ce qu'un système ? · `systeme`
+
+> Un système est un ensemble organisé de composants qui interagissent pour atteindre un objectif commun. Il reçoit des entrées, les transforme par un traitement et produit des sorties ; la rétroaction l'aide à s'améliorer. Dans un système de gestion universitaire, les notes entrent, les moyennes sont calculées, les relevés sortent. Sans ingénierie des systèmes, chaque discipline travaille seule : composants incompatibles, retards et dépassements de budget.
+
+- [380] Un système est un ensemble organisé de composants qui interagissent pour atteindre un objectif commun.
+- [280] Il reçoit des entrées, les transforme par un traitement et produit des sorties,
+- [380] la rétroaction l'aide à s'améliorer.
+- [380] Dans un système de gestion universitaire, les notes entrent, les moyennes sont calculées, les relevés sortent.
+- [220] Sans ingénierie des systèmes, chaque discipline travaille seule,
+- [0] composants incompatibles, retards et dépassements de budget.
+
+### Quatre principes · `principes`
+
+> L'ingénierie des systèmes repose sur quatre principes. L'orientation besoin : tout projet part d'un besoin réel. La vision globale : utilisateurs, équipements, logiciels, procédures et environnement. Le travail multidisciplinaire. Et l'approche cycle de vie, du besoin jusqu'au retrait, au cœur de la norme ISO 15288. L'ingénieur système concilie en même temps performance, coût, délais, qualité et risques.
+
+- [380] L'ingénierie des systèmes repose sur quatre principes.
+- [380] L'orientation besoin, tout projet part d'un besoin réel.
+- [380] La vision globale, utilisateurs, équipements, logiciels, procédures et environnement.
+- [380] Le travail multidisciplinaire.
+- [380] Et l'approche cycle de vie, du besoin jusqu'au retrait, au cœur de la norme Iso 15288.
+- [0] L'ingénieur système concilie en même temps performance, coût, délais, qualité et risques.
+
+### Typologie des systèmes · `typologie`
+
+> Un système simple a peu de composants et peu d'interactions, comme une calculatrice. Un système complexe en a beaucoup, fortement interdépendants : un avion, un hôpital numérique, un ERP. On distingue aussi trois niveaux : le sous-système, le système, et le système de systèmes, fait de systèmes indépendants qui collaborent. Selon l'INCOSE, un système comprend du matériel, du logiciel, des humains, des procédures et des données.
+
+- [380] Un système simple a peu de composants et peu d'interactions, comme une calculatrice.
+- [220] Un système complexe en a beaucoup, fortement interdépendants,
+- [380] un avion, un hôpital numérique, un eu èr pé.
+- [220] On distingue aussi trois niveaux,
+- [380] le sous-système, le système, et le système de systèmes, fait de systèmes indépendants qui collaborent.
+- [0] Selon l'Incosé, un système comprend du matériel, du logiciel, des humains, des procédures et des données.
+
+### À faire et pour faire · `afaire`
+
+> Le cours 3 distingue deux réalités. Le système à faire, ou System of Interest, est le produit ou le service étudié : ses fonctions, ses exigences, ses performances. Le système pour faire est l'organisation qui le réalise : équipe, budget, moyens d'essai, méthodes et planning. Pour un drone, le drone est le système à faire ; l'équipe, les bancs d'essai et les contrats forment le système pour faire. Un bon produit peut échouer si son projet est mal organisé.
+
+- [380] Le cours 3 distingue deux réalités.
+- [220] Le système à faire, ou System of Interest, est le produit ou le service étudié,
+- [380] ses fonctions, ses exigences, ses performances.
+- [220] Le système pour faire est l'organisation qui le réalise,
+- [380] équipe, budget, moyens d'essai, méthodes et planning.
+- [280] Pour un drone, le drone est le système à faire,
+- [380] l'équipe, les bancs d'essai et les contrats forment le système pour faire.
+- [0] Un bon produit peut échouer si son projet est mal organisé.
+
+### Parties prenantes et rôles · `roles`
+
+> Une partie prenante est une personne, un groupe ou une organisation qui influence le système, subit ses effets ou en attend quelque chose. Le commanditaire finance, les utilisateurs exploitent, la maîtrise d'ouvrage porte les besoins métier, la maîtrise d'œuvre réalise. Le Systems Engineer garde la cohérence technique : exigences, architecture, interfaces, vérification et validation. Le chef de projet coordonne délais, coûts et risques. L'un ne remplace pas l'autre.
+
+- [380] Une partie prenante est une personne, un groupe ou une organisation qui influence le système, subit ses effets ou en attend quelque chose.
+- [380] Le commanditaire finance, les utilisateurs exploitent, la maîtrise d'ouvrage porte les besoins métier, la maîtrise d'œuvre réalise.
+- [220] Le Sistemz ènginir garde la cohérence technique,
+- [380] exigences, architecture, interfaces, vérification et validation.
+- [380] Le chef de projet coordonne délais, coûts et risques.
+- [0] L'un ne remplace pas l'autre.
+
+### Deux cycles de vie · `cycles`
+
+> Deux cycles de vie à ne pas confondre. Celui du projet : initialisation, planification, exécution et clôture, avec un suivi et un contrôle pendant tout le projet. Celui du système : concept, besoins, développement, intégration, vérification et validation, exploitation, puis retrait. La vérification demande si l'on a construit le système correctement, la validation si c'est le bon système. Et la certification est une démarche réglementaire, distincte de la validation.
+
+- [380] Deux cycles de vie à ne pas confondre.
+- [380] Celui du projet, initialisation, planification, exécution et clôture, avec un suivi et un contrôle pendant tout le projet.
+- [380] Celui du système, concept, besoins, développement, intégration, vérification et validation, exploitation, puis retrait.
+- [380] La vérification demande si l'on a construit le système correctement, la validation si c'est le bon système.
+- [0] Et la certification est une démarche réglementaire, distincte de la validation.
+
+### Les plateformes · `plateformes`
+
+> Le cours compare sept plateformes. Cameo et Capella modélisent l'architecture : c'est le MBSE, l'ingénierie système basée sur les modèles. IBM ELM, avec DOORS Next, Rhapsody et la gestion des tests, couvre exigences, conception, tests et changements. Siemens associe Teamcenter, pour le produit, et Polarion. Enterprise Architect, PTC et Jama Connect complètent le paysage. Elles ne sont pas équivalentes : une solution complète combine souvent plusieurs outils.
+
+- [380] Le cours compare sept plateformes.
+- [220] Cameo et Capella modélisent l'architecture,
+- [380] c'est le èm bé èss eu, l'ingénierie système basée sur les modèles.
+- [380] i bé èm eu èl èm, avec Dorz Next, Rhapsody et la gestion des tests, couvre exigences, conception, tests et changements.
+- [380] Siemens associe Tim centeur, pour le produit, et Polarion.
+- [380] Entreprise Architect, pé té cé et Jama connecte complètent le paysage.
+- [220] Elles ne sont pas équivalentes,
+- [0] une solution complète combine souvent plusieurs outils.
+
+### Choisir et tracer · `choix`
+
+> Le choix d'une plateforme dépend de sept critères : l'objectif, la méthode, la traçabilité, l'interopérabilité, le coût, les compétences disponibles et la sécurité. Pour apprendre le MBSE, Capella est gratuit et suit la méthode ARCADIA, en quatre niveaux. En entreprise, Cameo pour SysML, ou IBM ELM pour relier exigences et tests. Exemple de traçabilité : l'exigence REQ-03, déclencher une alarme quand la température dépasse le seuil, mène à une fonction, un composant, une interface, puis au test TEST-03.
+
+- [220] Le choix d'une plateforme dépend de sept critères,
+- [380] l'objectif, la méthode, la traçabilité, l'interopérabilité, le coût, les compétences disponibles et la sécurité.
+- [380] Pour apprendre le èm bé èss eu, Capella est gratuit et suit la méthode ARCADIA, en quatre niveaux.
+- [380] En entreprise, Cameo pour Siss èm èl, ou i bé èm eu èl èm pour relier exigences et tests.
+- [160] Exemple de traçabilité, l'exigence rèque zéro trois, déclencher une alarme quand la température dépasse le seuil,
+- [0] mène à une fonction, un composant, une interface, puis au test test zéro trois.
+
+### Système ou logiciel · `sevssw`
+
+> L'ingénierie des systèmes s'occupe du système complet : matériel, logiciel, humains, procédures. Elle suit la norme ISO 15288 et part des besoins des parties prenantes. L'ingénierie logicielle s'occupe du logiciel, suit la norme ISO 12207 et part des exigences logicielles. Dans le Boeing 787, l'ingénieur système fait fonctionner ensemble moteurs, avionique et commandes de vol ; l'ingénieur logiciel développe et teste le logiciel embarqué. Les deux collaborent sur les interfaces.
+
+- [220] L'ingénierie des systèmes s'occupe du système complet,
+- [380] matériel, logiciel, humains, procédures.
+- [380] Elle suit la norme Iso 15288 et part des besoins des parties prenantes.
+- [380] L'ingénierie logicielle s'occupe du logiciel, suit la norme Iso 12207 et part des exigences logicielles.
+- [280] Dans le Boeing 787, l'ingénieur système fait fonctionner ensemble moteurs, avionique et commandes de vol,
+- [380] l'ingénieur logiciel développe et teste le logiciel embarqué.
+- [0] Les deux collaborent sur les interfaces.
+
 ### Vérification ou validation ? · `vv`
 
 > Deux questions différentes. La vérification demande : construisons-nous le produit correctement, selon les exigences spécifiées ? La validation demande : construisons-nous le bon produit, celui dont les utilisateurs ont besoin ? Les deux sont complémentaires.
@@ -979,6 +1094,124 @@ Pour corriger une prononciation, modifiez parole.py (TERMES, SIGLES ou SCENES).
 - [380] Après le test, verify vérifie qu'une méthode a bien été appelée, et in order vérifie l'ordre.
 - [380] Au té pé, on remplace l'interface de persistance pour tester Programme Voiture sans base de données.
 - [0] Limites, pas de final, de static, de private, ni d'equals et hash code.
+
+### Tester ne suffit pas · `fm-tests`
+
+> Prenons une fonction C qui calcule le carré d'un entier. On exige un résultat positif ou nul. Les tests avec zéro, trois ou moins mille passent tous. Pourtant, avec 65536 le résultat vaut zéro, et avec 46341 il devient négatif : le calcul déborde. Tester les quatre milliards d'entrées possibles prendrait environ cinq cents jours. Ariane 5 a été détruite à cause d'une conversion de 64 bits vers 16 bits : une faute, puis une erreur, puis une défaillance.
+
+- [380] Prenons une fonction cé qui calcule le carré d'un entier.
+- [380] On exige un résultat positif ou nul.
+- [380] Les tests avec zéro, trois ou moins mille passent tous.
+- [380] Pourtant, avec 65536 le résultat vaut zéro, et avec 46341 il devient négatif, le calcul déborde.
+- [380] Tester les quatre milliards d'entrées possibles prendrait environ cinq cents jours.
+- [220] Ariane 5 a été détruite à cause d'une conversion de 64 bits vers 16 bits,
+- [0] une faute, puis une erreur, puis une défaillance.
+
+### Qu'est-ce qu'une méthode formelle ? · `fm-def`
+
+> Une méthode formelle fournit trois ingrédients : une spécification de ce que le système doit faire, un modèle de ce qu'il fait, et un raisonnement rigoureux de l'un à l'autre. Le test vérifie quelques entrées et trouve des bugs. La vérification formelle couvre toutes les entrées du modèle et donne une preuve ou un contre-exemple, sous des hypothèses explicites. Mais le théorème de Rice rend toute propriété non triviale indécidable : chaque outil fait donc des compromis.
+
+- [220] Une méthode formelle fournit trois ingrédients,
+- [380] une spécification de ce que le système doit faire, un modèle de ce qu'il fait, et un raisonnement rigoureux de l'un à l'autre.
+- [380] Le test vérifie quelques entrées et trouve des bugs.
+- [380] La vérification formelle couvre toutes les entrées du modèle et donne une preuve ou un contre-exemple, sous des hypothèses explicites.
+- [220] Mais le théorème de Rice rend toute propriété non triviale indécidable,
+- [0] chaque outil fait donc des compromis.
+
+### SAT et SMT · `fm-smt`
+
+> Un solveur répond SAT s'il trouve des valeurs qui rendent la formule vraie, UNSAT s'il n'en existe aucune, UNKNOWN s'il abandonne. Pour prouver que P implique Q, on cherche une violation : on demande si P et non Q est satisfiable. UNSAT veut dire que la propriété est valide dans le modèle ; SAT donne un contre-exemple. Z3 est un solveur SMT : il raisonne aussi sur les entiers, les réels et les vecteurs de bits. Attention : une spécification peut être précise et fausse.
+
+- [380] Un solveur répond Sate s'il trouve des valeurs qui rendent la formule vraie, Eunsate s'il n'en existe aucune, UNKNOWN s'il abandonne.
+- [220] Pour prouver que pé implique ku, on cherche une violation,
+- [380] on demande si pé et non ku est satisfiable.
+- [280] Eunsate veut dire que la propriété est valide dans le modèle,
+- [380] Sate donne un contre-exemple.
+- [220] zèd 3 est un solveur èss èm té,
+- [380] il raisonne aussi sur les entiers, les réels et les vecteurs de bits.
+- [0] Attention, une spécification peut être précise et fausse.
+
+### Sûreté et vivacité · `fm-props`
+
+> On prouve trois sortes de propriétés : l'absence d'erreurs à l'exécution, comme la division par zéro ou le débordement ; les propriétés fonctionnelles, écrites en logique ; et les propriétés temps réel, comme le pire temps d'exécution. On distingue aussi la sûreté, rien de mauvais n'arrive, comme une variable qui reste dans un intervalle, et la vivacité, quelque chose de bon finira par arriver, comme une réponse à chaque requête.
+
+- [220] On prouve trois sortes de propriétés,
+- [280] l'absence d'erreurs à l'exécution, comme la division par zéro ou le débordement,
+- [280] les propriétés fonctionnelles, écrites en logique,
+- [380] et les propriétés temps réel, comme le pire temps d'exécution.
+- [160] On distingue aussi la sûreté, rien de mauvais n'arrive, comme une variable qui reste dans un intervalle,
+- [0] et la vivacité, quelque chose de bon finira par arriver, comme une réponse à chaque requête.
+
+### Interprétation abstraite · `fm-ai`
+
+> L'interprétation abstraite, proposée par Patrick et Radhia Cousot, ne calcule pas toutes les exécutions exactes, ce qui est impossible. Elle exécute le programme dans un domaine abstrait : les signes, les intervalles ou les polyèdres. Ici, avec x entre 0 et 12, elle trouve que deux x plus y reste inférieur ou égal à 66, donc y vaut au plus 68 en sortie. Elle est automatique, mais peut produire de fausses alarmes. Astrée, Polyspace et Frama-C l'utilisent.
+
+- [380] L'interprétation abstraite, proposée par Patrick et Radhia Cousot, ne calcule pas toutes les exécutions exactes, ce qui est impossible.
+- [220] Elle exécute le programme dans un domaine abstrait,
+- [380] les signes, les intervalles ou les polyèdres.
+- [380] Ici, avec x entre 0 et 12, elle trouve que deux x plus y reste inférieur ou égal à 66, donc y vaut au plus 68 en sortie.
+- [380] Elle est automatique, mais peut produire de fausses alarmes.
+- [0] Astrée, Polyspace et Frama-cé l'utilisent.
+
+### Triplets de Hoare · `fm-hoare`
+
+> Les méthodes déductives prouvent des triplets de Hoare : si la précondition P est vraie avant le programme S et que S termine, alors la postcondition Q est vraie après. On calcule la plus faible précondition en remontant le programme : pour une affectation, on remplace la variable par son expression. Pour une boucle, il faut fournir un invariant. Frama-C, avec son greffon WP et le langage ACSL, envoie ensuite les formules à des solveurs comme Alt-Ergo ou Z3.
+
+- [220] Les méthodes déductives prouvent des triplets de Hoare,
+- [380] si la précondition pé est vraie avant le programme èss et que èss termine, alors la postcondition ku est vraie après.
+- [220] On calcule la plus faible précondition en remontant le programme,
+- [380] pour une affectation, on remplace la variable par son expression.
+- [380] Pour une boucle, il faut fournir un invariant.
+- [0] Frama-cé, avec son greffon double vé pé et le langage a cé èss èl, envoie ensuite les formules à des solveurs comme Alt-Ergo ou zèd 3.
+
+### Le model checking · `fm-mc`
+
+> Le model checking vérifie automatiquement un modèle à états finis. On décrit le système par une structure de Kripke : des états, des états initiaux, des transitions, et dans chaque état les propositions vraies, comme porte fermée ou cuisson en cours pour un four à micro-ondes. L'outil explore tous les états accessibles. Si la propriété est fausse, il renvoie un contre-exemple. La limite est l'explosion du nombre d'états ; le BMC cherche des bugs sur un nombre borné d'étapes, sans rien prouver au-delà.
+
+- [380] Le modèle tchèkigne vérifie automatiquement un modèle à états finis.
+- [220] On décrit le système par une structure de Kripke,
+- [380] des états, des états initiaux, des transitions, et dans chaque état les propositions vraies, comme porte fermée ou cuisson en cours pour un four à micro-ondes.
+- [380] L'outil explore tous les états accessibles.
+- [380] Si la propriété est fausse, il renvoie un contre-exemple.
+- [280] La limite est l'explosion du nombre d'états,
+- [0] le bé èm cé cherche des bugs sur un nombre borné d'étapes, sans rien prouver au-delà.
+
+### Logiques temporelles · `fm-ltl`
+
+> Les propriétés se notent en logique temporelle. En LTL, X veut dire à l'état suivant, F un jour dans le futur, G toujours, et U jusqu'à ce que. Dire que deux processus ne sont jamais en section critique en même temps est une propriété de sûreté ; dire qu'un processus qui demande l'accès finira par l'obtenir est une propriété de vivacité. CTL ajoute des quantificateurs sur les chemins : A pour tous les chemins, E pour au moins un. Par exemple, toute requête finira par être acquittée.
+
+- [380] Les propriétés se notent en logique temporelle.
+- [380] En èl té èl, iks veut dire à l'état suivant, èf un jour dans le futur, jé toujours, et u jusqu'à ce que.
+- [280] Dire que deux processus ne sont jamais en section critique en même temps est une propriété de sûreté,
+- [380] dire qu'un processus qui demande l'accès finira par l'obtenir est une propriété de vivacité.
+- [220] cé té èl ajoute des quantificateurs sur les chemins,
+- [380] a pour tous les chemins, eu pour au moins un.
+- [0] Par exemple, toute requête finira par être acquittée.
+
+### Un exemple vérifié · `fm-ctl`
+
+> Vérifions sur le micro-ondes la propriété : toujours, si l'on démarre, la cuisson finira par avoir lieu. On la réécrit : il n'existe pas de chemin qui atteigne un état démarré d'où la cuisson n'arrive jamais. L'algorithme étiquette les états, des plus petites sous-formules aux plus grandes. L'état s4, démarré porte ouverte, admet un chemin sans cuisson. L'état initial s1 ne vérifie pas la formule : elle est fausse, et le contre-exemple montre pourquoi.
+
+- [220] Vérifions sur le micro-ondes la propriété,
+- [380] toujours, si l'on démarre, la cuisson finira par avoir lieu.
+- [380] On la réécrit, il n'existe pas de chemin qui atteigne un état démarré d'où la cuisson n'arrive jamais.
+- [380] L'algorithme étiquette les états, des plus petites sous-formules aux plus grandes.
+- [380] L'état èss quatre, démarré porte ouverte, admet un chemin sans cuisson.
+- [220] L'état initial èss un ne vérifie pas la formule,
+- [0] elle est fausse, et le contre-exemple montre pourquoi.
+
+### Méthodes formelles en industrie · `fm-industrie`
+
+> Chaque industrie a sa norme de certification. En aéronautique, la DO-178C exige traçabilité, conformité et vérification, avec quatre niveaux de criticité, de A à D, et la couverture MC/DC au niveau A ; un supplément prend en compte les méthodes formelles. Le ferroviaire suit l'EN 50128 : la ligne 14 du métro parisien a été développée avec la méthode B. Un grand avionneur combine Astrée, qui garantit l'absence d'erreurs à l'exécution, aiT pour le pire temps d'exécution, et Frama-C pour les preuves unitaires.
+
+- [380] Chaque industrie a sa norme de certification.
+- [160] En aéronautique, la dé o cent soixante-dix-huit cé exige traçabilité, conformité et vérification,
+- [280] avec quatre niveaux de criticité, de a à dé, et la couverture èm cé dé cé au niveau a,
+- [380] un supplément prend en compte les méthodes formelles.
+- [220] Le ferroviaire suit l'eu èn cinquante mille cent vingt-huit,
+- [380] la ligne 14 du métro parisien a été développée avec la méthode bé.
+- [160] Un grand avionneur combine Astrée, qui garantit l'absence d'erreurs à l'exécution,
+- [0] a i té pour le pire temps d'exécution, et Frama-cé pour les preuves unitaires.
 
 ### Testez-vous · `quiz`
 

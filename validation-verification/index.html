@@ -510,10 +510,10 @@ var MODKEY = "vv";
   /* ================= Validation et vérification · scene data ================= */
   var UI = {
     fr: { play: "Lecture", pause: "Pause", replay: "Revoir", narr: "Voix off", chapters: "Chapitres", scene: "Scène", key: "À retenir",
-          over: "Lancer l'explication · 6 min", lede: "Le cours de V&V en 17 scènes animées : tests grâce aux spécifications, JUnit, couverture, tests d'intégration et Mockito, puis un quiz.",
+          over: "Lancer l'explication · 10 min", lede: "Le cours de V&V en 27 scènes animées : tests grâce aux spécifications, JUnit, couverture, tests d'intégration et Mockito, puis les méthodes formelles (solveurs, interprétation abstraite, preuve, model checking) et un quiz.",
           note: "Espace : lecture / pause · ← → : scène précédente / suivante. La voix off utilise la synthèse vocale de votre navigateur.", noVoice: "La synthèse vocale n'est pas disponible dans ce navigateur." },
     en: { play: "Play", pause: "Pause", replay: "Replay", narr: "Narration", chapters: "Chapters", scene: "Scene", key: "Key point",
-          over: "Play the explainer · 6 min", lede: "The V&V course in 17 animated scenes: specification-based testing, JUnit, coverage, integration testing and Mockito, then a quiz.",
+          over: "Play the explainer · 10 min", lede: "The V&V course in 27 animated scenes: specification-based testing, JUnit, coverage, integration testing and Mockito, then formal methods (solvers, abstract interpretation, proof, model checking) and a quiz.",
           note: "Space: play / pause · ← →: previous / next scene. Narration uses your browser's speech synthesis.", noVoice: "Speech synthesis is not available in this browser." }
   };
 
@@ -534,12 +534,27 @@ var MODKEY = "vv";
     return s;
   }
 
+  /* Kripke structure of the microwave oven (Ameur-Boulifa's course) */
+  function kripke(t) {
+    var N = [["s1", 260, 330, "¬close ¬start ¬cooking", -64, "bx-acc"], ["s2", 620, 330, "close ¬start ¬cooking", -64], ["s3", 620, 590, "close start cooking", 82], ["s4", 260, 590, "¬close start ¬cooking", 82]], s = "";
+    N.forEach(function (n, i) {
+      s += G(t + i * 500, '<circle class="' + (n[5] || "bx") + '" cx="' + n[1] + '" cy="' + n[2] + '" r="46"/>' + T("txb mid", n[1], n[2] + 9, n[0]) + T("sm mid", n[1], n[2] + n[4], n[3]), { k: "pop" });
+    });
+    var E = [["M140 330H210", "fermer", 0, 0, "ln-acc", "arrA"], ["M306 318H572", "fermer", 440, 304], ["M574 342H308", "ouvrir", 440, 374], ["M260 376V542", "démarrer", 244, 465, "", "", "sm end"],
+      ["M294 558L586 362", "fermer", 452, 498], ["M606 376V544", "démarrer", 592, 470, "", "", "sm end"], ["M634 544V376", "terminer", 650, 470, "", "", "sm"], ["M664 612C744 650 744 540 668 570", "cuire", 730, 552]];
+    E.forEach(function (e, i) {
+      s += G(t + 2200 + i * 250, P(e[0], e[4] || "ln", e[5] || "arr") + (e[2] ? T(e[6] || "sm mid", e[2], e[3], e[1]) : ""), { k: "fade" });
+    });
+    return s;
+  }
+
   var CHAPS = [
     [1, "Introduction : tester en boîte noire", "Introduction: black-box testing"],
     [3, "Tests grâce aux spécifications", "Specification-based testing"],
     [9, "JUnit, exceptions et couverture (TP)", "JUnit, exceptions and coverage (labs)"],
     [12, "Tests d'intégration, stubs et mocks", "Integration testing, stubs and mocks"],
-    [17, "Quiz", "Quiz"]
+    [17, "Méthodes formelles (Kissi, Garoche, Ameur-Boulifa)", "Formal methods (Kissi, Garoche, Ameur-Boulifa)"],
+    [27, "Quiz", "Quiz"]
   ];
 
   var SC = [
@@ -708,6 +723,144 @@ var MODKEY = "vv";
       fr: ["Mockito", "Avec Mockito, mock crée un faux objet, when et thenReturn fixent sa réponse, thenThrow lui fait lever une exception. Après le test, verify vérifie qu'une méthode a bien été appelée, et inOrder vérifie l'ordre. Au TP, on remplace l'interface de persistance pour tester ProgrammeVoiture sans base de données. Limites : pas de final, de static, de private, ni d'equals et hashCode."],
       en: ["Mockito", "With Mockito, mock creates a fake object, when and thenReturn set its answer, thenThrow makes it throw. After the test, verify checks a method was called, and inOrder checks the order. In the lab you replace the persistence interface to test ProgrammeVoiture without a database. Limits: no final, static or private, nor equals and hashCode."],
       k: ["mock() · when().thenReturn() · verify() · inOrder() · limites : final, static, private.", "mock() · when().thenReturn() · verify() · inOrder() · limits: final, static, private."] },
+
+    /* new · fm-tests */ { id: "fm-tests", dur: 19000, eb: "Méthodes formelles · Kissi", h: "Pourquoi les tests ne suffisent pas",
+      body: code({ x: 80, y: 190, w: 620, h: 190, t: 300, title: "Une petite fonction C", lines: ["int square(int x) {", "    return x * x;", "}"] }) +
+        lines({ x: 80, y: 430, w: 620, t: 1800, items: [["R1 : r ≥ 0  ·  R2 : x > 0 → r > 0", "txb"], ["0, 1, −1, 3, −4, 12, −1000 : tous les tests passent.", "tx"]] }) +
+        rows({ x: 760, y: 190, t: 3000, cols: [220, 400, 140], rh: 58, head: ["x", "square(x)", "R1 R2"], rows: [
+          ["3", "9", ["✓ ✓", "tdb grn"]], ["−4", "16", ["✓ ✓", "tdb grn"]],
+          { c: ["65536", "0", ["✓ ✗", "tdb red"]], k: "bx-red" }, { c: ["46341", "−2147479015", ["✗ ✗", "tdb red"]], k: "bx-red" }] }) +
+        TB("txb", 760, 548, "Tester les 2³² entrées à 100 tests par seconde : environ 500 jours.", 6200) +
+        TB("sm", 80, 598, "Ariane 5, vol 501 (4 juin 1996) : faute → erreur → défaillance", 7400) +
+        flow({ x: 80, y: 616, w: 1440, h: 100, t: 7600, gap: 700, items: [["Faute\nconversion 64 → 16 bits non protégée", "bx-amb"], ["Erreur\nvaleur > 32767, centrales arrêtées", "bx-red"], ["Défaillance\nle lanceur dévie et est détruit", "bx-red"]] }),
+      an: "Goûter trois cuillères d'une soupe ne prouve pas qu'il n'y a aucune arête dans la marmite.", anT: 11500,
+      fr: ["Tester ne suffit pas", "Prenons une fonction C qui calcule le carré d'un entier. On exige un résultat positif ou nul. Les tests avec zéro, trois ou moins mille passent tous. Pourtant, avec 65536 le résultat vaut zéro, et avec 46341 il devient négatif : le calcul déborde. Tester les quatre milliards d'entrées possibles prendrait environ cinq cents jours. Ariane 5 a été détruite à cause d'une conversion de 64 bits vers 16 bits : une faute, puis une erreur, puis une défaillance."],
+      en: ["Testing is not enough", "Take a C function that squares an integer. We require a result that is zero or positive. Tests with zero, three or minus one thousand all pass. Yet with 65536 the result is zero, and with 46341 it turns negative: the computation overflows. Testing all four billion possible inputs would take about five hundred days. Ariane 5 was destroyed by a conversion from 64 bits to 16 bits: a fault, then an error, then a failure."],
+      k: ["Les tests montrent la présence de bugs, pas leur absence · faute → erreur → défaillance.", "Tests show the presence of bugs, not their absence · fault → error → failure."] },
+
+    /* new · fm-def */ { id: "fm-def", dur: 18000, eb: "Méthodes formelles · définition", h: "Spécifier, modéliser, raisonner",
+      body: hchain({ x: 80, y: 190, w: 1440, h: 150, t: 400, items: [["1 · Spécifier", "ce que le système doit faire", "bx-acc"], ["2 · Modéliser", "ce qu'il fait : la sémantique du code"], ["3 · Raisonner", "rigoureusement, du modèle à la spécification", "bx-sup"]] }) +
+        rows({ x: 80, y: 378, t: 3200, cols: [220, 610, 610], rh: 54, head: ["", "Test", "Vérification formelle"], rows: [
+          ["Question", "Ça marche sur ces entrées ?", "Ça marche sur toutes les entrées du modèle ?"],
+          ["Résultat", "Trouve des bugs, ne prouve pas leur absence", "Preuve ou contre-exemple, sous hypothèses"],
+          ["Angle mort", "Les entrées non testées", "L'écart entre le modèle et la réalité"]] }) +
+        TB("txb", 80, 665, "Théorème de Rice : toute propriété non triviale d'un programme est indécidable.", 6600) +
+        TB("sm", 80, 708, "On renonce donc à la terminaison, à la complétude ou à l'automaticité : d'où plusieurs familles d'outils.", 7600),
+      an: "Un pont : on peut le tester avec quelques camions, ou calculer qu'il supporte toutes les charges prévues.", anT: 10500,
+      fr: ["Qu'est-ce qu'une méthode formelle ?", "Une méthode formelle fournit trois ingrédients : une spécification de ce que le système doit faire, un modèle de ce qu'il fait, et un raisonnement rigoureux de l'un à l'autre. Le test vérifie quelques entrées et trouve des bugs. La vérification formelle couvre toutes les entrées du modèle et donne une preuve ou un contre-exemple, sous des hypothèses explicites. Mais le théorème de Rice rend toute propriété non triviale indécidable : chaque outil fait donc des compromis."],
+      en: ["What is a formal method?", "A formal method provides three ingredients: a specification of what the system must do, a model of what it does, and rigorous reasoning from one to the other. Testing checks some inputs and finds bugs. Formal verification covers every input of the model and gives a proof or a counterexample, under explicit assumptions. But Rice's theorem makes every non-trivial property undecidable, so each tool makes compromises."],
+      k: ["Spécifier + modéliser + raisonner · test et preuve sont complémentaires · Rice ⇒ compromis.", "Specify + model + reason · testing and proof complement each other · Rice ⇒ compromises."] },
+
+    /* new · fm-smt */ { id: "fm-smt", dur: 19000, eb: "Méthodes formelles · solveurs", h: "SAT, SMT et l'astuce de la négation",
+      body: chips({ x: 80, y: 190, w: 1440, t: 300, gap: 500, items: [["SAT · une valeur rend la formule vraie", "bx-grn"], ["UNSAT · aucune valeur", "bx-red"], ["UNKNOWN · pas de conclusion", "bx-amb"]] }) +
+        panel({ x: 80, y: 270, w: 700, h: 300, t: "Prouver P → Q", tc: "acc", cls: "bx-acc", t0: 1800, gap: 700,
+          items: ["Chercher une violation : P ∧ ¬Q est-elle satisfiable ?", ["UNSAT → P → Q est valide, dans le modèle", "txb grn"], ["SAT → le modèle trouvé est un contre-exemple", "txb red"]] }) +
+        code({ x: 830, y: 270, w: 690, h: 300, t: 4200, title: "Z3 en Python", lines: ["x, y = Ints('x y')", "s = Solver()", "s.add(x >= 0)          # pré", "s.add(y == x + 10)     # programme", "s.add(Not(y >= 10))    # ¬ post", ["print(s.check())       # unsat", "mono acc"]] }) +
+        lines({ x: 80, y: 625, w: 1440, t: 7400, items: [["Une spécification peut être précise et fausse : pour max(a, b), « r ≥ a ∧ r ≥ b » est trop faible.", "tx"], ["Complète : r ≥ a ∧ r ≥ b ∧ (r = a ∨ r = b).", "txb"]] }),
+      an: "Pour prouver qu'aucun élève n'a triché, on cherche un tricheur partout : si l'on n'en trouve aucun, c'est prouvé.", anT: 11000,
+      fr: ["SAT et SMT", "Un solveur répond SAT s'il trouve des valeurs qui rendent la formule vraie, UNSAT s'il n'en existe aucune, UNKNOWN s'il abandonne. Pour prouver que P implique Q, on cherche une violation : on demande si P et non Q est satisfiable. UNSAT veut dire que la propriété est valide dans le modèle ; SAT donne un contre-exemple. Z3 est un solveur SMT : il raisonne aussi sur les entiers, les réels et les vecteurs de bits. Attention : une spécification peut être précise et fausse."],
+      en: ["SAT and SMT", "A solver answers SAT if it finds values that make the formula true, UNSAT if none exist, UNKNOWN if it gives up. To prove that P implies Q, look for a violation: ask whether P and not Q is satisfiable. UNSAT means the property is valid in the model; SAT gives a counterexample. Z3 is an SMT solver: it also reasons about integers, reals and bit-vectors. Beware: a specification can be precise and wrong."],
+      k: ["SAT / UNSAT / UNKNOWN · prouver P → Q = montrer que P ∧ ¬Q est UNSAT.", "SAT / UNSAT / UNKNOWN · proving P → Q = showing P ∧ ¬Q is UNSAT."] },
+
+    /* new · fm-props */ { id: "fm-props", dur: 18000, eb: "Méthodes formelles · Garoche", h: "Quelles propriétés prouver ?",
+      body: tiles({ x: 80, y: 190, w: 1440, h: 210, cols: 3, top: true, tf: 26, t: 300, gap: 900, items: [
+          ["Absence d'erreurs à l'exécution", "division par zéro, débordement, accès hors bornes, pointeur invalide", "bx-red"],
+          ["Propriétés fonctionnelles", "la spécification écrite en logique : sort(x, n) trie et permute x", "bx-acc"],
+          ["Propriétés temps réel", "f s'exécute en moins de n ms : analyse du pire temps (WCET)", "bx-sup"]] }) +
+        panel({ x: 80, y: 440, w: 700, h: 310, t: "Sûreté", tc: "acc", cls: "bx-acc", t0: 3600, q: ["Rien de mauvais n'arrive"], gap: 600,
+          items: ["x reste dans [0, 10]", "jamais de division par 0", "exclusion mutuelle : G ¬(crit1 ∧ crit2)"] }) +
+        panel({ x: 820, y: 440, w: 700, h: 310, t: "Vivacité", tc: "sup", cls: "bx-sup", t0: 6400, q: ["Quelque chose de bon finira par arriver"], gap: 600,
+          items: ["toute requête reçoit une réponse", "le feu finit par passer au vert", "accès garanti : G (try → F crit)"] }),
+      an: "Un ascenseur : sûreté, il ne roule jamais porte ouverte ; vivacité, il finit toujours par arriver à l'étage appelé.", anT: 10500,
+      fr: ["Sûreté et vivacité", "On prouve trois sortes de propriétés : l'absence d'erreurs à l'exécution, comme la division par zéro ou le débordement ; les propriétés fonctionnelles, écrites en logique ; et les propriétés temps réel, comme le pire temps d'exécution. On distingue aussi la sûreté, rien de mauvais n'arrive, comme une variable qui reste dans un intervalle, et la vivacité, quelque chose de bon finira par arriver, comme une réponse à chaque requête."],
+      en: ["Safety and liveness", "Three kinds of properties are proved: absence of runtime errors, such as division by zero or overflow; functional properties, written in logic; and real-time properties, such as worst-case execution time. We also separate safety, nothing bad happens, like a variable that stays in a range, and liveness, something good eventually happens, like an answer to every request."],
+      k: ["Sûreté = rien de mauvais n'arrive (invariant) · vivacité = quelque chose de bon finit par arriver.", "Safety = nothing bad happens (invariant) · liveness = something good eventually happens."] },
+
+    /* new · fm-ai */ { id: "fm-ai", dur: 19000, eb: "Méthodes formelles · interprétation abstraite", h: "Une sur-approximation sûre de toutes les exécutions",
+      body: code({ x: 80, y: 190, w: 640, h: 290, t: 300, title: "Programme analysé", lines: ["x = rand(0, 12);", "y = 42;", "while (x > 0) {", "    x = x - 2;", "    y = y + 4;", "}"] }) +
+        lines({ x: 80, y: 535, w: 640, t: 3000, items: [["Intervalles : x ∈ [0, 12] avant la boucle.", "tx"], ["Polyèdres : 2x + y ≤ 66 et x ≥ −1, donc y ≤ 68 en sortie.", "txb"]] }) +
+        chips({ x: 780, y: 190, w: 740, t: 1800, gap: 500, items: [":Domaines abstraits :", "signe · x ≥ 0", "intervalles · x ∈ [0, 12]", ["polyèdres · 2x + y ≤ 66", "bx-acc"]] }) +
+        panel({ x: 780, y: 330, w: 740, h: 400, t: "Interprétation abstraite (Cousot, 1977)", tf: 26, t0: 5200, gap: 700,
+          items: ["La sémantique exacte est incalculable (Rice) : on « exécute » le programme dans un domaine abstrait.", ["+ automatique, propriétés numériques", "tx grn"], ["− outils complexes, parfois incapables de conclure (fausses alarmes)", "tx red"], ["Outils : Astrée, Polyspace, Frama-C/EVA, NASA IKOS", "txb"]] }),
+      an: "La facture d'électricité : on ignore chaque minute de consommation, mais on peut garantir qu'elle ne dépassera pas un plafond.", anT: 11500,
+      fr: ["Interprétation abstraite", "L'interprétation abstraite, proposée par Patrick et Radhia Cousot, ne calcule pas toutes les exécutions exactes, ce qui est impossible. Elle exécute le programme dans un domaine abstrait : les signes, les intervalles ou les polyèdres. Ici, avec x entre 0 et 12, elle trouve que deux x plus y reste inférieur ou égal à 66, donc y vaut au plus 68 en sortie. Elle est automatique, mais peut produire de fausses alarmes. Astrée, Polyspace et Frama-C l'utilisent."],
+      en: ["Abstract interpretation", "Abstract interpretation, proposed by Patrick and Radhia Cousot, does not compute every exact execution, which is impossible. It runs the program in an abstract domain: signs, intervals or polyhedra. Here, with x between 0 and 12, it finds that two x plus y stays at most 66, so y is at most 68 on exit. It is automatic, but can raise false alarms. Astrée, Polyspace and Frama-C use it."],
+      k: ["Domaine abstrait (signes, intervalles, polyèdres) · sur-approximation sûre · fausses alarmes possibles.", "Abstract domain (signs, intervals, polyhedra) · sound over-approximation · false alarms possible."] },
+
+    /* new · fm-hoare */ { id: "fm-hoare", dur: 20000, eb: "Méthodes formelles · méthodes déductives", h: "Triplets de Hoare et plus faible précondition",
+      body: TB("big", 80, 262, "{P} S {Q}", 300) +
+        TB("sm", 80, 305, "Si P est vraie avant S, et si S termine, alors Q est vraie après.", 900) +
+        chips({ x: 80, y: 326, w: 700, t: 1800, gap: 600, items: ["Correction partielle : si S termine", ["Correction totale [P] S [Q] : S termine toujours", "bx-acc"]] }) +
+        code({ x: 80, y: 450, w: 700, h: 290, t: 3400, title: "Calcul de wp (Dijkstra)", lines: ["wp(x = e, Q)    = Q[x ← e]", "wp(P ; S, Q)    = wp(P, wp(S, Q))", "wp(if g P else S, Q) =", "   (g ⇒ wp(P, Q)) ∧ (¬g ⇒ wp(S, Q))", ["boucle : il faut fournir l'invariant", "mono acc"]] }) +
+        code({ x: 830, y: 190, w: 690, h: 420, t: 6600, dt: 300, title: "Frama-C / WP · annotations ACSL", lines: ["/*@ requires 0 <= x <= 12;", "  @ ensures \\result <= 68; */", "int f(int x) {", "  int y = 42;", "  /*@ loop invariant", "        2*x + y <= 66 && x >= -1;", "      loop variant x; */", "  while (x > 0) { x -= 2; y += 4; }", "  return y; }"] }) +
+        TB("txb grn", 830, 652, "frama-c -wp -wp-rte : 11 / 11 buts prouvés", 10400) +
+        TB("sm", 830, 692, "Avec \\result <= 66 : vrai, mais cet invariant est trop faible.", 11400),
+      an: "Une recette : « si les œufs sont frais (P), après la cuisson (S), l'omelette est bonne (Q) ».", anT: 12500,
+      fr: ["Triplets de Hoare", "Les méthodes déductives prouvent des triplets de Hoare : si la précondition P est vraie avant le programme S et que S termine, alors la postcondition Q est vraie après. On calcule la plus faible précondition en remontant le programme : pour une affectation, on remplace la variable par son expression. Pour une boucle, il faut fournir un invariant. Frama-C, avec son greffon WP et le langage ACSL, envoie ensuite les formules à des solveurs comme Alt-Ergo ou Z3."],
+      en: ["Hoare triples", "Deductive methods prove Hoare triples: if precondition P holds before program S and S terminates, then postcondition Q holds afterwards. The weakest precondition is computed by walking back through the program: for an assignment, replace the variable by its expression. For a loop, an invariant must be supplied. Frama-C, with its WP plug-in and the ACSL language, then sends the formulas to solvers such as Alt-Ergo or Z3."],
+      k: ["{P} S {Q} · wp(x = e, Q) = Q[x ← e] · boucle ⇒ invariant · Frama-C/WP + ACSL.", "{P} S {Q} · wp(x = e, Q) = Q[x ← e] · loop ⇒ invariant · Frama-C/WP + ACSL."] },
+
+    /* new · fm-mc */ { id: "fm-mc", dur: 20000, eb: "Model checking · Ameur-Boulifa", h: "Explorer tous les états d'un modèle",
+      body: kripke(300) +
+        panel({ x: 820, y: 190, w: 700, h: 270, t: "Structure de Kripke M = (S, I, R, L)", tf: 26, t0: 5000, gap: 600,
+          items: ["S : états · I : états initiaux", "R : transitions (chaque état a un successeur)", "L : propositions vraies dans chaque état"] }) +
+        rows({ x: 820, y: 490, t: 7400, cols: [210, 490], rh: 50, head: ["Technique", "Idée"], rows: [
+          ["Explicite", "états construits un à un"],
+          ["Symbolique", "ensembles d'états codés en BDD"],
+          ["BMC", "bug en n étapes, sans preuve"]] }) +
+        TB("sm", 80, 735, "Outils : SPIN, NuSMV, UPPAAL, CBMC · résultat : OK ou contre-exemple", 9800),
+      an: "Un labyrinthe : on visite toutes les salles accessibles ; s'il y a un piège, on rapporte le chemin qui y mène.", anT: 12000,
+      fr: ["Le model checking", "Le model checking vérifie automatiquement un modèle à états finis. On décrit le système par une structure de Kripke : des états, des états initiaux, des transitions, et dans chaque état les propositions vraies, comme porte fermée ou cuisson en cours pour un four à micro-ondes. L'outil explore tous les états accessibles. Si la propriété est fausse, il renvoie un contre-exemple. La limite est l'explosion du nombre d'états ; le BMC cherche des bugs sur un nombre borné d'étapes, sans rien prouver au-delà."],
+      en: ["Model checking", "Model checking automatically verifies a finite-state model. The system is described by a Kripke structure: states, initial states, transitions, and in each state the propositions that hold, such as door closed or cooking for a microwave oven. The tool explores every reachable state. If the property is false, it returns a counterexample. The limit is state explosion; BMC looks for bugs within a bounded number of steps, without proving anything beyond."],
+      k: ["Kripke (S, I, R, L) · exploration exhaustive · OK ou contre-exemple · explosion des états · BMC = borné.", "Kripke (S, I, R, L) · exhaustive exploration · OK or counterexample · state explosion · BMC = bounded."] },
+
+    /* new · fm-ltl */ { id: "fm-ltl", dur: 19000, eb: "Model checking · logiques temporelles", h: "LTL et CTL : parler du futur",
+      body: rows({ x: 80, y: 190, t: 300, cols: [220, 470, 750], rh: 48, rg: 6, dt: 700, head: ["Opérateur", "Sens", "Exemple du cours"], rows: [
+          ["X p", "p à l'état suivant (neXt)", "X ready"],
+          ["F p", "p finira par être vraie (Future)", "F e : je finirai par manger"],
+          ["G p", "p toujours vraie (Globally)", "G h : j'ai toujours faim"],
+          ["p U q", "p jusqu'à ce que q (Until)", "h U e : faim jusqu'à ce que je mange"],
+          ["GF p · FG p", "infiniment souvent · presque toujours", "GF ¬crit1 : on finit toujours par sortir"]] }) +
+        tiles({ x: 80, y: 530, w: 1440, h: 210, cols: 2, top: true, tf: 28, t: 5200, gap: 1500, items: [
+          ["LTL", "propriétés de chaque exécution · G ¬(crit1 ∧ crit2) : exclusion mutuelle (sûreté)", "bx-acc"],
+          ["CTL", "chemins : A (tous), E (il en existe un) · AG (req → AF ack) : toute requête sera acquittée", "bx-sup"]] }),
+      an: "La météo en logique : « il pleuvra un jour » (F), « il pleut toujours » (G), « il pleut jusqu'à ce que le vent se lève » (U).", anT: 11500,
+      fr: ["Logiques temporelles", "Les propriétés se notent en logique temporelle. En LTL, X veut dire à l'état suivant, F un jour dans le futur, G toujours, et U jusqu'à ce que. Dire que deux processus ne sont jamais en section critique en même temps est une propriété de sûreté ; dire qu'un processus qui demande l'accès finira par l'obtenir est une propriété de vivacité. CTL ajoute des quantificateurs sur les chemins : A pour tous les chemins, E pour au moins un. Par exemple, toute requête finira par être acquittée."],
+      en: ["Temporal logics", "Properties are written in temporal logic. In LTL, X means in the next state, F eventually, G always, and U until. Saying that two processes are never in the critical section at the same time is a safety property; saying that a process asking for access will eventually get it is a liveness property. CTL adds path quantifiers: A for all paths, E for at least one. For example, every request will eventually be acknowledged."],
+      k: ["X suivant · F un jour · G toujours · U jusqu'à · CTL : A (tous les chemins), E (il existe un chemin).", "X next · F eventually · G always · U until · CTL: A (all paths), E (some path)."] },
+
+    /* new · fm-ctl */ { id: "fm-ctl", dur: 19000, eb: "Model checking · un exemple vérifié", h: "Le four finit-il toujours par cuire ?",
+      body: TB("txb", 80, 210, "Propriété : AG (start → AF cooking)", 300) +
+        TB("sm", 80, 250, "Forme équivalente : ¬ EF (start ∧ EG ¬cooking)", 1000) +
+        rows({ x: 80, y: 280, t: 1800, cols: [620, 820], rh: 46, rg: 6, dt: 900, head: ["Sous-formule", "États qui la vérifient"], rows: [
+          ["start", "{ s3, s4 }"],
+          ["¬cooking", "{ s1, s2, s4 }"],
+          ["EG ¬cooking", "{ s1, s2, s4 }"],
+          ["start ∧ EG ¬cooking", ["{ s4 }", "tdb red"]],
+          ["EF (start ∧ EG ¬cooking)", "{ s1, s2, s3, s4 }"],
+          { c: ["¬ EF (start ∧ EG ¬cooking)", ["{ } : l'état initial s1 n'y est pas", "tdb red"]], k: "bx-red" }] }) +
+        TB("txb red", 80, 690, "Faux : en s4, démarré porte ouverte, un chemin évite la cuisson pour toujours.", 8400) +
+        TB("sm", 80, 730, "Deuxième formule du cours : AG ((close ∧ start) → AF cooking), à vérifier de la même façon.", 9400),
+      an: "Colorier une carte : d'abord les rues simples, puis les trajets, et l'on voit si la maison est coloriée à la fin.", anT: 11500,
+      fr: ["Un exemple vérifié", "Vérifions sur le micro-ondes la propriété : toujours, si l'on démarre, la cuisson finira par avoir lieu. On la réécrit : il n'existe pas de chemin qui atteigne un état démarré d'où la cuisson n'arrive jamais. L'algorithme étiquette les états, des plus petites sous-formules aux plus grandes. L'état s4, démarré porte ouverte, admet un chemin sans cuisson. L'état initial s1 ne vérifie pas la formule : elle est fausse, et le contre-exemple montre pourquoi."],
+      en: ["A worked check", "Let us check on the microwave the property: always, if it is started, cooking will eventually happen. Rewrite it: there is no path reaching a started state from which cooking never happens. The algorithm labels the states, from the smallest subformulas to the largest. State s4, started with the door open, has a path with no cooking. The initial state s1 does not satisfy the formula: it is false, and the counterexample shows why."],
+      k: ["AG (start → AF cooking) ≡ ¬EF (start ∧ EG ¬cooking) · on étiquette les états, sous-formule par sous-formule.", "AG (start → AF cooking) ≡ ¬EF (start ∧ EG ¬cooking) · label states, subformula by subformula."] },
+
+    /* new · fm-industrie */ { id: "fm-industrie", dur: 19000, eb: "Méthodes formelles · industrie", h: "Certification et pratique d'un grand avionneur",
+      body: rows({ x: 80, y: 190, t: 300, cols: [230, 250, 960], rh: 56, rg: 6, dt: 800, head: ["Domaine", "Norme", "Ce qu'elle impose"], rows: [
+          ["Aéronautique", "DO-178C", "traçabilité, conformité, vérification · niveaux A à D · MC/DC au niveau A"],
+          ["Ferroviaire", "EN 50128", "niveaux IL0 à IL4 · ligne 14 du métro parisien développée avec la méthode B"],
+          ["Automobile", "ISO 26262", "développement à base de modèles et vérification formelle"],
+          ["Spatial", "ECSS", "échanges de documents entre client et maître d'œuvre"]] }) +
+        tiles({ x: 80, y: 510, w: 1440, h: 235, cols: 4, top: true, tf: 24, t: 4400, gap: 700, items: [
+          ["Interprétation abstraite", "Astrée : zéro alarme sur 300 000 lignes · aiT : pire temps d'exécution", "bx-acc"],
+          ["Déductive", "Frama-C/WP, Caveat : preuves unitaires sur annotations"],
+          ["Model checking", "SPIN, NuSMV, CBMC : automatique, sur un modèle"],
+          ["Assistants de preuve", "Coq (Rocq), Isabelle/HOL, PVS : très sûr, très manuel", "bx-sup"]] }),
+      an: "Le permis de conduire : l'autorité vérifie aussi que vous avez suivi le programme imposé, pas seulement que vous savez rouler.", anT: 11000,
+      fr: ["Méthodes formelles en industrie", "Chaque industrie a sa norme de certification. En aéronautique, la DO-178C exige traçabilité, conformité et vérification, avec quatre niveaux de criticité, de A à D, et la couverture MC/DC au niveau A ; un supplément prend en compte les méthodes formelles. Le ferroviaire suit l'EN 50128 : la ligne 14 du métro parisien a été développée avec la méthode B. Un grand avionneur combine Astrée, qui garantit l'absence d'erreurs à l'exécution, aiT pour le pire temps d'exécution, et Frama-C pour les preuves unitaires."],
+      en: ["Formal methods in industry", "Each industry has its certification standard. In aviation, DO-178C requires traceability, conformance and verification, with four criticality levels, A to D, and MC/DC coverage at level A; a supplement covers formal methods. Railways follow EN 50128: Paris metro line 14 was developed with the B method. A major aircraft maker combines Astrée, which guarantees the absence of runtime errors, aiT for worst-case execution time, and Frama-C for unit proofs."],
+      k: ["DO-178C (A à D, MC/DC), EN 50128 (méthode B, ligne 14), ISO 26262 · plusieurs techniques combinées.", "DO-178C (A to D, MC/DC), EN 50128 (B method, line 14), ISO 26262 · several techniques combined."] },
 
     /* 17 */ { id: "quiz", dur: 31000, eb: "Testez-vous", h: "Six questions du cours", quiz: [
         ["Paramètres de 5, 3, 4 et 2 valeurs : combien de tests en all singles ?", "5 : la taille du plus grand ensemble."],
